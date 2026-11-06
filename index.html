@@ -715,6 +715,100 @@ body.x20-lay-compact .sidebar{gap:2px;padding:8px}
 .an-picked .ap-addr{font-family:var(--mono);word-break:break-all;color:var(--ink)}
 @media (max-width:640px){.plug-grid{grid-template-columns:1fr 1fr}.plug-table{display:block;overflow-x:auto}}
 </style>
+<style id="x20-v28-style">
+/* ===== X20 v28: ONE shared real-app window for ALL 100 plugins =====
+   Every plugin opens in this same window: title bar with working
+   Minimize / Maximize-Restore / Close, toolbar, content area, status
+   bar, and a taskbar dock for minimized windows. Black / metallic
+   silver / neon cyan, matching the rest of X20. */
+input[type="number"]{width:100%;background:rgba(0,8,15,.85);border:1px solid var(--line-soft);border-radius:8px;color:var(--ink);font-family:var(--mono);font-size:14.5px;padding:12px 13px}
+.app-window{border:1px solid rgba(192,199,205,.55);border-radius:12px;overflow:hidden;background:linear-gradient(180deg,rgba(0,70,105,.14),rgba(1,10,17,.4)),#020d16;box-shadow:0 18px 44px rgba(0,0,0,.55),0 0 26px rgba(0,229,255,.14),inset 0 0 30px rgba(0,229,255,.03);animation:x20StageIn .28s ease;text-align:left}
+.app-window.is-maximized{border-radius:8px;box-shadow:0 0 0 1px rgba(0,229,255,.35),0 22px 54px rgba(0,0,0,.65),0 0 34px rgba(0,229,255,.22)}
+.app-titlebar{display:flex;align-items:center;gap:10px;padding:9px 10px 9px 12px;min-height:54px;background:linear-gradient(180deg,#3a434a,#171e24 52%,#050a0e);border-bottom:1px solid rgba(192,199,205,.4)}
+.app-titlebar .plug-ico{width:38px;height:38px;border-radius:10px;font-size:22px}
+.app-win-title{flex:1;min-width:0}
+.app-win-title h3{margin:0;font-family:var(--disp);font-size:16.5px;font-weight:700;color:#fff;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-win-title p{margin:1px 0 0;font-size:12px;color:#aebfca;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-back{flex:none;display:inline-flex;align-items:center;gap:6px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.45);color:var(--cyan);border-radius:7px;font-family:var(--disp);font-size:11.5px;font-weight:700;letter-spacing:.05em;padding:8px 11px;min-height:36px}
+.win-back:hover{background:rgba(0,229,255,.22);color:#fff}
+.win-controls{margin-left:auto;display:flex;gap:7px;flex:none;align-items:center}
+.win-btn{width:42px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;border:1px solid rgba(255,255,255,.22);background:linear-gradient(180deg,#2c353d,#141b21);color:#eaf7ff;font-size:15px;font-family:var(--mono);line-height:1;padding:0}
+.win-btn:hover{border-color:var(--cyan);color:var(--cyan);background:#1a2b36}
+.win-btn.win-close:hover{background:#c62f45;border-color:#ff5d73;color:#fff}
+.app-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;background:rgba(0,229,255,.055);border-bottom:1px solid var(--line-soft)}
+.app-toolbar .tb-label{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);margin-left:2px}
+.app-toolbar .tb-spacer{flex:1}
+.app-toolbar .tb-live{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:11.5px;color:var(--green)}
+.app-toolbar .tb-live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);animation:pulse 1.6s ease-in-out infinite}
+.app-content{padding:16px;min-height:300px;background:radial-gradient(700px 260px at 85% -10%,rgba(0,229,255,.06),transparent 60%)}
+.app-window.is-maximized .app-content{min-height:56vh}
+.app-statusbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:9px 13px;border-top:1px solid var(--line-soft);background:rgba(0,0,0,.5);font-size:13px;color:var(--ink-2)}
+.app-statusbar .st-dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);flex:none}
+.app-statusbar .st-main{color:var(--ink);font-weight:600}
+.app-statusbar .st-right{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--cyan)}
+/* shared inner layout — this is what gives EVERY plugin form a real app feel */
+.app-content .plug-row{background:rgba(0,10,18,.6);border:1px solid var(--line-soft);border-radius:10px;padding:13px;margin-top:0;align-items:flex-end}
+.app-content .plug-row + .plug-row{margin-top:10px}
+.app-content .plug-row .btn{min-height:44px}
+.app-content .plug-out{background:#020a11;border:1px solid var(--line-soft);border-left:3px solid var(--cyan);border-radius:8px;padding:14px 15px;margin-top:12px;font-size:14px;line-height:1.7;max-height:460px}
+.app-content .plug-table{background:rgba(0,8,14,.55);border:1px solid var(--line-soft);border-radius:8px}
+.app-content .plug-table th{background:rgba(0,229,255,.08);padding:9px 10px}
+.app-content .plug-table td{padding:9px 10px}
+.app-content .plug-list{list-style:none;padding:0;margin-top:12px;display:grid;gap:8px}
+.app-content .plug-list li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(0,10,18,.55);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;color:var(--ink)}
+.app-content .plug-list li .btn{margin-left:auto}
+.app-content > div > p[style*="ink-2"]{background:rgba(0,10,18,.45);border:1px dashed var(--line-soft);border-radius:8px;padding:14px}
+/* taskbar / dock for minimized windows */
+#x20Dock{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 20px);background:linear-gradient(180deg,#232c33,#070d12);border:1px solid rgba(0,229,255,.6);border-radius:999px;padding:7px 8px 7px 10px;box-shadow:0 12px 34px rgba(0,0,0,.6),0 0 22px rgba(0,229,255,.3);color:var(--ink)}
+#x20Dock[hidden]{display:none!important}
+#x20Dock .dock-name{font-family:var(--disp);font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
+#x20Dock .dock-btn{border:1px solid rgba(0,229,255,.5);background:rgba(0,229,255,.12);color:var(--cyan);border-radius:999px;font-family:var(--disp);font-size:11.5px;font-weight:700;padding:8px 14px;min-height:36px;white-space:nowrap}
+#x20Dock .dock-btn:hover{background:rgba(0,229,255,.25);color:#fff}
+#x20Dock .dock-x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:#1a2229;color:#fff;font-size:14px;padding:0}
+#x20Dock .dock-x:hover{background:#c62f45}
+/* Portfolio Tracker (v28) */
+.pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.pf-stat{border:1px solid var(--line-soft);border-radius:10px;background:rgba(0,10,18,.6);padding:12px 14px}
+.pf-stat span{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.pf-stat strong{font-family:var(--mono);font-size:21px;color:#fff}
+.pf-stat strong.cy{color:var(--cyan)} .pf-stat strong.gr{color:var(--green)}
+.pf-panel{border:1px solid var(--line-soft);border-radius:10px;background:rgba(0,10,18,.6);padding:14px}
+.pf-panel h4{margin:0 0 10px;font-family:var(--disp);font-size:13.5px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+.pf-form{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:end}
+.pf-field label{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:7px}
+.pf-coinpick{display:flex;gap:9px;align-items:center}
+.pf-coinpick img{width:34px;height:34px;border-radius:50%;flex:none;background:#fff}
+.pf-coinpick select{flex:1;min-width:0}
+.pf-msg{margin-top:10px;font-size:14px;font-weight:600}
+.pf-msg.err{color:#ffb3c0}.pf-msg.ok{color:#9dffd9}
+.pf-tablewrap{margin-top:12px;border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;background:rgba(0,8,14,.55)}
+.pf-tablewrap table{width:100%;border-collapse:collapse;font-size:14.5px}
+.pf-tablewrap th{text-align:left;font-family:var(--disp);font-size:11px;letter-spacing:.09em;color:var(--cyan);text-transform:uppercase;padding:11px 12px;border-bottom:1px solid var(--line);background:rgba(0,229,255,.07)}
+.pf-tablewrap td{padding:11px 12px;border-bottom:1px solid var(--line-soft);vertical-align:middle}
+.pf-tablewrap tr:last-child td{border-bottom:0}
+.pf-coin{display:flex;align-items:center;gap:10px;font-weight:700}
+.pf-coin img{width:28px;height:28px;border-radius:50%;background:#fff}
+.pf-coin small{display:block;font-weight:600;color:var(--ink-2);font-family:var(--mono);font-size:11.5px}
+.pf-empty{padding:26px 16px;text-align:center;color:var(--ink-2)}
+.pf-empty strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+.pf-totalrow td{font-weight:700;background:rgba(0,255,157,.07);color:#fff}
+.coin-tbl-ico{width:26px;height:26px;border-radius:50%;vertical-align:-8px;margin-right:8px;background:#fff}
+@media (max-width:700px){
+ .pf-form{grid-template-columns:1fr}
+ .pf-stats{grid-template-columns:1fr 1fr}
+ .app-win-title p{display:none}
+ .win-btn{width:38px;height:34px}
+ .win-back span{display:none}
+ .app-content{padding:12px}
+ .pf-tablewrap thead{display:none}
+ .pf-tablewrap,.pf-tablewrap tbody,.pf-tablewrap tr,.pf-tablewrap td{display:block;width:100%}
+ .pf-tablewrap tr{border-bottom:1px solid var(--line-soft);padding:8px 4px}
+ .pf-tablewrap td{border-bottom:0;padding:6px 12px}
+ .pf-tablewrap td::before{content:attr(data-label);display:block;font-family:var(--disp);font-size:10px;letter-spacing:.09em;color:var(--cyan);text-transform:uppercase;margin-bottom:2px}
+ .pf-tablewrap .pf-totalrow td::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){.app-window{animation:none}.app-toolbar .tb-live i{animation:none}}
+</style>
 </head>
   <body class="x20-locked">
     <!-- ================= X20 OS AUTH GATE (only thing visible before login) ================= -->
@@ -10404,20 +10498,52 @@ function deriveAddressSet(mnemonic, count) {
 
   var PLUGINS = [
     { id: 'ticker', name: 'Live Price Ticker', cat: 'Market', desc: 'Live BTC, ETH, BNB, SOL and TRX prices from CoinGecko, auto-refreshing every 30 seconds.', run: function (el, ctx) {
-      el.innerHTML = '<div class="plug-out">Loading live prices…</div>';
-      function load() { ctx.prices().then(function (d) { var names = { bitcoin: 'BTC', ethereum: 'ETH', bnb: 'BNB', solana: 'SOL', tron: 'TRX' }; ctx.out('<b>Live prices</b> · updated ' + new Date().toLocaleTimeString() + '<br>' + Object.keys(names).map(function (k) { var p = d[k]; var ch = p.usd_24h_change || 0; return names[k] + ': $' + ctx.fmt(p.usd) + ' <span class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</span>'; }).join('<br>')); }).catch(function (e) { ctx.outText('Price feed error: ' + e.message + ' — check connection and reopen.'); }); }
+      var COINS = [['bitcoin', 'Bitcoin', 'BTC', 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png'], ['ethereum', 'Ethereum', 'ETH', 'https://assets.coingecko.com/coins/images/279/large/ethereum.png'], ['bnb', 'BNB', 'BNB', 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png'], ['solana', 'Solana', 'SOL', 'https://assets.coingecko.com/coins/images/4128/large/solana.png'], ['tron', 'TRON', 'TRX', 'https://assets.coingecko.com/coins/images/1094/large/tron-logo.png']];
+      el.innerHTML = '<div class="plug-row"><div style="flex:1;min-width:170px"><strong style="color:#fff">Live prices — CoinGecko</strong><div style="color:var(--ink-2);font-size:13.5px" id="tkUpdated">Loading…</div></div>' + btn('tkRefresh', '↻ Refresh prices', true) + '</div><div class="pf-tablewrap"><table><thead><tr><th>Coin</th><th>Price (USD)</th><th>24h change</th></tr></thead><tbody id="tkBody"><tr><td colspan="3"><div class="pf-empty"><strong>Loading live prices…</strong>Fetching the latest CoinGecko prices.</div></td></tr></tbody></table></div>' + outBox();
+      function load() { var u = el.querySelector('#tkUpdated'); if (u) u.textContent = 'Refreshing…'; priceCache.at = 0; ctx.prices().then(function (d) { el.querySelector('#tkBody').innerHTML = COINS.map(function (c) { var p = d[c[0]] || {}; var ch = p.usd_24h_change || 0; return '<tr><td data-label="Coin"><span class="pf-coin"><img src="' + c[3] + '" alt="" loading="lazy" onerror="this.remove()" /><span>' + c[1] + '<small>' + c[2] + '</small></span></span></td><td data-label="Price (USD)" class="mono">$' + ctx.fmt(p.usd) + '</td><td data-label="24h change"><span class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch >= 0 ? '▲ +' : '▼ ') + ch.toFixed(2) + '%</span></td></tr>'; }).join(''); if (u) u.textContent = 'Updated ' + new Date().toLocaleTimeString() + ' · auto-refreshes every 30s'; }).catch(function (e) { ctx.outText('Price feed error: ' + e.message + ' — check connection and press Refresh.'); if (u) u.textContent = 'Price feed error — press Refresh to retry.'; }); }
+      el.querySelector('#tkRefresh').addEventListener('click', load);
       load(); ctx.every(30000, load);
     } },
     { id: 'portfolio', name: 'Portfolio Tracker', cat: 'Wallet', desc: 'Add your holdings; totals update from live CoinGecko prices.', run: function (el, ctx) {
-      var coins = ['bitcoin', 'ethereum', 'bnb', 'solana', 'tron'];
+      var COINS = { bitcoin: { name: 'Bitcoin', sym: 'BTC', img: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png' }, ethereum: { name: 'Ethereum', sym: 'ETH', img: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png' }, bnb: { name: 'BNB', sym: 'BNB', img: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png' }, solana: { name: 'Solana', sym: 'SOL', img: 'https://assets.coingecko.com/coins/images/4128/large/solana.png' }, tron: { name: 'TRON', sym: 'TRX', img: 'https://assets.coingecko.com/coins/images/1094/large/tron-logo.png' } };
+      var msg = '', msgErr = false;
+      function setMsg(t, isErr) { var m = el.querySelector('#pfMsg'); if (m) { m.textContent = t || ''; m.className = 'pf-msg ' + (isErr ? 'err' : 'ok'); } }
       function draw() {
         var h = ctx.store.get('portfolio', []);
-        el.innerHTML = '<div class="plug-row"><select id="pCoin">' + coins.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select>' + num('pAmt', 'Amount') + btn('pAdd', 'Add holding', true) + btn('pRefresh', 'Refresh prices') + '</div><div id="pTable"></div>' + outBox();
-        el.querySelector('#pAdd').addEventListener('click', function () { var a = parseFloat(el.querySelector('#pAmt').value); if (!isFinite(a) || a <= 0) { ctx.outText('Enter an amount.'); return; } h.push({ coin: el.querySelector('#pCoin').value, amt: a }); ctx.store.set('portfolio', h); draw(); });
-        el.querySelector('#pRefresh').addEventListener('click', draw);
-        if (!h.length) { el.querySelector('#pTable').innerHTML = '<p style="color:var(--ink-2)">No holdings yet.</p>'; return; }
+        el.innerHTML =
+          '<div class="pf-stats"><div class="pf-stat"><span>Total portfolio value</span><strong class="gr" id="pfTotal">$—</strong></div><div class="pf-stat"><span>Holdings</span><strong id="pfCount">' + h.length + '</strong></div><div class="pf-stat"><span>Prices updated</span><strong class="cy" id="pfUpdated" style="font-size:15px;line-height:1.9">—</strong></div></div>' +
+          '<div class="pf-panel"><h4>Add holding</h4><div class="pf-form">' +
+          '<div class="pf-field"><label for="pCoin">Coin</label><div class="pf-coinpick"><img id="pfCoinImg" src="' + COINS.bitcoin.img + '" alt="" onerror="this.style.visibility=\'hidden\'" /><select id="pCoin" aria-label="Coin">' + Object.keys(COINS).map(function (c) { return '<option value="' + c + '">' + COINS[c].name + ' (' + COINS[c].sym + ')</option>'; }).join('') + '</select></div></div>' +
+          '<div class="pf-field"><label for="pAmt">Amount</label><input type="number" id="pAmt" placeholder="e.g. 0.5" min="0" step="any" /></div>' +
+          '<div class="pf-field"><button class="btn btn-primary" type="button" id="pAdd" style="width:100%">＋ Add holding</button></div>' +
+          '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:11px"><button class="btn btn-small" type="button" id="pRefresh">↻ Refresh prices</button><span style="color:var(--ink-2);font-size:13px;align-self:center">Live prices from CoinGecko · holdings save on this device</span></div>' +
+          '<div class="pf-msg" id="pfMsg" role="status"></div></div>' +
+          '<div class="pf-tablewrap"><table><thead><tr><th>Coin</th><th>Amount</th><th>Live price</th><th>24h</th><th>Total value</th><th></th></tr></thead><tbody id="pfBody"></tbody></table></div>' + outBox();
+        var body = el.querySelector('#pfBody');
+        function syncCoinImg() { var c = COINS[el.querySelector('#pCoin').value]; var im = el.querySelector('#pfCoinImg'); if (c && im) { im.src = c.img; im.style.visibility = 'visible'; } }
+        el.querySelector('#pCoin').addEventListener('change', syncCoinImg);
+        function addHolding() { var a = parseFloat(el.querySelector('#pAmt').value); if (!isFinite(a) || a <= 0) { setMsg('Enter an amount greater than 0 first.', true); el.querySelector('#pAmt').focus(); return; } var list = ctx.store.get('portfolio', []); list.push({ coin: el.querySelector('#pCoin').value, amt: a }); ctx.store.set('portfolio', list); msg = 'Added ' + a + ' ' + (COINS[list[list.length - 1].coin] || {}).sym + ' — totals updated from live prices.'; msgErr = false; draw(); ctx.notify('Holding added to Portfolio Tracker.'); }
+        el.querySelector('#pAdd').addEventListener('click', addHolding);
+        el.querySelector('#pAmt').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addHolding(); } });
+        el.querySelector('#pRefresh').addEventListener('click', function () { msg = 'Prices refreshed.'; msgErr = false; draw(); });
+        if (msg) setMsg(msg, msgErr);
+        if (!h.length) {
+          body.innerHTML = '<tr><td colspan="6"><div class="pf-empty"><strong>No holdings yet.</strong>Add your first holding with the form above — it will appear here with its live price and value.</div></td></tr>';
+          var t0 = el.querySelector('#pfTotal'); if (t0) t0.textContent = '$0.00';
+          var u0 = el.querySelector('#pfUpdated'); if (u0) u0.textContent = '—';
+          return;
+        }
+        body.innerHTML = '<tr><td colspan="6"><div class="pf-empty"><strong>Loading live prices…</strong>Fetching CoinGecko prices for your holdings.</div></td></tr>';
         priceCache.at = 0;
-        ctx.prices().then(function (d) { var tot = 0; var rows = h.map(function (x, i) { var v = (d[x.coin] ? d[x.coin].usd * x.amt : 0); tot += v; return '<tr><td>' + esc(x.coin) + '</td><td>' + x.amt + '</td><td>$' + ctx.fmt(v) + '</td><td><button class="btn" type="button" data-del="' + i + '">Delete</button></td></tr>'; }).join(''); el.querySelector('#pTable').innerHTML = '<table class="plug-table"><tr><th>Coin</th><th>Amount</th><th>Value</th><th></th></tr>' + rows + '</table><p><b>Total: $' + ctx.fmt(tot) + '</b></p>'; el.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { h.splice(parseInt(b.getAttribute('data-del'), 10), 1); ctx.store.set('portfolio', h); draw(); }); }); }).catch(function (e) { ctx.outText('Price error: ' + e.message); });
+        ctx.prices().then(function (d) {
+          if (!el.querySelector('#pfBody')) return;
+          var tot = 0;
+          var rows = h.map(function (x, i) { var c = COINS[x.coin] || { name: x.coin, sym: String(x.coin).toUpperCase(), img: '' }; var p = d[x.coin] ? d[x.coin].usd : 0; var ch = d[x.coin] ? (d[x.coin].usd_24h_change || 0) : 0; var v = p * x.amt; tot += v; return '<tr><td data-label="Coin"><span class="pf-coin">' + (c.img ? '<img src="' + c.img + '" alt="" loading="lazy" onerror="this.remove()" />' : '') + '<span>' + esc(c.name) + '<small>' + c.sym + '</small></span></span></td><td data-label="Amount" class="mono">' + x.amt + '</td><td data-label="Live price" class="mono">$' + ctx.fmt(p) + '</td><td data-label="24h"><span class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</span></td><td data-label="Total value" class="mono"><b>$' + ctx.fmt(v) + '</b></td><td data-label=""><button class="btn btn-small" type="button" data-del="' + i + '">Remove</button></td></tr>'; }).join('');
+          body.innerHTML = rows + '<tr class="pf-totalrow"><td colspan="4">Portfolio total</td><td class="mono">$' + ctx.fmt(tot) + '</td><td></td></tr>';
+          var te = el.querySelector('#pfTotal'); if (te) te.textContent = '$' + ctx.fmt(tot);
+          var ue = el.querySelector('#pfUpdated'); if (ue) ue.textContent = new Date().toLocaleTimeString();
+          el.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { var list = ctx.store.get('portfolio', []); list.splice(parseInt(b.getAttribute('data-del'), 10), 1); ctx.store.set('portfolio', list); msg = 'Holding removed.'; msgErr = false; draw(); }); });
+        }).catch(function (e) { setMsg('Live price error: ' + e.message + ' — press Refresh prices to retry. Your holdings are saved.', true); body.innerHTML = h.map(function (x, i) { var c = COINS[x.coin] || { name: x.coin, sym: '' }; return '<tr><td data-label="Coin">' + esc(c.name) + '</td><td data-label="Amount" class="mono">' + x.amt + '</td><td data-label="Live price">—</td><td data-label="24h">—</td><td data-label="Total value">—</td><td><button class="btn btn-small" type="button" data-del="' + i + '">Remove</button></td></tr>'; }).join(''); el.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { var list = ctx.store.get('portfolio', []); list.splice(parseInt(b.getAttribute('data-del'), 10), 1); ctx.store.set('portfolio', list); draw(); }); }); });
       }
       draw();
     } },
@@ -10933,11 +11059,63 @@ function deriveAddressSet(mnemonic, count) {
 
   /* ================= MARKETPLACE UI ================= */
   var stageCtx = null, currentPlugin = null, stageFrom = 'market';
+  /* ===== v28: ONE shared real-app window state for ALL plugins ===== */
+  var winState = { minimized: false, maximized: false, openedAt: null };
+  function winEl() { return document.querySelector('.app-window'); }
+  function setWinStatus(text) { var s = document.querySelector('.app-statusbar .st-main'); if (s && text) s.textContent = text; var t = document.querySelector('.app-statusbar .st-right'); if (t) t.textContent = new Date().toLocaleTimeString(); }
+  function dockEl() {
+    var d = $('x20Dock');
+    if (!d) { d = document.createElement('div'); d.id = 'x20Dock'; d.hidden = true; d.setAttribute('role', 'toolbar'); d.setAttribute('aria-label', 'Minimized plugin'); document.body.appendChild(d); }
+    return d;
+  }
+  function hideDock() { var d = $('x20Dock'); if (d) { d.hidden = true; d.innerHTML = ''; } }
+  function showDock(p) {
+    var d = dockEl(); d.hidden = false;
+    d.innerHTML = plugIconHtml(p, 'sm') + '<span class="dock-name">' + esc(p.name) + '</span><span style="font-family:var(--mono);font-size:11px;color:var(--ink-2)">minimized</span><button type="button" class="dock-btn" id="dockRestore">Restore</button><button type="button" class="dock-x" id="dockClose" aria-label="Close ' + esc(p.name) + '">✕</button>';
+    d.querySelector('#dockRestore').addEventListener('click', restoreWindow);
+    d.querySelector('#dockClose').addEventListener('click', closeStage);
+    d.querySelector('.dock-name').addEventListener('click', restoreWindow);
+  }
+  function minimizeWindow() {
+    var w = winEl(); if (!w || winState.minimized) return;
+    var p = PLUGINS.find(function (x) { return x.id === currentPlugin; }); if (!p) return;
+    winState.minimized = true;
+    w.style.display = 'none';
+    showDock(p);
+    notify(p.name + ' minimized — tap Restore in the taskbar to bring it back.');
+  }
+  function restoreWindow() {
+    var w = winEl(); if (!w) { hideDock(); return; }
+    winState.minimized = false;
+    w.style.display = '';
+    hideDock();
+    setWinStatus('Running — restored just now');
+    w.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function toggleMaxWindow() {
+    var w = winEl(); if (!w) return;
+    winState.maximized = !winState.maximized;
+    w.classList.toggle('is-maximized', winState.maximized);
+    var b = w.querySelector('[data-win="max"]');
+    if (b) { b.textContent = winState.maximized ? '❐' : '▢'; b.title = winState.maximized ? 'Restore' : 'Maximize'; b.setAttribute('aria-label', winState.maximized ? 'Restore window' : 'Maximize window'); }
+    setWinStatus(winState.maximized ? 'Maximized — full workspace' : 'Restored — normal size');
+  }
+  function refreshWindow() {
+    var p = PLUGINS.find(function (x) { return x.id === currentPlugin; }); if (!p) return;
+    var runEl = document.querySelector('.app-window #plugRun'); if (!runEl) return;
+    if (stageCtx) stageCtx.cleanup();
+    runEl.innerHTML = '';
+    stageCtx = makeCtx(runEl);
+    try { p.run(runEl, stageCtx); setWinStatus('Refreshed — running'); } catch (e) { runEl.innerHTML = '<div class="plug-out">This plugin failed to start: ' + esc(e.message) + '</div>'; setWinStatus('Failed to start'); }
+  }
   function closeStage() {
     if (stageCtx) { stageCtx.cleanup(); stageCtx = null; }
     currentPlugin = null;
+    winState.minimized = false; winState.maximized = false; winState.openedAt = null;
+    hideDock();
     ['plugStage', 'instStage'].forEach(function (sid) { var s0 = $(sid); if (s0) { s0.hidden = true; s0.innerHTML = ''; } });
     var ig = $('instGrid'); if (ig) ig.hidden = false;
+    var pg = $('plugGrid'); if (pg) pg.hidden = false;
   }
   function openPlugin(id, from) {
     var p = PLUGINS.find(function (x) { return x.id === id; }); if (!p) return;
@@ -10945,16 +11123,44 @@ function deriveAddressSet(mnemonic, count) {
     stageFrom = from === 'installed' ? 'installed' : 'market';
     var st = $(stageFrom === 'installed' ? 'instStage' : 'plugStage'); if (!st) return;
     st.hidden = false;
-    if (stageFrom === 'installed') { var ig2 = $('instGrid'); if (ig2) ig2.hidden = true; }
-    var backLabel = stageFrom === 'installed' ? '← Back to Installed Plugins' : '← Back to Marketplace';
-    st.innerHTML = '<div class="plug-stage miniapp"><div class="miniapp-head">' + plugIconHtml(p, 'lg') + '<div style="flex:1;min-width:180px"><h3>' + esc(p.name) + '</h3><p style="margin:2px 0 0;color:var(--ink-2)">' + esc(p.desc) + '</p></div><button class="btn" type="button" id="plugBack">' + backLabel + '</button><button class="btn" type="button" id="plugClose">Close</button></div><div id="plugRun"></div></div>';
-    st.querySelector('#plugClose').addEventListener('click', closeStage);
-    st.querySelector('#plugBack').addEventListener('click', closeStage);
+    if (stageFrom === 'installed') { var ig2 = $('instGrid'); if (ig2) ig2.hidden = true; } else { var pg2 = $('plugGrid'); if (pg2) pg2.hidden = true; }
+    var backLabel = stageFrom === 'installed' ? 'Back to Installed Plugins' : 'Back to Marketplace';
+    winState.openedAt = new Date();
+    st.innerHTML =
+      '<div class="app-window" role="dialog" aria-label="' + esc(p.name) + ' app window">' +
+        '<div class="app-titlebar">' +
+          '<button class="win-back" type="button" data-win="back" aria-label="' + backLabel + '">← <span>' + backLabel + '</span></button>' +
+          plugIconHtml(p) +
+          '<div class="app-win-title"><h3>' + esc(p.name) + '</h3><p>' + esc(p.cat) + ' · X20 mini app</p></div>' +
+          '<div class="win-controls">' +
+            '<button class="win-btn" type="button" data-win="min" title="Minimize" aria-label="Minimize window">—</button>' +
+            '<button class="win-btn" type="button" data-win="max" title="Maximize" aria-label="Maximize window">▢</button>' +
+            '<button class="win-btn win-close" type="button" data-win="close" title="Close" aria-label="Close window">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="app-toolbar">' +
+          '<button class="btn btn-small" type="button" data-win="back2">← Back</button>' +
+          '<button class="btn btn-small btn-cyan" type="button" data-win="refresh">↻ Refresh</button>' +
+          '<span class="plug-badge">' + esc(p.cat) + '</span>' +
+          '<span class="tb-label">' + esc(p.desc) + '</span>' +
+          '<span class="tb-spacer"></span>' +
+          '<span class="tb-live"><i></i>RUNNING</span>' +
+        '</div>' +
+        '<div class="app-content"><div id="plugRun"></div></div>' +
+        '<div class="app-statusbar"><span class="st-dot" aria-hidden="true"></span><span class="st-main">Ready — ' + esc(p.name) + '</span><span>·</span><span>' + esc(p.cat) + '</span><span class="st-right">' + new Date().toLocaleTimeString() + '</span></div>' +
+      '</div>';
+    st.querySelector('[data-win="close"]').addEventListener('click', closeStage);
+    st.querySelector('[data-win="back"]').addEventListener('click', closeStage);
+    st.querySelector('[data-win="back2"]').addEventListener('click', closeStage);
+    st.querySelector('[data-win="min"]').addEventListener('click', minimizeWindow);
+    st.querySelector('[data-win="max"]').addEventListener('click', toggleMaxWindow);
+    st.querySelector('[data-win="refresh"]').addEventListener('click', refreshWindow);
     var runEl = st.querySelector('#plugRun');
     stageCtx = makeCtx(runEl); currentPlugin = id;
-    try { p.run(runEl, stageCtx); } catch (e) { runEl.innerHTML = '<div class="plug-out">This plugin failed to start: ' + esc(e.message) + '</div>'; }
+    try { p.run(runEl, stageCtx); } catch (e) { runEl.innerHTML = '<div class="plug-out">This plugin failed to start: ' + esc(e.message) + '</div>'; setWinStatus('Failed to start'); }
     st.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  window.X20Window = { minimize: minimizeWindow, restore: restoreWindow, toggleMax: toggleMaxWindow, refresh: refreshWindow, close: closeStage, state: winState };
   /* Launch: the plugin's 3D icon spins/pops/zooms (~0.55s), then the mini
      app opens immediately in the X20 workspace. */
   function launchPlugin(id, from, icoEl) {
