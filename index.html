@@ -179,6 +179,8 @@
       textarea::placeholder, input::placeholder { color: rgba(143, 184, 201, 0.55); }
       select { font-family: var(--sans); font-weight: 600; font-size: 15.5px; appearance: auto; }
       .form-error { margin: 12px 0 0; padding: 11px 14px; border-radius: 8px; background: rgba(255, 93, 115, 0.12); border: 1px solid rgba(255, 93, 115, 0.5); color: #ffb3c0; font-size: 15px; font-weight: 600; }
+      .form-success { margin: 12px 0 0; padding: 11px 14px; border-radius: 8px; background: rgba(0, 255, 157, 0.10); border: 1px solid rgba(0, 255, 157, 0.45); color: #9dffd9; font-size: 15px; font-weight: 600; }
+      .form-pending { margin: 12px 0 0; padding: 11px 14px; border-radius: 8px; background: rgba(255, 176, 32, 0.10); border: 1px solid rgba(255, 176, 32, 0.55); color: #ffd9a0; font-size: 15px; font-weight: 600; }
       .notice {
         display: flex; gap: 12px; border-radius: 8px; padding: 13px 15px; font-size: 15px;
         background: rgba(0, 255, 157, 0.07); border: 1px solid rgba(0, 255, 157, 0.35); color: var(--ink); margin: 14px 0;
@@ -1240,7 +1242,9 @@
                   <p class="fineprint" style="margin:10px 0 4px">Features this user may use (anything left OFF is hidden from them completely):</p>
                   <div class="perm-grid" id="newUserPerms"></div>
                   <p class="form-error" id="adminCreateError" hidden></p>
+                  <p class="form-success" id="adminCreateStatus" hidden></p>
                   <div style="margin-top:12px"><button class="btn btn-cyan" id="btnAdminCreate" type="submit">Create user on server</button></div>
+                  <p class="fineprint" style="margin:8px 0 0">One action, on the server only: this creates the Supabase Auth account and its profile row together, then reads the row back to verify it. There is no local-only user — if the server is not configured, or either step fails, nothing is created as an X20 user and the exact server error is shown above.</p>
                 </form>
                 <h3 style="margin:24px 0 8px;font-size:15px">All users</h3>
                 <div id="adminUsersList">
@@ -3972,7 +3976,7 @@ function deriveAddressSet(mnemonic, count) {
       }
       async function adminServerCheck() {
         var su = await saveSupaUser();
-        if (!su.client) throw new Error('Server user management is not configured for this deployment — the backend connection comes from the deployment environment (Cloudflare env vars), and no Publishable key is present. Nothing was created or changed.');
+        if (!su.client) throw new Error('Server user management is not configured — the backend connection comes from the deployment environment (Cloudflare env vars), and no Publishable key is reaching this page. Nothing was created or changed.');
         if (!su.user) throw new Error('You are not signed in with a server account. This session uses the local X20 login, which cannot manage server users. Nothing was created or changed.');
         var r = await su.client.from('x20_profiles').select('*').eq('user_id', su.user.id).maybeSingle();
         if (r.error) throw new Error('Could not verify your role on the server: ' + supaErrText(r.error));
@@ -4047,11 +4051,37 @@ function deriveAddressSet(mnemonic, count) {
           loadAdminUsers();
         } catch (e) { toast(e.message, 'error'); }
       }
+      /* Create a user ON THE SERVER, in this one action — never locally.
+         Steps, all server-side, all verified before anything is claimed:
+           0. Supabase must be configured (a Publishable key reaching this
+              page). If it is not, creation is refused with "Server user
+              management is not configured" and NOTHING is created — there
+              is deliberately no localStorage fallback in this function.
+           1. Supabase Auth signUp (temporary, non-persisting client, so the
+              admin's own session is untouched) with the REAL email the
+              admin typed — never an address invented from the username.
+           2. Insert the x20_profiles row in the same action: user_id = the
+              new Auth user id, username as typed, email = the real email,
+              role = 'user' (hard-coded — this form can never mint an
+              admin), created_by = the admin's user id, is_enabled = true,
+              permissions = the toggles the admin set.
+           3. Read the row back from the server and check every field
+              matches what was submitted. Only then is success reported.
+         If signUp or the insert fails, the exact server error is shown and
+         the user is NOT reported as created. If Auth requires email
+         confirmation, that is stated plainly and the account is not
+         described as ready to sign in until the user confirms. */
       async function adminCreateUser(ev) {
         ev.preventDefault();
-        var errEl = $('#adminCreateError');
-        function fail(msg) { if (errEl) { errEl.textContent = msg; errEl.hidden = false; } }
+        var errEl = $('#adminCreateError'), statusEl = $('#adminCreateStatus');
+        function fail(msg) { if (statusEl) statusEl.hidden = true; if (errEl) { errEl.textContent = msg; errEl.hidden = false; } }
+        function showStatus(msg, pending) {
+          if (errEl) errEl.hidden = true;
+          if (statusEl) { statusEl.textContent = msg; statusEl.className = pending ? 'form-pending' : 'form-success'; statusEl.hidden = false; }
+          toast(pending ? 'Sign-up sent — email confirmation is still required before the first sign-in.' : 'User created on the server and verified ✓');
+        }
         if (errEl) errEl.hidden = true;
+        if (statusEl) statusEl.hidden = true;
         var uname = ($('#newUserName').value || '').trim();
         var uemail = ($('#newUserEmail').value || '').trim().toLowerCase();
         var pw = $('#newUserPass').value || '', pw2 = $('#newUserPass2').value || '';
@@ -4064,45 +4094,60 @@ function deriveAddressSet(mnemonic, count) {
         var btn = $('#btnAdminCreate');
         btn.disabled = true; btn.textContent = 'Creating on server…';
         try {
-          var ctx = await adminServerCheck();
-          if (uname.toLowerCase() === String(ctx.profile.username || '').toLowerCase()) throw new Error('That username is the admin\u2019s own — the admin username is reserved and cannot be given to a user.');
-          var dupe = await ctx.client.from('x20_profiles').select('user_id').eq('username', uname).maybeSingle();
-          if (dupe.data) throw new Error('Username "' + uname + '" is already taken — usernames must be unique.');
+          /* (0) Not configured → refuse, create nothing, store nothing. */
           var cfg = saveSupaConfig();
-          if (!cfg || !window.supabase || !window.supabase.createClient) throw new Error('Server sign-up is unavailable in this build. Nothing was created.');
+          if (!cfg || !window.supabase || !window.supabase.createClient) throw new Error('Server user management is not configured — no Publishable key is reaching this page, so no server account can be created. Nothing was created and nothing was saved in this browser.');
+          var ctx = await adminServerCheck();
+          if (uname.toLowerCase() === String(ctx.profile.username || '').toLowerCase()) throw new Error('That username is the admin\u2019s own — the admin username is reserved and cannot be given to a user. Nothing was created.');
+          /* Usernames resolve case-insensitively at sign-in, so the
+             uniqueness check is case-insensitive too. */
+          var allNames = await ctx.client.from('x20_profiles').select('username');
+          if (allNames.error) throw new Error('Could not check existing usernames on the server: ' + supaErrText(allNames.error) + ' Nothing was created.');
+          var taken = (allNames.data || []).some(function (r) { return String(r.username || '').toLowerCase() === uname.toLowerCase(); });
+          if (taken) throw new Error('Username "' + uname + '" is already taken — usernames must be unique. Nothing was created.');
+          /* (1) Server Auth account, real email, admin session untouched. */
           var tmp = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'x20-tmp-create-user' } });
           var su = await tmp.auth.signUp({ email: uemail, password: pw, options: { data: { username: uname } } });
-          if (su.error) throw new Error('Server sign-up failed: ' + su.error.message + ' No user was created.');
+          if (su.error) throw new Error('Server sign-up failed: ' + su.error.message + ' Nothing was created.');
           var newUser = su.data && su.data.user;
           var newId = newUser && newUser.id;
-          if (!newId) throw new Error('The server did not return a new user id (the address may already be registered, or email confirmation is required before the account exists). No profile was created — check Supabase Dashboard → Authentication → Users.');
-          if (newUser.identities && newUser.identities.length === 0) throw new Error('That email address is already registered on the server. No user was created — the existing account keeps its own username and password.');
-          /* Profile insert carries the real email so login can resolve the
-             username server-side. If the email column is not on the server
-             yet (profile-email SQL update not run), retry without it and
-             say so — the Auth account itself is real either way. */
+          if (!newId) throw new Error('The server did not return a new user id (the address may already be registered, or email confirmation is required before the account exists). No profile was created — check Supabase Dashboard → Authentication → Users. Nothing was created as an X20 user.');
+          if (newUser.identities && newUser.identities.length === 0) throw new Error('That email address is already registered on the server. Nothing was created — the existing account keeps its own username and password.');
+          var needsConfirm = !(su.data && su.data.session);
+          /* (2) Profile row on the server, in the same action, WITH the
+             real email. No silent retry without the email: if this insert
+             fails, the exact error is shown and the user is not created
+             as an X20 user. */
           var ins = await ctx.client.from('x20_profiles').insert({
             user_id: newId, username: uname, email: uemail, role: 'user', created_by: ctx.user.id,
             is_enabled: true, permissions: perms
           });
-          var emailNotStored = false;
-          if (ins.error && /email|column|schema cache/i.test(ins.error.message || '')) {
-            emailNotStored = true;
-            ins = await ctx.client.from('x20_profiles').insert({
-              user_id: newId, username: uname, role: 'user', created_by: ctx.user.id,
-              is_enabled: true, permissions: perms
-            });
+          if (ins.error) {
+            try { await tmp.auth.signOut(); } catch (e) { }
+            throw new Error('Profile save failed: ' + supaErrText(ins.error) + ' The Supabase Auth sign-up had already completed, so an Auth-only account for ' + uemail + ' may now exist on the server — but it has NO X20 profile, it is NOT an X20 user and it cannot sign in to X20. Delete that Auth user in Supabase Dashboard → Authentication → Users, fix the cause above, then create the user again here.');
           }
-          if (ins.error) throw new Error('The login account was created on the server, but saving its profile failed: ' + supaErrText(ins.error) + ' The account cannot sign in until its profile exists — fix the profile in Supabase or delete that Auth user and try again.');
+          /* (3) Verify: read the row back from the server and check it. */
+          var ver = await ctx.client.from('x20_profiles').select('*').eq('user_id', newId).maybeSingle();
           try { await tmp.auth.signOut(); } catch (e) { }
+          if (ver.error) throw new Error('The profile was saved but could not be read back from the server to verify it: ' + supaErrText(ver.error) + ' Do not tell the user to sign in until the row is checked in Supabase.');
+          var row = ver.data, permsOk = !!row;
+          if (row) ALL_FEATURES.forEach(function (f) { var want = perms[f.key] !== false; var got = !row.permissions || row.permissions[f.key] !== false; if (want !== got) permsOk = false; });
+          if (!row || row.role !== 'user' || String(row.username || '').toLowerCase() !== uname.toLowerCase() || String(row.email || '').toLowerCase() !== uemail || row.is_enabled !== true || String(row.created_by || '') !== String(ctx.user.id) || !permsOk) {
+            throw new Error('The server profile read-back does not match what was submitted (username / email / role = user / enabled / created_by / permissions), so this creation is NOT verified. Check x20_profiles in Supabase for user id ' + newId + ' before telling the user to sign in.');
+          }
+          var enabledCount = ALL_FEATURES.filter(function (f) { return perms[f.key] !== false; }).length;
           $('#newUserName').value = ''; $('#newUserEmail').value = ''; $('#newUserPass').value = ''; $('#newUserPass2').value = '';
-          var needsConfirm = !(su.data && su.data.session);
-          toast('User "' + uname + '" created on the server ✓ ' + (needsConfirm ? 'Supabase sent a confirmation email to their address — they must click that link before their first sign-in. After that they sign in ' : 'They sign in ') + 'on the X20 login page with their username (or email) and the password you just set.' + (emailNotStored ? ' Note: the profile-email SQL update has not been run yet, so the email is not stored on the profile and username sign-in will not resolve on other devices until it is (supabase/migrations/20261106193000_x20_profile_email.sql).' : ''));
-          recordActivity('admin_create_user', 'adminusers', { username: uname });
+          recordActivity('admin_create_user', 'adminusers', { username: uname, emailConfirmationPending: needsConfirm });
           loadAdminUsers();
+          if (needsConfirm) {
+            showStatus('Sign-up created on the server and the profile row was verified (role: user, ' + enabledCount + ' of ' + ALL_FEATURES.length + ' features enabled) — but this account is NOT ready to sign in yet. Supabase requires email confirmation: ' + uname + ' must open the inbox for ' + uemail + ' and click the confirmation link from Supabase first. Only after confirming can they sign in on the X20 login page — with their username (or email) and the password you just set — from any device, seeing only the features you enabled.', true);
+          } else {
+            showStatus('User "' + uname + '" created on the server and verified ✓ — Supabase Auth account plus x20_profiles row (role: user, ' + enabledCount + ' of ' + ALL_FEATURES.length + ' features enabled, created by you). They can sign in now from any device on the X20 login page with their username (or email) and the password you just set, and they will see only the features you enabled. They cannot see Admin · Users or act as admin.', false);
+          }
         } catch (e) { fail(e.message); }
         btn.disabled = false; btn.textContent = 'Create user on server';
       }
+
       document.addEventListener('click', function (e) {
         var t = e.target.closest('[data-admin-toggle]');
         if (t) {
