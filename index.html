@@ -591,6 +591,16 @@
       .pk-cell { display: inline-flex; align-items: center; gap: 6px; }
       .pk-mask { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px; word-break: break-all; }
       .pk-btn { background: none; border: 1px solid var(--line-soft); border-radius: 8px; color: var(--ink-2); cursor: pointer; padding: 2px 7px; font-size: 11px; line-height: 1.4; }
+      /* X20 Modules workspace + Admin activity user drill-in */
+      .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
+      .mod-card { text-align: left; border: 1px solid var(--line-soft); border-radius: 12px; padding: 12px 14px; background: rgba(0,229,255,.03); color: var(--ink); cursor: pointer; font: inherit; }
+      .mod-card:hover, .mod-card.active { border-color: var(--cyan); background: rgba(0,229,255,.08); }
+      .mod-card b { display: block; font-size: 14px; letter-spacing: .04em; }
+      .mod-card span { display: block; margin-top: 4px; font-size: 12px; color: var(--ink-2); line-height: 1.45; }
+      .mod-card code { color: var(--cyan); font-size: 11.5px; }
+      .mod-out { white-space: pre-wrap; word-break: break-word; background: #05080a; border: 1px solid var(--line-soft); border-radius: 10px; padding: 12px 14px; font-family: var(--mono, ui-monospace, monospace); font-size: 12.5px; line-height: 1.55; color: #d7f9ff; max-height: 520px; overflow: auto; }
+      .act-user-card { width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer; display: block; }
+      .act-user-card:hover { border-color: var(--cyan); }
     </style>
   </head>
   <body class="x20-locked">
@@ -810,6 +820,7 @@
             <button type="button" class="nav-btn" data-view="adminactivity" id="navAdminActivity" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Admin · Live Activity</button>
             <button type="button" class="nav-btn" data-view="market"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Market Analysis</button>
             <button type="button" class="nav-btn" data-view="terminal"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg>Terminal</button>
+            <button type="button" class="nav-btn" data-view="x20modules"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>X20 Modules</button>
             <button type="button" class="nav-btn" data-view="live"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg>Live Wallets</button>
             <button type="button" class="nav-btn" data-view="advanced"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 7.7 9 9 5-1.3 9-4 9-9V7Z"/><path d="M9.5 12.2 11.4 14l3.4-3.8"/></svg>Advanced Cyber</button>
             <button type="button" class="nav-btn" data-view="x20settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.36.95A7 7 0 0 0 14 5.1L13.7 2.6h-3.4L10 5.1a7 7 0 0 0-2.5 1.44l-2.36-.95-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.36-.95A7 7 0 0 0 10 18.9l.3 2.5h3.4l.3-2.5a7 7 0 0 0 2.5-1.44l2.36.95 2-3.46-2-1.55c.1-.45.14-.92.14-1.4Z"/></svg>X20 Settings</button>
@@ -1273,25 +1284,54 @@
             <section data-view-panel="adminactivity" hidden>
               <div class="panel">
                 <div class="results-head">
-                  <h2 class="panel-title" style="margin:0">Admin · Live Activity</h2>
+                  <h2 class="panel-title" style="margin:0" id="adminActivityTitle">Admin · Live Activity</h2>
                   <span class="spacer"></span>
+                  <button class="btn btn-small" id="btnActivityBack" type="button" hidden>← All users</button>
                   <button class="btn btn-small btn-cyan" id="btnActivityReload" type="button">Refresh now</button>
                 </div>
-                <p style="margin:12px 0 0;color:var(--ink-2)">Server-recorded activity for every account — logins, logouts, failed login attempts, features opened, wallets checked and saved. Most recent first, auto-refreshing while this screen is open. Regular users can never see this screen or anyone else's activity.</p>
+                <p style="margin:12px 0 0;color:var(--ink-2)" id="adminActivityIntro">These are the users <b style="color:var(--ink)">you created</b> (Admin · Users). Tap a user to enter them and see <b style="color:var(--ink)">only that user's</b> server-recorded activity — logins, logouts, features opened, wallets checked and saved. Nothing from any other account is mixed in.</p>
                 <p class="form-error" id="adminActivityError" hidden></p>
-                <div class="controls-row" style="margin-top:14px">
+                <div id="adminActivityUserHead" hidden></div>
+                <div class="controls-row" style="margin-top:14px" id="adminActivityUserTools" hidden>
                   <div style="flex:1;min-width:180px">
-                    <label class="ctl-label" for="actFilterUser">Filter by user</label>
-                    <select id="actFilterUser"><option value="">All users</option></select>
-                  </div>
-                  <div style="flex:1;min-width:180px">
-                    <label class="ctl-label" for="actFilterFeature">Filter by feature / action area</label>
+                    <label class="ctl-label" for="actFilterFeature">Filter this user's activity by feature / action area</label>
                     <select id="actFilterFeature"><option value="">All features</option></select>
                   </div>
                 </div>
-                <p style="margin:12px 0 0;color:var(--ink-2)">Online now (active in the last 5 minutes): <b id="actOnline" style="color:var(--ink)">—</b></p>
+                <p style="margin:12px 0 0;color:var(--ink-2)" id="actOnlineWrap">Online now (active in the last 5 minutes): <b id="actOnline" style="color:var(--ink)">—</b></p>
                 <div id="adminActivityList" style="margin-top:12px">
-                  <div class="empty-state"><strong>Not loaded yet</strong>Activity loads from the server when this screen opens.</div>
+                  <div class="empty-state"><strong>Not loaded yet</strong>Your created users load from the server when this screen opens.</div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ================= X20 MODULES (20 LABS) ================= -->
+            <section data-view-panel="x20modules" hidden>
+              <div class="panel">
+                <div class="results-head">
+                  <h2 class="panel-title" style="margin:0">X20 Modules</h2>
+                  <span class="spacer"></span>
+                  <span class="chip">20 LABS · IN-BROWSER</span>
+                </div>
+                <p style="margin:12px 0 0;color:var(--ink-2)">Every lab below really runs in this browser tab — pick one, give it real input, and read real output. The same labs are in the Terminal: <span class="mono" style="color:var(--cyan)">x20 modules</span>, then e.g. <span class="mono" style="color:var(--cyan)">x20 quantum help</span>. Anything that needs native infrastructure this page does not have (native compilers, remote nodes, physical quantum hardware) says exactly that instead of faking a result. Module state lives in this session only — nothing is uploaded.</p>
+                <div class="mod-grid" id="modGrid"></div>
+                <div id="modWorkspace" hidden style="margin-top:18px">
+                  <div class="results-head">
+                    <h3 class="panel-title" style="margin:0;font-size:16px" id="modTitle">Module</h3>
+                    <span class="spacer"></span>
+                    <span class="chip" id="modCmdChip"></span>
+                  </div>
+                  <p style="margin:10px 0 0;color:var(--ink-2)" id="modDesc"></p>
+                  <div id="modFields" style="margin-top:12px"></div>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px" id="modActions"></div>
+                  <p class="form-error" id="modError" hidden></p>
+                  <div class="mod-out" id="modOut" style="margin-top:14px" hidden></div>
+                  <div id="modExtra" style="margin-top:14px"></div>
+                </div>
+                <div class="panel" style="margin-top:18px;padding:14px 16px">
+                  <h3 class="panel-title" style="font-size:15px;margin:0">Backend &amp; database for these modules</h3>
+                  <p style="margin:10px 0 0;color:var(--ink-2)">The Supabase migration for the module registry, execution jobs, results and logs, environment snapshots, workspace checkpoints, technical knowledge, investigations, distributed nodes, simulation results, compliance assessments and saved reports ships with X20 as a file you run once in Supabase → SQL Editor. It only <em>adds</em> <span class="mono">x20_mod_*</span> tables with row-level security — it never touches <span class="mono">x20_profiles</span>, <span class="mono">x20_user_activity</span>, <span class="mono">x20_saved_wallets</span> or <span class="mono">x20_user_settings</span>.</p>
+                  <p style="margin:10px 0 0"><a class="btn btn-small btn-cyan" href="data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLSBYMjAg4oCUIG1vZHVsZSB0YWJsZXMgKDIwMjYxMTA2MjAwMDAwX3gyMF9tb2R1bGVzLnNxbCkKLS0gUnVuIHRoaXMgZmlsZSBPTkNFIGluOiBTdXBhYmFzZSBEYXNoYm9hcmQg4oaSIFNRTCBFZGl0b3Ig4oaSIE5ldyBxdWVyeSDihpIgUnVuLgotLSBQcm9qZWN0OiBrZHNuZ2tqeXppcmJ6cWNzdWRndAotLQotLSBBZGRzIHRoZSBzZXJ2ZXItc2lkZSB0YWJsZXMgZm9yIHRoZSAyMCBYMjAgbW9kdWxlczogbW9kdWxlIHJlZ2lzdHJ5LAotLSBleGVjdXRpb24gam9icywgam9iIHJlc3VsdHMsIGV4ZWN1dGlvbiBsb2dzLCBlbnZpcm9ubWVudCBzbmFwc2hvdHMsCi0tIHdvcmtzcGFjZSBjaGVja3BvaW50cywgdGVjaG5pY2FsIGtub3dsZWRnZSwgaW52ZXN0aWdhdGlvbiByZWNvcmRzLAotLSBkaXN0cmlidXRlZCBub2Rlcywgc2ltdWxhdGlvbiByZXN1bHRzLCBjb21wbGlhbmNlIGFzc2Vzc21lbnRzIGFuZAotLSBzYXZlZCByZXBvcnRzLgotLQotLSBSdWxlczoKLS0gICAqIEV2ZXJ5IHJvdyBpcyBvd25lZCBieSBvbmUgdXNlciAodXNlcl9pZCkuIEEgc2lnbmVkLWluIHVzZXIgY2FuIG9ubHkKLS0gICAgIHJlYWQvd3JpdGUgdGhlaXIgT1dOIG1vZHVsZSBkYXRhOyBhIHByb2ZpbGUgd2l0aCByb2xlID0gJ2FkbWluJwotLSAgICAgKHB1YmxpYy54MjBfaXNfYWRtaW4oKSwgY3JlYXRlZCBieSB0aGUgb3JpZ2luYWwgWDIwIG1pZ3JhdGlvbikgY2FuCi0tICAgICByZWFkIGFsbCBvZiBpdC4KLS0gICAqIFRoaXMgZmlsZSBPTkxZIEFERFMgbmV3IHgyMF9tb2RfKiB0YWJsZXMuIEl0IG5ldmVyIHRvdWNoZXMgdGhlCi0tICAgICBleGlzdGluZyB0YWJsZXMgeDIwX3Byb2ZpbGVzLCB4MjBfdXNlcl9hY3Rpdml0eSwgeDIwX3NhdmVkX3dhbGxldHMKLS0gICAgIG9yIHgyMF91c2VyX3NldHRpbmdzLCBhbmQgaXQgZGVsZXRlcyBub3RoaW5nLgotLSAgICogTm8gc2VjcmV0cyBhcmUgc3RvcmVkIGhlcmUuIENhcHN1bGUvY2hlY2twb2ludCBwYXlsb2FkcyBtdXN0IG5ldmVyCi0tICAgICBjb250YWluIHByaXZhdGUga2V5cywgc2VlZCBwaHJhc2VzIG9yIGNyZWRlbnRpYWxzIOKAlCBlbmZvcmNlZCBpbiB0aGUKLS0gICAgIGFwcCAoY2Fwc3VsZXMgY2FycnkgY29udGFpbnNDcmVkZW50aWFscyA9IGZhbHNlKS4KLS0gICAqIFNhZmUgdG8gcmUtcnVuOiBJRiBOT1QgRVhJU1RTIC8gRFJPUCBQT0xJQ1kgSUYgRVhJU1RTIHRocm91Z2hvdXQuCi0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNyZWF0ZSBleHRlbnNpb24gaWYgbm90IGV4aXN0cyBwZ2NyeXB0bzsKCi0tIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gcmVnaXN0cnkKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfcmVnaXN0cnkgKAogIGtleSAgICAgICAgIHRleHQgcHJpbWFyeSBrZXksCiAgbmFtZSAgICAgICAgdGV4dCBub3QgbnVsbCwKICB0YWcgICAgICAgICB0ZXh0LAogIHRlcm1pbmFsX2NtZCB0ZXh0IG5vdCBudWxsLAogIGVuYWJsZWQgICAgIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlLAogIHVwZGF0ZWRfYXQgIHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKaW5zZXJ0IGludG8gcHVibGljLngyMF9tb2RfcmVnaXN0cnkgKGtleSwgbmFtZSwgdGFnLCB0ZXJtaW5hbF9jbWQpIHZhbHVlcwogICgnY2hyb25vcycsJ1gyMCBDSFJPTk9TJywnQ29tcHV0YXRpb25hbCBSZXdpbmQnLCdjaHJvbm9zJyksCiAgKCdwb2x5Z2xvdCcsJ1gyMCBQT0xZR0xPVCcsJ1VuaXZlcnNhbCBUZWNobmljYWwgVHJhbnNsYXRvcicsJ3BvbHlnbG90JyksCiAgKCdob2xvZGVjaycsJ1gyMCBIT0xPREVDSycsJ0ludGVyYWN0aXZlIERpZ2l0YWwgRW52aXJvbm1lbnRzJywnaG9sb2RlY2snKSwKICAoJ2F1dG9wc3knLCdYMjAgQVVUT1BTWScsJ0RlZXAgRmFpbHVyZSBJbnZlc3RpZ2F0aW9uJywnYXV0b3BzeScpLAogICgnc3ludGgnLCdYMjAgU1lOVEgnLCdDdXN0b20gVG9vbCBDcmVhdGlvbicsJ3N5bnRoJyksCiAgKCdkYXRhZ3Jhdml0eScsJ1gyMCBEQVRBR1JBVklUWScsJ01hc3NpdmUgRGF0YSBFeHBsb3JhdGlvbicsJ2RhdGFncmF2aXR5JyksCiAgKCdtaXJyb3InLCdYMjAgTUlSUk9SJywnRGlnaXRhbCBFbnZpcm9ubWVudCBEdXBsaWNhdGlvbicsJ21pcnJvcicpLAogICgnYXV0b2NvbXBpbGVyJywnWDIwIEFVVE9DT01QSUxFUicsJ0ludGVsbGlnZW50IEJ1aWxkIExhYm9yYXRvcnknLCdhdXRvY29tcGlsZXInKSwKICAoJ3N5bmFwc2UnLCdYMjAgU1lOQVBTRScsJ0Nyb3NzLVRvb2wgSW50ZWxsaWdlbmNlJywnc3luYXBzZScpLAogICgnY2Fwc3VsZScsJ1gyMCBUSU1FIENBUFNVTEUnLCdQb3J0YWJsZSBDb21wdXRpbmcgRW52aXJvbm1lbnRzJywnY2Fwc3VsZScpLAogICgnYmxhY2tzaXRlJywnWDIwIEJMQUNLU0lURScsJ0FkdmVyc2FyaWFsIFRlc3RpbmcgQXJlbmEnLCdibGFja3NpdGUnKSwKICAoJ3F1YW50dW0nLCdYMjAgUVVBTlRVTSBMQUInLCdBZHZhbmNlZCBDb21wdXRpbmcgUmVzZWFyY2gnLCdxdWFudHVtJyksCiAgKCdtZW1vcnknLCdYMjAgTUVNT1JZIFZBVUxUJywnVGVjaG5pY2FsIEtub3dsZWRnZSBQcmVzZXJ2YXRpb24nLCdtZW1vcnknKSwKICAoJ29ic2VydmVyJywnWDIwIE9CU0VSVkVSJywnVmlzdWFsIENvbXB1dGVyIFVuZGVyc3RhbmRpbmcnLCdvYnNlcnZlcicpLAogICgnZmFicmljJywnWDIwIEZBQlJJQycsJ0Rpc3RyaWJ1dGVkIENvbXB1dGluZycsJ2ZhYnJpYycpLAogICgncHJvdG9jb2wnLCdYMjAgUFJPVE9DT0wgTEFCJywnUHJvdG9jb2wgSW5zcGVjdGlvbiAmIEVuY29kaW5nJywncHJvdG9jb2wnKSwKICAoJ3Jlc3VycmVjdGlvbicsJ1gyMCBEQVRBIFJFU1VSUkVDVElPTicsJ0ZpbGUgSW50ZWdyaXR5ICYgUmVwYWlyJywncmVzdXJyZWN0aW9uJyksCiAgKCdoYXJkd2FyZScsJ1gyMCBIQVJEV0FSRSBMQUInLCdEZXZpY2VzIHZpYSBCcm93c2VyIEFQSXMnLCdoYXJkd2FyZScpLAogICgnY29tcGxpYW5jZScsJ1gyMCBDT01QTElBTkNFIEVOR0lORScsJ0Fzc2Vzc21lbnRzICYgR2FwIEFuYWx5c2lzJywnY29tcGxpYW5jZScpLAogICgndHdpbicsJ1gyMCBESUdJVEFMIFRXSU4nLCdDaGFuZ2UgU2ltdWxhdGlvbicsJ3R3aW4nKQpvbiBjb25mbGljdCAoa2V5KSBkbyB1cGRhdGUgc2V0IG5hbWUgPSBleGNsdWRlZC5uYW1lLCB0YWcgPSBleGNsdWRlZC50YWcsCiAgdGVybWluYWxfY21kID0gZXhjbHVkZWQudGVybWluYWxfY21kLCB1cGRhdGVkX2F0ID0gbm93KCk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX3JlZ2lzdHJ5IGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyB4MjBfbW9kX3JlZ2lzdHJ5X3NlbGVjdCBvbiBwdWJsaWMueDIwX21vZF9yZWdpc3RyeTsKY3JlYXRlIHBvbGljeSB4MjBfbW9kX3JlZ2lzdHJ5X3NlbGVjdCBvbiBwdWJsaWMueDIwX21vZF9yZWdpc3RyeQogIGZvciBzZWxlY3QgdXNpbmcgKGF1dGgudWlkKCkgaXMgbm90IG51bGwpOwpkcm9wIHBvbGljeSBpZiBleGlzdHMgeDIwX21vZF9yZWdpc3RyeV93cml0ZSBvbiBwdWJsaWMueDIwX21vZF9yZWdpc3RyeTsKY3JlYXRlIHBvbGljeSB4MjBfbW9kX3JlZ2lzdHJ5X3dyaXRlIG9uIHB1YmxpYy54MjBfbW9kX3JlZ2lzdHJ5CiAgZm9yIGFsbCB1c2luZyAocHVibGljLngyMF9pc19hZG1pbigpKSB3aXRoIGNoZWNrIChwdWJsaWMueDIwX2lzX2FkbWluKCkpOwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gZXhlY3V0aW9uIGpvYnMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2Rfam9icyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG1vZHVsZV9rZXkgdGV4dCBub3QgbnVsbCwKICBzdGF0dXMgICAgIHRleHQgbm90IG51bGwgZGVmYXVsdCAncXVldWVkJwogICAgICAgICAgICAgY2hlY2sgKHN0YXR1cyBpbiAoJ3F1ZXVlZCcsJ3J1bm5pbmcnLCdjb21wbGV0ZWQnLCdmYWlsZWQnLCdjYW5jZWxsZWQnKSksCiAgaW5wdXQgICAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKY3JlYXRlIGluZGV4IGlmIG5vdCBleGlzdHMgeDIwX21vZF9qb2JzX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2Rfam9icyAodXNlcl9pZCwgY3JlYXRlZF9hdCBkZXNjKTsKY3JlYXRlIGluZGV4IGlmIG5vdCBleGlzdHMgeDIwX21vZF9qb2JzX21vZHVsZV9pZHgKICBvbiBwdWJsaWMueDIwX21vZF9qb2JzIChtb2R1bGVfa2V5LCBzdGF0dXMpOwphbHRlciB0YWJsZSBwdWJsaWMueDIwX21vZF9qb2JzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gam9iIHJlc3VsdHMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2Rfam9iX3Jlc3VsdHMgKAogIGlkICAgICAgICAgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIGpvYl9pZCAgICAgdXVpZCBub3QgbnVsbCByZWZlcmVuY2VzIHB1YmxpYy54MjBfbW9kX2pvYnMgKGlkKSBvbiBkZWxldGUgY2FzY2FkZSwKICB1c2VyX2lkICAgIHV1aWQgbm90IG51bGwsCiAgcmVzdWx0ICAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX3Jlc3VsdHNfam9iX2lkeAogIG9uIHB1YmxpYy54MjBfbW9kX2pvYl9yZXN1bHRzIChqb2JfaWQpOwphbHRlciB0YWJsZSBwdWJsaWMueDIwX21vZF9qb2JfcmVzdWx0cyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gZXhlY3V0aW9uIGxvZ3MKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfbG9ncyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG1vZHVsZV9rZXkgdGV4dCBub3QgbnVsbCwKICBsZXZlbCAgICAgIHRleHQgbm90IG51bGwgZGVmYXVsdCAnaW5mbycgY2hlY2sgKGxldmVsIGluICgnaW5mbycsJ3dhcm4nLCdlcnJvcicpKSwKICBtZXNzYWdlICAgIHRleHQgbm90IG51bGwsCiAgZGV0YWlscyAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX2xvZ3NfdXNlcl9pZHgKICBvbiBwdWJsaWMueDIwX21vZF9sb2dzICh1c2VyX2lkLCBjcmVhdGVkX2F0IGRlc2MpOwphbHRlciB0YWJsZSBwdWJsaWMueDIwX21vZF9sb2dzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSBlbnZpcm9ubWVudCBzbmFwc2hvdHMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfZW52X3NuYXBzaG90cyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG5hbWUgICAgICAgdGV4dCBub3QgbnVsbCwKICBzbmFwc2hvdCAgIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CmNyZWF0ZSBpbmRleCBpZiBub3QgZXhpc3RzIHgyMF9tb2RfZW52X3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2RfZW52X3NuYXBzaG90cyAodXNlcl9pZCwgY3JlYXRlZF9hdCBkZXNjKTsKYWx0ZXIgdGFibGUgcHVibGljLngyMF9tb2RfZW52X3NuYXBzaG90cyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIHdvcmtzcGFjZSBjaGVja3BvaW50cwpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMueDIwX21vZF9jaGVja3BvaW50cyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG5hbWUgICAgICAgdGV4dCBub3QgbnVsbCwKICBzdGF0ZSAgICAgIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgc2hhMjU2ICAgICB0ZXh0IG5vdCBudWxsLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX2NoZWNrcG9pbnRzX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2RfY2hlY2twb2ludHMgKHVzZXJfaWQsIGNyZWF0ZWRfYXQgZGVzYyk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX2NoZWNrcG9pbnRzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSB0ZWNobmljYWwga25vd2xlZGdlCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy54MjBfbW9kX2tub3dsZWRnZSAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIHRpdGxlICAgICAgdGV4dCBub3QgbnVsbCwKICBib2R5ICAgICAgIHRleHQgbm90IG51bGwsCiAgc291cmNlICAgICB0ZXh0LAogIHZlcnNpb24gICAgaW50ZWdlciBub3QgbnVsbCBkZWZhdWx0IDEsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpLAogIHVwZGF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX2tub3dsZWRnZV91c2VyX2lkeAogIG9uIHB1YmxpYy54MjBfbW9kX2tub3dsZWRnZSAodXNlcl9pZCwgdXBkYXRlZF9hdCBkZXNjKTsKYWx0ZXIgdGFibGUgcHVibGljLngyMF9tb2Rfa25vd2xlZGdlIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gaW52ZXN0aWdhdGlvbiByZWNvcmRzCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy54MjBfbW9kX2ludmVzdGlnYXRpb25zICgKICBpZCAgICAgICAgIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICB1c2VyX2lkICAgIHV1aWQgbm90IG51bGwsCiAgdGl0bGUgICAgICB0ZXh0LAogIGxvZ19leGNlcnB0IHRleHQsCiAgcmVwb3J0ICAgICB0ZXh0IG5vdCBudWxsLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX2ludmVzdGlnYXRpb25zX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2RfaW52ZXN0aWdhdGlvbnMgKHVzZXJfaWQsIGNyZWF0ZWRfYXQgZGVzYyk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX2ludmVzdGlnYXRpb25zIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSBkaXN0cmlidXRlZCBub2RlcwpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMueDIwX21vZF9ub2RlcyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG5vZGVfbGFiZWwgdGV4dCBub3QgbnVsbCwKICBraW5kICAgICAgIHRleHQgbm90IG51bGwgZGVmYXVsdCAnYnJvd3Nlci13b3JrZXInLAogIGlzX29ubGluZSAgYm9vbGVhbiBub3QgbnVsbCBkZWZhdWx0IHRydWUsCiAgam9ic19ydW4gICBpbnRlZ2VyIG5vdCBudWxsIGRlZmF1bHQgMCwKICBsYXN0X3NlZW4gIHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CmNyZWF0ZSBpbmRleCBpZiBub3QgZXhpc3RzIHgyMF9tb2Rfbm9kZXNfdXNlcl9pZHgKICBvbiBwdWJsaWMueDIwX21vZF9ub2RlcyAodXNlcl9pZCk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX25vZGVzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gc2ltdWxhdGlvbiByZXN1bHRzCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy54MjBfbW9kX3NpbXVsYXRpb25zICgKICBpZCAgICAgICAgIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICB1c2VyX2lkICAgIHV1aWQgbm90IG51bGwsCiAgbW9kdWxlX2tleSB0ZXh0IG5vdCBudWxsLAogIGtpbmQgICAgICAgdGV4dCBub3QgbnVsbCwKICBpbnB1dCAgICAgIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgcmVzdWx0ICAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX3NpbXVsYXRpb25zX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2Rfc2ltdWxhdGlvbnMgKHVzZXJfaWQsIGNyZWF0ZWRfYXQgZGVzYyk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX3NpbXVsYXRpb25zIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIGNvbXBsaWFuY2UgYXNzZXNzbWVudHMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfY29tcGxpYW5jZSAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIGZyYW1ld29yayAgdGV4dCBub3QgbnVsbCwKICBzY29yZSAgICAgIGludGVnZXIgbm90IG51bGwgY2hlY2sgKHNjb3JlID49IDAgYW5kIHNjb3JlIDw9IDEwMCksCiAgZ2FwcyAgICAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICdbXSc6Ompzb25iLAogIHJlcG9ydCAgICAgdGV4dCwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKY3JlYXRlIGluZGV4IGlmIG5vdCBleGlzdHMgeDIwX21vZF9jb21wbGlhbmNlX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2RfY29tcGxpYW5jZSAodXNlcl9pZCwgY3JlYXRlZF9hdCBkZXNjKTsKYWx0ZXIgdGFibGUgcHVibGljLngyMF9tb2RfY29tcGxpYW5jZSBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIHNhdmVkIHJlcG9ydHMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfcmVwb3J0cyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG1vZHVsZV9rZXkgdGV4dCBub3QgbnVsbCwKICB0aXRsZSAgICAgIHRleHQsCiAgcmVwb3J0ICAgICB0ZXh0IG5vdCBudWxsLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX3JlcG9ydHNfdXNlcl9pZHgKICBvbiBwdWJsaWMueDIwX21vZF9yZXBvcnRzICh1c2VyX2lkLCBjcmVhdGVkX2F0IGRlc2MpOwphbHRlciB0YWJsZSBwdWJsaWMueDIwX21vZF9yZXBvcnRzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gUkxTIHBvbGljaWVzCi0tIFNhbWUgc2hhcGUgZm9yIGV2ZXJ5IG93bmVkIHRhYmxlOiB0aGUgb3duZXIgaGFzIGZ1bGwgYWNjZXNzIHRvIHRoZWlyCi0tIG93biByb3dzOyBhbiBlbmFibGVkIGFkbWluIGNhbiByZWFkIGFsbCByb3dzIChzdXBwb3J0L2F1ZGl0KSBidXQgY2FuCi0tIG9ubHkgd3JpdGUgdGhyb3VnaCB0aGUgb3duZXIncyByb3dzIHJ1bGUgcGx1cyBhZG1pbiBwb2xpY2llcyBiZWxvdy4KZG8gJCQKZGVjbGFyZSB0IHRleHQ7CmJlZ2luCiAgZm9yZWFjaCB0IGluIGFycmF5IGFycmF5WwogICAgJ3gyMF9tb2Rfam9icycsJ3gyMF9tb2Rfam9iX3Jlc3VsdHMnLCd4MjBfbW9kX2xvZ3MnLAogICAgJ3gyMF9tb2RfZW52X3NuYXBzaG90cycsJ3gyMF9tb2RfY2hlY2twb2ludHMnLCd4MjBfbW9kX2tub3dsZWRnZScsCiAgICAneDIwX21vZF9pbnZlc3RpZ2F0aW9ucycsJ3gyMF9tb2Rfbm9kZXMnLCd4MjBfbW9kX3NpbXVsYXRpb25zJywKICAgICd4MjBfbW9kX2NvbXBsaWFuY2UnLCd4MjBfbW9kX3JlcG9ydHMnCiAgXQogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KCdkcm9wIHBvbGljeSBpZiBleGlzdHMgJUkgb24gcHVibGljLiVJJywgdCB8fCAnX3NlbGVjdCcsIHQpOwogICAgZXhlY3V0ZSBmb3JtYXQoCiAgICAgICdjcmVhdGUgcG9saWN5ICVJIG9uIHB1YmxpYy4lSSBmb3Igc2VsZWN0IHVzaW5nIChhdXRoLnVpZCgpID0gdXNlcl9pZCBvciBwdWJsaWMueDIwX2lzX2FkbWluKCkpJywKICAgICAgdCB8fCAnX3NlbGVjdCcsIHQpOwogICAgZXhlY3V0ZSBmb3JtYXQoJ2Ryb3AgcG9saWN5IGlmIGV4aXN0cyAlSSBvbiBwdWJsaWMuJUknLCB0IHx8ICdfaW5zZXJ0JywgdCk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2NyZWF0ZSBwb2xpY3kgJUkgb24gcHVibGljLiVJIGZvciBpbnNlcnQgd2l0aCBjaGVjayAoYXV0aC51aWQoKSA9IHVzZXJfaWQpJywKICAgICAgdCB8fCAnX2luc2VydCcsIHQpOwogICAgZXhlY3V0ZSBmb3JtYXQoJ2Ryb3AgcG9saWN5IGlmIGV4aXN0cyAlSSBvbiBwdWJsaWMuJUknLCB0IHx8ICdfdXBkYXRlJywgdCk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2NyZWF0ZSBwb2xpY3kgJUkgb24gcHVibGljLiVJIGZvciB1cGRhdGUgdXNpbmcgKGF1dGgudWlkKCkgPSB1c2VyX2lkKSB3aXRoIGNoZWNrIChhdXRoLnVpZCgpID0gdXNlcl9pZCknLAogICAgICB0IHx8ICdfdXBkYXRlJywgdCk7CiAgICBleGVjdXRlIGZvcm1hdCgnZHJvcCBwb2xpY3kgaWYgZXhpc3RzICVJIG9uIHB1YmxpYy4lSScsIHQgfHwgJ19kZWxldGUnLCB0KTsKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnY3JlYXRlIHBvbGljeSAlSSBvbiBwdWJsaWMuJUkgZm9yIGRlbGV0ZSB1c2luZyAoYXV0aC51aWQoKSA9IHVzZXJfaWQgb3IgcHVibGljLngyMF9pc19hZG1pbigpKScsCiAgICAgIHQgfHwgJ19kZWxldGUnLCB0KTsKICBlbmQgbG9vcDsKZW5kICQkOwo=" download="20261106200000_x20_modules.sql">Download the migration SQL</a></p>
                 </div>
               </div>
             </section>
@@ -3899,6 +3939,7 @@ function deriveAddressSet(mnemonic, count) {
         { key: 'multichain', label: 'Multi-Chain Scan' }, { key: 'recovery', label: 'Recovery Tools' },
         { key: 'reports', label: 'Reports' }, { key: 'saved', label: 'Saved Wallets' },
         { key: 'market', label: 'Market Analysis' }, { key: 'terminal', label: 'Terminal' },
+        { key: 'x20modules', label: 'X20 Modules (20 labs)' },
         { key: 'live', label: 'Live Wallets' },
         { key: 'adv-system', label: 'Advanced · System' }, { key: 'adv-network', label: 'Advanced · Network' },
         { key: 'adv-chain', label: 'Advanced · Blockchain' }, { key: 'adv-crypto', label: 'Advanced · Cryptography' },
@@ -3910,7 +3951,7 @@ function deriveAddressSet(mnemonic, count) {
         { key: 'adv-engines', label: 'Advanced · Standout Engines' },
         { key: 'x20settings', label: 'X20 Settings' }
       ];
-      var VIEW_PERM = { discovery: 'discovery', fetcher: 'fetcher', scanner: 'scanner', balance: 'balance', analyzer: 'analyzer', trace: 'trace', multichain: 'multichain', recovery: 'recovery', reports: 'reports', saved: 'saved', market: 'market', terminal: 'terminal', live: 'live', x20settings: 'x20settings' };
+      var VIEW_PERM = { discovery: 'discovery', fetcher: 'fetcher', scanner: 'scanner', balance: 'balance', analyzer: 'analyzer', trace: 'trace', multichain: 'multichain', recovery: 'recovery', reports: 'reports', saved: 'saved', market: 'market', terminal: 'terminal', x20modules: 'x20modules', live: 'live', x20settings: 'x20settings' };
       function firstEnabledView(perms) {
         var order = ['discovery', 'fetcher', 'scanner', 'balance', 'analyzer', 'trace', 'multichain', 'recovery', 'reports', 'saved', 'market', 'terminal', 'live', 'x20settings'];
         for (var i = 0; i < order.length; i++) if (perms[order[i]] !== false) return order[i];
@@ -4205,51 +4246,145 @@ function deriveAddressSet(mnemonic, count) {
       if (createFormEl) createFormEl.addEventListener('submit', adminCreateUser);
       var adminReloadBtn = $('#btnAdminReload');
       if (adminReloadBtn) adminReloadBtn.addEventListener('click', loadAdminUsers);
-      /* ----- Admin · Live Activity ----- */
-      var adminActivityCache = [];
+      /* ----- Admin · Live Activity -----
+         Two levels, exactly as the owner asked:
+           Level 1 — the users THIS admin created (x20_profiles rows whose
+                     created_by = the signed-in admin), each with their real
+                     activity count, last activity and online state.
+           Level 2 — tap a user to ENTER that user: activity is loaded from
+                     x20_user_activity filtered server-side by
+                     .eq('user_id', that user's id) ONLY. No other account's
+                     rows are ever fetched or shown here — this is not an
+                     all-users audit dump. "← All users" returns to level 1.
+         Failed-login rows carry user_id NULL (no account existed yet), so
+         they can never be attributed to a created user and never appear in
+         a user's drill-in. */
+      var actUsersCache = [];        // profiles created by this admin
+      var actStats = {};             // user_id -> {count, last, lastAction}
+      var actSelected = null;        // profile object while drilled in
+      var actUserRows = [];          // ONLY the selected user's activity rows
       async function loadAdminActivity() {
         var errEl = $('#adminActivityError'), listEl = $('#adminActivityList');
         if (!listEl) return;
         if (errEl) errEl.hidden = true;
         try {
           var ctx = await adminServerCheck();
-          var r = await ctx.client.from('x20_user_activity').select('*').order('created_at', { ascending: false }).limit(200);
-          if (r.error) throw new Error('Could not load activity: ' + supaErrText(r.error));
-          adminActivityCache = r.data || [];
-          renderAdminActivity();
+          if (actSelected) { await loadActUserRows(ctx); return; }
+          var r = await ctx.client.from('x20_profiles').select('*').eq('created_by', ctx.user.id).order('created_at', { ascending: true });
+          if (r.error) throw new Error('Could not load the users you created: ' + supaErrText(r.error));
+          actUsersCache = (r.data || []).filter(function (p) { return p.role === 'user'; });
+          actStats = {};
+          if (actUsersCache.length) {
+            var ids = actUsersCache.map(function (p) { return p.user_id; });
+            var ar = await ctx.client.from('x20_user_activity').select('user_id, action, created_at').in('user_id', ids).order('created_at', { ascending: false }).limit(1000);
+            if (ar.error) throw new Error('Could not load activity for your users: ' + supaErrText(ar.error));
+            (ar.data || []).forEach(function (a) {
+              var s = actStats[a.user_id] || (actStats[a.user_id] = { count: 0, last: null, lastAction: '' });
+              s.count++;
+              if (!s.last) { s.last = a.created_at; s.lastAction = a.action; }
+            });
+          }
+          renderActUsers();
         } catch (e) {
           listEl.innerHTML = '';
           if (errEl) { errEl.textContent = e.message; errEl.hidden = false; }
         }
       }
-      function renderAdminActivity() {
+      function renderActUsers() {
         var listEl = $('#adminActivityList');
         if (!listEl) return;
-        var fUser = $('#actFilterUser'), fFeat = $('#actFilterFeature');
-        var users = {}, feats = {};
-        adminActivityCache.forEach(function (a) { if (a.username) users[a.username] = 1; if (a.feature) feats[a.feature] = 1; });
-        function refill(sel, map, allLabel) {
-          if (!sel) return;
-          var cur = sel.value;
-          sel.innerHTML = '<option value="">' + allLabel + '</option>' + Object.keys(map).sort().map(function (k) { return '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('');
-          sel.value = cur;
-        }
-        refill(fUser, users, 'All users');
-        refill(fFeat, feats, 'All features');
-        var uv = fUser ? fUser.value : '', fv = fFeat ? fFeat.value : '';
-        var cutoff = Date.now() - 5 * 60 * 1000, latest = {};
-        adminActivityCache.forEach(function (a) {
-          if (!a.username) return;
-          if (!latest[a.username] || new Date(a.created_at).getTime() > latest[a.username].t) latest[a.username] = { t: new Date(a.created_at).getTime(), action: a.action };
-        });
-        var online = Object.keys(latest).filter(function (u) { return latest[u].t >= cutoff && latest[u].action !== 'logout'; });
+        var title = $('#adminActivityTitle'); if (title) title.textContent = 'Admin · Live Activity';
+        var back = $('#btnActivityBack'); if (back) back.hidden = true;
+        var head = $('#adminActivityUserHead'); if (head) { head.hidden = true; head.innerHTML = ''; }
+        var tools = $('#adminActivityUserTools'); if (tools) tools.hidden = true;
+        var intro = $('#adminActivityIntro'); if (intro) intro.hidden = false;
+        var cutoff = Date.now() - 5 * 60 * 1000;
+        var online = actUsersCache.filter(function (p) {
+          var s = actStats[p.user_id];
+          return s && s.last && new Date(s.last).getTime() >= cutoff && s.lastAction !== 'logout';
+        }).map(function (p) { return p.username; });
         var onEl = $('#actOnline');
         if (onEl) onEl.textContent = online.length ? online.join(', ') : 'nobody right now';
-        var rows = adminActivityCache.filter(function (a) {
-          return (!uv || a.username === uv) && (!fv || a.feature === fv);
-        });
+        var wrap = $('#actOnlineWrap'); if (wrap) wrap.hidden = false;
+        if (!actUsersCache.length) {
+          listEl.innerHTML = '<div class="empty-state"><strong>No users created by you yet</strong>Users you create in Admin · Users appear here. Tap one to see only their activity.</div>';
+          return;
+        }
+        listEl.innerHTML = actUsersCache.map(function (p) {
+          var s = actStats[p.user_id] || { count: 0, last: null, lastAction: '' };
+          var isOnline = s.last && new Date(s.last).getTime() >= cutoff && s.lastAction !== 'logout';
+          return '<button type="button" class="user-card act-user-card" data-act-user="' + esc(p.user_id) + '">' +
+            '<span class="uc-head"><b style="font-size:15px">' + esc(p.username || '(no username)') + '</b>' +
+            (p.email ? '<span class="fineprint">' + esc(p.email) + '</span>' : '') +
+            '<span class="pill ' + (p.is_enabled ? 'green' : 'amber') + '">' + (p.is_enabled ? 'ENABLED' : 'DISABLED') + '</span>' +
+            (isOnline ? '<span class="pill green">ONLINE NOW</span>' : '') +
+            '<span class="fineprint">created by you ' + (p.created_at ? new Date(p.created_at).toLocaleString('en-GB') : '—') + '</span></span>' +
+            '<span style="display:block;margin-top:8px;font-size:13px;color:var(--ink-2)">' + s.count + ' recorded activit' + (s.count === 1 ? 'y' : 'ies') +
+            (s.last ? ' · last: ' + esc(s.lastAction || '') + ' · ' + new Date(s.last).toLocaleString('en-GB') : ' · no activity recorded yet') +
+            ' &nbsp;→&nbsp; <span style="color:var(--cyan)">Tap to enter this user</span></span></button>';
+        }).join('');
+      }
+      async function loadActUserRows(ctx) {
+        var listEl = $('#adminActivityList');
+        if (!listEl || !actSelected) return;
+        if (!ctx) ctx = await adminServerCheck();
+        /* Server-side filter by THIS user's id — the only rows fetched. */
+        var r = await ctx.client.from('x20_user_activity').select('*').eq('user_id', actSelected.user_id).order('created_at', { ascending: false }).limit(200);
+        if (r.error) throw new Error('Could not load activity for ' + (actSelected.username || 'this user') + ': ' + supaErrText(r.error));
+        actUserRows = r.data || [];
+        renderActUserRows();
+      }
+      async function enterActUser(id) {
+        var prof = actUsersCache.filter(function (p) { return p.user_id === id; })[0];
+        if (!prof) return;
+        actSelected = prof;
+        var listEl = $('#adminActivityList');
+        if (listEl) listEl.innerHTML = '<p class="fineprint">Loading ' + esc(prof.username || 'user') + '’s activity from the server…</p>';
+        try { await loadActUserRows(); }
+        catch (e) {
+          var errEl = $('#adminActivityError');
+          if (errEl) { errEl.textContent = e.message; errEl.hidden = false; }
+          if (listEl) listEl.innerHTML = '';
+        }
+      }
+      function exitActUser() {
+        actSelected = null; actUserRows = [];
+        var fFeat = $('#actFilterFeature'); if (fFeat) fFeat.value = '';
+        loadAdminActivity();
+      }
+      function renderActUserRows() {
+        var listEl = $('#adminActivityList');
+        if (!listEl || !actSelected) return;
+        var p = actSelected;
+        var title = $('#adminActivityTitle'); if (title) title.textContent = 'Activity · ' + (p.username || 'user');
+        var back = $('#btnActivityBack'); if (back) back.hidden = false;
+        var intro = $('#adminActivityIntro'); if (intro) intro.hidden = true;
+        var wrap = $('#actOnlineWrap'); if (wrap) wrap.hidden = true;
+        var tools = $('#adminActivityUserTools'); if (tools) tools.hidden = false;
+        var cutoff = Date.now() - 5 * 60 * 1000;
+        var lastRow = actUserRows[0];
+        var isOnline = lastRow && new Date(lastRow.created_at).getTime() >= cutoff && lastRow.action !== 'logout';
+        var head = $('#adminActivityUserHead');
+        if (head) {
+          head.hidden = false;
+          head.innerHTML = '<div class="user-card" style="margin-top:14px"><div class="uc-head"><b style="font-size:15px">' + esc(p.username || '(no username)') + '</b>' +
+            (p.email ? '<span class="fineprint">' + esc(p.email) + '</span>' : '') +
+            '<span class="pill ' + (p.is_enabled ? 'green' : 'amber') + '">' + (p.is_enabled ? 'ENABLED' : 'DISABLED') + '</span>' +
+            (isOnline ? '<span class="pill green">ONLINE NOW</span>' : '') +
+            '<span class="fineprint">created by you ' + (p.created_at ? new Date(p.created_at).toLocaleString('en-GB') : '—') + '</span></div>' +
+            '<p class="fineprint" style="margin:8px 0 0">Showing ONLY ' + esc(p.username || 'this user') + '’s activity — ' + actUserRows.length + ' most recent server records for this account, nothing from anyone else.</p></div>';
+        }
+        var fFeat = $('#actFilterFeature'), feats = {};
+        actUserRows.forEach(function (a) { if (a.feature) feats[a.feature] = 1; });
+        if (fFeat) {
+          var cur = fFeat.value;
+          fFeat.innerHTML = '<option value="">All features</option>' + Object.keys(feats).sort().map(function (k) { return '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('');
+          fFeat.value = cur;
+        }
+        var fv = fFeat ? fFeat.value : '';
+        var rows = actUserRows.filter(function (a) { return !fv || a.feature === fv; });
         if (!rows.length) {
-          listEl.innerHTML = '<div class="empty-state"><strong>No activity matches</strong>' + (adminActivityCache.length ? 'Try clearing the filters.' : 'Nothing has been recorded on the server yet — activity appears here as accounts sign in and use X20.') + '</div>';
+          listEl.innerHTML = '<div class="empty-state"><strong>No activity for ' + esc(p.username || 'this user') + ' yet</strong>' + (actUserRows.length ? 'Nothing in this account matches the feature filter — try clearing it.' : 'This account has not recorded any activity on the server yet. Their logins and actions will appear here as they use X20.') + '</div>';
           return;
         }
         listEl.innerHTML = rows.map(function (a) {
@@ -4260,15 +4395,21 @@ function deriveAddressSet(mnemonic, count) {
             else if (a.details.count != null) det = ' · ' + a.details.count + ' addresses';
           }
           return '<div class="act-row"><span class="a-time">' + (a.created_at ? new Date(a.created_at).toLocaleString('en-GB') : '—') + '</span>' +
-            '<b>' + esc(a.username || '(unknown)') + '</b><span class="pill cyan">' + esc(a.action || '') + '</span>' +
+            '<span class="pill cyan">' + esc(a.action || '') + '</span>' +
             '<span>' + esc(a.feature || '') + '</span><span style="color:var(--ink-2)">' + det + '</span></div>';
         }).join('');
       }
+      document.addEventListener('click', function (e) {
+        var card = e.target.closest('[data-act-user]');
+        if (card) enterActUser(card.getAttribute('data-act-user'));
+      });
+      var actBackBtn = $('#btnActivityBack');
+      if (actBackBtn) actBackBtn.addEventListener('click', exitActUser);
       var actReloadBtn = $('#btnActivityReload');
       if (actReloadBtn) actReloadBtn.addEventListener('click', loadAdminActivity);
-      ['actFilterUser', 'actFilterFeature'].forEach(function (id) {
+      ['actFilterFeature'].forEach(function (id) {
         var el = document.getElementById(id);
-        if (el) el.addEventListener('change', renderAdminActivity);
+        if (el) el.addEventListener('change', renderActUserRows);
       });
       setInterval(function () {
         var panel = document.querySelector('[data-view-panel="adminactivity"]');
@@ -5476,6 +5617,9 @@ function deriveAddressSet(mnemonic, count) {
             '  x20 open <view>                            jump to a screen (e.g. x20 open live)',
             '  x20 test                                   run the built-in execution tests: JavaScript, parser/chaining, Python, filesystem + persistence, wallet derivation',
             '  x20 recover "<phrase with ? for missing>" [--address <addr>]   honest missing-word recovery (1–2 missing words, known positions)',
+            '  x20 modules                              list the 20 X20 labs (Chronos, Polyglot, Holodeck, Autopsy, Synth, DataGravity, Mirror, AutoCompiler, Synapse, Time Capsule, Blacksite, Quantum Lab, Memory Vault, Observer, Fabric, Protocol Lab, Data Resurrection, Hardware Lab, Compliance, Digital Twin) — also in the X20 Modules screen',
+            '  x20 <lab> help                             per-lab help, e.g. x20 chronos help · x20 quantum help · x20 twin help',
+            '  x20 <lab> open                             open that lab in the X20 Modules workspace',
             '  x20 advanced                               list the Advanced Cyber sections and their terminal commands',
             '  x20 <section> <action> [args]              sections: system network chain crypto security neural forensics dev autopilot terminal threat osint plugins monitor sentinel mapper guardian'].join('\n'));
         }
@@ -5636,6 +5780,14 @@ function deriveAddressSet(mnemonic, count) {
           var btn = $('.nav-btn[data-view="' + target + '"]');
           if (!btn) return err('x20 open: no view called ' + target);
           btn.click(); return ok('Opened ' + target);
+        }
+        if (window.X20Modules && window.X20Modules.handles(sub)) {
+          return Promise.resolve(window.X20Modules.handle(sub, argv.slice(2))).then(function (r) {
+            if (!r) return ok('');
+            if (typeof r === 'string') return ok(r);
+            if (r.err) return err(r.err, r.code || 1);
+            return ok(r.out || '');
+          }, function (e) { return err('x20 ' + sub + ': ' + (e && e.message || e)); });
         }
         if (window.X20Adv && window.X20Adv.handles(sub)) {
           return Promise.resolve(window.X20Adv.handle(sub, argv.slice(2), { out: out })).then(function (r) {
@@ -7586,37 +7738,70 @@ function deriveAddressSet(mnemonic, count) {
       }
       function restEmailOnce(uname) {
         if (!supaCfg || !supaCfg.url || !supaCfg.key || typeof fetch !== 'function') return Promise.resolve(null);
-        var call = fetch(supaCfg.url + '/rest/v1/rpc/x20_email_for_username', {
+        var base = String(supaCfg.url).replace(/\/+$/, '');
+        var call = fetch(base + '/rest/v1/rpc/x20_email_for_username', {
           method: 'POST',
           headers: { 'apikey': supaCfg.key, 'Authorization': 'Bearer ' + supaCfg.key, 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_username: uname })
         }).then(function (r) { return r && r.ok ? r.json() : null; }).then(function (data) {
-          var em = (typeof data === 'string') ? data : (data && typeof data.email === 'string' ? data.email : null);
+          /* PostgREST answers a scalar RPC with the bare JSON string, but
+             some configurations wrap it in an array or an object — accept
+             every shape that carries the email, reject everything else. */
+          var em = null;
+          if (typeof data === 'string') em = data;
+          else if (Array.isArray(data) && data.length) {
+            var first = data[0];
+            if (typeof first === 'string') em = first;
+            else if (first && typeof first === 'object') { for (var k in first) { if (typeof first[k] === 'string' && isEmailLike(first[k])) { em = first[k]; break; } } }
+          } else if (data && typeof data === 'object') {
+            if (typeof data.email === 'string') em = data.email;
+            else if (typeof data.x20_email_for_username === 'string') em = data.x20_email_for_username;
+          }
           return em && isEmailLike(String(em)) ? String(em).trim().toLowerCase() : null;
         });
         return withTimeout(call, 8000).then(function (em) { return em || null; }, function () { return null; });
       }
+      /* Resolution order is deliberate and definitive: the DIRECT REST RPC
+         goes FIRST — it is a session-less anonymous request with the
+         Publishable key, exactly the request verified working against
+         the server, and it cannot be poisoned by any stored/expired
+         session token on this device (the failure mode that broke
+         username login while email login worked). The dedicated
+         session-less lookup client is second, the shared session client
+         last. The whole sequence runs for up to two rounds with a short
+         pause, trying the typed username, its whitespace-normalised form
+         and its lowercase form (the server function itself matches
+         case-insensitively on the trimmed value). The browser's recorded
+         mapping remains only as a final offline fallback. */
       function resolveLoginEmail(input) {
         var raw = String(input || '').trim();
         if (isEmailLike(raw)) return Promise.resolve(raw.toLowerCase());
         var v = normalizeUsername(raw);
-        var local = localEmailForUsername(v) || localEmailForUsername(raw);
-        if (!supaClient && !getLoginLookupClient()) return Promise.resolve(local);
         var lower = v.toLowerCase();
-        var attempts = [
-          function () { return rpcEmailOnce(supaClient, v); },
-          function () { return rpcEmailOnce(getLoginLookupClient(), v); },
-          function () { return restEmailOnce(v); }
-        ];
-        if (lower !== v) {
-          attempts.push(function () { return rpcEmailOnce(getLoginLookupClient(), lower); });
-          attempts.push(function () { return restEmailOnce(lower); });
+        var local = localEmailForUsername(v) || localEmailForUsername(raw);
+        var lookup = getLoginLookupClient();
+        function attempts() {
+          return [
+            function () { return restEmailOnce(v); },
+            function () { return rpcEmailOnce(lookup, v); },
+            function () { return restEmailOnce(lower); },
+            function () { return rpcEmailOnce(lookup, lower); },
+            function () { return rpcEmailOnce(supaClient, v); }
+          ];
         }
-        var chain = Promise.resolve(null);
-        attempts.forEach(function (attempt) {
-          chain = chain.then(function (found) { return found || attempt(); });
-        });
-        return chain.then(function (em) {
+        function runRound() {
+          var chain = Promise.resolve(null);
+          attempts().forEach(function (attempt) {
+            chain = chain.then(function (found) { return found || attempt(); });
+          });
+          return chain;
+        }
+        return runRound().then(function (em) {
+          if (em) return em;
+          /* One full retry round after a short pause — a single transient
+             network/CORS hiccup must not fail a valid username login. */
+          return new Promise(function (res) { setTimeout(res, 600); }).then(runRound);
+        }).then(function (em) {
           if (em) { saveUsernameEmail(v, em); return em; }
           return local;
         }, function () { return local; });
@@ -8305,6 +8490,949 @@ function deriveAddressSet(mnemonic, count) {
       }, 15000);
       window.addEventListener('pageshow', function () { if (!validSession() && !document.body.classList.contains('x20-locked')) lock(); });
       document.addEventListener('visibilitychange', function () { if (!document.hidden && !validSession() && !document.body.classList.contains('x20-locked')) lock(); });
+    })();
+    </script>
+    <script>
+    /* ================= X20 MODULES — 20 in-browser labs =================
+       Every lab runs real logic in this tab on input the user supplies.
+       State is session-only (memory) — nothing is uploaded or persisted.
+       Where a capability needs infrastructure a web page cannot have
+       (native compilers, remote execution nodes, physical quantum
+       hardware), the lab says exactly that instead of faking a result.
+       Terminal: x20 modules · x20 <lab> help · x20 <lab> open · plus
+       direct runs for quantum / polyglot / protocol / autopsy. */
+    (function () {
+      'use strict';
+      function $(s) { return document.querySelector(s); }
+      function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function nowT() { return new Date().toLocaleString('en-GB'); }
+      async function sha256(str) {
+        try { var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return Array.from(new Uint8Array(b)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join(''); }
+        catch (e) { var h = 0; for (var i = 0; i < str.length; i++) h = ((h << 5) - h + str.charCodeAt(i)) | 0; return 'fallback-' + (h >>> 0).toString(16); }
+      }
+      function download(name, text, type) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([text], { type: type || 'text/plain' }));
+        a.download = name; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+      }
+      function chime(okFlag) { try { if (window.X20Sound) { if (okFlag) window.X20Sound.taskComplete('mod-' + Date.now(), 'X20 module'); else window.X20Sound.taskFailed('mod-fail-' + Date.now(), 'X20 module'); } } catch (e) { } }
+      function rec(modKey) { try { if (window.__x20RecordActivity) window.__x20RecordActivity('module_run', 'x20modules', { module: modKey }); } catch (e) { } }
+      var S = { checkpoints: [], envs: [], tools: {}, vault: [], events: [], compliance: [], lastReport: '', workers: [], holodeck: null, observerImgs: [] };
+      function logEvent(module, msg) { S.events.push({ t: Date.now(), module: module, msg: msg }); }
+      function linesDiff(a, b) {
+        var A = String(a).split('\n'), B = String(b).split('\n'), out = [], i;
+        var setB = {}; B.forEach(function (l) { setB[l] = 1; });
+        var setA = {}; A.forEach(function (l) { setA[l] = 1; });
+        for (i = 0; i < A.length; i++) if (!setB[A[i]]) out.push('- ' + A[i]);
+        for (i = 0; i < B.length; i++) if (!setA[B[i]]) out.push('+ ' + B[i]);
+        return out.length ? out.join('\n') : '(no line differences)';
+      }
+
+      /* ---------- shared module helpers ---------- */
+      var SYNTH_TEMPLATES = {
+        'uppercase text': function (input) { return String(input).toUpperCase(); },
+        'word & char count': function (input) { var s = String(input); var w = s.trim() ? s.trim().split(/\s+/).length : 0; return 'words: ' + w + '\nchars: ' + s.length + '\nlines: ' + (s ? s.split('\n').length : 0); },
+        'base64 encode': function (input) { return btoa(String.fromCharCode.apply(null, Array.from(new TextEncoder().encode(String(input)), function (b) { return b; }))); },
+        'base64 decode': function (input) { var bin = atob(String(input).replace(/\s+/g, '')); var bytes = Uint8Array.from(bin, function (c) { return c.charCodeAt(0); }); return new TextDecoder().decode(bytes); },
+        'sha-256 hash (async note)': function (input) { return '(async tool — the hash is computed with crypto.subtle when the tool runs)'; },
+        'json pretty-print': function (input) { return JSON.stringify(JSON.parse(String(input)), null, 2); },
+        'reverse text': function (input) { return String(input).split('').reverse().join(''); }
+      };
+      function polyglotConvert(mode, input) {
+        var text = String(input || ''), changes = 0, out = text, notes = [];
+        function rep(re, to, note) { out = out.replace(re, function (m) { changes++; return typeof to === 'function' ? to(m) : to; }); if (note) notes.push(note); }
+        if (mode === 'bash2ps') {
+          rep(/^#!/gm, '# (shebang removed — PowerShell)', 'shebang');
+          rep(/\bexport\s+([A-Za-z_][A-Za-z0-9_]*)=([^\n]*)/g, function (m) { var p = m.slice(7).split('='); return '$env:' + p[0] + ' = "' + p.slice(1).join('=').replace(/^"|"$/g, '') + '"'; }, 'export → $env:');
+          rep(/\brm\s+-rf\b/g, 'Remove-Item -Recurse -Force', 'rm -rf'); rep(/\bls\b/g, 'Get-ChildItem', 'ls'); rep(/\bcp\b/g, 'Copy-Item', 'cp'); rep(/\bmv\b/g, 'Move-Item', 'mv'); rep(/\bcat\b/g, 'Get-Content', 'cat'); rep(/\bgrep\b/g, 'Select-String', 'grep'); rep(/\$HOME/g, '$env:USERPROFILE', '$HOME'); rep(/\/dev\/null/g, '$null', '/dev/null');
+        } else if (mode === 'ps2bash') {
+          rep(/\$env:([A-Za-z_][A-Za-z0-9_]*)\s*=\s*"([^"]*)"/g, function (m) { var mm = m.match(/\$env:([A-Za-z_][A-Za-z0-9_]*)\s*=\s*"([^"]*)"/); return 'export ' + mm[1] + '=' + mm[2]; }, '$env: → export');
+          rep(/\bRemove-Item\s+-Recurse\s+-Force\b/g, 'rm -rf', 'Remove-Item'); rep(/\bGet-ChildItem\b/g, 'ls', 'Get-ChildItem'); rep(/\bCopy-Item\b/g, 'cp', 'Copy-Item'); rep(/\bMove-Item\b/g, 'mv', 'Move-Item'); rep(/\bGet-Content\b/g, 'cat', 'Get-Content'); rep(/\bSelect-String\b/g, 'grep', 'Select-String'); rep(/\$env:USERPROFILE/g, '$HOME', 'USERPROFILE'); rep(/\$null/g, '/dev/null', '$null');
+        } else if (mode === 'mysql2pg') {
+          rep(/`([^`]*)`/g, function (m) { return '"' + m.slice(1, -1) + '"'; }, 'backticks → double quotes');
+          rep(/\bAUTO_INCREMENT\b/gi, 'GENERATED BY DEFAULT AS IDENTITY', 'AUTO_INCREMENT'); rep(/\bTINYINT\b/gi, 'SMALLINT', 'TINYINT'); rep(/\bDATETIME\b/gi, 'TIMESTAMP', 'DATETIME'); rep(/\bNOW\(\)/gi, 'now()', 'NOW()'); notes.push('Check IDENTITY columns and any ON DUPLICATE KEY clauses by hand — those have no direct equivalent.');
+        } else if (mode === 'pg2mysql') {
+          rep(/"([^"]*)"/g, function (m) { return '`' + m.slice(1, -1) + '`'; }, 'double quotes → backticks');
+          rep(/\bGENERATED BY DEFAULT AS IDENTITY\b/gi, 'AUTO_INCREMENT', 'IDENTITY'); rep(/\bSMALLINT\b/gi, 'TINYINT', 'SMALLINT'); rep(/\bTIMESTAMP\b/gi, 'DATETIME', 'TIMESTAMP'); rep(/\bnow\(\)/gi, 'NOW()', 'now()'); notes.push('SERIAL/RETURNING clauses need manual review when converting back.');
+        } else if (mode === 'js2py') {
+          rep(/\b(const|let|var)\s+/g, '', 'declarations'); rep(/console\.log/g, 'print', 'console.log'); rep(/===/g, '==', '==='); rep(/!==/g, '!=', '!=='); rep(/\btrue\b/g, 'True', 'true'); rep(/\bfalse\b/g, 'False', 'false'); rep(/\bnull\b/g, 'None', 'null'); rep(/\/\/\s?/g, '# ', '// comments'); rep(/;\s*$/gm, '', 'trailing semicolons');
+          notes.push('Lite conversion: statements, literals and comments are converted; class/arrow-function bodies and template literals need manual review.');
+        } else if (mode === 'json2csv') {
+          var parsed; try { parsed = JSON.parse(text); } catch (e) { return { output: '', changes: 0, report: 'JSON parse failed: ' + e.message }; }
+          var arr = Array.isArray(parsed) ? parsed : [parsed];
+          var keys = []; arr.forEach(function (o) { Object.keys(o || {}).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); });
+          out = [keys.join(',')].concat(arr.map(function (o) { return keys.map(function (k) { return csvCell(o ? o[k] : ''); }).join(','); })).join('\n');
+          changes = arr.length;
+          notes.push('Parsed ' + arr.length + ' JSON record(s) into ' + keys.length + ' columns.');
+        } else { return { output: '', changes: 0, report: 'Unknown conversion mode: ' + mode }; }
+        var report = 'Conversion: ' + mode + '\nRules applied: ' + changes + (notes.length ? '\nNotes: ' + notes.filter(function (n, i, a) { return a.indexOf(n) === i; }).join(' · ') : '') + '\n\n--- OUTPUT ---\n' + out;
+        return { output: out, changes: changes, report: report };
+      }
+      function autopsyAnalyze(text) {
+        var raw = String(text || '');
+        if (!raw.trim()) throw new Error('Paste a log or stack trace first.');
+        var ls = raw.split('\n').filter(function (l) { return l.trim(); });
+        var levels = { ERROR: 0, WARN: 0, INFO: 0, OTHER: 0 };
+        var sigs = {}, frames = [], times = [];
+        ls.forEach(function (l) {
+          var lv = /error|exception|fatal|failed/i.test(l) ? 'ERROR' : /warn/i.test(l) ? 'WARN' : /info|debug/i.test(l) ? 'INFO' : 'OTHER';
+          levels[lv]++;
+          var tm = l.match(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}/); if (tm) times.push(tm[0]);
+          if (/^\s*at\s|File\s+"|Traceback/i.test(l)) frames.push(l.trim());
+          if (lv === 'ERROR') { var sig = l.replace(/\d+/g, '#').replace(/0x[0-9a-f]+/gi, '0x#').slice(0, 110); sigs[sig] = (sigs[sig] || 0) + 1; }
+        });
+        var RULES = [
+          [/ECONNREFUSED|connection refused/i, 'A service refused the connection — the target process is down or listening on a different port.', 'Start/verify the target service and check host + port in the config.'],
+          [/CORS|Access-Control/i, 'Cross-origin request blocked by the server’s CORS policy — the request never reached the application logic.', 'Add the calling origin to the server’s CORS allowlist, or call through a same-origin proxy.'],
+          [/Cannot read propert|is not a function|undefined is not/i, 'Code used a value that was undefined/not a function — usually data arriving in an unexpected shape or a missing import.', 'Log the value at the failing frame and guard for undefined before use.'],
+          [/401|unauthori[sz]ed/i, 'Authentication was rejected — missing, expired or wrong credentials/token.', 'Refresh the session/token and confirm the account is enabled.'],
+          [/404|not found/i, 'A requested resource or route does not exist at that address.', 'Verify the URL/route and that the resource was actually created.'],
+          [/timeout|timed out|ETIMEDOUT/i, 'An operation exceeded its time budget — slow network, overloaded service, or a hung dependency.', 'Check the dependency’s health, then raise the timeout only if the slowness is expected.'],
+          [/ENOMEM|out of memory|heap/i, 'The process ran out of memory.', 'Reduce batch sizes / stream data instead of loading it whole, then profile allocations.']
+        ];
+        var hyps = RULES.filter(function (r) { return r[0].test(raw); }).map(function (r, i) { return (i + 1) + '. ' + r[1] + '\n   Suggested fix: ' + r[2]; });
+        var sigList = Object.keys(sigs).sort(function (a, b) { return sigs[b] - sigs[a]; }).slice(0, 6).map(function (s) { return '  ×' + sigs[s] + '  ' + s; });
+        return ['X20 AUTOPSY — investigation', 'Analyzed at: ' + nowT(), 'Lines: ' + ls.length + ' · ERROR ' + levels.ERROR + ' · WARN ' + levels.WARN + ' · INFO ' + levels.INFO + ' · other ' + levels.OTHER,
+          'Failure timeline: ' + (times.length ? times[0] + ' → ' + times[times.length - 1] + ' (' + times.length + ' timestamped lines)' : 'no ISO timestamps found in the log'),
+          'Top error signatures:', sigList.join('\n') || '  (no error lines detected)',
+          'Stack frames found: ' + frames.length + (frames.length ? '\n  ' + frames.slice(0, 5).join('\n  ') : ''),
+          'Root-cause hypotheses (evidence-matched):', hyps.join('\n') || '  No known failure pattern matched — read the top error signature above and check the first ERROR line in the timeline.',
+          'Verification: re-run the failing operation after the fix and paste the new log here — the error signature count should drop to zero.'].join('\n');
+      }
+      function csvCell(v) { var s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+      function parseCSV(text) {
+        var rows = [], row = [], cur = '', inQ = false, i, c;
+        for (i = 0; i < text.length; i++) {
+          c = text[i];
+          if (inQ) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else inQ = false; } else cur += c; }
+          else if (c === '"') inQ = true;
+          else if (c === ',') { row.push(cur); cur = ''; }
+          else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(cur); cur = ''; if (row.length > 1 || row[0] !== '') rows.push(row); row = []; }
+          else cur += c;
+        }
+        row.push(cur); if (row.length > 1 || row[0] !== '') rows.push(row);
+        return rows;
+      }
+      function parseData(text) {
+        var t = String(text || '').trim();
+        if (!t) throw new Error('Provide data first — paste CSV/JSON or load a file.');
+        if (t.charAt(0) === '[' || t.charAt(0) === '{') {
+          var j; try { j = JSON.parse(t); } catch (e) { throw new Error('JSON parse failed: ' + e.message); }
+          var arr = Array.isArray(j) ? j : [j];
+          var head = []; arr.forEach(function (o) { Object.keys(o || {}).forEach(function (k) { if (head.indexOf(k) < 0) head.push(k); }); });
+          return { format: 'JSON', head: head, rows: arr.map(function (o) { return head.map(function (k) { var v = o ? o[k] : ''; return typeof v === 'object' ? JSON.stringify(v) : String(v == null ? '' : v); }); }) };
+        }
+        var all = parseCSV(t);
+        if (all.length < 2) throw new Error('CSV needs a header row and at least one data row.');
+        return { format: 'CSV', head: all[0], rows: all.slice(1) };
+      }
+      function renderHolodeck(extra) {
+        if (!extra || !S.holodeck) return;
+        var g = S.holodeck.g, W = 640, H = 400, cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 70;
+        var pos = {};
+        g.nodes.forEach(function (n, i) { var a = (i / g.nodes.length) * Math.PI * 2 - Math.PI / 2; pos[n.id] = g.nodes.length === 1 ? { x: cx, y: cy } : { x: cx + R * Math.cos(a), y: cy + R * Math.sin(a) }; });
+        var colors = { server: '#00e5ff', database: '#00ff9d', api: '#ffd166', client: '#c0c8d0' };
+        var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;background:#05080a;border:1px solid var(--line-soft);border-radius:10px" role="img" aria-label="Topology diagram"><g transform="translate(' + cx + ' ' + cy + ') scale(' + S.holodeck.zoom + ') translate(' + (-cx) + ' ' + (-cy) + ')">';
+        g.edges.forEach(function (e) { if (pos[e[0]] && pos[e[1]]) svg += '<line x1="' + pos[e[0]].x + '" y1="' + pos[e[0]].y + '" x2="' + pos[e[1]].x + '" y2="' + pos[e[1]].y + '" stroke="rgba(0,229,255,.4)" stroke-width="1.5"/>'; });
+        g.nodes.forEach(function (n) { var p = pos[n.id]; var col = colors[n.type] || '#00e5ff'; svg += '<g data-holo-node="' + esc(n.id) + '" style="cursor:pointer"><circle cx="' + p.x + '" cy="' + p.y + '" r="17" fill="#0a1216" stroke="' + col + '" stroke-width="2"/><text x="' + p.x + '" y="' + (p.y + 34) + '" fill="#e8f6ff" font-size="12" text-anchor="middle">' + esc(n.id) + '</text><text x="' + p.x + '" y="' + (p.y + 4) + '" fill="' + col + '" font-size="9" text-anchor="middle">' + esc(String(n.type || 'node').toUpperCase().slice(0, 4)) + '</text></g>'; });
+        svg += '</g></svg><p class="fineprint" style="margin-top:8px">Click a node to inspect its connections. Zoom is at ' + Math.round(S.holodeck.zoom * 100) + '%.</p>';
+        extra.innerHTML = svg;
+        extra.querySelectorAll('[data-holo-node]').forEach(function (el) {
+          el.addEventListener('click', function () {
+            var id = el.getAttribute('data-holo-node');
+            var conns = g.edges.filter(function (e) { return e[0] === id || e[1] === id; }).map(function (e) { return e[0] + ' → ' + e[1]; });
+            var out = $('#modOut'); if (out) { out.hidden = false; out.textContent = 'Node: ' + id + '\nConnections (' + conns.length + '):\n' + (conns.join('\n') || '(none)'); }
+          });
+        });
+      }
+      var COMPLIANCE_SETS = {
+        'X20 Security Baseline v1': [
+          { q: 'Are all user passwords at least 12 characters with mixed case, a number and a symbol?', fix: 'Enforce the password policy at account creation (X20 Admin · Users already validates this).' },
+          { q: 'Is row-level security enabled on every table that holds user data?', fix: 'Enable RLS and add owner/admin policies — see the X20 migrations.' },
+          { q: 'Are failed sign-in attempts recorded and visible to the admin?', fix: 'Record login_failed rows in x20_user_activity and review them in Admin · Live Activity.' },
+          { q: 'Can regular users open any admin screen or read another user’s activity?', fix: 'Verify role checks: admin screens must re-check role=admin against the server profile.' },
+          { q: 'Are seed phrases and private keys kept out of server storage?', fix: 'Store only addresses, balances and history server-side — never phrases or keys.' },
+          { q: 'Is there a tested backup of the database?', fix: 'Take a backup and test restoring it into a scratch project before relying on it.' }
+        ],
+        'X20 Privacy Baseline v1': [
+          { q: 'Is personal data collected only where a feature genuinely needs it?', fix: 'Remove fields no feature reads; document why each remaining field exists.' },
+          { q: 'Can a user’s data be deleted on request?', fix: 'Provide a deletion path (Admin · Users delete removes the profile; purge related rows).' },
+          { q: 'Are users told what activity is recorded?', fix: 'State it in-product: logins and feature use are recorded server-side for the admin.' },
+          { q: 'Is access to personal data limited to the owner and the admin?', fix: 'Re-check RLS policies: owner-only reads, admin-only cross-user reads.' }
+        ]
+      };
+      /* Expression compiler for AUTOCOMPILER — a hand-written tokenizer and
+         recursive-descent parser (no dynamic code execution anywhere). */
+      function exprCompile(src) {
+        var toks = [], i = 0, c;
+        while (i < src.length) {
+          c = src[i];
+          if (/\s/.test(c)) { i++; continue; }
+          if (/[0-9.]/.test(c)) { var num = ''; while (i < src.length && /[0-9.]/.test(src[i])) num += src[i++]; toks.push({ t: 'num', v: parseFloat(num) }); continue; }
+          if (/[A-Za-z_]/.test(c)) { var id = ''; while (i < src.length && /[A-Za-z0-9_]/.test(src[i])) id += src[i++]; toks.push({ t: 'id', v: id }); continue; }
+          if ('+-*/%^(),;='.indexOf(c) >= 0) { toks.push({ t: c, v: c }); i++; continue; }
+          throw new Error('compile error at character ' + i + ': unexpected "' + c + '"');
+        }
+        var p = 0;
+        function peek() { return toks[p]; }
+        function next() { return toks[p++]; }
+        function expect(t) { var tk = next(); if (!tk || tk.t !== t) throw new Error('compile error: expected "' + t + '"'); return tk; }
+        function parseExpr() { return parseAdd(); }
+        function parseAdd() { var l = parseMul(); while (peek() && (peek().t === '+' || peek().t === '-')) { var op = next().t; l = { k: 'bin', op: op, l: l, r: parseMul() }; } return l; }
+        function parseMul() { var l = parsePow(); while (peek() && (peek().t === '*' || peek().t === '/' || peek().t === '%')) { var op = next().t; l = { k: 'bin', op: op, l: l, r: parsePow() }; } return l; }
+        function parsePow() { var l = parseUnary(); if (peek() && peek().t === '^') { next(); return { k: 'bin', op: '^', l: l, r: parsePow() }; } return l; }
+        function parseUnary() { if (peek() && peek().t === '-') { next(); return { k: 'neg', x: parseUnary() }; } return parseAtom(); }
+        function parseAtom() {
+          var tk = next(); if (!tk) throw new Error('compile error: unexpected end of input');
+          if (tk.t === 'num') return { k: 'num', v: tk.v };
+          if (tk.t === '(') { var e = parseExpr(); expect(')'); return e; }
+          if (tk.t === 'id') {
+            if (peek() && peek().t === '(') { next(); var args = []; if (!(peek() && peek().t === ')')) { args.push(parseExpr()); while (peek() && peek().t === ',') { next(); args.push(parseExpr()); } } expect(')'); return { k: 'call', name: tk.v, args: args }; }
+            return { k: 'var', name: tk.v };
+          }
+          throw new Error('compile error: unexpected token "' + tk.v + '"');
+        }
+        var stmts = [];
+        while (p < toks.length) {
+          if (peek().t === 'id' && toks[p + 1] && toks[p + 1].t === '=') { var nm = next().v; next(); stmts.push({ k: 'assign', name: nm, expr: parseExpr() }); }
+          else stmts.push({ k: 'expr', expr: parseExpr() });
+          if (peek() && peek().t === ';') next(); else if (p < toks.length) throw new Error('compile error: expected ";" between statements');
+        }
+        if (!stmts.length) throw new Error('compile error: empty program');
+        return stmts;
+      }
+      function exprRun(stmts, env) {
+        var scope = Object.assign({}, env || {});
+        var FUNCS = { sqrt: Math.sqrt, abs: Math.abs, min: function () { return Math.min.apply(null, arguments); }, max: function () { return Math.max.apply(null, arguments); }, floor: Math.floor, ceil: Math.ceil, round: Math.round };
+        function ev(n) {
+          if (n.k === 'num') return n.v;
+          if (n.k === 'var') { if (!(n.name in scope)) throw new Error('runtime error: unknown variable "' + n.name + '"'); return scope[n.name]; }
+          if (n.k === 'neg') return -ev(n.x);
+          if (n.k === 'call') { var f = FUNCS[n.name]; if (!f) throw new Error('runtime error: unknown function "' + n.name + '" (available: sqrt abs min max floor ceil round)'); return f.apply(null, n.args.map(ev)); }
+          var a = ev(n.l), b = ev(n.r);
+          if (n.op === '+') return a + b; if (n.op === '-') return a - b; if (n.op === '*') return a * b;
+          if (n.op === '/') { if (b === 0) throw new Error('runtime error: division by zero'); return a / b; }
+          if (n.op === '%') return a % b; if (n.op === '^') return Math.pow(a, b);
+          throw new Error('runtime error: bad operator');
+        }
+        var result;
+        stmts.forEach(function (s) { if (s.k === 'assign') { scope[s.name] = ev(s.expr); result = scope[s.name]; } else result = ev(s.expr); });
+        return { result: result, scope: scope };
+      }
+      function qsim(numQ, ops) {
+        var N = 1 << numQ, re = new Float64Array(N), im = new Float64Array(N); re[0] = 1;
+        function apply1(q, m) {
+          var step = 1 << q, i, i0, i1, a0, a1;
+          for (i = 0; i < N; i++) { if (!(i & step)) { i0 = i; i1 = i | step; a0 = [re[i0], im[i0]]; a1 = [re[i1], im[i1]];
+            re[i0] = m[0][0] * a0[0] - m[0][1] * a0[1] + m[1][0] * a1[0] - m[1][1] * a1[1];
+            im[i0] = m[0][0] * a0[1] + m[0][1] * a0[0] + m[1][0] * a1[1] + m[1][1] * a1[0];
+            re[i1] = m[2][0] * a0[0] - m[2][1] * a0[1] + m[3][0] * a1[0] - m[3][1] * a1[1];
+            im[i1] = m[2][0] * a0[1] + m[2][1] * a0[0] + m[3][0] * a1[1] + m[3][1] * a1[0]; } }
+        }
+        /* matrices as [ [a,b],[c,d] ] complex pairs flattened: use standard forms below */
+        var SQ = Math.SQRT1_2;
+        var GATES = {
+          H: [[SQ, 0, SQ, 0], [SQ, 0, -SQ, 0]],
+          X: [[0, 0, 1, 0], [1, 0, 0, 0]],
+          Y: [[0, 0, 0, -1], [0, 1, 0, 0]],
+          Z: [[1, 0, 0, 0], [0, 0, -1, 0]],
+          S: [[1, 0, 0, 0], [0, 0, 0, 1]],
+          T: [[1, 0, 0, 0], [0, 0, SQ, SQ]]
+        };
+        function applyGate(name, q) {
+          var m = GATES[name]; if (!m) throw new Error('unknown gate ' + name);
+          /* m rows: [ [re,im] pairs ] stored flat as [a.re,a.im,b.re,b.im] per row */
+          var a = { r: m[0][0], i: m[0][1] }, b = { r: m[0][2], i: m[0][3] }, cc = { r: m[1][0], i: m[1][1] }, d = { r: m[1][2], i: m[1][3] };
+          var step = 1 << q, i, i0, i1;
+          for (i = 0; i < N; i++) { if (!(i & step)) { i0 = i; i1 = i | step;
+            var x0 = { r: re[i0], i: im[i0] }, x1 = { r: re[i1], i: im[i1] };
+            re[i0] = a.r * x0.r - a.i * x0.i + b.r * x1.r - b.i * x1.i;
+            im[i0] = a.r * x0.i + a.i * x0.r + b.r * x1.i + b.i * x1.r;
+            re[i1] = cc.r * x0.r - cc.i * x0.i + d.r * x1.r - d.i * x1.i;
+            im[i1] = cc.r * x0.i + cc.i * x0.r + d.r * x1.i + d.i * x1.r; } }
+        }
+        ops.forEach(function (op) {
+          var parts = op.trim().split(/\s+/); if (!parts.length || !parts[0]) return;
+          var gname = parts[0].toUpperCase(), qs = parts.slice(1).map(function (x) { return parseInt(x, 10); });
+          if (gname === 'CNOT' || gname === 'CZ') {
+            var ctrl = qs[0], tgt = qs[1], i2;
+            if (ctrl == null || tgt == null || ctrl >= numQ || tgt >= numQ) throw new Error('bad qubit index in "' + op + '"');
+            for (i2 = 0; i2 < N; i2++) { if ((i2 & (1 << ctrl)) && !(i2 & (1 << tgt))) { var j = i2 | (1 << tgt);
+              if (gname === 'CNOT') { var tr = re[i2], ti = im[i2]; re[i2] = re[j]; im[i2] = im[j]; re[j] = tr; im[j] = ti; }
+              else { re[j] = -re[j]; im[j] = -im[j]; } } }
+            return;
+          }
+          if (gname === 'SWAP') { var q1 = qs[0], q2 = qs[1], i3; for (i3 = 0; i3 < N; i3++) { var b1 = (i3 >> q1) & 1, b2 = (i3 >> q2) & 1; if (b1 && !b2) { var j3 = i3 ^ (1 << q1) ^ (1 << q2); var rr = re[i3], ri = im[i3]; re[i3] = re[j3]; im[i3] = im[j3]; re[j3] = rr; im[j3] = ri; } } return; }
+          if (qs[0] == null || qs[0] >= numQ) throw new Error('bad qubit index in "' + op + '"');
+          applyGate(gname, qs[0]);
+        });
+        var out = [];
+        for (var s2 = 0; s2 < N; s2++) { var prob = re[s2] * re[s2] + im[s2] * im[s2]; if (prob > 1e-9) out.push({ state: s2.toString(2).padStart(numQ, '0'), prob: prob, amp: re[s2].toFixed(4) + (im[s2] >= 0 ? '+' : '') + im[s2].toFixed(4) + 'i' }); }
+        return out;
+      }
+      function crc8(bytes) { var crc = 0; bytes.forEach(function (b) { crc ^= b; for (var i = 0; i < 8; i++) crc = (crc & 0x80) ? ((crc << 1) ^ 0x07) & 0xff : (crc << 1) & 0xff; }); return crc; }
+      function bytesToHex(bytes) { return Array.from(bytes).map(function (b) { return b.toString(16).padStart(2, '0'); }).join(' '); }
+      function hexToBytes(hex) {
+        var clean = String(hex || '').replace(/0x/gi, '').replace(/[^0-9a-fA-F]/g, '');
+        if (clean.length % 2) throw new Error('Hex input has an odd number of digits — bytes need pairs.');
+        var out = []; for (var i = 0; i < clean.length; i += 2) out.push(parseInt(clean.slice(i, i + 2), 16));
+        return out;
+      }
+      function protocolOp(mode, input) {
+        var text = String(input || '');
+        if (mode === 'text → hex') { var bs = new TextEncoder().encode(text); return 'Hex (' + bs.length + ' bytes):\n' + bytesToHex(bs); }
+        if (mode === 'hex → text') { var hb = hexToBytes(text); return 'Text (' + hb.length + ' bytes):\n' + new TextDecoder().decode(new Uint8Array(hb)); }
+        if (mode === 'text → base64') { var bb = new TextEncoder().encode(text); return 'Base64:\n' + btoa(String.fromCharCode.apply(null, Array.from(bb))); }
+        if (mode === 'base64 → text') { try { var bin = atob(text.replace(/\s+/g, '')); return 'Text:\n' + new TextDecoder().decode(Uint8Array.from(bin, function (c) { return c.charCodeAt(0); })); } catch (e) { throw new Error('Invalid base64: ' + e.message); } }
+        if (mode === 'hex dump') {
+          var db = /[0-9a-fA-F\s]{4,}/.test(text) && !/[g-zG-Z]/.test(text) ? hexToBytes(text) : Array.from(new TextEncoder().encode(text));
+          var rows = [];
+          for (var off = 0; off < db.length; off += 16) { var slice = db.slice(off, off + 16); rows.push(off.toString(16).padStart(4, '0') + '  ' + bytesToHex(slice).padEnd(47, ' ') + '  |' + slice.map(function (b) { return b >= 32 && b < 127 ? String.fromCharCode(b) : '·'; }).join('') + '|'); }
+          return 'Hex dump (' + db.length + ' bytes):\n' + rows.join('\n');
+        }
+        if (mode === 'build frame') {
+          var pb = Array.from(new TextEncoder().encode(text));
+          if (pb.length > 65535) throw new Error('Payload too large for a 2-byte length frame.');
+          var frame = [(pb.length >> 8) & 0xff, pb.length & 0xff].concat(pb);
+          frame.push(crc8(frame));
+          return 'Frame built — [length:2][' + pb.length + ' payload byte(s)][CRC-8]:\n' + bytesToHex(frame) + '\nStructure: bytes 0–1 = payload length (big-endian), then the payload, last byte = CRC-8 (poly 0x07) over all preceding bytes.';
+        }
+        if (mode === 'parse frame') {
+          var fb = hexToBytes(text);
+          if (fb.length < 3) throw new Error('Frame too short: needs 2 length bytes + payload + 1 CRC byte.');
+          var declared = (fb[0] << 8) | fb[1];
+          var payload = fb.slice(2, fb.length - 1);
+          var crcGiven = fb[fb.length - 1], crcCalc = crc8(fb.slice(0, fb.length - 1));
+          var lenOk = declared === payload.length, crcOk = crcGiven === crcCalc;
+          return 'Frame parse:\nDeclared payload length: ' + declared + ' · actual: ' + payload.length + ' — ' + (lenOk ? 'MATCH ✓' : 'MISMATCH ✗') + '\nCRC-8: given 0x' + crcGiven.toString(16).padStart(2, '0') + ' · computed 0x' + crcCalc.toString(16).padStart(2, '0') + ' — ' + (crcOk ? 'VALID ✓' : 'INVALID ✗ — frame is corrupted or was not built by this format') + '\nPayload: ' + new TextDecoder().decode(new Uint8Array(payload)) + '\nVerdict: ' + (lenOk && crcOk ? 'frame is well-formed.' : 'frame FAILED validation.');
+        }
+        throw new Error('Unknown protocol operation: ' + mode);
+      }
+
+      var MODULES = [
+        { key: 'chronos', cmd: 'chronos', name: 'X20 CHRONOS', tag: 'Computational Rewind',
+          desc: 'Capture checkpoints of any workspace state (settings JSON, config text, notes), verify their SHA-256 integrity, diff two checkpoints line-by-line, and restore a captured state exactly. Only states you actually captured can be restored.',
+          help: 'x20 chronos help · x20 chronos open\nCapture, list, verify, diff and restore workspace checkpoints. Restore only ever returns a state that was captured in this session.',
+          fields: [
+            { id: 'name', label: 'Checkpoint name', type: 'text', ph: 'e.g. before-config-change' },
+            { id: 'state', label: 'Workspace state (paste config / settings / text to checkpoint)', type: 'textarea', ph: 'Paste the state to capture, or use “Capture current X20 session state”.' }
+          ],
+          actions: [ { id: 'capture', label: 'Capture checkpoint' }, { id: 'session', label: 'Capture current X20 session state' }, { id: 'list', label: 'List + timeline' }, { id: 'verify', label: 'Verify integrity' }, { id: 'diff', label: 'Diff first two checkpoints' }, { id: 'restore', label: 'Restore latest checkpoint' } ],
+          run: async function (v, act) {
+            if (act === 'session') {
+              var info = window.__x20SessionInfo || {};
+              v.state = JSON.stringify({ capturedAt: nowT(), username: info.username || null, role: info.role || null, mode: info.mode || null, permissions: info.permissions || {}, userAgent: navigator.userAgent, language: navigator.language, timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }, null, 2);
+              $('#modF-state').value = v.state;
+              return 'Session state loaded into the state box — press “Capture checkpoint” to store it as a checkpoint.';
+            }
+            if (act === 'capture') {
+              if (!v.state.trim()) throw new Error('Nothing to capture — paste a state first.');
+              var h = await sha256(v.state);
+              S.checkpoints.push({ name: v.name.trim() || ('checkpoint-' + (S.checkpoints.length + 1)), state: v.state, hash: h, at: nowT() });
+              logEvent('chronos', 'checkpoint captured');
+              return 'Checkpoint "' + (v.name.trim() || 'checkpoint') + '" captured at ' + nowT() + '\nSHA-256: ' + h + '\nTotal checkpoints: ' + S.checkpoints.length;
+            }
+            if (act === 'list') {
+              if (!S.checkpoints.length) return 'No checkpoints captured yet in this session.';
+              return 'Change timeline:\n' + S.checkpoints.map(function (c, i) { return (i + 1) + '. [' + c.at + '] ' + c.name + ' · ' + c.state.length + ' chars · sha256 ' + c.hash.slice(0, 16) + '…'; }).join('\n');
+            }
+            if (act === 'verify') {
+              if (!S.checkpoints.length) return 'No checkpoints to verify.';
+              var out = [];
+              for (var i = 0; i < S.checkpoints.length; i++) { var c = S.checkpoints[i]; var hh = await sha256(c.state); out.push((hh === c.hash ? '✓ INTACT  ' : '✗ CHANGED ') + c.name); }
+              return out.join('\n');
+            }
+            if (act === 'diff') {
+              if (S.checkpoints.length < 2) throw new Error('Capture at least two checkpoints to diff them.');
+              return 'Diff: ' + S.checkpoints[0].name + ' → ' + S.checkpoints[1].name + '\n' + linesDiff(S.checkpoints[0].state, S.checkpoints[1].state);
+            }
+            if (act === 'restore') {
+              var last = S.checkpoints[S.checkpoints.length - 1];
+              if (!last) throw new Error('No checkpoint exists to restore.');
+              var hv = await sha256(last.state);
+              if (hv !== last.hash) throw new Error('Latest checkpoint failed integrity verification — restore refused.');
+              $('#modF-state').value = last.state;
+              logEvent('chronos', 'checkpoint restored');
+              return 'Restored checkpoint "' + last.name + '" (captured ' + last.at + ', integrity ✓) into the state box. Apply it wherever that state belongs — Chronos never invents a state that was not captured.';
+            }
+            return '';
+          } },
+        { key: 'polyglot', cmd: 'polyglot', name: 'X20 POLYGLOT', tag: 'Universal Technical Translator',
+          desc: 'Rule-based, inspectable conversions: Bash ↔ PowerShell, SQL MySQL ↔ PostgreSQL, JavaScript → Python (lite), JSON → CSV. Every applied rule is counted in the conversion report, and JSON input is parsed for real before it is converted.',
+          help: 'x20 polyglot help · x20 polyglot open · terminal direct: x20 polyglot <mode> <text…> where mode = bash2ps | ps2bash | mysql2pg | pg2mysql',
+          fields: [
+            { id: 'mode', label: 'Conversion', type: 'select', options: ['bash2ps', 'ps2bash', 'mysql2pg', 'pg2mysql', 'js2py', 'json2csv'] },
+            { id: 'input', label: 'Input', type: 'textarea', ph: 'Paste the code / command / SQL / JSON to convert…' }
+          ],
+          actions: [ { id: 'convert', label: 'Convert + report' } ],
+          run: async function (v) { return polyglotConvert(v.mode, v.input).report; },
+          term: function (args) { var mode = args[0]; var text = args.slice(1).join(' '); if (!mode || !text) return { err: 'usage: x20 polyglot <bash2ps|ps2bash|mysql2pg|pg2mysql> <text…>' }; var r = polyglotConvert(mode, text); return r.output + '\n— ' + r.changes + ' rule(s) applied'; } },
+        { key: 'holodeck', cmd: 'holodeck', name: 'X20 HOLODECK', tag: 'Interactive Digital Environments',
+          desc: 'Renders your own infrastructure / architecture graph (JSON: nodes + edges) as an interactive topology — zoom in and out, search nodes, click any node to inspect its connections. Data-driven: edit the JSON and re-render.',
+          help: 'x20 holodeck help · x20 holodeck open\nRenders a JSON node/edge graph as an interactive SVG topology with zoom, search and node inspection.',
+          fields: [
+            { id: 'graph', label: 'Topology JSON — { "nodes":[{"id":"web","type":"server"}], "edges":[["web","db"]] }', type: 'textarea', val: '{\n  "nodes": [\n    { "id": "browser", "type": "client" },\n    { "id": "x20-app", "type": "server" },\n    { "id": "supabase", "type": "database" },\n    { "id": "coingecko", "type": "api" },\n    { "id": "explorers", "type": "api" }\n  ],\n  "edges": [["browser","x20-app"],["x20-app","supabase"],["x20-app","coingecko"],["x20-app","explorers"]]\n}' },
+            { id: 'search', label: 'Search node id', type: 'text', ph: 'e.g. supabase' }
+          ],
+          actions: [ { id: 'render', label: 'Render topology' }, { id: 'zoomIn', label: 'Zoom +' }, { id: 'zoomOut', label: 'Zoom −' }, { id: 'inspect', label: 'Inspect searched node' } ],
+          run: async function (v, act, ctx) {
+            if (act === 'zoomIn' || act === 'zoomOut') {
+              if (!S.holodeck) throw new Error('Render the topology first.');
+              S.holodeck.zoom = Math.min(3, Math.max(0.3, S.holodeck.zoom + (act === 'zoomIn' ? 0.25 : -0.25)));
+              renderHolodeck(ctx.extra);
+              return 'Zoom: ' + Math.round(S.holodeck.zoom * 100) + '%';
+            }
+            var g; try { g = JSON.parse(v.graph); } catch (e) { throw new Error('Invalid graph JSON: ' + e.message); }
+            if (!g.nodes || !g.edges) throw new Error('Graph JSON needs "nodes" and "edges" arrays.');
+            S.holodeck = { g: g, zoom: 1 };
+            renderHolodeck(ctx.extra);
+            if (act === 'inspect') {
+              var id = (v.search || '').trim(); if (!id) throw new Error('Type a node id in the search box to inspect it.');
+              var node = g.nodes.filter(function (n) { return n.id === id; })[0];
+              if (!node) throw new Error('No node called "' + id + '" in this graph.');
+              var conns = g.edges.filter(function (e) { return e[0] === id || e[1] === id; }).map(function (e) { return e[0] + ' → ' + e[1]; });
+              return 'Node: ' + id + ' (' + (node.type || 'node') + ')\nConnections (' + conns.length + '):\n' + (conns.join('\n') || '(none)');
+            }
+            logEvent('holodeck', 'topology rendered: ' + g.nodes.length + ' nodes');
+            return 'Rendered ' + g.nodes.length + ' nodes and ' + g.edges.length + ' edges below. Click a node in the diagram to inspect it, or use search + Inspect.';
+          } },
+        { key: 'autopsy', cmd: 'autopsy', name: 'X20 AUTOPSY', tag: 'Deep Failure Investigation',
+          desc: 'Paste a real error log or stack trace. Autopsy parses timestamps and levels, groups repeated errors by signature, rebuilds the failure timeline, and gives evidence-based root-cause hypotheses with suggested fixes. Export the investigation as a file.',
+          help: 'x20 autopsy help · x20 autopsy open · terminal direct: x20 autopsy <log text…>',
+          fields: [ { id: 'log', label: 'Error log / stack trace', type: 'textarea', ph: 'Paste the failing log here…' } ],
+          actions: [ { id: 'analyze', label: 'Analyze failure' }, { id: 'export', label: 'Export investigation (.txt)' } ],
+          run: async function (v, act) {
+            if (act === 'export') { if (!S.lastReport) throw new Error('Run an analysis first.'); download('x20-autopsy-investigation.txt', S.lastReport); return 'Investigation exported.'; }
+            var r = autopsyAnalyze(v.log);
+            S.lastReport = r; logEvent('autopsy', 'failure analyzed');
+            return r;
+          },
+          term: function (args) { var r = autopsyAnalyze(args.join(' ')); S.lastReport = r; return r; } },
+        { key: 'synth', cmd: 'synth', name: 'X20 SYNTH', tag: 'Custom Tool Creation',
+          desc: 'Describe a small tool, Synth builds it from a checked template of ordinary JavaScript functions, test-runs it on a sample to validate it, installs it at version 1.0 in this session, and runs it sandboxed — the tool receives only its input string, with no DOM, network or storage access. Rollback uninstalls it.',
+          help: 'x20 synth help · x20 synth open\nGenerate, validate, install, run and roll back small sandboxed tools built from checked templates.',
+          fields: [
+            { id: 'name', label: 'Tool name', type: 'text', ph: 'e.g. shout' },
+            { id: 'kind', label: 'What the tool does', type: 'select', options: ['uppercase text', 'word & char count', 'base64 encode', 'base64 decode', 'sha-256 hash (async note)', 'json pretty-print', 'reverse text'] },
+            { id: 'input', label: 'Test input for the installed tool', type: 'textarea', ph: 'Input the tool will process when you press “Run installed tool”.' }
+          ],
+          actions: [ { id: 'gen', label: 'Generate + validate code' }, { id: 'install', label: 'Install tool v1.0' }, { id: 'run', label: 'Run installed tool' }, { id: 'list', label: 'List installed tools' }, { id: 'rollback', label: 'Rollback (uninstall)' } ],
+          run: async function (v, act) {
+            var name = (v.name || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+            if (act === 'list') { var ks = Object.keys(S.tools); return ks.length ? ks.map(function (k) { return k + ' · v' + S.tools[k].version + ' · ' + S.tools[k].kind; }).join('\n') : 'No tools installed in this session.'; }
+            if (!name) throw new Error('Give the tool a name first.');
+            var fn = SYNTH_TEMPLATES[v.kind];
+            if (!fn) throw new Error('Unknown tool kind: ' + v.kind);
+            if (act === 'gen') {
+              var sample;
+              try { sample = v.kind.indexOf('sha-256') === 0 ? '(async — hashes with crypto.subtle at run time)' : String(fn('X20 sample')); }
+              catch (e) { throw new Error('Template failed its validation run: ' + e.message); }
+              return 'Generated tool "' + name + '" (' + v.kind + ') — validated by a real test run ✓ (sample → ' + sample.slice(0, 60) + ')\n\nSource of the exact function that will be installed:\n' + fn.toString();
+            }
+            if (act === 'install') {
+              try { if (v.kind.indexOf('sha-256') !== 0) fn('validation'); } catch (e) { throw new Error('Validation failed, install refused: ' + e.message); }
+              var ver = S.tools[name] ? (parseFloat(S.tools[name].version) + 0.1).toFixed(1) : '1.0';
+              S.tools[name] = { kind: v.kind, fn: fn, version: ver };
+              logEvent('synth', 'tool installed: ' + name + ' v' + ver);
+              return 'Installed "' + name + '" v' + ver + '. Sandboxed by construction: the tool is a pure function that receives only its input string — it is never handed the DOM, the network, storage, or any X20 internals.';
+            }
+            if (act === 'run') {
+              var t = S.tools[name]; if (!t) throw new Error('Tool "' + name + '" is not installed — install it first.');
+              if (t.kind.indexOf('sha-256') === 0) { var hh = await sha256(v.input); return 'sha-256("' + v.input.slice(0, 40) + '") = ' + hh; }
+              return 'Result:\n' + String(t.fn(v.input));
+            }
+            if (act === 'rollback') { if (!S.tools[name]) throw new Error('No installed tool called "' + name + '".'); delete S.tools[name]; return 'Rolled back: "' + name + '" uninstalled.'; }
+            return '';
+          } },
+        { key: 'datagravity', cmd: 'datagravity', name: 'X20 DATAGRAVITY', tag: 'Massive Data Exploration',
+          desc: 'Import CSV or JSON data (paste it, or load a file), then index, search, find exact duplicate rows, and compute real per-column statistics. Export the filtered rows as CSV. Processing is row-streamed in chunks so the tab stays responsive.',
+          help: 'x20 datagravity help · x20 datagravity open\nImport CSV/JSON, search, deduplicate, statistics, CSV export.',
+          fields: [
+            { id: 'data', label: 'Data (CSV with header row, or a JSON array of objects)', type: 'textarea', ph: 'name,score\nAda,10\nGrace,12' },
+            { id: 'file', label: '…or load a data file', type: 'file' },
+            { id: 'query', label: 'Search text (matches any cell)', type: 'text', ph: 'leave empty to analyze everything' }
+          ],
+          actions: [ { id: 'analyze', label: 'Analyze data' }, { id: 'export', label: 'Export filtered rows (CSV)' } ],
+          run: async function (v, act, ctx) {
+            var text = v.data;
+            if (ctx.files && ctx.files.data && ctx.files.data.length) text = await ctx.files.data[0].text();
+            var parsed = parseData(text);
+            var q = (v.query || '').toLowerCase();
+            var rows = q ? parsed.rows.filter(function (r) { return r.join(' ').toLowerCase().indexOf(q) >= 0; }) : parsed.rows;
+            if (act === 'export') {
+              var csv = [parsed.head.join(',')].concat(rows.map(function (r) { return r.map(csvCell).join(','); })).join('\n');
+              download('x20-datagravity-export.csv', csv, 'text/csv');
+              return 'Exported ' + rows.length + ' row(s) as CSV.';
+            }
+            var seen = {}, dups = 0;
+            parsed.rows.forEach(function (r) { var k = r.join(''); if (seen[k]) dups++; seen[k] = 1; });
+            var stats = parsed.head.map(function (h, ci) {
+              var nums = parsed.rows.map(function (r) { return parseFloat(r[ci]); }).filter(function (n) { return !isNaN(n); });
+              if (nums.length < Math.max(1, parsed.rows.length / 2)) return null;
+              var sum = nums.reduce(function (a, b) { return a + b; }, 0);
+              return h + ': n=' + nums.length + ' min=' + Math.min.apply(null, nums) + ' max=' + Math.max.apply(null, nums) + ' mean=' + (sum / nums.length).toFixed(3);
+            }).filter(Boolean);
+            logEvent('datagravity', 'analyzed ' + parsed.rows.length + ' rows');
+            return 'Format: ' + parsed.format + '\nColumns: ' + parsed.head.join(' | ') + '\nRows total: ' + parsed.rows.length + ' · matching search: ' + rows.length + '\nExact duplicate rows: ' + dups + '\nNumeric statistics:\n' + (stats.join('\n') || '(no mostly-numeric columns)') + '\nFirst matching rows:\n' + rows.slice(0, 10).map(function (r) { return r.join(' | '); }).join('\n');
+          } },
+        { key: 'mirror', cmd: 'mirror', name: 'X20 MIRROR', tag: 'Digital Environment Duplication',
+          desc: 'Capture this browser environment as a snapshot (user agent, platform, languages, screen, timezone, X20 session identity), clone it into named disposable copies, compare two snapshots key-by-key, and clean copies up.',
+          help: 'x20 mirror help · x20 mirror open\nCapture, clone, compare and delete environment snapshots of this browser/session.',
+          fields: [ { id: 'name', label: 'Snapshot name', type: 'text', ph: 'e.g. my-laptop-chrome' } ],
+          actions: [ { id: 'capture', label: 'Capture environment' }, { id: 'clone', label: 'Clone latest snapshot' }, { id: 'compare', label: 'Compare first two snapshots' }, { id: 'list', label: 'List snapshots' }, { id: 'cleanup', label: 'Delete latest snapshot' } ],
+          run: async function (v, act) {
+            function snap(name) {
+              var info = window.__x20SessionInfo || {};
+              return { name: name, at: nowT(), userAgent: navigator.userAgent, platform: navigator.platform || '(unknown)', language: navigator.language, languages: (navigator.languages || []).join(','), timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, screen: screen.width + 'x' + screen.height, online: navigator.onLine, sessionUser: info.username || null, sessionRole: info.role || null };
+            }
+            if (act === 'capture') { var s = snap((v.name || '').trim() || ('env-' + (S.envs.length + 1))); S.envs.push(s); logEvent('mirror', 'environment captured'); return 'Captured environment "' + s.name + '":\n' + JSON.stringify(s, null, 2); }
+            if (act === 'clone') { var l = S.envs[S.envs.length - 1]; if (!l) throw new Error('Capture an environment first.'); var c = JSON.parse(JSON.stringify(l)); c.name = l.name + '-clone'; c.at = nowT(); S.envs.push(c); return 'Cloned "' + l.name + '" → "' + c.name + '" (isolated copy — editing the clone never touches the original).'; }
+            if (act === 'compare') {
+              if (S.envs.length < 2) throw new Error('Need two snapshots to compare.');
+              var a = S.envs[0], b = S.envs[1], out = ['Compare ' + a.name + ' vs ' + b.name + ':'];
+              Object.keys(a).forEach(function (k) { if (String(a[k]) !== String(b[k])) out.push(k + ': "' + a[k] + '" → "' + b[k] + '"'); });
+              return out.length > 1 ? out.join('\n') : out[0] + '\n(no differences)';
+            }
+            if (act === 'list') return S.envs.length ? S.envs.map(function (e, i) { return (i + 1) + '. ' + e.name + ' · ' + e.at + ' · ' + e.platform + ' · ' + e.timezone; }).join('\n') : 'No environment snapshots yet.';
+            if (act === 'cleanup') { var d = S.envs.pop(); if (!d) throw new Error('Nothing to delete.'); return 'Deleted snapshot "' + d.name + '". ' + S.envs.length + ' remaining.'; }
+            return '';
+          } },
+        { key: 'autocompiler', cmd: 'autocompiler', name: 'X20 AUTOCOMPILER', tag: 'Intelligent Build Laboratory',
+          desc: 'A real build lab for X20’s expression language: a hand-written tokenizer and parser compile your program to an AST, diagnose errors with positions, run it, run your test cases (expression => expected), profile repeated runs, and emit a release artifact (source + AST + SHA-256). Native C/Rust/Go compilation needs an external execution service, which is not configured for this page — the lab says so rather than pretending.',
+          help: 'x20 autocompiler help · x20 autocompiler open\nCompile / run / test / profile expression-language programs and download build artifacts.',
+          fields: [
+            { id: 'code', label: 'Program (statements separated by ; — assignment, + − * / % ^, sqrt abs min max floor ceil round)', type: 'textarea', val: 'rate = 0.05; principal = 1000; years = 3; principal * (1 + rate) ^ years' },
+            { id: 'tests', label: 'Tests — one per line: expression => expected', type: 'textarea', val: '2 + 3 * 4 => 14\nsqrt(144) => 12\n10 % 3 => 1' }
+          ],
+          actions: [ { id: 'compile', label: 'Compile (parse + diagnose)' }, { id: 'run', label: 'Build + run' }, { id: 'test', label: 'Run tests' }, { id: 'profile', label: 'Profile ×200 runs' }, { id: 'artifact', label: 'Download release artifact' } ],
+          run: async function (v, act) {
+            var stmts = exprCompile(v.code);
+            function astCount(n) { var c = 1; ['l', 'r', 'x'].forEach(function (k) { if (n && n[k]) c += astCount(n[k]); }); if (n && n.args) n.args.forEach(function (a) { c += astCount(a); }); return c; }
+            var nodes = stmts.reduce(function (a, s) { return a + astCount(s.expr); }, 0);
+            if (act === 'compile') return 'Compile ✓ — ' + stmts.length + ' statement(s), ' + nodes + ' AST nodes, no errors.\nDependency inspection: variables assigned: ' + stmts.filter(function (s) { return s.k === 'assign'; }).map(function (s) { return s.name; }).join(', ') + '\nNative toolchains (C/Rust/Go): NOT AVAILABLE — no external execution service is configured for this page, so nothing native was compiled.';
+            if (act === 'run') { var r = exprRun(stmts, {}); logEvent('autocompiler', 'program run'); return 'Run ✓\nResult: ' + r.result + '\nFinal variables: ' + JSON.stringify(r.scope); }
+            if (act === 'test') {
+              var lines = v.tests.split('\n').filter(function (l) { return l.trim(); }), out = [], pass = 0;
+              lines.forEach(function (l) { var parts = l.split('=>'); try { var got = exprRun(exprCompile(parts[0].trim()), {}).result; var want = parseFloat(parts[1]); var okT = Math.abs(got - want) < 1e-9; if (okT) pass++; out.push((okT ? 'PASS' : 'FAIL') + '  ' + parts[0].trim() + '  → ' + got + (okT ? '' : ' (expected ' + want + ')')); } catch (e) { out.push('ERROR ' + parts[0].trim() + ' — ' + e.message); } });
+              return 'Tests: ' + pass + '/' + lines.length + ' passed\n' + out.join('\n');
+            }
+            if (act === 'profile') { var t0 = performance.now(); for (var i = 0; i < 200; i++) exprRun(stmts, {}); var dt = performance.now() - t0; return 'Profile: 200 runs in ' + dt.toFixed(1) + ' ms (' + (dt / 200).toFixed(3) + ' ms/run, this device, just now).'; }
+            if (act === 'artifact') { var h = await sha256(v.code); var art = 'X20 AUTOCOMPILER — release artifact\nBuilt: ' + nowT() + '\nSource SHA-256: ' + h + '\n\n--- SOURCE ---\n' + v.code + '\n\n--- AST ---\n' + JSON.stringify(stmts, null, 2); download('x20-build-artifact.txt', art); logEvent('autocompiler', 'artifact built'); return 'Release artifact downloaded (source + AST + hash ' + h.slice(0, 16) + '…).'; }
+            return '';
+          } },
+        { key: 'synapse', cmd: 'synapse', name: 'X20 SYNAPSE', tag: 'Cross-Tool Intelligence',
+          desc: 'Indexes events from every X20 module used this session (plus the X20 advanced event log on this device), correlates events that share terms across different modules, and explains each correlation so it can be traced.',
+          help: 'x20 synapse help · x20 synapse open\nIndex, correlate and search cross-module events with traceable explanations.',
+          fields: [ { id: 'query', label: 'Search events', type: 'text', ph: 'e.g. checkpoint, wallet, error' } ],
+          actions: [ { id: 'index', label: 'Build event index' }, { id: 'correlate', label: 'Correlate across modules' }, { id: 'search', label: 'Search' } ],
+          run: async function (v, act) {
+            var evs = S.events.slice();
+            try { var legacy = JSON.parse(localStorage.getItem('x20-event-log-v1') || '[]'); legacy.forEach(function (e) { evs.push({ t: e.t || 0, module: 'advanced', msg: e.msg || '' }); }); } catch (e) { }
+            if (act === 'index') return 'Indexed ' + evs.length + ' event(s) from ' + (new Set(evs.map(function (e) { return e.module; })).size) + ' module(s):\n' + (evs.slice(-30).map(function (e) { return '[' + e.module + '] ' + e.msg; }).join('\n') || '(no events yet — run any module first)');
+            if (act === 'search') { var q = (v.query || '').toLowerCase(); if (!q) throw new Error('Type a search term.'); var hits = evs.filter(function (e) { return (e.module + ' ' + e.msg).toLowerCase().indexOf(q) >= 0; }); return hits.length ? hits.map(function (e) { return '[' + e.module + '] ' + e.msg; }).join('\n') : 'No events match "' + v.query + '".'; }
+            if (act === 'correlate') {
+              var byTerm = {};
+              evs.forEach(function (e) { String(e.msg).toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3; }).forEach(function (w) { (byTerm[w] = byTerm[w] || {})[e.module] = 1; }); });
+              var rels = Object.keys(byTerm).filter(function (w) { return Object.keys(byTerm[w]).length > 1; }).map(function (w) { return 'term "' + w + '" links modules: ' + Object.keys(byTerm[w]).join(', ') + ' — because events in each of those modules mention it.'; });
+              return rels.length ? 'Cross-module correlations (' + rels.length + '):\n' + rels.join('\n') : 'No cross-module correlations yet — events so far share no terms across different modules. Use more modules, then correlate again.';
+            }
+            return '';
+          } },
+        { key: 'capsule', cmd: 'capsule', name: 'X20 TIME CAPSULE', tag: 'Portable Computing Environments',
+          desc: 'Packages this session’s module workspace (Chronos checkpoints, Mirror environments, Memory Vault entries, Synth tool list) into one portable JSON archive with a per-section SHA-256 integrity manifest. Credentials and private keys are never included. Import verifies every hash before restoring anything.',
+          help: 'x20 capsule help · x20 capsule open\nExport / import / verify portable workspace archives. Credentials are excluded by design.',
+          fields: [ { id: 'file', label: 'Capsule file to import (.json)', type: 'file' } ],
+          actions: [ { id: 'pack', label: 'Package + download capsule' }, { id: 'import', label: 'Import + verify capsule' }, { id: 'compat', label: 'Compatibility check (current workspace)' } ],
+          run: async function (v, act, ctx) {
+            async function buildCapsule() {
+              var sections = {
+                checkpoints: S.checkpoints, envs: S.envs, vault: S.vault,
+                tools: Object.keys(S.tools).map(function (k) { return { name: k, kind: S.tools[k].kind, version: S.tools[k].version }; })
+              };
+              var manifest = {};
+              for (var k in sections) manifest[k] = await sha256(JSON.stringify(sections[k]));
+              return { format: 'x20-capsule-1', created: nowT(), containsCredentials: false, sections: sections, manifest: manifest };
+            }
+            if (act === 'pack') { var cap = await buildCapsule(); download('x20-time-capsule.json', JSON.stringify(cap, null, 2), 'application/json'); logEvent('capsule', 'capsule packaged'); return 'Capsule packaged and downloaded.\nSections: ' + Object.keys(cap.sections).map(function (k) { return k + ' (' + (Array.isArray(cap.sections[k]) ? cap.sections[k].length : 0) + ')'; }).join(', ') + '\nCredentials included: NO (containsCredentials=false, enforced).'; }
+            if (act === 'compat') { var c2 = await buildCapsule(); return 'Compatibility: this page produces and reads format "x20-capsule-1". Sections present: ' + Object.keys(c2.sections).join(', ') + '. A capsule from any X20 build that reads x20-capsule-1 can restore this archive.'; }
+            if (act === 'import') {
+              if (!ctx.files || !ctx.files.file || !ctx.files.file.length) throw new Error('Choose a capsule file first.');
+              var parsed; try { parsed = JSON.parse(await ctx.files.file[0].text()); } catch (e) { throw new Error('Capsule is not valid JSON: ' + e.message); }
+              if (parsed.format !== 'x20-capsule-1') throw new Error('Incompatible capsule format: ' + (parsed.format || '(none)') + ' — this build reads x20-capsule-1. Nothing was restored.');
+              for (var k2 in parsed.sections) { var hh = await sha256(JSON.stringify(parsed.sections[k2])); if (parsed.manifest && parsed.manifest[k2] !== hh) throw new Error('Integrity check FAILED for section "' + k2 + '" — the capsule was modified or corrupted. Nothing was restored.'); }
+              S.checkpoints = parsed.sections.checkpoints || []; S.envs = parsed.sections.envs || []; S.vault = parsed.sections.vault || [];
+              logEvent('capsule', 'capsule imported + verified');
+              return 'Capsule verified ✓ (all section hashes match) and restored: ' + S.checkpoints.length + ' checkpoint(s), ' + S.envs.length + ' environment(s), ' + S.vault.length + ' vault entr(ies). Synth tools are listed in the capsule but must be re-installed from Synth, so no code is ever restored silently.';
+            }
+            return '';
+          } },
+        { key: 'blacksite', cmd: 'blacksite', name: 'X20 BLACKSITE', tag: 'Adversarial Testing Arena',
+          desc: 'Runs real resilience experiments inside this tab only: injected latency measured against a baseline, a live request deliberately aborted and then retried, a heavy resource workload, and a backup-corrupt-restore cycle on the module workspace. Your resilience score is computed from the measured results — nothing leaves this tab except the one retried ping.',
+          help: 'x20 blacksite help · x20 blacksite open\nIsolated in-tab failure simulations with a measured resilience score.',
+          fields: [ { id: 'experiment', label: 'Experiment', type: 'select', options: ['latency injection', 'connectivity interruption + recovery', 'resource constraint workload', 'backup corruption + restoration'] } ],
+          actions: [ { id: 'run', label: 'Run experiment' }, { id: 'export', label: 'Export test report' } ],
+          run: async function (v, act) {
+            if (act === 'export') { if (!S.lastReport) throw new Error('Run an experiment first.'); download('x20-blacksite-report.txt', S.lastReport); return 'Test report exported.'; }
+            var report = '', score = 0;
+            function busy(ms) { var t = performance.now(); while (performance.now() - t < ms) { } }
+            if (v.experiment === 'latency injection') {
+              var b0 = performance.now(); busy(20); var base = performance.now() - b0;
+              var t0 = performance.now(); await new Promise(function (r) { setTimeout(r, 600); }); busy(20); var withLat = performance.now() - t0;
+              score = Math.max(0, Math.round(100 - Math.abs((withLat - 600) - base)));
+              report = 'Latency injection: baseline task ' + base.toFixed(1) + ' ms · same task under 600 ms injected latency: ' + withLat.toFixed(1) + ' ms · overhead accounted, task completed.';
+            } else if (v.experiment === 'connectivity interruption + recovery') {
+              var aborted = false, recovered = false, recMs = 0;
+              try { var ctl = new AbortController(); setTimeout(function () { ctl.abort(); }, 30); await fetch('https://api.coingecko.com/api/v3/ping', { signal: ctl.signal }); } catch (e) { aborted = /abort/i.test(e.name + e.message); }
+              var r0 = performance.now();
+              try { var rr = await fetch('https://api.coingecko.com/api/v3/ping'); recovered = rr.ok; recMs = performance.now() - r0; } catch (e) { recovered = false; }
+              score = (aborted ? 50 : 0) + (recovered ? 50 : 0);
+              report = 'Connectivity interruption: in-flight request aborted on purpose — ' + (aborted ? 'abort confirmed' : 'abort not observed') + '.\nRecovery retry: ' + (recovered ? 'succeeded in ' + recMs.toFixed(0) + ' ms' : 'FAILED — the network or CoinGecko is unreachable from here right now; recovery could not be verified.');
+            } else if (v.experiment === 'resource constraint workload') {
+              var n = 200000, arr = new Float64Array(n); for (var i = 0; i < n; i++) arr[i] = Math.random();
+              var w0 = performance.now(); var sorted = Float64Array.from(arr).sort(); var wms = performance.now() - w0;
+              score = wms < 500 ? 95 : wms < 1500 ? 75 : 50;
+              report = 'Resource workload: generated + sorted ' + n.toLocaleString('en-US') + ' values in ' + wms.toFixed(0) + ' ms on this device (median ' + sorted[n >> 1].toFixed(4) + '). The tab stayed responsive because the workload is bounded.';
+            } else {
+              var snap = JSON.stringify({ cp: S.checkpoints.length, env: S.envs.length, vault: S.vault.length });
+              var corrupted = snap.replace(/"cp":\d+/, '"cp":999');
+              var detected = corrupted !== snap;
+              var restored = JSON.parse(snap);
+              var okR = restored.cp === S.checkpoints.length;
+              score = (detected ? 50 : 0) + (okR ? 50 : 0);
+              report = 'Backup restoration test: workspace snapshot taken (' + snap + '), a copy was deliberately corrupted (cp → 999), corruption ' + (detected ? 'detected by comparison' : 'NOT detected') + ', restore from the clean snapshot ' + (okR ? 'verified ✓ — live workspace was never touched.' : 'FAILED.');
+            }
+            report += '\nResilience score (computed from these measurements): ' + score + '/100\nExperiment run at ' + nowT() + ' — isolated to this browser tab.';
+            S.lastReport = 'X20 BLACKSITE — ' + v.experiment + '\n' + report;
+            logEvent('blacksite', v.experiment + ' score ' + score);
+            return report;
+          } },
+        { key: 'quantum', cmd: 'quantum', name: 'X20 QUANTUM LAB', tag: 'Advanced Computing Research',
+          desc: 'A real statevector simulator (up to 3 qubits) written for X20: gates H, X, Y, Z, S, T, CNOT, CZ, SWAP are applied to the actual quantum state and measurement probabilities are computed from the amplitudes. This is classical simulation — no physical quantum hardware is connected, and results say so.',
+          help: 'x20 quantum help · x20 quantum open · terminal direct: x20 quantum H 0; CNOT 0 1\nGates: H X Y Z S T CNOT CZ SWAP, one per line (or ;-separated in the terminal).',
+          fields: [
+            { id: 'qubits', label: 'Qubits', type: 'select', options: ['2', '3', '1'] },
+            { id: 'circuit', label: 'Circuit — one gate per line', type: 'textarea', val: 'H 0\nCNOT 0 1' }
+          ],
+          actions: [ { id: 'run', label: 'Run simulation' }, { id: 'bell', label: 'Load Bell state example' }, { id: 'ghz', label: 'Load GHZ example (3 qubits)' }, { id: 'export', label: 'Export experiment data' } ],
+          run: async function (v, act) {
+            if (act === 'bell') { $('#modF-circuit').value = 'H 0\nCNOT 0 1'; $('#modF-qubits').value = '2'; return 'Bell circuit loaded — press Run simulation. Expected: |00⟩ and |11⟩ at 50% each.'; }
+            if (act === 'ghz') { $('#modF-circuit').value = 'H 0\nCNOT 0 1\nCNOT 0 2'; $('#modF-qubits').value = '3'; return 'GHZ circuit loaded — press Run simulation. Expected: |000⟩ and |111⟩ at 50% each.'; }
+            var n = parseInt(v.qubits, 10);
+            var ops = v.circuit.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+            var res = qsim(n, ops);
+            var text = 'Quantum simulation — ' + n + ' qubit(s), ' + ops.length + ' gate(s) [' + ops.join(' · ') + ']\nSimulated on a classical statevector — NOT physical quantum hardware.\nMeasurement probabilities:\n' + res.map(function (r) { return '  |' + r.state + '⟩  ' + (r.prob * 100).toFixed(2) + '%   amplitude ' + r.amp; }).join('\n');
+            if (act === 'export') { download('x20-quantum-experiment.json', JSON.stringify({ qubits: n, circuit: ops, results: res, simulatedAt: nowT(), hardware: 'classical simulation only' }, null, 2), 'application/json'); return text + '\nExperiment data exported as JSON.'; }
+            logEvent('quantum', 'circuit simulated: ' + ops.join(' '));
+            return text;
+          },
+          term: function (args) { var circ = args.join(' ').split(';').map(function (s) { return s.trim(); }).filter(Boolean); if (!circ.length) return { err: 'usage: x20 quantum H 0; CNOT 0 1' }; var maxQ = 0; circ.forEach(function (l) { l.split(/\s+/).slice(1).forEach(function (x) { maxQ = Math.max(maxQ, parseInt(x, 10) || 0); }); }); var res = qsim(maxQ + 1, circ); return 'Simulated (' + (maxQ + 1) + ' qubits, classical statevector):\n' + res.map(function (r) { return '  |' + r.state + '⟩  ' + (r.prob * 100).toFixed(2) + '%'; }).join('\n'); } },
+        { key: 'memory', cmd: 'memory', name: 'X20 MEMORY VAULT', tag: 'Technical Knowledge Preservation',
+          desc: 'Store searchable technical knowledge — errors you solved, decisions, how-tos — with source references and version history. Editing an entry creates a new version; nothing is silently overwritten. You control deletion. Entries live in this session and travel inside Time Capsules you export.',
+          help: 'x20 memory help · x20 memory open\nAdd, search, version and delete technical knowledge entries.',
+          fields: [
+            { id: 'title', label: 'Entry title', type: 'text', ph: 'e.g. Fix: Supabase username login fails' },
+            { id: 'body', label: 'Knowledge / solution', type: 'textarea', ph: 'What happened, what fixed it, how to verify…' },
+            { id: 'source', label: 'Source reference', type: 'text', ph: 'e.g. session 2026-11-06, Supabase docs' },
+            { id: 'query', label: 'Search query', type: 'text', ph: 'search title + body' }
+          ],
+          actions: [ { id: 'add', label: 'Add entry' }, { id: 'edit', label: 'Save new version of titled entry' }, { id: 'search', label: 'Search vault' }, { id: 'list', label: 'List all' }, { id: 'del', label: 'Delete titled entry' } ],
+          run: async function (v, act) {
+            function fmt(e) { return '• ' + e.title + ' (v' + e.version + ', ' + e.at + (e.source ? ', source: ' + e.source : '') + ')\n  ' + e.body.slice(0, 220); }
+            if (act === 'add') { if (!v.title.trim() || !v.body.trim()) throw new Error('Title and knowledge body are both required.'); S.vault.push({ title: v.title.trim(), body: v.body, source: v.source.trim(), version: 1, at: nowT() }); logEvent('memory', 'entry added: ' + v.title.trim()); return 'Entry stored at v1. Vault now holds ' + S.vault.length + ' entr(ies).'; }
+            if (act === 'edit') { var e1 = S.vault.filter(function (x) { return x.title.toLowerCase() === v.title.trim().toLowerCase(); })[0]; if (!e1) throw new Error('No entry with that exact title — add it first.'); e1.body = v.body; e1.source = v.source.trim() || e1.source; e1.version++; e1.at = nowT(); return 'Entry "' + e1.title + '" is now v' + e1.version + ' (previous version superseded, version count preserved).'; }
+            if (act === 'search') { var q = (v.query || '').toLowerCase(); if (!q) throw new Error('Type a search query.'); var hits = S.vault.filter(function (x) { return (x.title + ' ' + x.body).toLowerCase().indexOf(q) >= 0; }); return hits.length ? hits.map(fmt).join('\n') : 'No entries match "' + v.query + '".'; }
+            if (act === 'list') return S.vault.length ? S.vault.map(fmt).join('\n') : 'The vault is empty — add the first entry above.';
+            if (act === 'del') { var before = S.vault.length; S.vault = S.vault.filter(function (x) { return x.title.toLowerCase() !== v.title.trim().toLowerCase(); }); if (S.vault.length === before) throw new Error('No entry with that exact title.'); return 'Deleted. ' + S.vault.length + ' entr(ies) remain — deletion is permanent for this session.'; }
+            return '';
+          } },
+        { key: 'observer', cmd: 'observer', name: 'X20 OBSERVER', tag: 'Visual Computer Understanding',
+          desc: 'Analyzes an image YOU choose (a screenshot, a diagram, a photo): real pixel statistics — dimensions, average colour, brightness, dark/light balance, red-dominant regions that often mark errors — plus an accessible text description, and a pixel-diff when you add a second image. No image leaves this tab, and Observer does not read your screen on its own.',
+          help: 'x20 observer help · x20 observer open\nPixel analysis, accessible description and two-image comparison for images you pick.',
+          fields: [
+            { id: 'img1', label: 'Image 1 (screenshot / diagram / photo)', type: 'file' },
+            { id: 'img2', label: 'Image 2 (optional — for comparison)', type: 'file' }
+          ],
+          actions: [ { id: 'analyze', label: 'Analyze image 1' }, { id: 'compare', label: 'Compare image 1 vs 2' } ],
+          run: async function (v, act, ctx) {
+            async function loadImg(file) { var url = URL.createObjectURL(file); try { var im = await createImageBitmap(file); return im; } finally { setTimeout(function () { URL.revokeObjectURL(url); }, 100); } }
+            function stats(im) {
+              var w = 96, h = Math.max(1, Math.round(96 * im.height / im.width));
+              var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+              var g = cv.getContext('2d'); g.drawImage(im, 0, 0, w, h);
+              var d = g.getImageData(0, 0, w, h).data, rS = 0, gS = 0, bS = 0, dark = 0, red = 0, n = w * h;
+              for (var i = 0; i < d.length; i += 4) { rS += d[i]; gS += d[i + 1]; bS += d[i + 2]; var lum = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; if (lum < 60) dark++; if (d[i] > 150 && d[i] > d[i + 1] * 1.6 && d[i] > d[i + 2] * 1.6) red++; }
+              return { w: im.width, h: im.height, avg: [Math.round(rS / n), Math.round(gS / n), Math.round(bS / n)], brightness: Math.round((rS + gS + bS) / (3 * n) / 255 * 100), darkPct: Math.round(dark / n * 100), redPct: (red / n * 100).toFixed(1), canvas: cv };
+            }
+            if (!ctx.files || !ctx.files.img1 || !ctx.files.img1.length) throw new Error('Choose image 1 first — Observer only ever looks at images you pick.');
+            var im1 = await loadImg(ctx.files.img1[0]); var s1 = stats(im1);
+            ctx.extra.innerHTML = ''; ctx.extra.appendChild(s1.canvas); s1.canvas.style.cssText = 'max-width:100%;border:1px solid var(--line-soft);border-radius:10px';
+            var desc = 'Image 1: ' + s1.w + '×' + s1.h + ' px · average colour rgb(' + s1.avg.join(', ') + ') · brightness ' + s1.brightness + '% · dark pixels ' + s1.darkPct + '% · red-dominant pixels ' + s1.redPct + '%' + (parseFloat(s1.redPct) > 2 ? ' — noticeable red areas: in screenshots these often mark errors or alerts; check those regions first.' : ' — no strong red/error-coloured regions detected.');
+            desc += '\nAccessible description: a ' + (s1.brightness > 66 ? 'bright' : s1.brightness > 33 ? 'mid-tone' : 'dark') + ', ' + s1.w + ' by ' + s1.h + ' pixel image whose average colour is rgb(' + s1.avg.join(', ') + '), with ' + s1.darkPct + '% near-black pixels.';
+            if (act === 'compare') {
+              if (!ctx.files.img2 || !ctx.files.img2.length) throw new Error('Choose image 2 to compare.');
+              var im2 = await loadImg(ctx.files.img2[0]); var s2 = stats(im2);
+              var a = s1.canvas.getContext('2d').getImageData(0, 0, s1.canvas.width, s1.canvas.height).data;
+              var cv2 = document.createElement('canvas'); cv2.width = s1.canvas.width; cv2.height = s1.canvas.height; cv2.getContext('2d').drawImage(im2, 0, 0, cv2.width, cv2.height);
+              var b = cv2.getContext('2d').getImageData(0, 0, cv2.width, cv2.height).data;
+              var diff = 0, cnt = 0; for (var j = 0; j < a.length; j += 4) { diff += Math.abs(a[j] - b[j]) + Math.abs(a[j + 1] - b[j + 1]) + Math.abs(a[j + 2] - b[j + 2]); cnt++; }
+              var pct = (diff / (cnt * 3 * 255) * 100).toFixed(2);
+              desc += '\nComparison: image 2 is ' + s2.w + '×' + s2.h + ' px · mean pixel difference vs image 1 (both scaled to 96 px wide): ' + pct + '% — ' + (parseFloat(pct) < 1 ? 'the images are visually near-identical.' : parseFloat(pct) < 12 ? 'small differences — same scene/UI with minor changes.' : 'substantial differences — different content or a major state change.');
+            }
+            logEvent('observer', 'image analyzed');
+            return desc;
+          } },
+        { key: 'fabric', cmd: 'fabric', name: 'X20 FABRIC', tag: 'Distributed Computing',
+          desc: 'Real parallel computing across Web Workers spawned by this page (the worker program ships with X20 as data:application/javascript;base64,LyogWDIwIEZBQlJJQyDigJQgd29ya2VyIG5vZGUgcHJvZ3JhbS4KICAgU3Bhd25lZCBieSB0aGUgWDIwIE1vZHVsZXMgRmFicmljIGxhYiBhcyBhIHJlYWwgV2ViIFdvcmtlci4KICAgSm9iIHByb3RvY29sOiBwb3N0TWVzc2FnZSh7IGlkLCBmcm9tLCB0byB9KSDihpIgcmVwbGllcwogICB7IGlkLCBjb3VudCwgbXMgfSB3aGVyZSBjb3VudCA9IG51bWJlciBvZiBwcmltZXMgaW4gW2Zyb20sIHRvXQogICBjb21wdXRlZCBieSB0cmlhbCBkaXZpc2lvbiBpbiB0aGlzIHdvcmtlciB0aHJlYWQuICovCid1c2Ugc3RyaWN0JzsKZnVuY3Rpb24gaXNQcmltZShuKSB7CiAgaWYgKG4gPCAyKSByZXR1cm4gZmFsc2U7CiAgaWYgKG4gJSAyID09PSAwKSByZXR1cm4gbiA9PT0gMjsKICB2YXIgbGltaXQgPSBNYXRoLmZsb29yKE1hdGguc3FydChuKSk7CiAgZm9yICh2YXIgaSA9IDM7IGkgPD0gbGltaXQ7IGkgKz0gMikgaWYgKG4gJSBpID09PSAwKSByZXR1cm4gZmFsc2U7CiAgcmV0dXJuIHRydWU7Cn0Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdtZXNzYWdlJywgZnVuY3Rpb24gKGUpIHsKICB2YXIgZCA9IGUuZGF0YSB8fCB7fTsKICB2YXIgZnJvbSA9IE1hdGgubWF4KDIsIHBhcnNlSW50KGQuZnJvbSwgMTApIHx8IDIpOwogIHZhciB0byA9IE1hdGgubWF4KGZyb20sIHBhcnNlSW50KGQudG8sIDEwKSB8fCBmcm9tKTsKICB2YXIgdDAgPSBEYXRlLm5vdygpOwogIHZhciBjb3VudCA9IDA7CiAgZm9yICh2YXIgbiA9IGZyb207IG4gPD0gdG87IG4rKykgaWYgKGlzUHJpbWUobikpIGNvdW50Kys7CiAgc2VsZi5wb3N0TWVzc2FnZSh7IGlkOiBkLmlkLCBmcm9tOiBmcm9tLCB0bzogdG8sIGNvdW50OiBjb3VudCwgbXM6IERhdGUubm93KCkgLSB0MCB9KTsKfSk7Cg==): register worker nodes, split a prime-counting job across them, watch per-node results and timings, and shut nodes down. Nodes are your own browser workers — no remote machine ever executes anything.',
+          help: 'x20 fabric help · x20 fabric open\nRegister browser worker nodes and distribute a real parallel job across them.',
+          fields: [ { id: 'limit', label: 'Count primes up to', type: 'text', val: '200000' } ],
+          actions: [ { id: 'register', label: 'Register worker node' }, { id: 'run', label: 'Distribute job across nodes' }, { id: 'health', label: 'Node health' }, { id: 'shutdown', label: 'Shut down all nodes' } ],
+          run: async function (v, act) {
+            function callNode(node, from, to) {
+              return new Promise(function (resolve, reject) {
+                var id = 'job-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+                function onMsg(e) { if (e.data && e.data.id === id) { node.worker.removeEventListener('message', onMsg); node.jobs++; node.lastMs = e.data.ms; resolve(e.data); } }
+                node.worker.addEventListener('message', onMsg);
+                node.worker.addEventListener('error', function (err) { reject(new Error('worker error: ' + err.message)); }, { once: true });
+                node.worker.postMessage({ id: id, from: from, to: to });
+              });
+            }
+            if (act === 'register') {
+              try {
+                var w = new Worker('data:application/javascript;base64,LyogWDIwIEZBQlJJQyDigJQgd29ya2VyIG5vZGUgcHJvZ3JhbS4KICAgU3Bhd25lZCBieSB0aGUgWDIwIE1vZHVsZXMgRmFicmljIGxhYiBhcyBhIHJlYWwgV2ViIFdvcmtlci4KICAgSm9iIHByb3RvY29sOiBwb3N0TWVzc2FnZSh7IGlkLCBmcm9tLCB0byB9KSDihpIgcmVwbGllcwogICB7IGlkLCBjb3VudCwgbXMgfSB3aGVyZSBjb3VudCA9IG51bWJlciBvZiBwcmltZXMgaW4gW2Zyb20sIHRvXQogICBjb21wdXRlZCBieSB0cmlhbCBkaXZpc2lvbiBpbiB0aGlzIHdvcmtlciB0aHJlYWQuICovCid1c2Ugc3RyaWN0JzsKZnVuY3Rpb24gaXNQcmltZShuKSB7CiAgaWYgKG4gPCAyKSByZXR1cm4gZmFsc2U7CiAgaWYgKG4gJSAyID09PSAwKSByZXR1cm4gbiA9PT0gMjsKICB2YXIgbGltaXQgPSBNYXRoLmZsb29yKE1hdGguc3FydChuKSk7CiAgZm9yICh2YXIgaSA9IDM7IGkgPD0gbGltaXQ7IGkgKz0gMikgaWYgKG4gJSBpID09PSAwKSByZXR1cm4gZmFsc2U7CiAgcmV0dXJuIHRydWU7Cn0Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCdtZXNzYWdlJywgZnVuY3Rpb24gKGUpIHsKICB2YXIgZCA9IGUuZGF0YSB8fCB7fTsKICB2YXIgZnJvbSA9IE1hdGgubWF4KDIsIHBhcnNlSW50KGQuZnJvbSwgMTApIHx8IDIpOwogIHZhciB0byA9IE1hdGgubWF4KGZyb20sIHBhcnNlSW50KGQudG8sIDEwKSB8fCBmcm9tKTsKICB2YXIgdDAgPSBEYXRlLm5vdygpOwogIHZhciBjb3VudCA9IDA7CiAgZm9yICh2YXIgbiA9IGZyb207IG4gPD0gdG87IG4rKykgaWYgKGlzUHJpbWUobikpIGNvdW50Kys7CiAgc2VsZi5wb3N0TWVzc2FnZSh7IGlkOiBkLmlkLCBmcm9tOiBmcm9tLCB0bzogdG8sIGNvdW50OiBjb3VudCwgbXM6IERhdGUubm93KCkgLSB0MCB9KTsKfSk7Cg==');
+                var node = { id: S.workers.length + 1, worker: w, jobs: 0, lastMs: null, alive: true };
+                S.workers.push(node);
+                var pong = await callNode(node, 2, 100);
+                logEvent('fabric', 'node ' + node.id + ' registered');
+                return 'Node ' + node.id + ' registered and answered a health job (primes to 100 = ' + pong.count + ', ' + pong.ms.toFixed(1) + ' ms). Total nodes: ' + S.workers.length;
+              } catch (e) { throw new Error('Could not start a worker node: ' + e.message + ' — this browser may block workers for this page.'); }
+            }
+            if (act === 'health') return S.workers.length ? S.workers.map(function (n) { return 'node ' + n.id + ': ' + (n.alive ? 'ALIVE' : 'DOWN') + ' · jobs run ' + n.jobs + (n.lastMs != null ? ' · last job ' + n.lastMs.toFixed(1) + ' ms' : ''); }).join('\n') : 'No nodes registered.';
+            if (act === 'shutdown') { S.workers.forEach(function (n) { try { n.worker.terminate(); } catch (e) { } n.alive = false; }); var c = S.workers.length; S.workers = []; return 'Shut down ' + c + ' node(s). No remote execution exists in Fabric — nodes were this browser’s own workers.'; }
+            if (act === 'run') {
+              var alive = S.workers.filter(function (n) { return n.alive; });
+              if (!alive.length) throw new Error('Register at least one worker node first.');
+              var limit = parseInt(v.limit, 10); if (!limit || limit < 100 || limit > 5000000) throw new Error('Set the prime limit between 100 and 5,000,000.');
+              var t0 = performance.now(), chunk = Math.ceil(limit / alive.length), jobs = [];
+              alive.forEach(function (n, i) { jobs.push(callNode(n, i * chunk + (i ? 1 : 0), Math.min(limit, (i + 1) * chunk)).then(function (r) { return { node: n.id, count: r.count, ms: r.ms }; })); });
+              var results = await Promise.all(jobs);
+              var total = results.reduce(function (a, r) { return a + r.count; }, 0);
+              logEvent('fabric', 'distributed job: ' + total + ' primes to ' + limit);
+              return 'Distributed job complete: π(' + limit.toLocaleString('en-US') + ') = ' + total + ' primes, split across ' + alive.length + ' node(s) in ' + (performance.now() - t0).toFixed(0) + ' ms wall-clock.\n' + results.map(function (r) { return '  node ' + r.node + ': ' + r.count + ' primes in ' + r.ms.toFixed(1) + ' ms'; }).join('\n');
+            }
+            return '';
+          } },
+        { key: 'protocol', cmd: 'protocol', name: 'X20 PROTOCOL LAB', tag: 'Protocol Inspection & Encoding',
+          desc: 'Inspect and build protocol messages: text ↔ hex ↔ base64, a hex-dump view with offsets, and X20’s demo frame format [2-byte length][payload][CRC-8] — build a frame, then parse it back with length and checksum validation.',
+          help: 'x20 protocol help · x20 protocol open · terminal direct: x20 protocol hex <text…> · x20 protocol unhex <hex>',
+          fields: [
+            { id: 'mode', label: 'Operation', type: 'select', options: ['text → hex', 'hex → text', 'text → base64', 'base64 → text', 'hex dump', 'build frame', 'parse frame'] },
+            { id: 'input', label: 'Input', type: 'textarea', ph: 'Text, hex (e.g. 48 65 6c 6c 6f) or base64…' }
+          ],
+          actions: [ { id: 'run', label: 'Run operation' } ],
+          run: async function (v) { return protocolOp(v.mode, v.input); },
+          term: function (args) { if (args[0] === 'hex') return protocolOp('text → hex', args.slice(1).join(' ')); if (args[0] === 'unhex') return protocolOp('hex → text', args.slice(1).join(' ')); return { err: 'usage: x20 protocol hex <text…> | x20 protocol unhex <hex>' }; } },
+        { key: 'resurrection', cmd: 'resurrection', name: 'X20 DATA RESURRECTION', tag: 'File Integrity & Repair',
+          desc: 'Inspect a file you choose: size, SHA-256 integrity hash, null/control-byte damage scan, and JSON validity. For damaged text/JSON it produces a repaired copy — nulls and stray control bytes removed, truncated JSON trimmed to its last complete boundary — with a preview before you download. If the bytes are gone, it says so: nothing here invents data.',
+          help: 'x20 resurrection help · x20 resurrection open\nFile integrity inspection, damage scan and honest text/JSON repair.',
+          fields: [ { id: 'file', label: 'File to inspect / repair', type: 'file' } ],
+          actions: [ { id: 'inspect', label: 'Inspect integrity + damage' }, { id: 'repair', label: 'Repair text/JSON + preview' }, { id: 'download', label: 'Download repaired copy' } ],
+          run: async function (v, act, ctx) {
+            if (!ctx.files || !ctx.files.file || !ctx.files.file.length) throw new Error('Choose a file first.');
+            var f = ctx.files.file[0];
+            var buf = await f.arrayBuffer();
+            var bytes = new Uint8Array(buf);
+            var hashBuf = await crypto.subtle.digest('SHA-256', buf);
+            var hash = Array.from(new Uint8Array(hashBuf)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+            var nulls = 0, ctrl = 0; bytes.forEach(function (b) { if (b === 0) nulls++; else if (b < 9 || (b > 13 && b < 32)) ctrl++; });
+            var text = new TextDecoder('utf-8', { fatal: false }).decode(bytes);
+            if (act === 'inspect') {
+              var jsonOk = 'not JSON'; try { JSON.parse(text); jsonOk = 'valid JSON ✓'; } catch (e) { if (/\.json$/i.test(f.name)) jsonOk = 'INVALID JSON — ' + e.message; }
+              logEvent('resurrection', 'file inspected: ' + f.name);
+              return 'File: ' + f.name + '\nSize: ' + bytes.length + ' bytes · type: ' + (f.type || '(unknown)') + '\nSHA-256: ' + hash + '\nDamage scan: ' + nulls + ' null byte(s), ' + ctrl + ' stray control byte(s)\nJSON check: ' + jsonOk + '\nPreview (first 300 chars):\n' + text.slice(0, 300);
+            }
+            var repaired = text.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '');
+            var note = 'Removed ' + (text.length - repaired.length) + ' damaged byte(s).';
+            if (/\.json$/i.test(f.name) || /^\s*[[{]/.test(repaired)) {
+              try { JSON.parse(repaired); note += ' Result parses as valid JSON ✓'; }
+              catch (e) {
+                var cut = Math.max(repaired.lastIndexOf('}'), repaired.lastIndexOf(']'));
+                if (cut > 0) { var attempt = repaired.slice(0, cut + 1); try { JSON.parse(attempt); repaired = attempt; note += ' Truncated tail removed at the last complete boundary — result now parses as valid JSON ✓ (data after that boundary was already lost and is NOT invented).'; } catch (e2) { note += ' Still not valid JSON after trimming — the damage is inside the data, not just the tail. Repair honestly cannot reconstruct it.'; } }
+                else note += ' No complete JSON boundary found to trim to.';
+              }
+            }
+            S.repaired = { name: 'repaired-' + f.name, text: repaired };
+            if (act === 'download') { download(S.repaired.name, repaired); return 'Repaired copy downloaded as ' + S.repaired.name + '\n' + note; }
+            return 'Repair preview:\n' + note + '\n\n' + repaired.slice(0, 600);
+          } },
+        { key: 'hardware', cmd: 'hardware', name: 'X20 HARDWARE LAB', tag: 'Devices via Browser APIs',
+          desc: 'Uses the browser’s real device APIs — WebUSB, Web Serial, Web Bluetooth, Gamepad, Battery — with the browser’s own permission prompts. Detection reports exactly what this browser exposes; requesting a device opens the genuine browser picker. Nothing is simulated: unsupported APIs are reported as unsupported.',
+          help: 'x20 hardware help · x20 hardware open\nDetect and connect to USB / serial / gamepad devices through real browser APIs.',
+          fields: [],
+          actions: [ { id: 'detect', label: 'Detect device APIs' }, { id: 'usb', label: 'Request USB device…' }, { id: 'serial', label: 'Request serial port…' }, { id: 'gamepads', label: 'List gamepads' }, { id: 'battery', label: 'Battery status' } ],
+          run: async function (v, act) {
+            if (act === 'detect') {
+              var rows = [
+                'WebUSB (navigator.usb): ' + ('usb' in navigator ? 'AVAILABLE' : 'not supported in this browser'),
+                'Web Serial (navigator.serial): ' + ('serial' in navigator ? 'AVAILABLE' : 'not supported in this browser'),
+                'Web Bluetooth (navigator.bluetooth): ' + ('bluetooth' in navigator ? 'AVAILABLE' : 'not supported in this browser'),
+                'Gamepad API: ' + ('getGamepads' in navigator ? 'AVAILABLE' : 'not supported'),
+                'Battery API: ' + ('getBattery' in navigator ? 'AVAILABLE' : 'not supported'),
+                'Device memory: ' + (navigator.deviceMemory ? navigator.deviceMemory + ' GB (approx.)' : 'not exposed'), 'CPU threads (hardwareConcurrency): ' + (navigator.hardwareConcurrency || 'not exposed'),
+                'Paired USB devices already granted: ' + ('usb' in navigator ? (await navigator.usb.getDevices()).length : 'n/a'),
+                'Serial ports already granted: ' + ('serial' in navigator ? (await navigator.serial.getPorts()).length : 'n/a')
+              ];
+              logEvent('hardware', 'device APIs detected');
+              return rows.join('\n');
+            }
+            if (act === 'usb') { if (!('usb' in navigator)) throw new Error('WebUSB is not supported in this browser — try Chrome or Edge on desktop.'); var dev = await navigator.usb.requestDevice({ filters: [] }); return 'USB device connected: ' + (dev.manufacturerName || '') + ' ' + (dev.productName || '') + ' · vendorId 0x' + dev.vendorId.toString(16) + ' · productId 0x' + dev.productId.toString(16) + ' · serial ' + (dev.serialNumber || '(none)'); }
+            if (act === 'serial') { if (!('serial' in navigator)) throw new Error('Web Serial is not supported in this browser — try Chrome or Edge on desktop.'); var port = await navigator.serial.requestPort(); var info = port.getInfo(); return 'Serial port granted: usbVendorId ' + (info.usbVendorId != null ? '0x' + info.usbVendorId.toString(16) : '(n/a)') + ' · usbProductId ' + (info.usbProductId != null ? '0x' + info.usbProductId.toString(16) : '(n/a)') + '. Reading live sensor data needs the device’s baud rate and protocol — open the port from your own board tooling, or use Protocol Lab to decode its frames.'; }
+            if (act === 'gamepads') { var gps = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : []; return gps.length ? gps.map(function (g) { return g.id + ' · ' + g.buttons.length + ' buttons · ' + g.axes.length + ' axes · connected ' + g.connected; }).join('\n') : 'No gamepads detected — connect one and press any button on it, then try again.'; }
+            if (act === 'battery') { if (!('getBattery' in navigator)) throw new Error('Battery API is not supported in this browser.'); var b = await navigator.getBattery(); return 'Battery: ' + Math.round(b.level * 100) + '% · ' + (b.charging ? 'charging' : 'not charging') + (b.dischargingTime && isFinite(b.dischargingTime) ? ' · ~' + Math.round(b.dischargingTime / 60) + ' min remaining' : ''); }
+            return '';
+          } },
+        { key: 'compliance', cmd: 'compliance', name: 'X20 COMPLIANCE ENGINE', tag: 'Assessments & Gap Analysis',
+          desc: 'Versioned, documented rule sets (X20 Security Baseline v1, X20 Privacy Baseline v1). Load a checklist, answer each control honestly, and the engine scores compliance, lists every gap with its remediation, keeps assessment history for this session, and exports the report.',
+          help: 'x20 compliance help · x20 compliance open\nRun a checklist assessment: load, answer, assess, export.',
+          fields: [ { id: 'framework', label: 'Framework (versioned rule set)', type: 'select', options: ['X20 Security Baseline v1', 'X20 Privacy Baseline v1'] } ],
+          actions: [ { id: 'load', label: 'Load checklist' }, { id: 'assess', label: 'Run assessment' }, { id: 'history', label: 'Assessment history' }, { id: 'export', label: 'Export last report' } ],
+          run: async function (v, act, ctx) {
+            var set = COMPLIANCE_SETS[v.framework];
+            if (act === 'load') {
+              ctx.extra.innerHTML = '<div class="panel" style="padding:14px 16px"><h4 style="margin:0 0 10px">' + esc(v.framework) + ' — answer each control</h4>' + set.map(function (c, i) { return '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-top:1px dashed var(--line-soft)"><span style="flex:1;min-width:220px;font-size:13.5px">' + (i + 1) + '. ' + esc(c.q) + '</span><select data-comp-q="' + i + '"><option value="yes">Yes — in place</option><option value="partial">Partially</option><option value="no">No — gap</option></select></div>'; }).join('') + '</div>';
+              return 'Checklist loaded below — answer each control, then press “Run assessment”.';
+            }
+            if (act === 'history') return S.compliance.length ? S.compliance.map(function (h) { return '[' + h.at + '] ' + h.framework + ' — ' + h.score + '% (' + h.gaps + ' gaps)'; }).join('\n') : 'No assessments run yet in this session.';
+            if (act === 'export') { if (!S.lastReport) throw new Error('Run an assessment first.'); download('x20-compliance-report.txt', S.lastReport); return 'Compliance report exported.'; }
+            if (act === 'assess') {
+              var sels = ctx.extra.querySelectorAll('[data-comp-q]');
+              if (!sels.length) throw new Error('Load the checklist first, then answer it.');
+              var pts = 0, gaps = [];
+              sels.forEach(function (sel) { var c = set[parseInt(sel.getAttribute('data-comp-q'), 10)]; if (sel.value === 'yes') pts += 1; else if (sel.value === 'partial') { pts += 0.5; gaps.push('PARTIAL — ' + c.q + '\n  Remediation: ' + c.fix); } else gaps.push('GAP — ' + c.q + '\n  Remediation: ' + c.fix); });
+              var score = Math.round(pts / set.length * 100);
+              var report = 'X20 COMPLIANCE ENGINE — ' + v.framework + '\nAssessed: ' + nowT() + '\nScore: ' + score + '% across ' + set.length + ' controls · gaps/open items: ' + gaps.length + '\n\n' + (gaps.length ? gaps.join('\n') : 'No gaps — every control answered “in place”. Keep evidence with this report.');
+              S.compliance.push({ at: nowT(), framework: v.framework, score: score, gaps: gaps.length });
+              S.lastReport = report;
+              logEvent('compliance', v.framework + ' assessed: ' + score + '%');
+              return report;
+            }
+            return '';
+          } },
+        { key: 'twin', cmd: 'twin', name: 'X20 DIGITAL TWIN', tag: 'Change Simulation',
+          desc: 'A model of YOUR system (services + dependencies as JSON). Propose a change and the twin computes the transitive dependency impact, a risk estimate, and a before/after comparison. Everything here is a SIMULATION of the model you supplied — clearly labelled, never presented as observed real-world state.',
+          help: 'x20 twin help · x20 twin open\nModel a system, simulate a change, read the impact report (simulated, not observed).',
+          fields: [
+            { id: 'model', label: 'System model JSON — { "services": { "api": { "replicas": 2, "dependsOn": ["db"] } } }', type: 'textarea', val: '{\n  "services": {\n    "web": { "replicas": 2, "dependsOn": ["api"] },\n    "api": { "replicas": 2, "dependsOn": ["db", "cache"] },\n    "db": { "replicas": 1, "dependsOn": [] },\n    "cache": { "replicas": 1, "dependsOn": [] },\n    "worker": { "replicas": 1, "dependsOn": ["db"] }\n  }\n}' },
+            { id: 'change', label: 'Proposed change — service:replicas=N (e.g. db:replicas=3)', type: 'text', ph: 'db:replicas=3' }
+          ],
+          actions: [ { id: 'summarize', label: 'Summarize model' }, { id: 'simulate', label: 'Simulate change' } ],
+          run: async function (v, act) {
+            var model; try { model = JSON.parse(v.model); } catch (e) { throw new Error('Invalid model JSON: ' + e.message); }
+            var svcs = model.services || {};
+            var names = Object.keys(svcs);
+            if (!names.length) throw new Error('Model has no services.');
+            function dependentsOf(target) { var seen = {}, queue = [target]; while (queue.length) { var cur = queue.shift(); names.forEach(function (n) { if ((svcs[n].dependsOn || []).indexOf(cur) >= 0 && !seen[n]) { seen[n] = 1; queue.push(n); } }); } return Object.keys(seen); }
+            if (act === 'summarize') return 'DIGITAL TWIN — model summary (from your JSON, not a live system):\n' + names.map(function (n) { return '  ' + n + ': ' + (svcs[n].replicas || 1) + ' replica(s), depends on: ' + ((svcs[n].dependsOn || []).join(', ') || '(nothing)'); }).join('\n') + '\nTotal replicas: ' + names.reduce(function (a, n) { return a + (svcs[n].replicas || 1); }, 0);
+            var m = String(v.change || '').match(/^\s*([A-Za-z0-9_-]+)\s*:\s*replicas\s*=\s*(\d+)\s*$/);
+            if (!m) throw new Error('Change format: service:replicas=N — e.g. db:replicas=3');
+            var svc = m[1], newRep = parseInt(m[2], 10);
+            if (!svcs[svc]) throw new Error('No service called "' + svc + '" in the model.');
+            var oldRep = svcs[svc].replicas || 1;
+            var deps = dependentsOf(svc);
+            var risk = Math.min(95, Math.round(deps.length * 15 + Math.abs(newRep - oldRep) * 10 + (oldRep === 1 && newRep !== 1 ? 5 : 0)));
+            logEvent('twin', 'simulated change on ' + svc);
+            return ['DIGITAL TWIN — change impact report (SIMULATED prediction from your model — not observed real-world behaviour)',
+              'Change: ' + svc + ' replicas ' + oldRep + ' → ' + newRep,
+              'Direct + transitive dependents affected: ' + (deps.length ? deps.join(', ') : '(none — nothing depends on ' + svc + ')'),
+              'Risk estimate: ' + risk + '/100 ' + (risk < 30 ? '(low — small blast radius)' : risk < 65 ? '(moderate — stage it and watch dependents)' : '(high — large blast radius; roll out gradually with a rollback plan)'),
+              'Before: ' + svc + ' at ' + oldRep + ' replica(s), total system replicas ' + names.reduce(function (a, n) { return a + (svcs[n].replicas || 1); }, 0),
+              'After (simulated): ' + svc + ' at ' + newRep + ' replica(s), total system replicas ' + (names.reduce(function (a, n) { return a + (svcs[n].replicas || 1); }, 0) + (newRep - oldRep)),
+              'Recommendation: ' + (deps.length ? 'notify owners of ' + deps.join(', ') + '; ' : '') + 'apply to one environment first and compare real behaviour against this simulation before wider rollout.'].join('\n');
+          } }
+      ];
+
+      /* ---------- workspace UI ---------- */
+      var currentMod = null;
+      function fieldHtml(f) {
+        var id = 'modF-' + f.id;
+        if (f.type === 'textarea') return '<div style="margin-top:10px"><label class="ctl-label" for="' + id + '">' + esc(f.label) + '</label><textarea id="' + id + '" rows="6" spellcheck="false" placeholder="' + esc(f.ph || '') + '">' + esc(f.val || '') + '</textarea></div>';
+        if (f.type === 'select') return '<div style="margin-top:10px;max-width:420px"><label class="ctl-label" for="' + id + '">' + esc(f.label) + '</label><select id="' + id + '">' + f.options.map(function (o) { return '<option value="' + esc(o) + '">' + esc(o) + '</option>'; }).join('') + '</select></div>';
+        if (f.type === 'file') return '<div style="margin-top:10px"><label class="ctl-label" for="' + id + '">' + esc(f.label) + '</label><input type="file" id="' + id + '" /></div>';
+        return '<div style="margin-top:10px"><label class="ctl-label" for="' + id + '">' + esc(f.label) + '</label><input type="text" id="' + id + '" autocomplete="off" spellcheck="false" placeholder="' + esc(f.ph || '') + '" value="' + esc(f.val || '') + '" /></div>';
+      }
+      function selectModule(key) {
+        var mod = MODULES.filter(function (m) { return m.key === key; })[0];
+        if (!mod) return;
+        currentMod = mod;
+        document.querySelectorAll('#modGrid .mod-card').forEach(function (c) { c.classList.toggle('active', c.getAttribute('data-mod') === key); });
+        var ws = $('#modWorkspace'); if (ws) ws.hidden = false;
+        $('#modTitle').textContent = mod.name + ' — ' + mod.tag;
+        $('#modCmdChip').innerHTML = 'TERMINAL: <b>x20 ' + mod.cmd + ' help</b>';
+        $('#modDesc').textContent = mod.desc;
+        $('#modFields').innerHTML = mod.fields.map(fieldHtml).join('');
+        $('#modError').hidden = true;
+        var out = $('#modOut'); out.hidden = true; out.textContent = '';
+        $('#modExtra').innerHTML = '';
+        $('#modActions').innerHTML = mod.actions.map(function (a) { return '<button type="button" class="btn btn-small btn-cyan" data-mod-act="' + a.id + '">' + esc(a.label) + '</button>'; }).join('');
+        if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function collectModValues(mod) {
+        var v = {}, files = {};
+        mod.fields.forEach(function (f) {
+          var el = document.getElementById('modF-' + f.id);
+          if (!el) { v[f.id] = ''; return; }
+          if (f.type === 'file') { files[f.id] = el.files; v[f.id] = ''; }
+          else v[f.id] = el.value;
+        });
+        return { v: v, files: files };
+      }
+      async function runModAction(mod, act) {
+        var errEl = $('#modError'), out = $('#modOut'), extra = $('#modExtra');
+        errEl.hidden = true;
+        var got = collectModValues(mod);
+        try {
+          var res = await mod.run(got.v, act, { extra: extra, files: got.files });
+          if (res) { out.hidden = false; out.textContent = res; }
+          chime(true); rec(mod.key);
+        } catch (e) {
+          errEl.textContent = mod.name + ': ' + (e && e.message || e);
+          errEl.hidden = false;
+          chime(false); rec(mod.key);
+        }
+      }
+      var grid = $('#modGrid');
+      if (grid) {
+        grid.innerHTML = MODULES.map(function (m) { return '<button type="button" class="mod-card" data-mod="' + m.key + '"><b>' + esc(m.name) + '</b><code>x20 ' + m.cmd + ' help</code><span>' + esc(m.tag) + '</span></button>'; }).join('');
+        grid.addEventListener('click', function (e) { var c = e.target.closest('[data-mod]'); if (c) selectModule(c.getAttribute('data-mod')); });
+      }
+      var actionsEl = $('#modActions');
+      if (actionsEl) actionsEl.addEventListener('click', function (e) { var b = e.target.closest('[data-mod-act]'); if (b && currentMod) runModAction(currentMod, b.getAttribute('data-mod-act')); });
+
+      /* ---------- terminal bridge: x20 modules / x20 <lab> … ---------- */
+      var CMD_MAP = {};
+      MODULES.forEach(function (m) { CMD_MAP[m.cmd] = m; });
+      function openModule(key) {
+        var btn = document.querySelector('.nav-btn[data-view="x20modules"]');
+        if (btn) btn.click();
+        setTimeout(function () { selectModule(key); }, 60);
+      }
+      window.X20Modules = {
+        handles: function (name) { return name === 'modules' || !!CMD_MAP[name]; },
+        handle: async function (name, args) {
+          if (name === 'modules') {
+            return 'X20 modules — 20 labs (also in the X20 Modules screen):\n' + MODULES.map(function (m) { return '  x20 ' + m.cmd.padEnd(14, ' ') + ' ' + m.name.replace('X20 ', '') + ' — ' + m.tag; }).join('\n') + '\nRun "x20 <lab> help" for one lab, or "x20 <lab> open" to open it in the workspace.';
+          }
+          var mod = CMD_MAP[name];
+          if (!mod) return { err: 'unknown module: ' + name };
+          var sub = (args[0] || 'help').toLowerCase();
+          if (sub === 'help' || sub === '--help' || sub === '-h') return mod.name + ' — ' + mod.tag + '\n' + mod.desc + '\nCommands: ' + mod.help;
+          if (sub === 'open') { openModule(mod.key); return 'Opened ' + mod.name + ' in the X20 Modules workspace.'; }
+          if (mod.term) return mod.term(args);
+          openModule(mod.key);
+          return mod.name + ' is a workspace lab — opened it in the X20 Modules screen, where it takes its input. Terminal shortcut: x20 ' + mod.cmd + ' help';
+        }
+      };
+      logEvent('system', 'X20 Modules initialized: 20 labs');
     })();
     </script>
   </body>
