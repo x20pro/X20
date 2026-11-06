@@ -4229,7 +4229,18 @@ function deriveAddressSet(mnemonic, count) {
         marketLoading = false;
         $('#btnMktRefresh').disabled = false;
       }
-      $('#btnMktRefresh').addEventListener('click', function () { loadMarket(); loadPrediction(predCoin); });
+      $('#btnMktRefresh').addEventListener('click', async function () {
+        /* v30: if the 30s auto-refresh is mid-flight, loadMarket() returns
+           instantly — the click used to silently do nothing. Now it says
+           so, and a completed manual refresh confirms itself from the
+           real data timestamp. If CoinGecko is genuinely unreachable, the
+           #mktError box above already shows that honest status. */
+        if (marketLoading) { toast('Market refresh already in progress — one moment…'); return; }
+        var before = mktState.updated;
+        loadPrediction(predCoin);
+        await loadMarket();
+        if (mktState.updated && mktState.updated !== before) toast('Market reloaded ✓ — live CoinGecko prices as of ' + mktState.updated.toLocaleTimeString('en-GB') + '.');
+      });
       /* ---------- AI prediction from real live history ---------- */
       async function loadPrediction(id) {
         if (predBusy) return;
@@ -4541,6 +4552,44 @@ function deriveAddressSet(mnemonic, count) {
         if (user) { saveUserCache = user; saveUserCacheAt = Date.now(); }
         return { client: client, user: user };
       }
+      /* ---------- v30: VERIFIED server delete ----------
+         Root cause of the old "delete fails" bug: supabase-js .delete()
+         WITHOUT .select() returns success (HTTP 204, error = null) even
+         when Row Level Security silently deleted ZERO rows — so the app
+         could not tell "deleted" from "silently blocked", the row stayed
+         on the server, and the next load brought it straight back. An
+         expired access token also surfaced as a bare "Delete failed".
+         This helper fixes the flow end to end:
+           1. deletes WITH .select(), so the server returns the rows it
+              actually removed;
+           2. on an auth / JWT error, refreshes the session once and
+              retries the delete;
+           3. if the server reports no error but removed 0 rows, reads the
+              row back — gone means it really is deleted (success); still
+              there means the delete was blocked (RLS policy / table
+              grant) and the caller gets THAT real reason, never a generic
+              "delete failed". */
+      async function supaDeleteVerified(client, table, match) {
+        async function attempt() {
+          var q = client.from(table).delete();
+          Object.keys(match).forEach(function (k) { q = q.eq(k, match[k]); });
+          return await q.select();
+        }
+        var d = await attempt();
+        if (d.error && /jwt|token|auth|401|unauthor/i.test(String((d.error && d.error.message) || '') + ' ' + String((d.error && d.error.code) || ''))) {
+          try { await client.auth.refreshSession(); } catch (e) { }
+          d = await attempt();
+        }
+        if (d.error) return { ok: false, deleted: 0, reason: supaErrText(d.error) };
+        var n = (d.data || []).length;
+        if (n > 0) return { ok: true, deleted: n };
+        var chk = client.from(table).select('*');
+        Object.keys(match).forEach(function (k) { chk = chk.eq(k, match[k]); });
+        var c = await chk.limit(1);
+        if (c.error) return { ok: false, deleted: 0, reason: 'the delete returned no error, but the row could not be verified on the server: ' + supaErrText(c.error) };
+        if (!c.data || !c.data.length) return { ok: true, deleted: 0, alreadyGone: true };
+        return { ok: false, deleted: 0, reason: 'the server accepted the delete but the row is still there — this account\u2019s delete permission on ' + table + ' is blocking it (Row Level Security policy or missing DELETE grant). Run the one-time v30 delete-fix SQL (supabase/migrations/20261106214500_x20_v30_delete_fix.sql), then delete again.' };
+      }
       function withTimeout(promise, ms, label) {
         return Promise.race([
           promise,
@@ -4730,30 +4779,39 @@ function deriveAddressSet(mnemonic, count) {
       });
       /* ---------- Saved Wallets view ---------- */
       var savedRowsCache = [];
+      /* Returns { ok: true } only when the server list was really fetched
+         and rendered; otherwise { ok: false, reason } with the real reason
+         (v30 — Reload buttons report this instead of claiming success). */
       async function loadSavedWallets(silent) {
         var list = $('#savedList'), err = $('#savedError');
-        if (!list) return;
-        var su = await saveSupaUser();
-        if (!su.client) {
+        if (!list) return { ok: false, reason: 'the Saved Wallets panel is not ready.' };
+        var su = null, suErr = null;
+        try { su = await saveSupaUser(); } catch (e) { suErr = e; }
+        if (!su || !su.client) {
           savedRowsCache = [];
-          if (!silent && err) { err.textContent = 'Server-saved wallets are unavailable: no Supabase Publishable key is configured for this deployment. Nothing is stored on this device instead.'; err.hidden = false; }
+          var noClientMsg = suErr ? 'Could not reach the server session: ' + ((suErr && suErr.message) || suErr) : 'Server-saved wallets are unavailable: no Supabase Publishable key is configured for this deployment. Nothing is stored on this device instead.';
+          if (!silent && err) { err.textContent = noClientMsg; err.hidden = false; }
           list.innerHTML = '<div class="empty-state"><strong>Server saving unavailable</strong>Saved wallets live on your Supabase account. This deployment has no Publishable key configured, so nothing can be loaded — and nothing is kept on this device instead.</div>';
-          return;
+          return { ok: false, reason: noClientMsg };
         }
         if (!su.user) {
           savedRowsCache = [];
           if (!silent && err) { err.textContent = 'Sign in with Supabase Auth to see your server-saved wallets. The local X20 login has no server account, and saved wallets are never kept on this device.'; err.hidden = false; }
           list.innerHTML = '<div class="empty-state"><strong>Not signed in to the server</strong>Your saved wallets are stored under your Supabase account. Sign in with Supabase Auth and they will load here.</div>';
-          return;
+          return { ok: false, reason: 'not signed in to the server — sign in with Supabase Auth and your saved wallets will load.' };
         }
         if (err) err.hidden = true;
-        var q = await su.client.from(SAVE_TABLE).select('*').eq('user_id', su.user.id).order('updated_at', { ascending: false });
+        var q;
+        try { q = await su.client.from(SAVE_TABLE).select('*').eq('user_id', su.user.id).order('updated_at', { ascending: false }); }
+        catch (e) { q = { error: { message: (e && e.message) || String(e) } }; }
         if (q.error) {
-          if (!silent && err) { err.textContent = 'Could not load saved wallets: ' + (q.error.message || 'unknown error') + (/does not exist|relation|42P01|schema cache/i.test(q.error.message || '') ? ' — the one-time server setup may not have been run yet (SQL in supabase/migrations, steps in the README).' : ''); err.hidden = false; }
-          return;
+          var loadMsg = 'Could not load saved wallets: ' + (q.error.message || 'unknown error') + (/does not exist|relation|42P01|schema cache/i.test(q.error.message || '') ? ' — the one-time server setup may not have been run yet (SQL in supabase/migrations, steps in the README).' : '');
+          if (!silent && err) { err.textContent = loadMsg; err.hidden = false; }
+          return { ok: false, reason: loadMsg };
         }
         savedRowsCache = q.data || [];
         renderSavedList();
+        return { ok: true };
       }
       function renderSavedList() {
         var list = $('#savedList'); if (!list) return;
@@ -4798,6 +4856,11 @@ function deriveAddressSet(mnemonic, count) {
           x20SaveWallet({ network: r2.network, address: r2.address, source: r2.source, label: r2.label }).then(function (res) {
             toast(res.message);
             loadSavedWallets(true);
+          }).catch(function (e3) {
+            /* v30: never leave the button stuck on "Refreshing…" — the
+               re-render below restores a working Refresh live button. */
+            toast('Refresh failed: ' + ((e3 && e3.message) || e3));
+            loadSavedWallets(true);
           });
           return;
         }
@@ -4810,18 +4873,46 @@ function deriveAddressSet(mnemonic, count) {
             setTimeout(function () { if (delBtn.isConnected) { delBtn.removeAttribute('data-armed'); delBtn.textContent = 'Delete'; } }, 3000);
             return;
           }
-          delBtn.disabled = true; delBtn.textContent = 'Deleting…';
-          saveSupaUser().then(async function (su) {
-            if (!su.client || !su.user) { toast('Delete failed: not signed in to the server. Nothing was changed.'); delBtn.disabled = false; delBtn.textContent = 'Delete'; return; }
-            var d = await su.client.from(SAVE_TABLE).delete().eq('id', r3.id).eq('user_id', su.user.id);
-            if (d.error) { toast('Delete failed: ' + (d.error.message || 'unknown error')); delBtn.disabled = false; delBtn.textContent = 'Delete'; return; }
-            toast('Deleted ' + r3.network + ' ' + shortAddr(r3.address) + ' from your server account.');
-            loadSavedWallets(true);
-          });
+          /* v30: REALTIME delete — the wallet leaves the screen the moment
+             Confirm delete is pressed (removed from the cache + list
+             re-rendered, no reload, no waiting on the network). The server
+             delete then runs VERIFIED (supaDeleteVerified): only a genuine
+             server refusal restores the wallet, with the real reason. */
+          var removedRow = savedRowsCache.splice(idx, 1)[0];
+          renderSavedList();
+          (async function () {
+            try {
+              var su = await saveSupaUser();
+              if (!su.client) throw new Error('server delete is not configured for this deployment (no Publishable key reaching this page) — the wallet is NOT deleted on the server.');
+              if (!su.user) throw new Error('not signed in to the server — the wallet is NOT deleted on the server.');
+              var match = removedRow.id ? { id: removedRow.id, user_id: su.user.id } : { user_id: su.user.id, network: removedRow.network, address: removedRow.address };
+              var res = await supaDeleteVerified(su.client, SAVE_TABLE, match);
+              if (!res.ok) throw new Error(res.reason);
+              toast('Deleted ✓ ' + removedRow.network + ' ' + shortAddr(removedRow.address) + ' — removed from your server account.');
+              loadSavedWallets(true);
+            } catch (e2) {
+              savedRowsCache.splice(Math.min(idx, savedRowsCache.length), 0, removedRow);
+              renderSavedList();
+              toast('Delete failed: ' + ((e2 && e2.message) || e2));
+            }
+          })();
         }
       });
       var savedReloadBtn = $('#btnSavedReload');
-      if (savedReloadBtn) savedReloadBtn.addEventListener('click', function () { loadSavedWallets(); toast('Reloaded from server'); });
+      if (savedReloadBtn) savedReloadBtn.addEventListener('click', async function () {
+        /* v30: Reload reports the REAL outcome — it used to toast
+           "Reloaded from server" instantly, even when the load had
+           actually failed or never ran. */
+        if (savedReloadBtn.disabled) return;
+        var oldTxt = savedReloadBtn.textContent;
+        savedReloadBtn.disabled = true; savedReloadBtn.textContent = 'Reloading…';
+        try {
+          var res = await loadSavedWallets(false);
+          if (res && res.ok) toast('Reloaded from server ✓ — ' + savedRowsCache.length + ' saved wallet' + (savedRowsCache.length === 1 ? '' : 's') + '.');
+          else toast('Reload failed: ' + ((res && res.reason) || 'could not load saved wallets.'));
+        } catch (e) { toast('Reload failed: ' + ((e && e.message) || e)); }
+        savedReloadBtn.disabled = false; savedReloadBtn.textContent = oldTxt;
+      });
       /* Load on unlock, wipe the in-memory list on lock (logout) so a
          signed-out screen never shows the owner's saved wallets. */
       var savedWasLocked = true;
@@ -4956,9 +5047,11 @@ function deriveAddressSet(mnemonic, count) {
       }
       /* ----- Admin · Users ----- */
       var adminUsersCache = [];
+      /* Returns true only when the user list was really re-fetched from
+         the server and rendered (v30 — the Reload button reports this). */
       async function loadAdminUsers() {
         var errEl = $('#adminUsersError'), listEl = $('#adminUsersList');
-        if (!listEl) return;
+        if (!listEl) return false;
         if (errEl) errEl.hidden = true;
         listEl.innerHTML = '<p class="fineprint">Loading users from the server…</p>';
         try {
@@ -4967,9 +5060,11 @@ function deriveAddressSet(mnemonic, count) {
           if (r.error) throw new Error('Could not load users: ' + supaErrText(r.error));
           adminUsersCache = r.data || [];
           renderAdminUsers();
+          return true;
         } catch (e) {
           listEl.innerHTML = '';
           if (errEl) { errEl.textContent = e.message; errEl.hidden = false; }
+          return false;
         }
       }
       function permChecksHtml(perms, prefix) {
@@ -5138,15 +5233,26 @@ function deriveAddressSet(mnemonic, count) {
         if (d) {
           if (d.getAttribute('data-arm') === '1') {
             var id3 = d.getAttribute('data-admin-del');
+            var prof3 = adminUsersCache.filter(function (p) { return p.user_id === id3; })[0];
+            var uname3 = prof3 ? (prof3.username || 'user') : 'user';
+            /* v30: REALTIME delete — the user card leaves the screen the
+               moment Confirm is pressed. The server delete runs VERIFIED
+               (supaDeleteVerified: .select() + read-back, session refresh
+               + retry on auth errors); loadAdminUsers() then re-syncs from
+               the server, so a genuinely refused delete brings the card
+               back together with the real reason — never a vague failure
+               and never a fake success. */
+            adminUsersCache = adminUsersCache.filter(function (p) { return p.user_id !== id3; });
+            renderAdminUsers();
             (async function () {
               try {
                 var ctx = await adminServerCheck();
-                var r = await ctx.client.from('x20_profiles').delete().eq('user_id', id3);
-                if (r.error) throw new Error('Delete failed: ' + supaErrText(r.error));
-                toast('User profile deleted from the server. Their login is denied from now on (no profile = no sign-in). The underlying Auth record can also be removed in Supabase Dashboard → Authentication → Users.');
+                var res = await supaDeleteVerified(ctx.client, 'x20_profiles', { user_id: id3 });
+                if (!res.ok) throw new Error(res.reason);
+                toast('Deleted ✓ user "' + uname3 + '" — profile removed from the server. Their login is denied from now on (no profile = no sign-in). The underlying Auth record can also be removed in Supabase Dashboard → Authentication → Users.');
                 recordActivity('admin_delete_user', 'adminusers', { target: id3 });
                 loadAdminUsers();
-              } catch (err2) { toast(err2.message, 'error'); }
+              } catch (err2) { toast('Delete failed: ' + err2.message, 'error'); loadAdminUsers(); }
             })();
           } else {
             d.setAttribute('data-arm', '1');
@@ -5160,7 +5266,17 @@ function deriveAddressSet(mnemonic, count) {
       var createFormEl = $('#adminCreateForm');
       if (createFormEl) createFormEl.addEventListener('submit', adminCreateUser);
       var adminReloadBtn = $('#btnAdminReload');
-      if (adminReloadBtn) adminReloadBtn.addEventListener('click', loadAdminUsers);
+      if (adminReloadBtn) adminReloadBtn.addEventListener('click', async function () {
+        /* v30: busy state + honest outcome — never a silent no-op. */
+        if (adminReloadBtn.disabled) return;
+        var oldTxt = adminReloadBtn.textContent;
+        adminReloadBtn.disabled = true; adminReloadBtn.textContent = 'Reloading…';
+        var ok = false;
+        try { ok = await loadAdminUsers(); } catch (e) { }
+        adminReloadBtn.disabled = false; adminReloadBtn.textContent = oldTxt;
+        if (ok) toast('Users reloaded from server ✓');
+        else toast('Reload failed — the real reason is shown above the user list.');
+      });
       /* ----- Admin · Live Activity -----
          Two levels, exactly as the owner asked:
            Level 1 — the users THIS admin created (x20_profiles rows whose
@@ -5178,13 +5294,15 @@ function deriveAddressSet(mnemonic, count) {
       var actStats = {};             // user_id -> {count, last, lastAction}
       var actSelected = null;        // profile object while drilled in
       var actUserRows = [];          // ONLY the selected user's activity rows
+      /* Returns true only when activity was really re-fetched from the
+         server and rendered (v30 — the Refresh button reports this). */
       async function loadAdminActivity() {
         var errEl = $('#adminActivityError'), listEl = $('#adminActivityList');
-        if (!listEl) return;
+        if (!listEl) return false;
         if (errEl) errEl.hidden = true;
         try {
           var ctx = await adminServerCheck();
-          if (actSelected) { await loadActUserRows(ctx); return; }
+          if (actSelected) { await loadActUserRows(ctx); return true; }
           var r = await ctx.client.from('x20_profiles').select('*').eq('created_by', ctx.user.id).order('created_at', { ascending: true });
           if (r.error) throw new Error('Could not load the users you created: ' + supaErrText(r.error));
           actUsersCache = (r.data || []).filter(function (p) { return p.role === 'user'; });
@@ -5200,9 +5318,11 @@ function deriveAddressSet(mnemonic, count) {
             });
           }
           renderActUsers();
+          return true;
         } catch (e) {
           listEl.innerHTML = '';
           if (errEl) { errEl.textContent = e.message; errEl.hidden = false; }
+          return false;
         }
       }
       function renderActUsers() {
@@ -5321,7 +5441,17 @@ function deriveAddressSet(mnemonic, count) {
       var actBackBtn = $('#btnActivityBack');
       if (actBackBtn) actBackBtn.addEventListener('click', exitActUser);
       var actReloadBtn = $('#btnActivityReload');
-      if (actReloadBtn) actReloadBtn.addEventListener('click', loadAdminActivity);
+      if (actReloadBtn) actReloadBtn.addEventListener('click', async function () {
+        /* v30: busy state + honest outcome — never a silent no-op. */
+        if (actReloadBtn.disabled) return;
+        var oldTxt = actReloadBtn.textContent;
+        actReloadBtn.disabled = true; actReloadBtn.textContent = 'Refreshing…';
+        var ok = false;
+        try { ok = await loadAdminActivity(); } catch (e) { }
+        actReloadBtn.disabled = false; actReloadBtn.textContent = oldTxt;
+        if (ok) toast('Activity reloaded from server ✓');
+        else toast('Refresh failed — the real reason is shown above the activity list.');
+      });
       ['actFilterFeature'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.addEventListener('change', renderActUserRows);
@@ -7375,7 +7505,13 @@ function deriveAddressSet(mnemonic, count) {
         if (e.target.closest('.nav-btn[data-view="live"]')) setTimeout(startLive, 50);
       });
       $('#liveInterval').addEventListener('change', schedule);
-      $('#btnLiveNow').addEventListener('click', function () { startLive(); });
+      $('#btnLiveNow').addEventListener('click', function () {
+        /* v30: poll() refuses re-entry while a poll is running — the click
+           used to look dead. Show that a poll is genuinely in progress;
+           the running poll stamps #liveLast + LIVE when it lands. */
+        if (live.polling) { setState('POLLING…', true); return; }
+        startLive();
+      });
       var paused = false;
       $('#btnLiveToggle').addEventListener('click', function () {
         paused = !paused;
@@ -11523,7 +11659,13 @@ function deriveAddressSet(mnemonic, count) {
   var pickAddr = $('anPickAddr');
   if (pickAddr) pickAddr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (useBtn) useBtn.click(); } });
   var refBtn = $('anPickRefresh');
-  if (refBtn) refBtn.addEventListener('click', function () { renderPickList(); if (window.X20 && window.X20.loadSavedWallets) { window.X20.loadSavedWallets(true); setTimeout(renderPickList, 900); } });
+  if (refBtn) refBtn.addEventListener('click', async function () {
+    /* v30: wait for the REAL server load, then re-render — the old blind
+       900ms timer raced the fetch and could paint a stale list (or hide a
+       failed load entirely). The instant first render keeps it snappy. */
+    renderPickList();
+    if (window.X20 && window.X20.loadSavedWallets) { try { await window.X20.loadSavedWallets(true); } catch (e) { } renderPickList(); }
+  });
   var aA = $('anActAnalyze'); if (aA) aA.addEventListener('click', doAnalyze);
   var aT = $('anActTrace'); if (aT) aT.addEventListener('click', doTrace);
   var aW = $('anActWatch'); if (aW) aW.addEventListener('click', doWatch);
@@ -11875,7 +12017,14 @@ function deriveAddressSet(mnemonic, count) {
   var liEl = $('liveInterval'); if (liEl) liEl.addEventListener('change', function () { applyPoll(parseInt(liEl.value, 10), true); });
   var siEl = $('savedPollInterval'); if (siEl) siEl.addEventListener('change', function () { applyPoll(parseInt(siEl.value, 10), true); });
   var wsEl = $('wsPoll'); if (wsEl) wsEl.addEventListener('change', function () { if (!syncingSel) applyPoll(parseInt(wsEl.value, 10) * 1000, true); });
-  var nowBtn = $('btnSavedFetchNow'); if (nowBtn) nowBtn.addEventListener('click', function () { state = {}; pollSaved(); });
+  var nowBtn = $('btnSavedFetchNow'); if (nowBtn) nowBtn.addEventListener('click', function () {
+    /* v30: pollSaved() refuses re-entry while a fetch is running — the
+       click used to silently do nothing (and it wiped the NEW TX display
+       state). Now it reports in the status line either way. */
+    if (busy) { updateSavedStatus('Fetch already in progress — finishing the current fetch; the next poll runs on schedule.'); return; }
+    updateSavedStatus('Fetching now…');
+    pollSaved();
+  });
   document.addEventListener('click', function (e) {
     if (e.target.closest && (e.target.closest('.nav-btn[data-view="saved"]') || e.target.closest('.nav-btn[data-view="live"]'))) {
       setTimeout(function () { renderLiveSaved(savedRows()); decorateSavedCards(); pollSaved(); }, 900);
