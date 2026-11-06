@@ -809,6 +809,99 @@ input[type="number"]{width:100%;background:rgba(0,8,15,.85);border:1px solid var
 }
 @media (prefers-reduced-motion:reduce){.app-window{animation:none}.app-toolbar .tb-live i{animation:none}}
 </style>
+<style id="x20-v29-style">
+/* ===== X20 v29: overlap fixes (layout only — no redesign, no global shrink) =====
+   Causes fixed: grid columns that could not shrink (min-width:auto blowout),
+   nowrap table cells pushing text over neighbouring cells, a hard-coded
+   3-column market grid that ignored the responsive breakpoints, fixed-width
+   labels inside flex rows, and segmented controls overflowing their panels. */
+/* 1 — every grid/flex child may shrink; long words wrap inside their own box */
+.layout>*{min-width:0}
+.panel,.chain-card,.kv,.stat,.pf-panel,.pf-stat,.plug-card,.mod-card,.saved-card,.user-card{min-width:0}
+.market-grid>*,.chain-grid>*,.engine-grid>*,.stat-cards>*,.kv-grid>*,.set2-grid>*{min-width:0}
+.kv strong,.pf-stat strong,.pred-big,.btc-price{overflow-wrap:anywhere}
+.chain-head h3{overflow-wrap:anywhere}
+.chain-head a{flex:none}
+.stats .stat{min-width:0}
+.aaddr,.tx-row .tx-hash,.feed-row .f-main,.watch-row .w-addr{overflow-wrap:anywhere}
+/* 2 — flex rows wrap inside their container instead of overlapping */
+.mkt-row{flex-wrap:wrap;row-gap:5px}
+.mkt-row .m-name{width:auto;min-width:0;flex:0 1 auto;overflow-wrap:anywhere}
+.mkt-row .m-price{margin-left:auto;white-space:nowrap}
+.mkt-row .m-chg{flex:none}
+.tx-row .tx-hash{min-width:0;flex:1 1 160px}
+.feed-row .f-main{min-width:0;flex:1 1 180px}
+.watch-row .w-addr{min-width:0;flex:1 1 170px}
+.watch-row .w-meta{flex:1 1 180px;min-width:0;overflow-wrap:anywhere}
+.seg{flex-wrap:wrap;max-width:100%}
+.seg button{flex:0 1 auto}
+.controls-row>*{min-width:0}
+.controls-row input,.controls-row select{max-width:100%}
+.results-head .stat-chips{min-width:0}
+/* 3 — Market Analysis: second grid follows the same breakpoints as the first */
+.market-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gauge-wrap svg{max-width:100%;height:auto}
+.gauge-pct{position:relative;z-index:1}
+#alertPriceInput{flex:1 1 104px;min-width:0}
+[data-view-panel="market"] .controls-row select{flex:0 1 auto;min-width:0}
+/* 4 — Discovery results: tight rows, but no cell may spill over the next one.
+   Phrase/address/balance/pills stay on one line; date and status text wrap
+   inside their own cell instead of forcing the whole table wider. */
+#resultsWrap{max-width:100%}
+table.results td{white-space:normal;overflow-wrap:anywhere;vertical-align:middle}
+table.results td .cell-phrase,table.results td .cell-addr,table.results td .cell-bal,table.results td .net-chip,table.results td .pill,table.results td .pk-cell{white-space:nowrap}
+table.results td .cell-phrase,table.results td .cell-addr{max-width:100%}
+table.results td .btn{white-space:nowrap}
+#reportTableWrap{max-width:100%;overflow-x:auto}
+/* 5 — plugin cards / tables / window: text wraps inside its own card */
+.plug-head h4{min-width:0;overflow-wrap:anywhere}
+.plug-card{min-width:0}
+.plug-actions .btn{flex:0 1 auto}
+.app-content .plug-table th,.app-content .plug-table td{overflow-wrap:anywhere}
+.pf-tablewrap{max-width:100%}
+.pf-tablewrap td{overflow-wrap:anywhere}
+.pf-coin{min-width:0;flex-wrap:wrap}
+/* 6 — saved-wallet live polling bar + per-wallet live line (v29 Part 1) */
+.v29-pollbar{display:flex;flex-wrap:wrap;gap:9px 12px;align-items:center;margin-top:14px;border:1px solid var(--line-soft);border-radius:8px;padding:11px 13px;background:rgba(0,10,18,.5)}
+.v29-pollbar .fineprint{min-width:0}
+.v29-live-line{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;margin-top:10px;border-top:1px dashed var(--line-soft);padding-top:9px;font-family:var(--mono);font-size:12px;color:var(--ink-2)}
+.v29-live-line b{color:var(--green);font-weight:600}
+.v29-live-line .pill{flex:none}
+.saved-live-row{border:1px solid var(--line-soft);border-radius:8px;padding:11px 13px;background:rgba(0,10,18,.5);margin-bottom:8px}
+.saved-live-row .sl-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.saved-live-row .sl-addr{font-family:var(--mono);font-size:12.5px;overflow-wrap:anywhere;flex:1 1 220px;min-width:0}
+.saved-live-row .sl-meta{font-family:var(--mono);font-size:12px;color:var(--ink-2);overflow-wrap:anywhere}
+.saved-live-row .sl-meta b{color:var(--green);font-weight:600}
+.saved-live-row .sl-tx{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);overflow-wrap:anywhere;border-top:1px dashed var(--line-soft);padding:5px 0 0;margin-top:6px}
+/* 7 — breakpoints: stack instead of squeezing/overlapping */
+@media (max-width:1180px){
+  .market-grid-3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .market-grid-3{grid-template-columns:1fr}
+  /* Discovery + report tables become tight stacked rows — no sideways scroll */
+  #resultsWrap{overflow-x:visible}
+  #reportTableWrap{overflow-x:visible}
+  table.results{display:block;min-width:0;width:100%;margin-top:8px}
+  table.results thead{display:none}
+  table.results tbody{display:block}
+  table.results tr{display:block;border:1px solid var(--line-soft);border-radius:8px;margin:0 0 6px;padding:5px 3px;background:rgba(0,10,18,.35)}
+  table.results td{display:block;width:auto;padding:3px 10px;border-bottom:0;white-space:normal;line-height:1.35}
+  table.results td::before{content:attr(data-label);display:block;font-family:var(--disp);font-size:10px;letter-spacing:.1em;color:var(--cyan);margin-bottom:1px;text-transform:uppercase}
+  table.results td .cell-phrase,table.results td .cell-addr{white-space:normal;overflow-wrap:anywhere}
+  .plug-table{display:table;width:100%}
+  .plug-table th,.plug-table td{white-space:normal;overflow-wrap:anywhere}
+  .stat-cards{grid-template-columns:1fr 1fr}
+  .feed-row .f-time{width:auto}
+}
+@media (max-width:480px){
+  .stat-cards{grid-template-columns:1fr}
+  .holo{width:min(280px,86vw);height:min(280px,86vw)}
+  .holo svg.rings,.holo svg.rings.rev{width:100%;height:100%}
+  .nav-btn{flex:1 1 44%;min-width:0;overflow-wrap:anywhere}
+  .topbar .badges{margin-left:0}
+}
+</style>
 </head>
   <body class="x20-locked">
     <!-- ================= X20 OS AUTH GATE (only thing visible before login) ================= -->
@@ -1477,7 +1570,18 @@ input[type="number"]{width:100%;background:rgba(0,8,15,.85);border:1px solid var
                   <span class="spacer"></span>
                   <button class="btn btn-small btn-cyan" id="btnSavedReload" type="button">Reload</button>
                 </div>
-                <p style="margin:8px 0 0;color:var(--ink-2)">Only wallets you pressed Save on — your server account only, incl. phrase + private key for wallets from your own phrases.</p>
+                <p style="margin:8px 0 0;color:var(--ink-2)">Only wallets you pressed Save on — your server account only, incl. phrase + private key for wallets from your own phrases. <strong style="color:var(--ink)">Saved wallets are permanent:</strong> they stay saved through logout/login, on any device, and through new versions. Nothing removes them — no expiry, no auto-cleanup — except you pressing Delete on that wallet.</p>
+                <div class="v29-pollbar">
+                  <label class="fineprint" for="savedPollInterval" style="align-self:center;color:var(--ink)">Fetch each saved wallet’s transactions every</label>
+                  <select id="savedPollInterval" style="width:auto;padding:8px 10px" aria-label="Saved wallet polling interval">
+                    <option value="15000">15 seconds</option>
+                    <option value="30000" selected>30 seconds</option>
+                    <option value="60000">1 minute</option>
+                    <option value="300000">5 minutes</option>
+                  </select>
+                  <button class="btn btn-small btn-cyan" id="btnSavedFetchNow" type="button">Fetch now</button>
+                  <span class="fineprint" id="savedPollStatus" role="status">Polling: — · Last fetch: —</span>
+                </div>
                 <details class="x20-det"><summary>Server columns for phrase + key (one-time SQL)</summary><p class="fineprint mono">alter table public.x20_saved_wallets add column if not exists phrase text;<br>alter table public.x20_saved_wallets add column if not exists private_key text;</p></details>
                 <p class="form-error" id="savedError" hidden></p>
                 <div id="savedList" style="margin-top:14px">
@@ -1646,7 +1750,7 @@ input[type="number"]{width:100%;background:rgba(0,8,15,.85);border:1px solid var
                   <div class="kv"><span>BTC Dominance</span><strong id="msDom">—</strong><div class="fineprint">Share of total cap</div></div>
                   <div class="kv"><span>Market Trend</span><strong id="msTrend">—</strong><div class="fineprint" id="msTrendSub">From 24h market-cap change</div></div>
                 </div>
-                <div class="market-grid" style="grid-template-columns:1fr 1fr 1fr">
+                <div class="market-grid market-grid-3">
                   <div class="panel">
                     <h3 class="panel-title" style="font-size:15.5px">Watchlist</h3>
                     <div id="watchList"><p class="fineprint">Tap ☆ on any coin to watch it here.</p></div>
@@ -1713,18 +1817,20 @@ input[type="number"]{width:100%;background:rgba(0,8,15,.85);border:1px solid var
                   <h2 class="panel-title" style="margin:0">Live Wallet Activity</h2>
                   <span class="chip"><span class="live-dot" id="liveDot"></span>&nbsp;<b id="liveState">STARTING</b></span>
                   <span class="chip">WATCHED: <b id="liveWatched">0</b></span>
+                  <span class="chip">SAVED (SERVER): <b id="liveSavedCount">0</b></span>
                   <span class="chip">LAST POLL: <b id="liveLast">—</b></span>
                   <span class="spacer"></span>
                   <label class="fineprint" for="liveInterval" style="align-self:center">Poll every</label>
                   <select id="liveInterval" style="width:auto;padding:8px 10px" aria-label="Polling interval">
                     <option value="15000">15s</option>
                     <option value="30000" selected>30s</option>
-                    <option value="60000">60s</option>
+                    <option value="60000">1 min</option>
+                    <option value="300000">5 min</option>
                   </select>
                   <button class="btn btn-small" id="btnLiveToggle" type="button">Pause</button>
                   <button class="btn btn-small btn-cyan" id="btnLiveNow" type="button">Poll</button>
                 </div>
-                <p style="margin:8px 0 0;color:var(--ink-2)">Live polling of this session’s wallets from public explorers.</p>
+                <p style="margin:8px 0 0;color:var(--ink-2)">Live polling of this session’s wallets from public explorers. Your <strong style="color:var(--ink)">server-saved wallets are always included</strong> — they stay saved permanently (only Delete in Saved Wallets removes one) and each one is polled for its own transactions at the interval above, which is saved to your server account.</p>
                 <div class="controls-row" style="margin-top:14px">
                   <div style="flex:1;min-width:220px">
                     <label class="ctl-label" for="liveAddInput">Watch any public address</label>
@@ -1736,6 +1842,11 @@ input[type="number"]{width:100%;background:rgba(0,8,15,.85);border:1px solid var
                 <h3 class="panel-title" style="font-size:15px;margin-top:20px">Watched Wallets</h3>
                 <div class="watch-list" id="liveWatch">
                   <div class="empty-state"><strong>Nothing watched yet</strong>Generate wallets in Wallet Discovery, check a phrase you own, or add any public address above — watched wallets appear here and start polling live.</div>
+                </div>
+                <h3 class="panel-title" style="font-size:15px;margin-top:22px">Saved Wallets — Live From Server</h3>
+                <p class="fineprint" id="liveSavedNote" style="margin:0 0 8px">Saved wallets load from your server account and poll at the interval above. New transactions for each saved wallet are flagged here as they arrive.</p>
+                <div id="liveSavedList">
+                  <div class="empty-state"><strong>No saved wallets yet</strong>Press Save on any wallet and it will be stored on the server permanently — then it appears here and starts polling live.</div>
                 </div>
                 <h3 class="panel-title" style="font-size:15px;margin-top:22px">Live Activity Feed</h3>
                 <div id="liveFeed">
@@ -2218,7 +2329,7 @@ input[type="number"]{width:100%;background:rgba(0,8,15,.85);border:1px solid var
                     <label class="ctl-label" for="wsBtcBase" style="margin-top:12px">Bitcoin explorer</label>
                     <select id="wsBtcBase"><option value="mempool">mempool.space (fallback blockstream.info)</option><option value="blockstream">blockstream.info (fallback mempool.space)</option></select>
                     <label class="ctl-label" for="wsPoll" style="margin-top:12px">Live poll interval</label>
-                    <select id="wsPoll"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option></select>
+                    <select id="wsPoll"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select>
                     <p class="gate-fine">Ethereum lookups use Blockscout and prices use CoinGecko — public endpoints, real data only.</p>
                   </div>
                 </details>
@@ -11420,6 +11531,363 @@ function deriveAddressSet(mnemonic, count) {
   document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.nav-btn[data-view="analyzer"]')) setTimeout(renderPickList, 80); });
   renderPickList();
   setTimeout(renderPickList, 1800);
+})();
+</script>
+<script>
+/* ================= X20 v29 — SAVED LIVE WALLETS: PERMANENT + LIVE TX POLLING =================
+   Saved wallets already live permanently in the server table x20_saved_wallets
+   (Publishable key only, owner account only, removed ONLY by the Delete button
+   in Saved Wallets — nothing in this code ever deletes, expires or clears them,
+   and logout only drops the in-memory copy, never the server rows).
+   This engine polls every saved wallet at the admin-chosen interval, fetching
+   that exact address's real transactions from the same public explorers the
+   rest of X20 uses (mempool.space / Blockstream for BTC, Blockscout for
+   ETH + BNB, Solana RPC for SOL, TronGrid for TRX), updates the balance,
+   transaction list and updated_at on the server row, and shows the interval,
+   last fetch time and NEW transactions per wallet in Saved Wallets and in
+   Live Wallets. The interval is saved per admin on the server
+   (x20_user_settings) and restored on any device after login. */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+
+  var POLL_CACHE = 'x20-v29-poll-ms';
+  var ALLOWED = [15000, 30000, 60000, 300000];
+  var pollMs = 30000;
+  (function initPoll() {
+    var cached = parseInt(lsGet(POLL_CACHE, ''), 10);
+    if (ALLOWED.indexOf(cached) >= 0) pollMs = cached;
+    var ws = lsGet('x20-workspace-settings-v1', null);
+    if (ws && ws.poll) { var s = parseInt(ws.poll, 10) * 1000; if (ALLOWED.indexOf(s) >= 0) pollMs = s; }
+  })();
+  function pollLabel(ms) { return ms === 15000 ? '15 seconds' : ms === 30000 ? '30 seconds' : ms === 60000 ? '1 minute' : ms === 300000 ? '5 minutes' : Math.round(ms / 1000) + ' seconds'; }
+  function clock(d) { return d ? d.toLocaleTimeString('en-GB') : '—'; }
+
+  /* ---------- Supabase (Publishable key only — same rules as the rest of X20) ---------- */
+  var clientInst = null;
+  function supa() {
+    if (clientInst) return clientInst;
+    try {
+      var env = (window.__ENV && typeof window.__ENV === 'object') ? window.__ENV : {};
+      var url = env.VITE_SUPABASE_URL || env.SUPABASE_URL || window.VITE_SUPABASE_URL || window.SUPABASE_URL || '';
+      var key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || window.VITE_SUPABASE_PUBLISHABLE_KEY || '';
+      if (!url || !key) { var st = lsGet('x20-supabase-config-v1', null); if (st) { url = url || st.url || ''; key = key || st.key || ''; } }
+      if (!url) url = 'https://kdsngkjyzirbzqcsudgt.supabase.co';
+      url = String(url).trim().replace(/\/$/, ''); key = String(key || '').trim();
+      if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) return null;
+      if (!key || /service_role/i.test(key) || key.indexOf('sb_secret_') === 0) return null;
+      if (window.supabase && window.supabase.createClient) clientInst = window.supabase.createClient(url, key);
+    } catch (e) { clientInst = null; }
+    return clientInst;
+  }
+  function supaUser() {
+    var c = supa(); if (!c) return Promise.resolve({ client: null, user: null });
+    return c.auth.getSession().then(function (r) { return { client: c, user: r && r.data && r.data.session ? r.data.session.user : null }; }).catch(function () { return { client: c, user: null }; });
+  }
+  function pullPollSetting() {
+    supaUser().then(function (su) {
+      if (!su.client || !su.user) return;
+      return su.client.from('x20_user_settings').select('settings').eq('user_id', su.user.id).maybeSingle().then(function (row) {
+        var st = row && row.data && row.data.settings;
+        if (!st) return;
+        var ms = st.v29 && parseInt(st.v29.savedPollMs, 10);
+        if (!ms && st.ws && st.ws.poll) ms = parseInt(st.ws.poll, 10) * 1000;
+        if (ALLOWED.indexOf(ms) >= 0 && ms !== pollMs) applyPoll(ms, false);
+      });
+    }).catch(function () { });
+  }
+  var syncingSel = false;
+  function pushPollSetting(ms) {
+    lsSet(POLL_CACHE, ms);
+    /* The workspace-settings select persists ws.poll to the server through the
+       existing settings sync (x20_user_settings), per signed-in admin. */
+    var wsSel = $('wsPoll');
+    if (wsSel && String(ms / 1000) !== wsSel.value) {
+      syncingSel = true; wsSel.value = String(ms / 1000);
+      try { wsSel.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) { }
+      syncingSel = false;
+    }
+    supaUser().then(function (su) {
+      if (!su.client || !su.user) return;
+      return su.client.from('x20_user_settings').select('settings').eq('user_id', su.user.id).maybeSingle().then(function (row) {
+        var cur = (row && row.data && row.data.settings) || {};
+        cur.v29 = Object.assign({}, cur.v29 || {}, { savedPollMs: ms });
+        return su.client.from('x20_user_settings').upsert({ user_id: su.user.id, settings: cur, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+      });
+    }).catch(function () { });
+  }
+
+  /* ---------- live fetchers: that exact address only, real explorer data ---------- */
+  function fj(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var c = new AbortController(); var t = setTimeout(function () { c.abort(); }, ms || 18000);
+      fetch(url, { signal: c.signal, headers: { 'Accept': 'application/json' } }).then(function (r) {
+        clearTimeout(t); if (!r.ok) { reject(new Error('HTTP ' + r.status)); return; } r.json().then(resolve, reject);
+      }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+  function rpc(method, params) {
+    return new Promise(function (resolve, reject) {
+      var c = new AbortController(); var t = setTimeout(function () { c.abort(); }, 18000);
+      fetch('https://api.mainnet-beta.solana.com', { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: method, params: params }) }).then(function (r) {
+        clearTimeout(t); if (!r.ok) { reject(new Error('Solana RPC HTTP ' + r.status)); return; }
+        r.json().then(function (j) { if (j && j.error) { reject(new Error('Solana RPC error')); return; } resolve(j ? j.result : null); }, reject);
+      }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+  function bigStr(v, dec) { try { var b = BigInt(Math.round(Number(v) || 0)); var p = BigInt(10) ** BigInt(dec); var w = b / p; var f = (b % p).toString().padStart(dec, '0').replace(/0+$/, ''); return w.toString() + (f ? '.' + f : ''); } catch (e) { return '0'; } }
+  var B58A = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  function b58ToHex(s) {
+    var bytes = [0];
+    for (var i = 0; i < s.length; i++) {
+      var idx = B58A.indexOf(s[i]); if (idx < 0) return '';
+      var carry = idx;
+      for (var j = 0; j < bytes.length; j++) { carry += bytes[j] * 58; bytes[j] = carry & 255; carry >>= 8; }
+      while (carry) { bytes.push(carry & 255); carry >>= 8; }
+    }
+    for (var k = 0; k < s.length && s[k] === '1'; k++) bytes.push(0);
+    return bytes.reverse().map(function (b) { return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, -8); /* drop 4-byte checksum */
+  }
+  async function fetchBtc(addr) {
+    var bases = ['https://mempool.space/api', 'https://blockstream.info/api'], lastErr = null;
+    for (var bi = 0; bi < bases.length; bi++) {
+      try {
+        var info = await fj(bases[bi] + '/address/' + addr);
+        var cs = info.chain_stats || {}, ms = info.mempool_stats || {};
+        var balSat = ((cs.funded_txo_sum || 0) - (cs.spent_txo_sum || 0)) + ((ms.funded_txo_sum || 0) - (ms.spent_txo_sum || 0));
+        var txCount = (cs.tx_count || 0) + (ms.tx_count || 0);
+        var tip = null; try { tip = parseInt(await (await fetch('https://mempool.space/api/blocks/tip/height')).text(), 10); } catch (e) { }
+        var raw = await fj(bases[bi] + '/address/' + addr + '/txs').catch(function () { return null; });
+        var X = window.X20;
+        var txs = (raw || []).slice(0, 100).map(function (tx) {
+          var net = 0;
+          (tx.vout || []).forEach(function (o) { if (o.scriptpubkey_address === addr) net += o.value || 0; });
+          (tx.vin || []).forEach(function (inp) { if (inp.prevout && inp.prevout.scriptpubkey_address === addr) net -= inp.prevout.value || 0; });
+          return { hash: tx.txid, date: tx.status && tx.status.block_time ? new Date(tx.status.block_time * 1000).toISOString() : null, amount: (net >= 0 ? '+' : '-') + (X && X.satsToBtcStr ? X.satsToBtcStr(Math.abs(net)) : bigStr(Math.abs(net), 8)) + ' BTC', direction: net >= 0 ? 'in' : 'out', confirmations: tx.status && tx.status.confirmed ? (tip && tx.status.block_height ? Math.max(1, tip - tx.status.block_height + 1) : null) : 0 };
+        });
+        return { balanceText: (X && X.satsToBtcStr ? X.satsToBtcStr(balSat) : bigStr(balSat, 8)) + ' BTC', txCount: txCount, txs: txs, txOk: raw !== null };
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error('Bitcoin explorer unreachable');
+  }
+  async function fetchEvm(addr, base, unit) {
+    var a = await fj(base + '/api/v2/addresses/' + addr);
+    var X = window.X20;
+    var bal = a && a.coin_balance != null ? (X && X.weiToEthStr ? X.weiToEthStr(a.coin_balance) : bigStr(0, 18)) + ' ' + unit : '—';
+    if (a && a.coin_balance != null && !(X && X.weiToEthStr)) { try { bal = bigStr(a.coin_balance, 18) + ' ' + unit; } catch (e) { } }
+    var res = await fj(base + '/api/v2/addresses/' + addr + '/transactions').catch(function () { return null; });
+    var cnt = await fj(base + '/api/v2/addresses/' + addr + '/counters').catch(function () { return null; });
+    var items = (res && res.items) || [];
+    var txs = items.slice(0, 100).map(function (tx) {
+      var isOut = ((tx.from && tx.from.hash) || '').toLowerCase() === addr.toLowerCase();
+      return { hash: tx.hash, date: tx.timestamp ? new Date(tx.timestamp).toISOString() : null, amount: (isOut ? '-' : '+') + (X && X.weiToEthStr ? X.weiToEthStr(tx.value || '0') : '0') + ' ' + unit, direction: isOut ? 'out' : 'in', confirmations: typeof tx.confirmations === 'number' ? tx.confirmations : null };
+    });
+    return { balanceText: bal, txCount: cnt && cnt.transactions_count != null ? parseInt(cnt.transactions_count, 10) : items.length, txs: txs, txOk: res !== null };
+  }
+  async function fetchSol(addr) {
+    var bal = await rpc('getBalance', [addr]);
+    var sigs = await rpc('getSignaturesForAddress', [addr, { limit: 50 }]).catch(function () { return null; });
+    var slot = await rpc('getSlot', []).catch(function () { return null; });
+    var txs = [];
+    var list = sigs || [];
+    for (var i = 0; i < list.length; i++) {
+      var sg = list[i], entry = { hash: sg.signature, date: sg.blockTime ? new Date(sg.blockTime * 1000).toISOString() : null, amount: '—', direction: 'in', confirmations: slot && sg.slot ? Math.max(0, slot - sg.slot) : null };
+      if (i < 8 && !sg.err) {
+        try {
+          var det = await rpc('getTransaction', [sg.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0 }]);
+          var keys = det && det.transaction && det.transaction.message ? det.transaction.message.accountKeys || [] : [];
+          var idx = -1;
+          keys.forEach(function (k, ki) { if ((typeof k === 'string' ? k : k.pubkey) === addr) idx = ki; });
+          if (idx >= 0 && det.meta && det.meta.preBalances && det.meta.postBalances) {
+            var delta = (det.meta.postBalances[idx] || 0) - (det.meta.preBalances[idx] || 0);
+            entry.amount = (delta >= 0 ? '+' : '-') + bigStr(Math.abs(delta), 9) + ' SOL';
+            entry.direction = delta >= 0 ? 'in' : 'out';
+          }
+        } catch (e) { }
+      }
+      txs.push(entry);
+    }
+    return { balanceText: (bal && bal.value != null ? bigStr(bal.value, 9) : '—') + ' SOL', txCount: sigs ? sigs.length : null, txs: txs, txOk: sigs !== null };
+  }
+  async function fetchTrx(addr) {
+    var res = await fj('https://api.trongrid.io/v1/accounts/' + addr);
+    var acc = res && res.data && res.data[0];
+    var bal = acc ? bigStr(acc.balance || 0, 6) + ' TRX' : '0 TRX';
+    var tr = await fj('https://api.trongrid.io/v1/accounts/' + addr + '/transactions?limit=50').catch(function () { return null; });
+    var myHex = b58ToHex(addr);
+    var txs = ((tr && tr.data) || []).map(function (tx) {
+      var c = tx.raw_data && tx.raw_data.contract && tx.raw_data.contract[0];
+      var v = (c && c.parameter && c.parameter.value) || {};
+      var isOut = v.owner_address ? String(v.owner_address).toLowerCase() === myHex.toLowerCase() : false;
+      return { hash: tx.txID, date: tx.block_timestamp ? new Date(tx.block_timestamp).toISOString() : null, amount: v.amount != null ? (isOut ? '-' : '+') + bigStr(v.amount, 6) + ' TRX' : '—', direction: isOut ? 'out' : 'in', confirmations: null };
+    });
+    return { balanceText: bal, txCount: tr && tr.data ? tr.data.length : null, txs: txs, txOk: tr !== null };
+  }
+  function fetchWallet(net, addr) {
+    if (net === 'BTC') return fetchBtc(addr);
+    if (net === 'BNB') return fetchEvm(addr, 'https://bsc.blockscout.com', 'BNB');
+    if (net === 'SOL') return fetchSol(addr);
+    if (net === 'TRX') return fetchTrx(addr);
+    return fetchEvm(addr, 'https://eth.blockscout.com', 'ETH');
+  }
+
+  /* ---------- polling engine ---------- */
+  var state = {};        /* key -> {bal, txCount, txs, lastFetch, newCount, error} */
+  var known = {};        /* key -> {hash:true} baseline from the server row + fetched txs */
+  var watchedSaved = {}; /* saved addresses already added to Live Wallets this session */
+  var busy = false, timer = null, lastFetchAll = null, started = false;
+
+  function keyOf(r) { return r.network + '|' + r.address; }
+  function savedRows() { try { return (window.X20 && window.X20.savedRows && window.X20.savedRows()) || []; } catch (e) { return []; } }
+  function isLocked() { return document.body.classList.contains('x20-locked'); }
+
+  function ensureWatch(rows) {
+    if (!window.X20Watch) return;
+    rows.forEach(function (r) {
+      var k = keyOf(r);
+      if (watchedSaved[k]) return;
+      watchedSaved[k] = true;
+      try { if (!window.X20Watch.has(r.address)) window.X20Watch.add(r.address, r.network); } catch (e) { }
+    });
+  }
+
+  function renderLiveSaved(rows) {
+    var list = $('liveSavedList'); var cnt = $('liveSavedCount');
+    if (cnt) cnt.textContent = String(rows.length);
+    var note = $('liveSavedNote');
+    if (note) note.textContent = rows.length
+      ? 'Polling every ' + pollLabel(pollMs) + ' · Last fetch: ' + clock(lastFetchAll) + ' · These wallets are saved on the server permanently — only Delete in Saved Wallets removes one.'
+      : 'Saved wallets load from your server account and poll at the interval above. New transactions for each saved wallet are flagged here as they arrive.';
+    if (!list) return;
+    if (!rows.length) {
+      list.innerHTML = '<div class="empty-state"><strong>No saved wallets yet</strong>Press Save on any wallet and it will be stored on the server permanently — then it appears here and starts polling live.</div>';
+      return;
+    }
+    list.innerHTML = rows.map(function (r) {
+      var st = state[keyOf(r)];
+      var meta = !st ? 'Waiting for first fetch…'
+        : st.error ? '<span style="color:#ff8fa0">Last fetch failed — will retry at the next interval</span>'
+        : 'Balance <b>' + esc(st.bal || '—') + '</b> · ' + (st.txCount == null ? '—' : st.txCount) + ' tx · Last fetched ' + clock(st.lastFetch);
+      var newPill = st && st.newCount > 0 ? ' <span class="pill green">' + st.newCount + ' NEW TX</span>' : '';
+      var txHtml = st && st.txs && st.txs.length ? st.txs.slice(0, 3).map(function (t) {
+        var isNew = st.newHashes && st.newHashes[t.hash];
+        return '<div class="sl-tx">' + (t.date ? esc(new Date(t.date).toLocaleString('en-GB')) : '—') + ' · ' + esc(t.hash || '') + ' · ' + esc(t.amount || '') + (isNew ? ' · <b style="color:var(--green)">NEW</b>' : '') + '</div>';
+      }).join('') : '';
+      return '<div class="saved-live-row"><div class="sl-head"><span class="net-chip">' + esc(r.network) + '</span><span class="sl-addr">' + esc(r.address) + '</span><span class="pill cyan">SAVED · PERMANENT</span>' + newPill + '</div>' +
+        '<div class="sl-meta" style="margin-top:5px">' + meta + ' · Poll every ' + pollLabel(pollMs) + '</div>' + txHtml + '</div>';
+    }).join('');
+  }
+
+  var decorating = false;
+  function decorateSavedCards() {
+    var list = $('savedList'); if (!list || decorating) return;
+    var rows = savedRows(); if (!rows.length) return;
+    decorating = true;
+    try {
+      var cards = list.querySelectorAll('.chain-card');
+      rows.forEach(function (r, i) {
+        var card = cards[i]; if (!card) return;
+        var st = state[keyOf(r)];
+        var line = card.querySelector('.v29-live-line');
+        if (!line) { line = document.createElement('div'); line.className = 'v29-live-line'; card.appendChild(line); }
+        var html = '<span class="live-dot"></span><span>LIVE POLLING</span><span>Every <b>' + pollLabel(pollMs) + '</b></span>' +
+          '<span>Last fetched: <b>' + (st ? clock(st.lastFetch) : '—') + '</b></span>' +
+          (st && !st.error ? '<span>Balance: <b>' + esc(st.bal || '—') + '</b></span><span>Tx: <b>' + (st.txCount == null ? '—' : st.txCount) + '</b></span>' : st && st.error ? '<span style="color:#ff8fa0">Fetch failed — retrying</span>' : '<span>Waiting for first fetch…</span>') +
+          (st && st.newCount > 0 ? '<span class="pill green">' + st.newCount + ' NEW TX</span>' : '');
+        if (line.innerHTML !== html) line.innerHTML = html;
+      });
+    } catch (e) { }
+    decorating = false;
+  }
+
+  function updateSavedStatus(txt) {
+    var el = $('savedPollStatus'); if (!el) return;
+    el.textContent = txt || ('Polling every ' + pollLabel(pollMs) + ' · Last fetch: ' + clock(lastFetchAll) + ' · ' + savedRows().length + ' saved wallet(s)');
+  }
+
+  async function pollSaved() {
+    if (busy || isLocked()) return;
+    var rows = savedRows();
+    if (!rows.length) {
+      if (window.X20 && window.X20.loadSavedWallets) { try { await window.X20.loadSavedWallets(true); } catch (e) { } rows = savedRows(); }
+      renderLiveSaved(rows); updateSavedStatus(); return;
+    }
+    busy = true; started = true;
+    ensureWatch(rows);
+    var su = await supaUser();
+    var anyNew = false;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i], k = keyOf(r);
+      if (!known[k]) { known[k] = {}; (Array.isArray(r.transactions) ? r.transactions : []).forEach(function (t) { if (t && t.hash) known[k][t.hash] = true; }); }
+      try {
+        var f = await fetchWallet(String(r.network || '').toUpperCase(), r.address);
+        var newHashes = {}, newCount = 0;
+        (f.txs || []).forEach(function (t) { if (t.hash && !known[k][t.hash]) { known[k][t.hash] = true; newHashes[t.hash] = true; newCount++; } });
+        var prev = state[k];
+        state[k] = { bal: f.balanceText, txCount: f.txCount != null ? f.txCount : (f.txs ? f.txs.length : null), txs: f.txs || [], lastFetch: new Date(), newCount: (prev && prev.newCount ? prev.newCount : 0) + newCount, newHashes: Object.assign({}, prev && prev.newHashes, newHashes), error: false };
+        if (newCount > 0) anyNew = true;
+        /* Persist the fresh snapshot on the server row — update only, never
+           delete, never touching phrase / private_key columns. */
+        if (su.client && su.user && r.id && f.txOk) {
+          try {
+            await su.client.from('x20_saved_wallets').update({ balance: f.balanceText, tx_count: state[k].txCount != null ? state[k].txCount : 0, transactions: (f.txs || []).slice(0, 100), updated_at: new Date().toISOString() }).eq('id', r.id).eq('user_id', su.user.id);
+          } catch (e) { }
+        }
+      } catch (e) {
+        var p2 = state[k] || {};
+        state[k] = { bal: p2.bal, txCount: p2.txCount, txs: p2.txs || [], lastFetch: new Date(), newCount: p2.newCount || 0, newHashes: p2.newHashes || {}, error: true };
+      }
+      renderLiveSaved(savedRows());
+      decorateSavedCards();
+    }
+    lastFetchAll = new Date();
+    busy = false;
+    renderLiveSaved(savedRows());
+    decorateSavedCards();
+    var totalNew = Object.keys(state).reduce(function (n, kk) { return n + (state[kk].newCount || 0); }, 0);
+    updateSavedStatus('Polling every ' + pollLabel(pollMs) + ' · Last fetch: ' + clock(lastFetchAll) + ' · ' + rows.length + ' saved wallet(s)' + (totalNew ? ' · ' + totalNew + ' new tx' : ''));
+    if (anyNew && window.X20 && window.X20.loadSavedWallets) {
+      try { await window.X20.loadSavedWallets(true); } catch (e) { }
+      setTimeout(decorateSavedCards, 350);
+    }
+  }
+
+  function restartTimer() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(function () { pollSaved(); }, pollMs);
+  }
+  function applyPoll(ms, save) {
+    if (ALLOWED.indexOf(ms) < 0) return;
+    pollMs = ms; lsSet(POLL_CACHE, ms);
+    var li = $('liveInterval'); if (li) li.value = String(ms);
+    var si = $('savedPollInterval'); if (si) si.value = String(ms);
+    var ws = $('wsPoll'); if (ws && String(ms / 1000) !== ws.value && ['15', '30', '60', '300'].indexOf(String(ms / 1000)) >= 0) ws.value = String(ms / 1000);
+    updateSavedStatus(); renderLiveSaved(savedRows()); decorateSavedCards();
+    restartTimer();
+    if (save !== false) pushPollSetting(ms);
+    if (started && !busy) pollSaved();
+  }
+
+  /* ---------- wiring ---------- */
+  var liEl = $('liveInterval'); if (liEl) liEl.addEventListener('change', function () { applyPoll(parseInt(liEl.value, 10), true); });
+  var siEl = $('savedPollInterval'); if (siEl) siEl.addEventListener('change', function () { applyPoll(parseInt(siEl.value, 10), true); });
+  var wsEl = $('wsPoll'); if (wsEl) wsEl.addEventListener('change', function () { if (!syncingSel) applyPoll(parseInt(wsEl.value, 10) * 1000, true); });
+  var nowBtn = $('btnSavedFetchNow'); if (nowBtn) nowBtn.addEventListener('click', function () { state = {}; pollSaved(); });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && (e.target.closest('.nav-btn[data-view="saved"]') || e.target.closest('.nav-btn[data-view="live"]'))) {
+      setTimeout(function () { renderLiveSaved(savedRows()); decorateSavedCards(); pollSaved(); }, 900);
+    }
+  });
+  var sl = $('savedList');
+  if (sl && window.MutationObserver) new MutationObserver(function () { setTimeout(decorateSavedCards, 60); }).observe(sl, { childList: true });
+
+  applyPoll(pollMs, false);
+  pullPollSetting();
+  setTimeout(pollSaved, 3500);
+  setTimeout(pollSaved, 10000);
 })();
 </script>
 </body>
