@@ -202,6 +202,14 @@
       .check-row.on { border-color: rgba(0, 255, 157, 0.55); }
       .check-row .tag-off { margin-left: auto; font-size: 11px; font-family: var(--mono); color: var(--ink-2); }
 
+      /* two discovery paths, side by side (Wallet Discovery) — both always available */
+      .paths-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+      .path-card { padding: 13px 14px; border: 1px solid rgba(0, 255, 157, 0.45); border-radius: 8px; background: rgba(0, 255, 157, 0.06); }
+      .path-card.gen { border-color: var(--line-soft); background: rgba(0, 10, 18, 0.55); }
+      .path-card h3 { margin: 0; font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+      .path-card p { margin: 5px 0 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.55; }
+      @media (max-width: 640px) { .paths-row { grid-template-columns: 1fr; } }
+
       /* ---------- engine / hologram ---------- */
       .engine-grid { display: grid; grid-template-columns: minmax(0, 1fr) 302px; gap: 16px; align-items: start; }
       .stage { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 8px 22px; align-items: center; }
@@ -806,7 +814,7 @@
             <button type="button" class="nav-btn" data-view="advanced"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 7.7 9 9 5-1.3 9-4 9-9V7Z"/><path d="M9.5 12.2 11.4 14l3.4-3.8"/></svg>Advanced Cyber</button>
             <button type="button" class="nav-btn" data-view="x20settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.36.95A7 7 0 0 0 14 5.1L13.7 2.6h-3.4L10 5.1a7 7 0 0 0-2.5 1.44l-2.36-.95-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.36-.95A7 7 0 0 0 10 18.9l.3 2.5h3.4l.3-2.5a7 7 0 0 0 2.5-1.44l2.36.95 2-3.46-2-1.55c.1-.45.14-.92.14-1.4Z"/></svg>X20 Settings</button>
             <button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
-            <div class="side-note"><strong>Honest machine.</strong> It generates brand-new wallets and analyses wallets <em>you own</em>. It cannot search for or recover strangers’ wallets — a 12-word phrase has 2<sup>128</sup> combinations.</div>
+            <div class="side-note"><strong>Discover existed wallets first.</strong> Paste a seed phrase or address <em>you own</em> — X20 derives the addresses and live-checks them on-chain, returning the wallets that already existed first, with their first-seen date, age, balance and transactions, alongside any new, unused ones.</div>
           </nav>
 
           <main>
@@ -815,6 +823,16 @@
               <div class="panel" style="margin-bottom:16px">
                 <h2 class="panel-title">Discover Existed Wallets On Chains — From Your Own Phrase</h2>
                 <p style="margin:0;color:var(--ink-2)">Paste a seed phrase <strong style="color:var(--ink)">you already have and own</strong> (12 or 24 words). X20 derives that wallet's addresses locally and live-checks every one on its public explorer, then returns the wallets that <strong style="color:var(--ink)">already exist</strong> — first-seen date, age, live balance, transaction count and history — together with any not-yet-used addresses from the same phrase. Existed wallets are shown first in Discovery Results below, with the same ACTIVE / WALLET IN USE status as any live wallet — nothing is skipped or hidden because a wallet is old. Your phrase never leaves this tab; only the public addresses are looked up.</p>
+                <div class="paths-row">
+                  <div class="path-card">
+                    <h3>1 · Fetch old existed wallets</h3>
+                    <p>Paste your own phrase below — X20 derives its addresses and live-checks them on-chain. Existed wallets with real history (first-seen date, age, balance, transactions) return first, with Recover and Save, alongside new unused wallets from the same phrase.</p>
+                  </div>
+                  <div class="path-card gen">
+                    <h3>2 · Generate new wallets</h3>
+                    <p>Use Generate New Wallets below to create brand-new random BIP39 phrases and wallets for you to own — labelled “New — no history yet”, with the private key shown masked. Generated phrases are never checked on-chain for old wallets and never feed into Discover.</p>
+                  </div>
+                </div>
                 <label class="ctl-label" for="discPhraseInput" style="margin-top:14px">Your existing seed phrase — 12 or 24 words</label>
                 <textarea id="discPhraseInput" rows="3" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="firstword secondword thirdword …"></textarea>
                 <p class="form-error" id="discError" hidden></p>
@@ -2676,8 +2694,7 @@ function deriveAddressSet(mnemonic, count) {
         var words = parseInt(segValue('segWords'), 10) || 12;
         var count = parseInt(segValue('segCount'), 10) || 5;
         if (!$('#tMulti').checked && count > 1) { count = 1; toast('Multiple Wallets target is off — generating 1'); }
-        var checkBalances = $('#tAddress').checked;
-        var runStart = Date.now(), lookups = 0, okCount = 0, freshCount = 0;
+        var runStart = Date.now();
         try {
           setStep(0, 'active'); await nextFrame();
           if (typeof generateMnemonic !== 'function') throw new Error('BIP39 module missing');
@@ -2707,30 +2724,20 @@ function deriveAddressSet(mnemonic, count) {
           });
           renderRows();
           setStep(3, 'done'); setEnginePct(60);
-          setStep(4, 'active');
-          if (checkBalances) {
-            var fresh = session.rows.slice(-newWallets.length * 5);
-            freshCount = fresh.length;
-            for (var j = 0; j < fresh.length; j++) {
-              if (await fetchRowBalance(fresh[j])) okCount++;
-              lookups++;
-              setEnginePct(Math.round(60 + (34 * (j + 1)) / fresh.length));
-              $('#runProgress').textContent = 'Balance ' + (j + 1) + ' of ' + fresh.length + ' checked…';
-            }
-          }
+          /* Generated wallets are brand-new and stay that way: they are NOT
+             live-checked on-chain, NOT searched for old/funded history, and
+             NOT presented as discovered or existed wallets. They stay
+             labelled NEW — “New — no history yet” in Discovery Results.
+             On-chain checking happens only in Discover, and only for a
+             phrase the user pastes themselves. */
+          setStep(4, 'active'); await nextFrame();
           setStep(4, 'done'); setEnginePct(96);
           setStep(5, 'active'); await nextFrame();
           renderRows(); renderGenCards();
           setStep(5, 'done'); setEnginePct(100);
-          $('#engineTitle').textContent = 'Scan Complete';
+          $('#engineTitle').textContent = 'Generation Complete';
           $('#genWarn').hidden = false;
-          var secs = Math.max(0.1, (Date.now() - runStart) / 1000);
-          if (lookups > 0) { session.lastSpeed = (lookups / secs).toFixed(1) + ' addr/s'; updateStatus(); }
-          var balMsg = !checkBalances ? ' · balance check skipped (Wallet Address target off)'
-            : okCount === freshCount ? ' · balances read live'
-            : okCount === 0 ? ' · balance lookups failed — explorers unreachable'
-            : ' · ' + okCount + ' of ' + freshCount + ' balances read live';
-          $('#runProgress').textContent = 'Generated ' + newWallets.length + (newWallets.length === 1 ? ' wallet' : ' wallets') + balMsg;
+          $('#runProgress').textContent = 'Generated ' + newWallets.length + (newWallets.length === 1 ? ' wallet' : ' wallets') + ' · New — no history yet · not checked on-chain';
           toast(newWallets.length + (newWallets.length === 1 ? ' wallet' : ' wallets') + ' generated');
           if (window.X20Sound) window.X20Sound.taskComplete('discovery-run-' + runStart, 'Wallet discovery');
         } catch (e) {
@@ -2738,7 +2745,7 @@ function deriveAddressSet(mnemonic, count) {
           $('#engineTitle').textContent = 'Run Failed';
           if (window.X20Sound) window.X20Sound.taskFailed('discovery-fail-' + Date.now(), 'Wallet discovery');
         }
-        btn.disabled = false; running = false;
+        running = false; btn.disabled = false;
       }
       function fetchRowBalance(row) {
         row.status = 'CHECKING'; renderRows();
@@ -3096,6 +3103,16 @@ function deriveAddressSet(mnemonic, count) {
         $('#phraseInput').value = ''; $('#phraseError').hidden = true; $('#fetchSummary').hidden = true; $('#checkProgress').textContent = ''; $('#phraseInput').focus();
       });
       $('#btnToAnalyzer').addEventListener('click', function () { switchView('analyzer'); });
+      /* ---------- Discover Existed Wallets — always available ----------
+         The only fetch path in X20: the user pastes his own phrase, X20
+         derives that phrase's addresses and live-checks them on-chain,
+         returning existed wallets (real history) first, with Recover +
+         Save, alongside new unused wallets from the same phrase. There is
+         no toggle and no gating on this path, and no random generation is
+         involved — nothing is generated at random and nothing is scanned
+         to hit anyone else's wallet. Generate New Wallets (above) is a
+         separate, always-available path whose random phrases are never
+         checked on-chain and never feed into this Discover flow. */
       $('#btnFetchExisting').addEventListener('click', function () {
         runPhraseCheck($('#discPhraseInput').value, { btc: true, eth: true, bnb: true, sol: true, trx: true }, { error: $('#discError'), btn: $('#btnFetchExisting'), progress: $('#discProgress'), verdict: $('#discVerdict'), summary: $('#discSummary') }, parseInt(segValue('segDiscRange'), 10) || 20);
       });
@@ -5734,6 +5751,9 @@ function deriveAddressSet(mnemonic, count) {
         try {
           var B = bridge();
           if (!B || typeof generateMnemonic !== 'function' || typeof deriveWallet !== 'function' || typeof validateMnemonic !== 'function') throw new Error('wallet engine not loaded');
+          /* Self-test only: generates a fresh random phrase to prove
+             derivation is deterministic. The phrase is never shown as a
+             wallet, never stored and never checked on-chain. */
           var m = generateMnemonic(12);
           var v = validateMnemonic(m);
           var w1 = deriveWallet(m), w2 = deriveWallet(m);
@@ -7516,21 +7536,88 @@ function deriveAddressSet(mnemonic, count) {
       }
       /* Resolve what the user typed on the login screen to the real email
          Supabase Auth knows: an email is used as-is; a username is looked
-         up on the server first, then in this browser's recorded mapping. */
-      function resolveLoginEmail(input) {
-        var v = String(input || '').trim();
-        if (isEmailLike(v)) return Promise.resolve(v.toLowerCase());
-        var local = localEmailForUsername(v);
-        if (!supaClient) return Promise.resolve(local);
-        var uname = v;
-        var rpc;
-        try { rpc = Promise.resolve(supaClient.rpc('x20_email_for_username', { p_username: uname })); } catch (e) { rpc = Promise.reject(e); }
-        return rpc.then(function (res) {
-          if (res && !res.error && res.data && isEmailLike(String(res.data))) {
-            var em = String(res.data).trim().toLowerCase();
-            saveUsernameEmail(uname, em);
-            return em;
+         up on the server first, then in this browser's recorded mapping.
+         The server lookup is deliberately redundant, because the old
+         single-shot version failed in real browsers even though the
+         server function itself is healthy: it fired the RPC exactly
+         once, on the shared client — whose auth-aware fetch attaches
+         whatever session token happens to be stored on the device (a
+         stale/expired one makes PostgREST reject the call) — with no
+         retry and no timeout, and its only fallback was this browser's
+         recorded mapping, which an account created outside this browser
+         (e.g. in the Supabase Dashboard) has never had. The result was
+         a null resolution and a failed login that never even attempted
+         sign-in — while email sign-in, which skips this path entirely,
+         worked. So the lookup now (1) normalises the typed username
+         (outer trim, collapsed inner whitespace, a lowercase variant),
+         (2) tries the RPC on the shared client, (3) retries it on a
+         dedicated session-less lookup client that can only ever call
+         as anon, and (4) falls back to the plain REST RPC endpoint
+         with the Publishable key — the exact anonymous request the
+         server answers — before (5) using this browser's recorded
+         mapping. Every attempt is time-boxed so a stuck lookup can
+         never hang the login. Failures still surface to the user only
+         as the generic authentication error. */
+      function normalizeUsername(s) {
+        return String(s || '').replace(/\s+/g, ' ').trim();
+      }
+      var loginLookupClient = null, loginLookupTried = false;
+      function getLoginLookupClient() {
+        if (loginLookupTried) return loginLookupClient;
+        loginLookupTried = true;
+        try {
+          if (supaCfg && supaCfg.url && supaCfg.key && isPublishableKey(supaCfg.key) && window.supabase && window.supabase.createClient) {
+            loginLookupClient = window.supabase.createClient(supaCfg.url, supaCfg.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'x20-login-lookup' } });
           }
+        } catch (e) { loginLookupClient = null; }
+        return loginLookupClient;
+      }
+      function withTimeout(p, ms) {
+        return Promise.race([Promise.resolve(p), new Promise(function (resolve) { setTimeout(function () { resolve(null); }, ms); })]);
+      }
+      function rpcEmailOnce(client, uname) {
+        if (!client) return Promise.resolve(null);
+        var call;
+        try { call = client.rpc('x20_email_for_username', { p_username: uname }); } catch (e) { return Promise.resolve(null); }
+        return withTimeout(call, 8000).then(function (res) {
+          if (res && !res.error && res.data && isEmailLike(String(res.data))) return String(res.data).trim().toLowerCase();
+          return null;
+        }, function () { return null; });
+      }
+      function restEmailOnce(uname) {
+        if (!supaCfg || !supaCfg.url || !supaCfg.key || typeof fetch !== 'function') return Promise.resolve(null);
+        var call = fetch(supaCfg.url + '/rest/v1/rpc/x20_email_for_username', {
+          method: 'POST',
+          headers: { 'apikey': supaCfg.key, 'Authorization': 'Bearer ' + supaCfg.key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ p_username: uname })
+        }).then(function (r) { return r && r.ok ? r.json() : null; }).then(function (data) {
+          var em = (typeof data === 'string') ? data : (data && typeof data.email === 'string' ? data.email : null);
+          return em && isEmailLike(String(em)) ? String(em).trim().toLowerCase() : null;
+        });
+        return withTimeout(call, 8000).then(function (em) { return em || null; }, function () { return null; });
+      }
+      function resolveLoginEmail(input) {
+        var raw = String(input || '').trim();
+        if (isEmailLike(raw)) return Promise.resolve(raw.toLowerCase());
+        var v = normalizeUsername(raw);
+        var local = localEmailForUsername(v) || localEmailForUsername(raw);
+        if (!supaClient && !getLoginLookupClient()) return Promise.resolve(local);
+        var lower = v.toLowerCase();
+        var attempts = [
+          function () { return rpcEmailOnce(supaClient, v); },
+          function () { return rpcEmailOnce(getLoginLookupClient(), v); },
+          function () { return restEmailOnce(v); }
+        ];
+        if (lower !== v) {
+          attempts.push(function () { return rpcEmailOnce(getLoginLookupClient(), lower); });
+          attempts.push(function () { return restEmailOnce(lower); });
+        }
+        var chain = Promise.resolve(null);
+        attempts.forEach(function (attempt) {
+          chain = chain.then(function (found) { return found || attempt(); });
+        });
+        return chain.then(function (em) {
+          if (em) { saveUsernameEmail(v, em); return em; }
           return local;
         }, function () { return local; });
       }
