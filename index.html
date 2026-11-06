@@ -644,6 +644,50 @@ button:active{transform:scale(.96)}
 button.x20-pressed{outline:2px solid rgba(0,229,255,.65);outline-offset:1px}
 button[data-saving="1"]{opacity:.65;pointer-events:none}
 </style>
+<style id="x20-v26-style">
+/* ===== X20 v26: realtime settings + plugin marketplace ===== */
+.swatch-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.swatch{width:34px;height:34px;border-radius:8px;border:2px solid rgba(255,255,255,.25);cursor:pointer;padding:0}
+.swatch[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
+.set2-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:12px}
+.set2-field label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:6px}
+.set2-field input[type="color"]{width:64px;height:36px;padding:2px;background:transparent;border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.set2-field input[type="range"]{width:100%;accent-color:var(--cyan)}
+.set2-field select{width:100%}
+.set2-val{font-family:var(--mono);color:var(--cyan);font-size:13px}
+.set2-preview{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:14px;margin-top:12px}
+.set2-preview .pv-title{font-family:var(--disp);color:var(--cyan);letter-spacing:.04em}
+body.x20-density-compact .panel{padding:10px 12px}
+body.x20-density-compact .view-stack{gap:9px}
+body.x20-density-compact .nav-btn{padding:5px 9px}
+body.x20-density-roomy .panel{padding:26px}
+body.x20-density-roomy .view-stack{gap:24px}
+body.x20-hide-bal .x20-bal,body.x20-hide-bal [class*="balance"],body.x20-hide-bal [id*="Balance"]{filter:blur(6px)}
+body.x20-lay-compact .sidebar .nav-btn{padding:4px 8px;font-size:13px}
+body.x20-lay-compact .sidebar{gap:2px;padding:8px}
+.plug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.plug-card{border:1px solid var(--line-soft);border-radius:8px;background:var(--panel-2);padding:12px;display:flex;flex-direction:column;gap:6px}
+.plug-card h4{margin:0;font-size:15px;color:var(--ink)}
+.plug-card p{margin:0;color:var(--ink-2);font-size:13px;flex:1}
+.plug-badge{align-self:flex-start;font-size:11px;font-family:var(--mono);padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--cyan)}
+.plug-badge.on{color:var(--green);border-color:var(--green)}
+.plug-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.plug-actions .btn{padding:5px 10px;font-size:13px}
+.plug-stage{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:16px;margin-top:14px}
+.plug-stage h3{margin:0 0 4px;color:var(--cyan);font-family:var(--disp);font-size:16px}
+.plug-io{width:100%;margin-top:8px}
+.plug-out{white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:13px;background:rgba(0,0,0,.35);border:1px solid var(--line-soft);border-radius:6px;padding:10px;margin-top:10px;max-height:420px;overflow:auto;color:var(--ink)}
+.plug-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.plug-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px}
+.plug-table th,.plug-table td{border-bottom:1px solid var(--line-soft);padding:5px 8px;text-align:left;white-space:nowrap}
+.plug-table th{color:var(--cyan);font-family:var(--mono);font-size:12px}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.plug-list{margin:8px 0 0;padding-left:18px;color:var(--ink-2)}
+.plug-list li{margin:4px 0}
+.hm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:10px}
+.hm-cell{border-radius:6px;padding:8px;font-family:var(--mono);font-size:12px;color:#04121c;text-align:center}
+@media (max-width:640px){.plug-grid{grid-template-columns:1fr 1fr}.plug-table{display:block;overflow-x:auto}}
+</style>
 </head>
   <body class="x20-locked">
     <!-- ================= X20 OS AUTH GATE (only thing visible before login) ================= -->
@@ -866,6 +910,7 @@ button[data-saving="1"]{opacity:.65;pointer-events:none}
             <button type="button" class="nav-btn" data-view="live"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg>Live Wallets</button>
             <button type="button" class="nav-btn" data-view="advanced"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 7.7 9 9 5-1.3 9-4 9-9V7Z"/><path d="M9.5 12.2 11.4 14l3.4-3.8"/></svg>Advanced Cyber</button>
             <button type="button" class="nav-btn" data-view="x20settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.36.95A7 7 0 0 0 14 5.1L13.7 2.6h-3.4L10 5.1a7 7 0 0 0-2.5 1.44l-2.36-.95-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.36-.95A7 7 0 0 0 10 18.9l.3 2.5h3.4l.3-2.5a7 7 0 0 0 2.5-1.44l2.36.95 2-3.46-2-1.55c.1-.45.14-.92.14-1.4Z"/></svg>X20 Settings</button>
+            <button type="button" class="nav-btn" data-view="plugins"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6v4H9zM3 9h4v6H3zM17 9h4v6h-4zM9 17h6v4H9z"/></svg>Plugin Marketplace</button>
             <button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
             <div class="side-note"><strong>Discover first.</strong> Paste a phrase or address you own — existed wallets return first.</div>
           </nav>
@@ -1845,7 +1890,25 @@ button[data-saving="1"]{opacity:.65;pointer-events:none}
               </div>
             </section>
 
-            <!-- ================= X20 SETTINGS (authenticated workspace) ================= -->
+            <!-- ================= PLUGIN MARKETPLACE (v26) ================= -->
+<section data-view-panel="plugins" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px">
+      <h2 class="panel-title" style="margin:0">Plugin Marketplace</h2>
+      <p style="margin:8px 0 0;color:var(--ink-2)" id="plugRoleNote">Loading…</p>
+      <div class="plug-row">
+        <input type="text" id="plugSearch" placeholder="Search plugins…" aria-label="Search plugins" style="flex:1;min-width:180px" />
+        <select id="plugCat" aria-label="Filter by category"><option value="">All categories</option></select>
+        <button class="btn btn-cyan" type="button" id="plugTestAll">Test all plugins</button>
+      </div>
+      <div class="plug-out" id="plugTestOut" hidden></div>
+    </div>
+    <div id="plugStage" hidden></div>
+    <div class="plug-grid" id="plugGrid"></div>
+  </div>
+</section>
+
+<!-- ================= X20 SETTINGS (authenticated workspace) ================= -->
             <section data-view-panel="x20settings" hidden>
               <div class="view-stack">
                 <div class="panel" style="padding:14px 18px">
@@ -1854,7 +1917,94 @@ button[data-saving="1"]{opacity:.65;pointer-events:none}
                   <p style="margin:8px 0 0;color:var(--ink-2)">Signed in as <strong style="color:var(--ink)" id="wsUser">—</strong> <span class="supa-dot" id="wsSupaDot" aria-hidden="true" style="margin-left:8px"></span></p>
                 </div>
 
-                <details class="panel adv-panel" id="set-sounds" open>
+                <details class="panel adv-panel" id="set-appearance" open>
+  <summary><span class="adv-title">Appearance &amp; Display</span> <span class="adv-tag">colors · sizes · realtime</span><span class="adv-chev">▸</span></summary>
+  <div class="adv-body">
+    <p style="margin:12px 0 0;color:var(--ink-2)">Every control on this page applies <strong style="color:var(--ink)">instantly</strong> — watch the live preview — saves to this device and to your server account (<span class="mono">x20_user_settings</span>), and is restored after logout/login. <span class="mono" style="color:var(--cyan)" id="set2State">Applied</span></p>
+    <div class="set2-preview" aria-label="Live preview">
+      <div class="pv-title">LIVE PREVIEW</div>
+      <p style="margin:6px 0;color:var(--ink-2)">Sample panel text in your current colors and size. <span class="x20-bal">Balance 1.234 BTC</span></p>
+      <button class="btn btn-cyan" type="button" id="set2PreviewBtn">Preview button</button>
+      <span class="plug-badge on" style="margin-left:8px">ACCENT</span>
+    </div>
+    <div class="set2-grid">
+      <div class="set2-field">
+        <label>Accent / theme color</label>
+        <div class="swatch-row" id="set2Swatches">
+          <button type="button" class="swatch" data-accent="#00e5ff" style="background:#00e5ff" aria-label="Cyan"></button>
+          <button type="button" class="swatch" data-accent="#00ff9d" style="background:#00ff9d" aria-label="Green"></button>
+          <button type="button" class="swatch" data-accent="#ffc857" style="background:#ffc857" aria-label="Amber"></button>
+          <button type="button" class="swatch" data-accent="#ff5d73" style="background:#ff5d73" aria-label="Red"></button>
+          <button type="button" class="swatch" data-accent="#b388ff" style="background:#b388ff" aria-label="Violet"></button>
+          <button type="button" class="swatch" data-accent="#ff9f43" style="background:#ff9f43" aria-label="Orange"></button>
+          <button type="button" class="swatch" data-accent="#4dd0e1" style="background:#4dd0e1" aria-label="Teal"></button>
+          <button type="button" class="swatch" data-accent="#f5f5f5" style="background:#f5f5f5" aria-label="Silver"></button>
+        </div>
+        <div class="plug-row"><input type="color" id="set2AccentCustom" value="#00e5ff" aria-label="Custom accent color" /><span class="set2-val" id="set2AccentVal">#00e5ff</span></div>
+      </div>
+      <div class="set2-field">
+        <label for="set2Bg">Background color</label>
+        <input type="color" id="set2Bg" value="#010a12" />
+        <label for="set2Panel" style="margin-top:10px">Panel color</label>
+        <input type="color" id="set2Panel" value="#03222e" />
+        <label for="set2Ink" style="margin-top:10px">Text color</label>
+        <input type="color" id="set2Ink" value="#eaf7ff" />
+      </div>
+      <div class="set2-field">
+        <label for="set2Mode">Color mode</label>
+        <select id="set2Mode"><option value="dark">Dark (X20 default)</option><option value="light">Light</option><option value="midnight">Midnight black</option></select>
+        <label for="set2Font" style="margin-top:10px">Font</label>
+        <select id="set2Font"><option value="rajdhani">Rajdhani (default)</option><option value="mono">IBM Plex Mono</option><option value="system">System</option><option value="serif">Serif (Georgia)</option></select>
+        <label for="set2Density" style="margin-top:10px">Panel density</label>
+        <select id="set2Density"><option value="normal">Normal</option><option value="compact">Compact</option><option value="roomy">Roomy</option></select>
+      </div>
+      <div class="set2-field">
+        <label for="set2FontSize">Font size — <span class="set2-val" id="set2FontSizeVal">16.5px</span></label>
+        <input type="range" id="set2FontSize" min="14" max="20" step="0.5" value="16.5" />
+        <label for="set2Scale" style="margin-top:10px">UI scale — <span class="set2-val" id="set2ScaleVal">100%</span></label>
+        <input type="range" id="set2Scale" min="80" max="120" step="5" value="100" />
+        <label for="set2Bright" style="margin-top:10px">Brightness — <span class="set2-val" id="set2BrightVal">100%</span></label>
+        <input type="range" id="set2Bright" min="60" max="130" step="5" value="100" />
+        <label for="set2Contrast" style="margin-top:10px">Contrast — <span class="set2-val" id="set2ContrastVal">100%</span></label>
+        <input type="range" id="set2Contrast" min="60" max="150" step="5" value="100" />
+      </div>
+    </div>
+  </div>
+</details>
+
+<details class="panel adv-panel" id="set-system">
+  <summary><span class="adv-title">Language, Privacy &amp; Notifications</span> <span class="adv-tag">realtime</span><span class="adv-chev">▸</span></summary>
+  <div class="adv-body">
+    <div class="set2-grid">
+      <div class="set2-field">
+        <label for="set2Lang">Language (menu labels)</label>
+        <select id="set2Lang"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select>
+        <label for="set2AutoRefresh" style="margin-top:10px">Market auto-refresh</label>
+        <select id="set2AutoRefresh"><option value="30">Every 30 seconds</option><option value="60">Every 60 seconds</option><option value="15">Every 15 seconds</option><option value="0">Off</option></select>
+      </div>
+      <div class="set2-field">
+        <label for="set2Notif">App notifications (toasts + alerts)</label>
+        <select id="set2Notif"><option value="on">On</option><option value="off">Off</option></select>
+        <div class="plug-row"><button class="btn" type="button" id="set2NotifPerm">Enable browser notifications</button><span class="set2-val" id="set2NotifState"></span></div>
+        <label for="set2Chime" style="margin-top:10px">Chime pack</label>
+        <select id="set2Chime"><option value="cyber">Cyber (default)</option><option value="soft">Soft</option><option value="off">Off</option></select>
+      </div>
+      <div class="set2-field">
+        <label for="set2HideBal">Hide balances (blur amounts)</label>
+        <select id="set2HideBal"><option value="off">Off — balances visible</option><option value="on">On — balances blurred</option></select>
+        <label for="set2Clip" style="margin-top:10px">Auto-clear clipboard after copy</label>
+        <select id="set2Clip"><option value="0">Off</option><option value="15">After 15 seconds</option><option value="30">After 30 seconds</option><option value="60">After 60 seconds</option></select>
+        <label for="set2AutoLock" style="margin-top:10px">Auto-lock when idle</label>
+        <select id="set2AutoLock"><option value="0">Off</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select>
+      </div>
+    </div>
+    <div class="controls-row" style="margin-top:14px">
+      <button class="btn btn-cyan" type="button" id="set2Reset">Reset all appearance &amp; system settings to defaults</button>
+      <button class="btn" type="button" id="set2OpenPlugins">Open Plugin Marketplace</button>
+    </div>
+  </div>
+</details>
+<details class="panel adv-panel" id="set-sounds" open>
                   <summary><span class="adv-title">Sounds &amp; Alerts</span> <span class="adv-tag">discovery · completion · failure</span><span class="adv-chev">▸</span></summary>
                   <div class="adv-body">
                     <p style="margin:12px 0 0;color:var(--ink-2)">The same X20 cyber chime engine as the header sound bar — changes here update it immediately.</p>
@@ -9965,6 +10115,617 @@ function deriveAddressSet(mnemonic, count) {
     b.classList.add('x20-pressed');
     setTimeout(function () { b.classList.remove('x20-pressed'); }, 220);
   }, true);
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+/* ================= X20 v26 — REALTIME SETTINGS ENGINE + PLUGIN MARKETPLACE =================
+   Settings: every control applies instantly (CSS variables / classes on
+   #app and body), persists to this device (localStorage x20-settings-v2)
+   and merges into the signed-in user's x20_user_settings row on the
+   server (read-merge-write, so the existing ls/ws/sound keys are kept).
+   Plugins: 58 real in-browser tools. Admin installs/enables/disables/
+   uninstalls; the catalog state lives in localStorage x20-mkt-admin-v1,
+   shared by every account on this device, so a non-admin user only ever
+   sees the plugins the admin enabled. */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+
+  /* ================= SETTINGS ================= */
+  var SKEY = 'x20-settings-v2';
+  var SDEF = { accent: '#00e5ff', bg: '#010a12', panel: '#03222e', ink: '#eaf7ff', mode: 'dark', font: 'rajdhani', density: 'normal', fontSize: 16.5, scale: 100, bright: 100, contrast: 100, lang: 'en', autoRefresh: '30', notif: 'on', chime: 'cyber', hideBal: 'off', clip: '0', autoLock: '0' };
+  var S = Object.assign({}, SDEF, lsGet(SKEY, {}));
+  function hexA(hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+  function shade(hex, f) { var n = parseInt(hex.slice(1), 16), r = Math.min(255, Math.round(((n >> 16) & 255) * f)), g = Math.min(255, Math.round(((n >> 8) & 255) * f)), b = Math.min(255, Math.round((n & 255) * f)); return 'rgb(' + r + ',' + g + ',' + b + ')'; }
+  var NAVLANG = {
+    en: {}, es: { discovery: 'Descubrir', fetcher: 'Frases', scanner: 'Escáner', balance: 'Saldo', analyzer: 'Analizador', trace: 'Rastreo', multichain: 'Multicadena', recovery: 'Recuperación', reports: 'Informes', saved: 'Guardadas', market: 'Mercado', terminal: 'Terminal', live: 'En vivo', advanced: 'Ciber avanzado', x20settings: 'Ajustes X20', plugins: 'Complementos' },
+    fr: { discovery: 'Découvrir', fetcher: 'Phrases', scanner: 'Scanner', balance: 'Solde', analyzer: 'Analyseur', trace: 'Traçage', multichain: 'Multi-chaîne', recovery: 'Récupération', reports: 'Rapports', saved: 'Enregistrées', market: 'Marché', terminal: 'Terminal', live: 'En direct', advanced: 'Cyber avancé', x20settings: 'Réglages X20', plugins: 'Extensions' },
+    de: { discovery: 'Entdecken', fetcher: 'Phrasen', scanner: 'Scanner', balance: 'Kontostand', analyzer: 'Analysator', trace: 'Verfolgung', multichain: 'Multi-Chain', recovery: 'Wiederherstellung', reports: 'Berichte', saved: 'Gespeichert', market: 'Markt', terminal: 'Terminal', live: 'Live', advanced: 'Erweitert Cyber', x20settings: 'X20 Einstellungen', plugins: 'Plugins' }
+  };
+  var navOrig = {};
+  function applyLang() {
+    var dict = NAVLANG[S.lang] || {};
+    document.documentElement.lang = S.lang;
+    document.querySelectorAll('.nav-btn[data-view]').forEach(function (b) {
+      var k = b.getAttribute('data-view');
+      var txt = b.childNodes[b.childNodes.length - 1];
+      if (!txt || txt.nodeType !== 3) return;
+      if (!(k in navOrig)) navOrig[k] = txt.textContent;
+      txt.textContent = dict[k] || navOrig[k];
+    });
+  }
+  function applySettings() {
+    var r = document.documentElement.style;
+    r.setProperty('--cyan', S.accent); r.setProperty('--cyan-2', S.accent);
+    r.setProperty('--line', hexA(S.accent, 0.38)); r.setProperty('--line-soft', hexA(S.accent, 0.16));
+    r.setProperty('--bg', S.bg); r.setProperty('--bg-2', shade(S.bg, 1.9));
+    r.setProperty('--panel', hexA(S.panel, 0.88)); r.setProperty('--panel-2', hexA(S.panel, 0.94));
+    r.setProperty('--ink', S.ink); r.setProperty('--ink-2', hexA(S.ink, 0.62));
+    document.body.style.fontSize = S.fontSize + 'px';
+    var fonts = { rajdhani: '"Rajdhani",system-ui,sans-serif', mono: '"IBM Plex Mono",ui-monospace,monospace', system: 'system-ui,-apple-system,"Segoe UI",sans-serif', serif: 'Georgia,"Times New Roman",serif' };
+    r.setProperty('--sans', fonts[S.font] || fonts.rajdhani);
+    var app = $('app');
+    if (app) { app.style.zoom = (S.scale / 100); app.style.filter = 'brightness(' + (S.bright / 100) + ') contrast(' + (S.contrast / 100) + ')'; }
+    document.body.classList.toggle('x20-density-compact', S.density === 'compact');
+    document.body.classList.toggle('x20-density-roomy', S.density === 'roomy');
+    document.body.classList.toggle('x20-hide-bal', S.hideBal === 'on');
+    /* chime pack -> existing sound engine prefs */
+    try { var sp = lsGet('x20-sound-prefs-v1', null); if (sp) { if (S.chime === 'off') { sp.enabled = false; } else { sp.enabled = true; } lsSet('x20-sound-prefs-v1', sp); if (window.X20Sound && window.X20Sound.prefs) { window.X20Sound.prefs.enabled = sp.enabled; } } } catch (e) { }
+    applyLang();
+    syncSettingsForm();
+  }
+  function syncSettingsForm() {
+    var map = { set2Bg: 'bg', set2Panel: 'panel', set2Ink: 'ink', set2AccentCustom: 'accent', set2Mode: 'mode', set2Font: 'font', set2Density: 'density', set2Lang: 'lang', set2AutoRefresh: 'autoRefresh', set2Notif: 'notif', set2Chime: 'chime', set2HideBal: 'hideBal', set2Clip: 'clip', set2AutoLock: 'autoLock' };
+    Object.keys(map).forEach(function (id) { var el = $(id); if (el) el.value = S[map[id]]; });
+    var fs = $('set2FontSize'); if (fs) fs.value = S.fontSize;
+    var sc = $('set2Scale'); if (sc) sc.value = S.scale;
+    var br = $('set2Bright'); if (br) br.value = S.bright;
+    var ct = $('set2Contrast'); if (ct) ct.value = S.contrast;
+    var av = $('set2AccentVal'); if (av) av.textContent = S.accent;
+    var fv = $('set2FontSizeVal'); if (fv) fv.textContent = S.fontSize + 'px';
+    var sv = $('set2ScaleVal'); if (sv) sv.textContent = S.scale + '%';
+    var bv = $('set2BrightVal'); if (bv) bv.textContent = S.bright + '%';
+    var cv = $('set2ContrastVal'); if (cv) cv.textContent = S.contrast + '%';
+    document.querySelectorAll('#set2Swatches .swatch').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-accent') === S.accent ? 'true' : 'false'); });
+    var ns = $('set2NotifState'); if (ns && 'Notification' in window) ns.textContent = 'Browser permission: ' + Notification.permission;
+  }
+  /* ---- server sync (merge into x20_user_settings, preserving ls/ws/sound) ---- */
+  var syncTimer = null;
+  function supaV2() {
+    try {
+      var env = (window.__ENV && typeof window.__ENV === 'object') ? window.__ENV : {};
+      var url = (env.VITE_SUPABASE_URL || env.SUPABASE_URL || 'https://kdsngkjyzirbzqcsudgt.supabase.co');
+      var key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || '';
+      if (!key || !window.supabase) return null;
+      if (!supaV2._c) supaV2._c = window.supabase.createClient(url, key);
+      return supaV2._c;
+    } catch (e) { return null; }
+  }
+  function saveSettings(pushServer) {
+    lsSet(SKEY, S);
+    var st = $('set2State'); if (st) st.textContent = 'Applied + saved ' + new Date().toLocaleTimeString();
+    if (pushServer === false) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(function () {
+      var c = supaV2(); if (!c) return;
+      c.auth.getSession().then(function (r) {
+        var u = r && r.data && r.data.session && r.data.session.user; if (!u) return;
+        return c.from('x20_user_settings').select('settings').eq('user_id', u.id).maybeSingle().then(function (row) {
+          var cur = (row && row.data && row.data.settings) || {};
+          cur.v2 = S;
+          return c.from('x20_user_settings').upsert({ user_id: u.id, settings: cur, updated_at: new Date().toISOString() }, { onConflict: 'user_id' });
+        });
+      }).catch(function () { });
+    }, 700);
+  }
+  function pullSettings() {
+    var c = supaV2(); if (!c) return;
+    c.auth.getSession().then(function (r) {
+      var u = r && r.data && r.data.session && r.data.session.user; if (!u) return null;
+      return c.from('x20_user_settings').select('settings').eq('user_id', u.id).maybeSingle();
+    }).then(function (row) {
+      if (row && row.data && row.data.settings && row.data.settings.v2) { S = Object.assign({}, SDEF, row.data.settings.v2); lsSet(SKEY, S); applySettings(); }
+    }).catch(function () { });
+  }
+  function setAndSave(key, val) { S[key] = val; applySettings(); saveSettings(); }
+  function bindSettings() {
+    document.querySelectorAll('#set2Swatches .swatch').forEach(function (b) { b.addEventListener('click', function () { setAndSave('accent', b.getAttribute('data-accent')); }); });
+    [['set2AccentCustom', 'accent'], ['set2Bg', 'bg'], ['set2Panel', 'panel'], ['set2Ink', 'ink']].forEach(function (p) { var el = $(p[0]); if (el) el.addEventListener('input', function () { setAndSave(p[1], el.value); }); });
+    [['set2Font', 'font'], ['set2Density', 'density'], ['set2Lang', 'lang'], ['set2AutoRefresh', 'autoRefresh'], ['set2Notif', 'notif'], ['set2Chime', 'chime'], ['set2HideBal', 'hideBal'], ['set2Clip', 'clip'], ['set2AutoLock', 'autoLock']].forEach(function (p) { var el = $(p[0]); if (el) el.addEventListener('change', function () { setAndSave(p[1], el.value); }); });
+    var mode = $('set2Mode'); if (mode) mode.addEventListener('change', function () {
+      if (mode.value === 'light') { S.bg = '#eef4f7'; S.panel = '#ffffff'; S.ink = '#0b2231'; }
+      else if (mode.value === 'midnight') { S.bg = '#000000'; S.panel = '#0a0a0a'; S.ink = '#eaf7ff'; }
+      else { S.bg = '#010a12'; S.panel = '#03222e'; S.ink = '#eaf7ff'; }
+      S.mode = mode.value; applySettings(); saveSettings();
+    });
+    [['set2FontSize', 'fontSize'], ['set2Scale', 'scale'], ['set2Bright', 'bright'], ['set2Contrast', 'contrast']].forEach(function (p) { var el = $(p[0]); if (el) el.addEventListener('input', function () { setAndSave(p[1], parseFloat(el.value)); }); });
+    var rst = $('set2Reset'); if (rst) rst.addEventListener('click', function () { S = Object.assign({}, SDEF); applySettings(); saveSettings(); notify('Settings reset to defaults.'); });
+    var np = $('set2NotifPerm'); if (np) np.addEventListener('click', function () { if ('Notification' in window) Notification.requestPermission().then(function () { syncSettingsForm(); }); else if ($('set2NotifState')) $('set2NotifState').textContent = 'Notifications not supported in this browser.'; });
+    var op = $('set2OpenPlugins'); if (op) op.addEventListener('click', function () { openPlugins(); });
+    var pv = $('set2PreviewBtn'); if (pv) pv.addEventListener('click', function () { notify('Preview button works — accent color applied live.'); });
+    /* clipboard auto-clear */
+    document.addEventListener('copy', function () { var s = parseInt(S.clip, 10); if (s > 0 && navigator.clipboard && navigator.clipboard.writeText) setTimeout(function () { navigator.clipboard.writeText('').catch(function () { }); }, s * 1000); });
+    /* auto-lock */
+    var idle = 0; setInterval(function () { var m = parseInt(S.autoLock, 10); if (!m) { idle = 0; return; } idle++; if (idle >= m) { idle = 0; var lo = $('x20LogoutBtn'); if (lo && !$('app').hidden) { notify('Auto-lock: idle timeout reached.'); lo.click(); } } }, 60000);
+    ['click', 'keydown', 'pointermove'].forEach(function (ev) { document.addEventListener(ev, function () { idle = 0; }, { passive: true }); });
+  }
+  function notify(msg) {
+    if (S.notif === 'off') return;
+    var t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+    t.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:999;background:var(--panel);border:1px solid var(--cyan);color:var(--ink);padding:10px 14px;border-radius:8px;font-size:14px;max-width:min(420px,90vw)';
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 4200);
+    if ('Notification' in window && Notification.permission === 'granted' && document.hidden) { try { new Notification('X20', { body: msg }); } catch (e) { } }
+  }
+  window.X20SettingsV2 = { get: function () { return S; }, set: setAndSave, apply: applySettings, notify: notify };
+
+  /* ================= PLUGIN ENGINE ================= */
+  var MKEY = 'x20-mkt-admin-v1';
+  function mstate() { return lsGet(MKEY, {}); }
+  function setMstate(s) { lsSet(MKEY, s); }
+  function isAdmin() { var i = window.__x20SessionInfo; return !i || i.role === 'admin'; }
+  var CG = 'https://api.coingecko.com/api/v3';
+  var priceCache = { at: 0, data: null };
+  function fetchJson(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+  function prices(ids) {
+    if (priceCache.data && Date.now() - priceCache.at < 20000) return Promise.resolve(priceCache.data);
+    return fetchJson(CG + '/simple/price?ids=' + (ids || 'bitcoin,ethereum,bnb,solana,tron') + '&vs_currencies=usd,eur,gbp,ngn&include_24hr_change=true').then(function (d) { priceCache = { at: Date.now(), data: d }; return d; });
+  }
+  function fmt(n, d) { n = Number(n); if (!isFinite(n)) return '—'; return n.toLocaleString('en-US', { maximumFractionDigits: d == null ? 2 : d }); }
+  function makeCtx(root) {
+    var timers = [];
+    var ctx = {
+      root: root, esc: esc, fmt: fmt, fetchJson: fetchJson, prices: prices, notify: notify,
+      every: function (ms, fn) { var t = setInterval(fn, ms); timers.push(t); return t; },
+      store: {
+        get: function (id, d) { return lsGet('x20-plug-data-' + id, d); },
+        set: function (id, v) { lsSet('x20-plug-data-' + id, v); }
+      },
+      download: function (name, text, type) { var b = new Blob([text], { type: type || 'text/plain' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); },
+      out: function (html) { var o = root.querySelector('.plug-out'); if (o) { o.hidden = false; o.innerHTML = html; } },
+      outText: function (t) { ctx.out(esc(t)); },
+      cleanup: function () { timers.forEach(clearInterval); }
+    };
+    return ctx;
+  }
+  function inp(id, ph, val) { return '<input type="text" id="' + id + '" placeholder="' + esc(ph || '') + '" value="' + esc(val || '') + '" style="flex:1;min-width:140px" />'; }
+  function num(id, ph, val) { return '<input type="number" id="' + id + '" placeholder="' + esc(ph || '') + '" value="' + esc(val || '') + '" style="flex:1;min-width:110px" />'; }
+  function btn(id, label, primary) { return '<button class="btn' + (primary ? ' btn-cyan' : '') + '" type="button" id="' + id + '">' + esc(label) + '</button>'; }
+  function area(id, ph, rows) { return '<textarea id="' + id + '" rows="' + (rows || 5) + '" class="plug-io" spellcheck="false" placeholder="' + esc(ph || '') + '"></textarea>'; }
+  function outBox() { return '<div class="plug-out" hidden></div>'; }
+  function calcPlugin(fields, compute, label) {
+    return function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + fields.map(function (f) { return num(f[0], f[1], f[2]); }).join('') + btn('cGo', label || 'Calculate', true) + '</div>' + outBox();
+      el.querySelector('#cGo').addEventListener('click', function () {
+        var v = {}; var bad = false;
+        fields.forEach(function (f) { var x = parseFloat(el.querySelector('#' + f[0]).value); if (!isFinite(x)) bad = true; v[f[0]] = x; });
+        if (bad) { ctx.outText('Enter a number in every field.'); return; }
+        try { ctx.out(compute(v, ctx)); } catch (e) { ctx.outText('Error: ' + e.message); }
+      });
+    };
+  }
+  function crudPlugin(id, fields, renderItem) {
+    return function (el, ctx) {
+      function items() { return ctx.store.get(id, []); }
+      function draw() {
+        var list = items();
+        el.innerHTML = '<div class="plug-row">' + fields.map(function (f) { return inp('f_' + f[0], f[1]); }).join('') + btn('cAdd', 'Add', true) + '</div>' +
+          (list.length ? '<ul class="plug-list">' + list.map(function (it, i) { return '<li>' + renderItem(it, ctx) + ' <button class="btn" type="button" data-del="' + i + '">Delete</button></li>'; }).join('') + '</ul>' : '<p style="color:var(--ink-2)">Nothing saved yet — add the first entry above.</p>') + outBox();
+        el.querySelector('#cAdd').addEventListener('click', function () {
+          var it = {}; var ok = true;
+          fields.forEach(function (f) { var v = el.querySelector('#f_' + f[0]).value.trim(); if (!v) ok = false; it[f[0]] = v; });
+          if (!ok) { ctx.outText('Fill in every field first.'); return; }
+          var l = items(); l.push(it); ctx.store.set(id, l); draw(); ctx.notify('Saved.');
+        });
+        el.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { var l = items(); l.splice(parseInt(b.getAttribute('data-del'), 10), 1); ctx.store.set(id, l); draw(); }); });
+      }
+      draw();
+    };
+  }
+
+  var PLUGINS = [
+    { id: 'ticker', name: 'Live Price Ticker', cat: 'Market', desc: 'Live BTC, ETH, BNB, SOL and TRX prices from CoinGecko, auto-refreshing every 30 seconds.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-out">Loading live prices…</div>';
+      function load() { ctx.prices().then(function (d) { var names = { bitcoin: 'BTC', ethereum: 'ETH', bnb: 'BNB', solana: 'SOL', tron: 'TRX' }; ctx.out('<b>Live prices</b> · updated ' + new Date().toLocaleTimeString() + '<br>' + Object.keys(names).map(function (k) { var p = d[k]; var ch = p.usd_24h_change || 0; return names[k] + ': $' + ctx.fmt(p.usd) + ' <span class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</span>'; }).join('<br>')); }).catch(function (e) { ctx.outText('Price feed error: ' + e.message + ' — check connection and reopen.'); }); }
+      load(); ctx.every(30000, load);
+    } },
+    { id: 'portfolio', name: 'Portfolio Tracker', cat: 'Wallet', desc: 'Add your holdings; totals update from live CoinGecko prices.', run: function (el, ctx) {
+      var coins = ['bitcoin', 'ethereum', 'bnb', 'solana', 'tron'];
+      function draw() {
+        var h = ctx.store.get('portfolio', []);
+        el.innerHTML = '<div class="plug-row"><select id="pCoin">' + coins.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select>' + num('pAmt', 'Amount') + btn('pAdd', 'Add holding', true) + btn('pRefresh', 'Refresh prices') + '</div><div id="pTable"></div>' + outBox();
+        el.querySelector('#pAdd').addEventListener('click', function () { var a = parseFloat(el.querySelector('#pAmt').value); if (!isFinite(a) || a <= 0) { ctx.outText('Enter an amount.'); return; } h.push({ coin: el.querySelector('#pCoin').value, amt: a }); ctx.store.set('portfolio', h); draw(); });
+        el.querySelector('#pRefresh').addEventListener('click', draw);
+        if (!h.length) { el.querySelector('#pTable').innerHTML = '<p style="color:var(--ink-2)">No holdings yet.</p>'; return; }
+        priceCache.at = 0;
+        ctx.prices().then(function (d) { var tot = 0; var rows = h.map(function (x, i) { var v = (d[x.coin] ? d[x.coin].usd * x.amt : 0); tot += v; return '<tr><td>' + esc(x.coin) + '</td><td>' + x.amt + '</td><td>$' + ctx.fmt(v) + '</td><td><button class="btn" type="button" data-del="' + i + '">Delete</button></td></tr>'; }).join(''); el.querySelector('#pTable').innerHTML = '<table class="plug-table"><tr><th>Coin</th><th>Amount</th><th>Value</th><th></th></tr>' + rows + '</table><p><b>Total: $' + ctx.fmt(tot) + '</b></p>'; el.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { h.splice(parseInt(b.getAttribute('data-del'), 10), 1); ctx.store.set('portfolio', h); draw(); }); }); }).catch(function (e) { ctx.outText('Price error: ' + e.message); });
+      }
+      draw();
+    } },
+    { id: 'watchalerts', name: 'Watchlist Alerts', cat: 'Market', desc: 'Set a price target for a coin — X20 checks live prices every 30s and alerts you when it crosses.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="wCoin"><option>bitcoin</option><option>ethereum</option><option>bnb</option><option>solana</option><option>tron</option></select><select id="wDir"><option value="above">rises above</option><option value="below">falls below</option></select>' + num('wTarget', 'Target USD') + btn('wAdd', 'Add alert', true) + '</div><div id="wList"></div>' + outBox();
+      function alerts() { return ctx.store.get('watchalerts', []); }
+      function draw() { var a = alerts(); el.querySelector('#wList').innerHTML = a.length ? '<ul class="plug-list">' + a.map(function (x, i) { return '<li>' + esc(x.coin) + ' ' + x.dir + ' $' + ctx.fmt(x.target) + ' <button class="btn" type="button" data-del="' + i + '">Delete</button></li>'; }).join('') + '</ul>' : '<p style="color:var(--ink-2)">No alerts set.</p>'; el.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { var l = alerts(); l.splice(parseInt(b.getAttribute('data-del'), 10), 1); ctx.store.set('watchalerts', l); draw(); }); }); }
+      el.querySelector('#wAdd').addEventListener('click', function () { var t = parseFloat(el.querySelector('#wTarget').value); if (!isFinite(t)) { ctx.outText('Enter a target price.'); return; } var a = alerts(); a.push({ coin: el.querySelector('#wCoin').value, dir: el.querySelector('#wDir').value, target: t }); ctx.store.set('watchalerts', a); draw(); });
+      draw();
+      ctx.every(30000, function () { ctx.prices().then(function (d) { alerts().forEach(function (x) { var p = d[x.coin] && d[x.coin].usd; if (!p) return; if ((x.dir === 'above' && p >= x.target) || (x.dir === 'below' && p <= x.target)) ctx.notify('Price alert: ' + x.coin + ' is $' + ctx.fmt(p) + ' (' + x.dir + ' $' + ctx.fmt(x.target) + ')'); }); }); });
+    } },
+    { id: 'converter', name: 'Price Converter', cat: 'Market', desc: 'Convert any amount between crypto and USD, EUR, GBP or NGN at live CoinGecko rates.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + num('cvAmt', 'Amount', '1') + '<select id="cvFrom"><option>bitcoin</option><option>ethereum</option><option>bnb</option><option>solana</option><option>tron</option><option>usd</option><option>eur</option><option>gbp</option><option>ngn</option></select><span>→</span><select id="cvTo"><option>usd</option><option>eur</option><option>gbp</option><option>ngn</option><option>bitcoin</option><option>ethereum</option><option>bnb</option><option>solana</option><option>tron</option></select>' + btn('cvGo', 'Convert', true) + '</div>' + outBox();
+      el.querySelector('#cvGo').addEventListener('click', function () { var amt = parseFloat(el.querySelector('#cvAmt').value); var f = el.querySelector('#cvFrom').value, t = el.querySelector('#cvTo').value; if (!isFinite(amt)) { ctx.outText('Enter an amount.'); return; } ctx.prices().then(function (d) { function usdOf(c, a) { if (c === 'usd') return a; if (d[c]) return a * d[c].usd; var per = { eur: 1 / (d.bitcoin.eur / d.bitcoin.usd), gbp: 1 / (d.bitcoin.gbp / d.bitcoin.usd), ngn: 1 / (d.bitcoin.ngn / d.bitcoin.usd) }; return a * per[c]; } var usd = usdOf(f, amt); var res; if (t === 'usd') res = usd; else if (d[t]) res = usd / d[t].usd; else res = usd * (d.bitcoin[t] / d.bitcoin.usd); ctx.out(esc(amt + ' ' + f + ' = <b>' + ctx.fmt(res, 6) + ' ' + t + '</b> (live rate)')); }).catch(function (e) { ctx.outText('Rate error: ' + e.message); }); });
+    } },
+    { id: 'gas', name: 'Gas Fee Tracker', cat: 'Network', desc: 'Live Bitcoin network fees (mempool.space) and Ethereum gas prices (Blockscout).', run: function (el, ctx) {
+      el.innerHTML = btn('gGo', 'Refresh fees', true) + outBox();
+      function load() { ctx.outText('Loading…'); Promise.all([ctx.fetchJson('https://mempool.space/api/v1/fees/recommended'), ctx.fetchJson('https://eth.blockscout.com/api/v2/stats')]).then(function (r) { var f = r[0], s = r[1]; var gas = s && s.gas_prices ? ('Slow ' + s.gas_prices.slow + ' · Average ' + s.gas_prices.average + ' · Fast ' + s.gas_prices.fast + ' Gwei') : 'n/a'; ctx.out('<b>Bitcoin fees (sat/vB)</b><br>Fast: ' + f.fastestFee + ' · 30 min: ' + f.halfHourFee + ' · 1 hour: ' + f.hourFee + ' · Economy: ' + f.economyFee + '<br><br><b>Ethereum gas</b><br>' + esc(gas) + '<br><br>Updated ' + new Date().toLocaleTimeString()); }).catch(function (e) { ctx.outText('Fee feed error: ' + e.message); }); }
+      el.querySelector('#gGo').addEventListener('click', load); load();
+    } },
+    { id: 'mempool', name: 'Mempool Monitor', cat: 'Network', desc: 'Live Bitcoin mempool size and the latest blocks from mempool.space.', run: function (el, ctx) {
+      el.innerHTML = btn('mGo', 'Refresh', true) + outBox();
+      function load() { Promise.all([ctx.fetchJson('https://mempool.space/api/mempool'), ctx.fetchJson('https://mempool.space/api/blocks')]).then(function (r) { var m = r[0], b = r[1].slice(0, 5); ctx.out('<b>Mempool:</b> ' + ctx.fmt(m.count, 0) + ' unconfirmed tx · ' + ctx.fmt(m.vsize / 1e6) + ' MB · total fees ' + ctx.fmt(m.total_fee / 1e8, 4) + ' BTC<br><br><b>Latest blocks</b><br>' + b.map(function (x) { return '#' + x.height + ' — ' + x.tx_count + ' tx · ' + new Date(x.timestamp * 1000).toLocaleTimeString(); }).join('<br>')); }).catch(function (e) { ctx.outText('Mempool error: ' + e.message); }); }
+      el.querySelector('#mGo').addEventListener('click', load); load(); ctx.every(60000, load);
+    } },
+    { id: 'whale', name: 'Whale Tracker', cat: 'Market', desc: 'Largest Bitcoin transfers in the latest block, straight from mempool.space.', run: function (el, ctx) {
+      el.innerHTML = btn('wGo', 'Scan latest block', true) + outBox();
+      function load() { ctx.outText('Scanning…'); ctx.fetchJson('https://mempool.space/api/blocks').then(function (b) { return ctx.fetchJson('https://mempool.space/api/block/' + b[0].id + '/txs'); }).then(function (txs) { var big = txs.map(function (t) { var v = t.vout.reduce(function (s, o) { return s + o.value; }, 0) / 1e8; return { id: t.txid, v: v }; }).sort(function (a, b2) { return b2.v - a.v; }).slice(0, 10); ctx.out('<b>Top transfers in the latest BTC block</b><br>' + big.map(function (x) { return ctx.fmt(x.v, 2) + ' BTC — ' + esc(x.id.slice(0, 20)) + '…'; }).join('<br>')); }).catch(function (e) { ctx.outText('Whale scan error: ' + e.message); }); }
+      el.querySelector('#wGo').addEventListener('click', load); load();
+    } },
+    { id: 'txnotify', name: 'Transaction Notifier', cat: 'Wallet', desc: 'Watch a Bitcoin or Ethereum address — X20 polls it and notifies you when a new transaction appears.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('tAddr', 'BTC or 0x address') + btn('tGo', 'Start watching', true) + '</div>' + outBox();
+      var lastCount = null, addr = '';
+      function check() { if (!addr) return; var url = addr.indexOf('0x') === 0 ? 'https://eth.blockscout.com/api/v2/addresses/' + addr : 'https://mempool.space/api/address/' + addr; ctx.fetchJson(url).then(function (d) { var n = d.chain_stats ? d.chain_stats.tx_count : (d.transactions_count || 0); if (lastCount !== null && n > lastCount) ctx.notify('New transaction on ' + addr.slice(0, 14) + '… (now ' + n + ' tx)'); lastCount = n; ctx.out('Watching ' + esc(addr) + '<br>Transactions: ' + n + ' · checked ' + new Date().toLocaleTimeString()); }).catch(function (e) { ctx.outText('Lookup error: ' + e.message); }); }
+      el.querySelector('#tGo').addEventListener('click', function () { addr = el.querySelector('#tAddr').value.trim(); lastCount = null; if (!addr) { ctx.outText('Enter an address.'); return; } check(); });
+      ctx.every(60000, check);
+    } },
+    { id: 'addressbook', name: 'Address Book', cat: 'Wallet', desc: 'Save labelled wallet addresses for quick copy.', run: crudPlugin('addressbook', [['name', 'Label'], ['addr', 'Address'], ['chain', 'Chain (BTC/ETH/…)']], function (it, ctx) { return '<b>' + esc(it.name) + '</b> · ' + esc(it.chain) + ' · <span class="mono">' + esc(it.addr) + '</span>'; }) },
+    { id: 'qrgen', name: 'QR Generator', cat: 'Tools', desc: 'Turn any text or wallet address into a QR code, rendered locally in your browser.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('qText', 'Text or address') + btn('qGo', 'Generate QR', true) + '</div><div id="qBox" style="margin-top:14px;background:#fff;padding:12px;display:inline-block;border-radius:8px"></div>' + outBox();
+      el.querySelector('#qGo').addEventListener('click', function () { var t = el.querySelector('#qText').value.trim(); var box = el.querySelector('#qBox'); box.innerHTML = ''; if (!t) { ctx.outText('Enter text first.'); return; } if (window.QRCode) { new window.QRCode(box, { text: t, width: 200, height: 200 }); ctx.outText('QR code generated for: ' + t.slice(0, 60)); } else ctx.outText('QR library failed to load — check connection and reopen.'); });
+    } },
+    { id: 'qrscan', name: 'QR Scanner', cat: 'Tools', desc: 'Decode a QR code from an image file you choose — nothing is uploaded.', run: function (el, ctx) {
+      el.innerHTML = '<input type="file" id="qsFile" accept="image/*" />' + outBox();
+      el.querySelector('#qsFile').addEventListener('change', function () { var f = this.files[0]; if (!f) return; var img = new Image(); img.onload = function () { var c = document.createElement('canvas'); c.width = img.width; c.height = img.height; var g = c.getContext('2d'); g.drawImage(img, 0, 0); var d = g.getImageData(0, 0, c.width, c.height); var code = window.jsQR ? window.jsQR(d.data, c.width, c.height) : null; ctx.out(code ? 'Decoded QR:<br><b>' + esc(code.data) + '</b>' : 'No QR code found in that image.'); URL.revokeObjectURL(img.src); }; img.src = URL.createObjectURL(f); });
+    } },
+    { id: 'passgen', name: 'Password Generator', cat: 'Security', desc: 'Strong random passwords from the browser crypto RNG, with length and symbol controls.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + num('pgLen', 'Length', '20') + '<select id="pgSym"><option value="1">With symbols</option><option value="0">Letters + digits only</option></select>' + btn('pgGo', 'Generate', true) + btn('pgCopy', 'Copy') + '</div>' + outBox();
+      var last = '';
+      el.querySelector('#pgGo').addEventListener('click', function () { var len = Math.max(8, Math.min(128, parseInt(el.querySelector('#pgLen').value, 10) || 20)); var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789' + (el.querySelector('#pgSym').value === '1' ? '!@#$%^&*()-_=+' : ''); var buf = new Uint32Array(len); crypto.getRandomValues(buf); last = Array.prototype.map.call(buf, function (n) { return chars[n % chars.length]; }).join(''); ctx.out('Generated password:<br><b>' + esc(last) + '</b>'); });
+      el.querySelector('#pgCopy').addEventListener('click', function () { if (last && navigator.clipboard) navigator.clipboard.writeText(last).then(function () { ctx.notify('Password copied.'); }); });
+    } },
+    { id: 'notes', name: 'Note Keeper', cat: 'Productivity', desc: 'Quick notes saved on this device, with timestamps.', run: crudPlugin('notes', [['title', 'Title'], ['body', 'Note text']], function (it) { return '<b>' + esc(it.title) + '</b> — ' + esc(it.body); }) },
+    { id: 'calc', name: 'Calculator', cat: 'Tools', desc: 'A full calculator with keyboard-friendly expression evaluation (no code execution — a real expression parser).', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('cExpr', 'e.g. (12.5 * 4) + 8 / 2') + btn('cGo', '=', true) + '</div>' + outBox();
+      function parse(s) { var pos = 0; function peek() { return s[pos]; } function eat(c) { if (s[pos] === c) pos++; } function expr() { var v = term(); while (peek() === '+' || peek() === '-') { var op = s[pos++]; var r = term(); v = op === '+' ? v + r : v - r; } return v; } function term() { var v = factor(); while (peek() === '*' || peek() === '/' || peek() === '%') { var op = s[pos++]; var r = factor(); v = op === '*' ? v * r : op === '/' ? v / r : v % r; } return v; } function factor() { if (peek() === '(') { pos++; var v = expr(); eat(')'); return v; } if (peek() === '-') { pos++; return -factor(); } var m = /^[0-9]*\.?[0-9]+/.exec(s.slice(pos)); if (!m) throw new Error('Unexpected character at ' + pos); pos += m[0].length; return parseFloat(m[0]); } var v = expr(); if (pos < s.length) throw new Error('Unexpected trailing characters'); return v; }
+      el.querySelector('#cGo').addEventListener('click', function () { try { ctx.out(esc(el.querySelector('#cExpr').value) + ' = <b>' + ctx.fmt(parse(el.querySelector('#cExpr').value.replace(/\s/g, '')), 8) + '</b>'); } catch (e) { ctx.outText('Expression error: ' + e.message); } });
+      el.querySelector('#cExpr').addEventListener('keydown', function (e) { if (e.key === 'Enter') el.querySelector('#cGo').click(); });
+    } },
+    { id: 'unitconv', name: 'Unit Converter', cat: 'Tools', desc: 'Convert BTC↔sats, ETH↔gwei/wei, KB/MB/GB, minutes/hours/days and °C/°F.', run: function (el, ctx) {
+      var units = { 'BTC → sats': 1e8, 'sats → BTC': 1e-8, 'ETH → gwei': 1e9, 'gwei → ETH': 1e-9, 'ETH → wei': 1e18, 'KB → MB': 1 / 1024, 'MB → GB': 1 / 1024, 'GB → MB': 1024, 'hours → days': 1 / 24, 'days → hours': 24, 'km → miles': 0.621371, 'miles → km': 1.60934 };
+      el.innerHTML = '<div class="plug-row">' + num('uAmt', 'Amount') + '<select id="uKind">' + Object.keys(units).map(function (k) { return '<option>' + k + '</option>'; }).join('') + '<option>°C → °F</option><option>°F → °C</option></select>' + btn('uGo', 'Convert', true) + '</div>' + outBox();
+      el.querySelector('#uGo').addEventListener('click', function () { var a = parseFloat(el.querySelector('#uAmt').value); var k = el.querySelector('#uKind').value; if (!isFinite(a)) { ctx.outText('Enter an amount.'); return; } var r = k === '°C → °F' ? a * 9 / 5 + 32 : k === '°F → °C' ? (a - 32) * 5 / 9 : a * units[k]; ctx.out(esc(a + ' ' + k + ' = <b>' + ctx.fmt(r, 8) + '</b>')); });
+    } },
+    { id: 'worldclock', name: 'World Clock', cat: 'Productivity', desc: 'Live clocks for Lagos, London, New York, Dubai and Tokyo, updating every second.', run: function (el, ctx) {
+      el.innerHTML = outBox();
+      var zones = [['Lagos', 'Africa/Lagos'], ['London', 'Europe/London'], ['New York', 'America/New_York'], ['Dubai', 'Asia/Dubai'], ['Tokyo', 'Asia/Tokyo'], ['Local', undefined]];
+      function tick() { ctx.out(zones.map(function (z) { return '<b>' + z[0] + '</b>: ' + new Date().toLocaleTimeString('en-GB', z[1] ? { timeZone: z[1] } : {}); }).join('<br>')); }
+      tick(); ctx.every(1000, tick);
+    } },
+    { id: 'weather', name: 'Weather', cat: 'Info', desc: 'Live weather for any city from Open-Meteo (no key needed).', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('wCity', 'City, e.g. Lagos', 'Lagos') + btn('wGo', 'Get weather', true) + '</div>' + outBox();
+      el.querySelector('#wGo').addEventListener('click', function () { var city = el.querySelector('#wCity').value.trim(); if (!city) { ctx.outText('Enter a city.'); return; } ctx.fetchJson('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1').then(function (g) { if (!g.results || !g.results.length) throw new Error('City not found'); var p = g.results[0]; return ctx.fetchJson('https://api.open-meteo.com/v1/forecast?latitude=' + p.latitude + '&longitude=' + p.longitude + '&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code').then(function (w) { return { p: p, w: w.current }; }); }).then(function (r) { ctx.out('<b>' + esc(r.p.name) + ', ' + esc(r.p.country || '') + '</b><br>Temperature: ' + r.w.temperature_2m + '°C<br>Humidity: ' + r.w.relative_humidity_2m + '%<br>Wind: ' + r.w.wind_speed_10m + ' km/h'); }).catch(function (e) { ctx.outText('Weather error: ' + e.message); }); });
+    } },
+    { id: 'news', name: 'Crypto News Feed', cat: 'Info', desc: 'Latest headlines from CoinDesk and Cointelegraph RSS, fetched live.', run: function (el, ctx) {
+      el.innerHTML = btn('nGo', 'Refresh headlines', true) + outBox();
+      function load() { ctx.outText('Loading headlines…'); ctx.fetchJson('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://www.coindesk.com/arc/outboundfeeds/rss/')).then(function (d) { if (!d.items) throw new Error('Feed empty'); ctx.out('<b>CoinDesk — latest</b><br>' + d.items.slice(0, 10).map(function (i) { return '• <a href="' + esc(i.link) + '" target="_blank" rel="noopener" style="color:var(--cyan)">' + esc(i.title) + '</a> <span style="color:var(--ink-2)">' + esc((i.pubDate || '').slice(0, 16)) + '</span>'; }).join('<br>')); }).catch(function (e) { ctx.outText('News feed error: ' + e.message + ' (the public RSS bridge may be rate-limited — try again shortly.)'); }); }
+      el.querySelector('#nGo').addEventListener('click', load); load();
+    } },
+    { id: 'rss', name: 'RSS Reader', cat: 'Info', desc: 'Read any public RSS/Atom feed by URL.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('rUrl', 'https://…/feed.xml') + btn('rGo', 'Load feed', true) + '</div>' + outBox();
+      el.querySelector('#rGo').addEventListener('click', function () { var u = el.querySelector('#rUrl').value.trim(); if (!u) { ctx.outText('Paste a feed URL.'); return; } ctx.fetchJson('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(u)).then(function (d) { if (!d.items) throw new Error('No items parsed'); ctx.out('<b>' + esc(d.feed.title || 'Feed') + '</b><br>' + d.items.slice(0, 12).map(function (i) { return '• <a href="' + esc(i.link) + '" target="_blank" rel="noopener" style="color:var(--cyan)">' + esc(i.title) + '</a>'; }).join('<br>')); }).catch(function (e) { ctx.outText('Feed error: ' + e.message); }); });
+    } },
+    { id: 'todo', name: 'Todo List', cat: 'Productivity', desc: 'Tasks with done state, saved on this device.', run: function (el, ctx) {
+      function draw() { var items = ctx.store.get('todo', []); el.innerHTML = '<div class="plug-row">' + inp('tNew', 'New task') + btn('tAdd', 'Add', true) + '</div>' + (items.length ? '<ul class="plug-list">' + items.map(function (t, i) { return '<li><button class="btn" type="button" data-tog="' + i + '">' + (t.done ? '✓ Done' : 'Mark done') + '</button> <span style="' + (t.done ? 'text-decoration:line-through' : '') + '">' + esc(t.text) + '</span> <button class="btn" type="button" data-del="' + i + '">Delete</button></li>'; }).join('') + '</ul>' : '<p style="color:var(--ink-2)">No tasks yet.</p>') + outBox();
+        el.querySelector('#tAdd').addEventListener('click', function () { var v = el.querySelector('#tNew').value.trim(); if (!v) return; items.push({ text: v, done: false }); ctx.store.set('todo', items); draw(); });
+        el.querySelectorAll('[data-tog]').forEach(function (b) { b.addEventListener('click', function () { var i = parseInt(b.getAttribute('data-tog'), 10); items[i].done = !items[i].done; ctx.store.set('todo', items); draw(); }); });
+        el.querySelectorAll('[data-del]').forEach(function (b) { b.addEventListener('click', function () { items.splice(parseInt(b.getAttribute('data-del'), 10), 1); ctx.store.set('todo', items); draw(); }); });
+      }
+      draw();
+    } },
+    { id: 'calendar', name: 'Calendar', cat: 'Productivity', desc: 'Month calendar with events you add per day, saved on this device.', run: function (el, ctx) {
+      var cur = new Date(); cur.setDate(1);
+      function draw() { var y = cur.getFullYear(), m = cur.getMonth(); var first = new Date(y, m, 1).getDay(); var days = new Date(y, m + 1, 0).getDate(); var ev = ctx.store.get('calendar', {}); var cells = ''; for (var i = 0; i < first; i++) cells += '<td></td>'; for (var d = 1; d <= days; d++) { var key = y + '-' + (m + 1) + '-' + d; cells += '<td style="' + (d === new Date().getDate() && m === new Date().getMonth() && y === new Date().getFullYear() ? 'color:var(--cyan);font-weight:700' : '') + '">' + d + (ev[key] ? '<br><span style="font-size:11px;color:var(--green)">' + esc(ev[key].slice(0, 14)) + '</span>' : '') + '</td>'; if ((first + d) % 7 === 0) cells += '</tr><tr>'; }
+        el.innerHTML = '<div class="plug-row"><button class="btn" type="button" id="calPrev">← Prev</button><b>' + cur.toLocaleString('en-US', { month: 'long', year: 'numeric' }) + '</b><button class="btn" type="button" id="calNext">Next →</button></div><table class="plug-table"><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr><tr>' + cells + '</tr></table><div class="plug-row">' + num('calDay', 'Day') + inp('calText', 'Event text') + btn('calAdd', 'Add event', true) + '</div>' + outBox();
+        el.querySelector('#calPrev').addEventListener('click', function () { cur.setMonth(cur.getMonth() - 1); draw(); });
+        el.querySelector('#calNext').addEventListener('click', function () { cur.setMonth(cur.getMonth() + 1); draw(); });
+        el.querySelector('#calAdd').addEventListener('click', function () { var d = parseInt(el.querySelector('#calDay').value, 10); var t = el.querySelector('#calText').value.trim(); if (!d || !t) { ctx.outText('Enter a day and event text.'); return; } ev[y + '-' + (m + 1) + '-' + d] = t; ctx.store.set('calendar', ev); draw(); });
+      }
+      draw();
+    } },
+    { id: 'fileconv', name: 'File Converter', cat: 'Tools', desc: 'Convert between JSON, CSV and plain text, and PNG/JPEG/WebP images — all locally.', run: function (el, ctx) {
+      el.innerHTML = area('fcIn', 'Paste JSON or CSV here…') + '<div class="plug-row"><select id="fcKind"><option value="json2csv">JSON → CSV</option><option value="csv2json">CSV → JSON</option><option value="jsonfmt">Format JSON</option></select>' + btn('fcGo', 'Convert', true) + btn('fcDl', 'Download result') + '</div><div class="plug-row"><span style="color:var(--ink-2)">Image:</span><input type="file" id="fcImg" accept="image/*" /><select id="fcFmt"><option value="image/png">PNG</option><option value="image/jpeg">JPEG</option><option value="image/webp">WebP</option></select></div>' + outBox();
+      var result = '';
+      el.querySelector('#fcGo').addEventListener('click', function () { var t = el.querySelector('#fcIn').value; var k = el.querySelector('#fcKind').value; try { if (k === 'jsonfmt') result = JSON.stringify(JSON.parse(t), null, 2); else if (k === 'json2csv') { var arr = JSON.parse(t); if (!Array.isArray(arr)) throw new Error('JSON must be an array of objects'); var keys = Object.keys(arr[0]); result = keys.join(',') + '\n' + arr.map(function (o) { return keys.map(function (kk) { return '"' + String(o[kk] == null ? '' : o[kk]).replace(/"/g, '""') + '"'; }).join(','); }).join('\n'); } else { var lines = t.trim().split(/\n/); var head = lines[0].split(',').map(function (s) { return s.trim(); }); result = JSON.stringify(lines.slice(1).filter(Boolean).map(function (l) { var parts = l.split(','); var o = {}; head.forEach(function (h, i) { o[h] = parts[i] || ''; }); return o; }), null, 2); } ctx.out(esc(result.slice(0, 3000))); } catch (e) { ctx.outText('Convert error: ' + e.message); } });
+      el.querySelector('#fcDl').addEventListener('click', function () { if (result) ctx.download('converted.txt', result); else ctx.outText('Convert something first.'); });
+      el.querySelector('#fcImg').addEventListener('change', function () { var f = this.files[0]; if (!f) return; var img = new Image(); img.onload = function () { var c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0); c.toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'converted.' + el.querySelector('#fcFmt').value.split('/')[1]; a.click(); ctx.outText('Image converted and downloaded.'); }, el.querySelector('#fcFmt').value, 0.92); URL.revokeObjectURL(img.src); }; img.src = URL.createObjectURL(f); });
+    } },
+    { id: 'imgcomp', name: 'Image Compressor', cat: 'Tools', desc: 'Shrink an image with a quality slider and see the real before/after size.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><input type="file" id="icFile" accept="image/*" /><label>Quality <span id="icQv">70%</span></label><input type="range" id="icQ" min="10" max="95" value="70" /></div><div id="icPrev"></div>' + outBox();
+      var file = null;
+      el.querySelector('#icQ').addEventListener('input', function () { el.querySelector('#icQv').textContent = this.value + '%'; });
+      el.querySelector('#icFile').addEventListener('change', function () { file = this.files[0]; if (!file) return; var img = new Image(); img.onload = function () { var max = 1600; var sc = Math.min(1, max / Math.max(img.width, img.height)); var c = document.createElement('canvas'); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(function (b) { el.querySelector('#icPrev').innerHTML = '<img src="' + URL.createObjectURL(b) + '" alt="Compressed preview" style="max-width:100%;border-radius:8px;margin-top:10px" />'; ctx.out('Original: ' + ctx.fmt(file.size / 1024, 1) + ' KB → Compressed JPEG: ' + ctx.fmt(b.size / 1024, 1) + ' KB (' + Math.round(100 - b.size / file.size * 100) + '% smaller) at quality ' + el.querySelector('#icQ').value + '%'); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'compressed.jpg'; a.textContent = 'Download compressed image'; a.style.color = 'var(--cyan)'; el.querySelector('#icPrev').appendChild(document.createElement('br')); el.querySelector('#icPrev').appendChild(a); }, 'image/jpeg', parseInt(el.querySelector('#icQ').value, 10) / 100); URL.revokeObjectURL(img.src); }; img.src = URL.createObjectURL(file); });
+    } },
+    { id: 'texttools', name: 'Text Tools', cat: 'Tools', desc: 'Word/character count, case conversion, slugify, reverse, and duplicate-line removal.', run: function (el, ctx) {
+      el.innerHTML = area('ttIn', 'Type or paste text…') + '<div class="plug-row">' + btn('ttCount', 'Count') + btn('ttUpper', 'UPPERCASE') + btn('ttLower', 'lowercase') + btn('ttTitle', 'Title Case') + btn('ttSlug', 'Slugify') + btn('ttRev', 'Reverse') + btn('ttDedup', 'Remove duplicate lines') + '</div>' + outBox();
+      function tx() { return el.querySelector('#ttIn'); }
+      el.querySelector('#ttCount').addEventListener('click', function () { var t = tx().value; ctx.out('Words: ' + (t.trim() ? t.trim().split(/\s+/).length : 0) + ' · Characters: ' + t.length + ' · Lines: ' + (t ? t.split(/\n/).length : 0) + ' · Reading time: ' + Math.max(1, Math.round((t.trim() ? t.trim().split(/\s+/).length : 0) / 200)) + ' min'); });
+      el.querySelector('#ttUpper').addEventListener('click', function () { tx().value = tx().value.toUpperCase(); });
+      el.querySelector('#ttLower').addEventListener('click', function () { tx().value = tx().value.toLowerCase(); });
+      el.querySelector('#ttTitle').addEventListener('click', function () { tx().value = tx().value.replace(/\w\S*/g, function (w) { return w[0].toUpperCase() + w.slice(1).toLowerCase(); }); });
+      el.querySelector('#ttSlug').addEventListener('click', function () { tx().value = tx().value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); });
+      el.querySelector('#ttRev').addEventListener('click', function () { tx().value = tx().value.split('').reverse().join(''); });
+      el.querySelector('#ttDedup').addEventListener('click', function () { var seen = {}; tx().value = tx().value.split(/\n/).filter(function (l) { if (seen[l]) return false; seen[l] = 1; return true; }).join('\n'); ctx.outText('Duplicate lines removed.'); });
+    } },
+    { id: 'jsonfmt', name: 'JSON Viewer', cat: 'Developer', desc: 'Validate, pretty-print, minify and inspect JSON with key counts.', run: function (el, ctx) {
+      el.innerHTML = area('jIn', '{"paste":"json"}') + '<div class="plug-row">' + btn('jFmt', 'Format', true) + btn('jMin', 'Minify') + btn('jVal', 'Validate + stats') + '</div>' + outBox();
+      function parse() { return JSON.parse(el.querySelector('#jIn').value); }
+      el.querySelector('#jFmt').addEventListener('click', function () { try { el.querySelector('#jIn').value = JSON.stringify(parse(), null, 2); ctx.outText('Formatted.'); } catch (e) { ctx.outText('Invalid JSON: ' + e.message); } });
+      el.querySelector('#jMin').addEventListener('click', function () { try { el.querySelector('#jIn').value = JSON.stringify(parse()); ctx.outText('Minified.'); } catch (e) { ctx.outText('Invalid JSON: ' + e.message); } });
+      el.querySelector('#jVal').addEventListener('click', function () { try { var o = parse(); var keys = 0; (function walk(x) { if (x && typeof x === 'object') { Object.keys(x).forEach(function (k) { keys++; walk(x[k]); }); } })(o); ctx.out('Valid JSON ✓<br>Type: ' + (Array.isArray(o) ? 'array (' + o.length + ' items)' : typeof o) + '<br>Total keys/elements: ' + keys + '<br>Size: ' + el.querySelector('#jIn').value.length + ' characters'); } catch (e) { ctx.outText('Invalid JSON: ' + e.message); } });
+    } },
+    { id: 'csvview', name: 'CSV Viewer', cat: 'Developer', desc: 'Paste CSV and see it as a table with row/column counts and a per-column summary.', run: function (el, ctx) {
+      el.innerHTML = area('csvIn', 'name,amount\nBTC,2\nETH,10') + '<div class="plug-row">' + btn('csvGo', 'View as table', true) + '</div><div id="csvTable" style="overflow:auto"></div>' + outBox();
+      el.querySelector('#csvGo').addEventListener('click', function () { var lines = el.querySelector('#csvIn').value.trim().split(/\n/).filter(Boolean); if (!lines.length) { ctx.outText('Paste CSV first.'); return; } var rows = lines.map(function (l) { return l.split(',').map(function (s) { return s.trim().replace(/^"|"$/g, ''); }); }); el.querySelector('#csvTable').innerHTML = '<table class="plug-table"><tr>' + rows[0].map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr>' + rows.slice(1, 51).map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table>'; ctx.out('Rows: ' + (rows.length - 1) + ' · Columns: ' + rows[0].length + (rows.length > 51 ? ' · showing first 50 rows' : '')); });
+    } },
+    { id: 'codefmt', name: 'Code Formatter', cat: 'Developer', desc: 'Format JSON exactly, and tidy CSS/JS by re-indenting braces line by line.', run: function (el, ctx) {
+      el.innerHTML = area('cfIn', 'Paste code…', 7) + '<div class="plug-row"><select id="cfKind"><option value="json">JSON</option><option value="css">CSS</option><option value="js">JavaScript (indent tidy)</option></select>' + btn('cfGo', 'Format', true) + '</div>' + outBox();
+      el.querySelector('#cfGo').addEventListener('click', function () {
+        var t = el.querySelector('#cfIn').value, k = el.querySelector('#cfKind').value;
+        try {
+          if (k === 'json') { el.querySelector('#cfIn').value = JSON.stringify(JSON.parse(t), null, 2); ctx.outText('JSON formatted.'); return; }
+          var flat = t.replace(/\s+/g, ' ').replace(/\{/g, ' {\n').replace(/\}/g, '\n}\n').replace(/;/g, ';\n');
+          var depth = 0, lines = flat.split('\n').map(function (l) { l = l.trim(); if (!l) return ''; if (l.charAt(0) === '}') depth = Math.max(0, depth - 1); var s = new Array(depth + 1).join('  ') + l; if (l.slice(-1) === '{') depth++; return s; }).filter(Boolean);
+          el.querySelector('#cfIn').value = lines.join('\n'); ctx.outText('Tidied ' + lines.length + ' lines. (Structural indent only — not a full parser.)');
+        } catch (e) { ctx.outText('Format error: ' + e.message); }
+      });
+    } },
+    { id: 'chartplot', name: 'Chart Plotter', cat: 'Data', desc: 'Paste numbers and get a real SVG line or bar chart with min/max/average.', run: function (el, ctx) {
+      el.innerHTML = area('cpIn', '10, 25, 18, 40, 33, 52', 3) + '<div class="plug-row"><select id="cpKind"><option value="line">Line</option><option value="bar">Bar</option></select>' + btn('cpGo', 'Plot chart', true) + '</div><div id="cpSvg"></div>' + outBox();
+      el.querySelector('#cpGo').addEventListener('click', function () {
+        var nums = el.querySelector('#cpIn').value.split(/[\s,]+/).map(parseFloat).filter(isFinite);
+        if (nums.length < 2) { ctx.outText('Enter at least 2 numbers.'); return; }
+        var W = 640, H = 220, mx = Math.max.apply(null, nums), mn = Math.min.apply(null, nums), rg = (mx - mn) || 1;
+        var pts = nums.map(function (n, i) { return [(i / (nums.length - 1)) * (W - 20) + 10, H - 20 - ((n - mn) / rg) * (H - 40)]; });
+        var svg;
+        if (el.querySelector('#cpKind').value === 'bar') { var bw = (W - 20) / nums.length; svg = pts.map(function (p, i) { return '<rect x="' + (10 + i * bw + 2) + '" y="' + p[1] + '" width="' + (bw - 4) + '" height="' + (H - 20 - p[1]) + '" fill="#00e5ff" opacity="0.75"/>'; }).join(''); }
+        else svg = '<polyline fill="none" stroke="#00e5ff" stroke-width="2.5" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="#00ff9d"/>'; }).join('');
+        el.querySelector('#cpSvg').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;background:rgba(0,0,0,.3);border-radius:8px;margin-top:10px">' + svg + '</svg>';
+        var avg = nums.reduce(function (a, b) { return a + b; }, 0) / nums.length;
+        ctx.out('Points: ' + nums.length + ' · Min: ' + ctx.fmt(mn, 4) + ' · Max: ' + ctx.fmt(mx, 4) + ' · Average: ' + ctx.fmt(avg, 4));
+      });
+    } },
+    { id: 'candle', name: 'Candlestick Chart', cat: 'Market', desc: 'Real BTC/ETH candlesticks from the Binance public API, drawn as SVG.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="cdSym"><option>BTCUSDT</option><option>ETHUSDT</option><option>BNBUSDT</option><option>SOLUSDT</option></select><select id="cdInt"><option>1h</option><option>4h</option><option>1d</option></select>' + btn('cdGo', 'Load candles', true) + '</div><div id="cdSvg"></div>' + outBox();
+      el.querySelector('#cdGo').addEventListener('click', function () {
+        var sym = el.querySelector('#cdSym').value, iv = el.querySelector('#cdInt').value;
+        ctx.fetchJson('https://api.binance.com/api/v3/klines?symbol=' + sym + '&interval=' + iv + '&limit=40').then(function (ks) {
+          var W = 660, H = 240, hi = Math.max.apply(null, ks.map(function (k) { return +k[2]; })), lo = Math.min.apply(null, ks.map(function (k) { return +k[3]; })), rg = (hi - lo) || 1, bw = W / ks.length;
+          function Y(v) { return H - 16 - ((v - lo) / rg) * (H - 32); }
+          var svg = ks.map(function (k, i) { var o = +k[1], h = +k[2], l = +k[3], c = +k[4], up = c >= o, col = up ? '#00ff9d' : '#ff5d73', x = i * bw + bw / 2; return '<line x1="' + x + '" y1="' + Y(h) + '" x2="' + x + '" y2="' + Y(l) + '" stroke="' + col + '"/><rect x="' + (x - bw * 0.32) + '" y="' + Y(Math.max(o, c)) + '" width="' + (bw * 0.64) + '" height="' + Math.max(1.5, Math.abs(Y(o) - Y(c))) + '" fill="' + col + '"/>'; }).join('');
+          el.querySelector('#cdSvg').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;background:rgba(0,0,0,.3);border-radius:8px;margin-top:10px">' + svg + '</svg>';
+          var last = ks[ks.length - 1]; ctx.out(sym + ' ' + iv + ' · last close $' + ctx.fmt(+last[4]) + ' · range $' + ctx.fmt(lo) + ' – $' + ctx.fmt(hi));
+        }).catch(function (e) { ctx.outText('Binance error: ' + e.message + ' (geo-restricted in some regions — try again or use another network.)'); });
+      });
+      el.querySelector('#cdGo').click();
+    } },
+    { id: 'heatmap', name: 'Market Heatmap', cat: 'Market', desc: 'Top-20 coins by market cap, colored by live 24h change (CoinGecko).', run: function (el, ctx) {
+      el.innerHTML = btn('hmGo', 'Refresh heatmap', true) + '<div class="hm-grid" id="hmGrid"></div>' + outBox();
+      function load() { ctx.fetchJson(CG + '/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1').then(function (rows) { el.querySelector('#hmGrid').innerHTML = rows.map(function (r) { var ch = r.price_change_percentage_24h || 0; var bg = ch >= 0 ? 'rgba(0,255,157,' + Math.min(0.95, 0.25 + Math.abs(ch) / 12) + ')' : 'rgba(255,93,115,' + Math.min(0.95, 0.25 + Math.abs(ch) / 12) + ')'; return '<div class="hm-cell" style="background:' + bg + '"><b>' + esc(r.symbol.toUpperCase()) + '</b><br>$' + ctx.fmt(r.current_price, r.current_price < 1 ? 4 : 2) + '<br>' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</div>'; }).join(''); ctx.out('Heatmap updated ' + new Date().toLocaleTimeString() + ' — intensity = size of 24h move.'); }).catch(function (e) { ctx.outText('Heatmap error: ' + e.message); }); }
+      el.querySelector('#hmGo').addEventListener('click', load); load();
+    } },
+    { id: 'orderbook', name: 'Order Book Viewer', cat: 'Market', desc: 'Live Binance order book depth for BTC/ETH with spread and totals.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="obSym"><option>BTCUSDT</option><option>ETHUSDT</option><option>SOLUSDT</option></select>' + btn('obGo', 'Load book', true) + '</div>' + outBox();
+      function load() { var sym = el.querySelector('#obSym').value; ctx.fetchJson('https://api.binance.com/api/v3/depth?symbol=' + sym + '&limit=12').then(function (d) { var asks = d.asks.slice().reverse(), bids = d.bids; var spread = (+asks[asks.length - 1][0]) - (+bids[0][0]); function rows(list, cls) { return list.map(function (x) { return '<tr><td class="' + cls + '">' + ctx.fmt(+x[0]) + '</td><td>' + ctx.fmt(+x[1], 4) + '</td><td>' + ctx.fmt(+x[0] * +x[1], 0) + '</td></tr>'; }).join(''); } ctx.out('<b>' + sym + '</b> · spread $' + ctx.fmt(spread) + '<table class="plug-table"><tr><th>Price</th><th>Amount</th><th>Total $</th></tr>' + rows(asks, 'neg') + rows(bids, 'pos') + '</table>'); }).catch(function (e) { ctx.outText('Order book error: ' + e.message); }); }
+      el.querySelector('#obGo').addEventListener('click', load); load(); ctx.every(20000, load);
+    } },
+    { id: 'feargreed', name: 'Fear & Greed Index', cat: 'Market', desc: 'The live Crypto Fear & Greed Index with the last 7 days (alternative.me).', run: function (el, ctx) {
+      el.innerHTML = btn('fgGo', 'Refresh index', true) + outBox();
+      function load() { ctx.fetchJson('https://api.alternative.me/fng/?limit=7&format=json').then(function (d) { var rows = d.data; var now = rows[0]; ctx.out('<b style="font-size:20px">' + now.value + ' — ' + esc(now.value_classification) + '</b><br><br>Last 7 days<br>' + rows.map(function (r) { return new Date(r.timestamp * 1000).toLocaleDateString() + ': ' + r.value + ' (' + esc(r.value_classification) + ')'; }).join('<br>')); }).catch(function (e) { ctx.outText('Index error: ' + e.message); }); }
+      el.querySelector('#fgGo').addEventListener('click', load); load();
+    } },
+    { id: 'staking', name: 'Staking Calculator', cat: 'Finance', desc: 'Compound staking rewards with APY, period and compounding frequency.', run: calcPlugin([['amount', 'Amount staked', '1000'], ['apy', 'APY %', '8'], ['years', 'Years', '1'], ['freq', 'Compounds per year', '12']], function (v) { var end = v.amount * Math.pow(1 + (v.apy / 100) / v.freq, v.freq * v.years); return 'Final value: <b>$' + fmt(end) + '</b><br>Rewards earned: <b>$' + fmt(end - v.amount) + '</b><br>Effective annual yield: ' + fmt((Math.pow(1 + (v.apy / 100) / v.freq, v.freq) - 1) * 100) + '%'; }, 'Calculate staking') },
+    { id: 'yieldc', name: 'Yield / APY Calculator', cat: 'Finance', desc: 'Convert APR to APY for any compounding frequency, plus earnings on a deposit.', run: calcPlugin([['amount', 'Deposit', '5000'], ['apr', 'APR %', '10'], ['freq', 'Compounds per year', '365']], function (v) { var apy = (Math.pow(1 + (v.apr / 100) / v.freq, v.freq) - 1) * 100; return 'APY: <b>' + fmt(apy) + '%</b><br>Value after 1 year: <b>$' + fmt(v.amount * (1 + apy / 100)) + '</b><br>Interest: $' + fmt(v.amount * apy / 100); }, 'Convert APR → APY') },
+    { id: 'tax', name: 'Tax Estimator', cat: 'Finance', desc: 'Estimate capital-gains tax from buy price, sell price, quantity and your tax rate.', run: calcPlugin([['buy', 'Buy price', '20000'], ['sell', 'Sell price', '35000'], ['qty', 'Quantity', '0.5'], ['rate', 'Tax rate %', '15']], function (v) { var gain = (v.sell - v.buy) * v.qty; if (gain <= 0) return 'No gain — estimated tax $0. (Loss: $' + fmt(Math.abs(gain)) + ')'; return 'Capital gain: $' + fmt(gain) + '<br>Estimated tax at ' + v.rate + '%: <b>$' + fmt(gain * v.rate / 100) + '</b><br>Net after tax: $' + fmt(gain * (1 - v.rate / 100)) + '<br><span style="color:var(--ink-2)">Estimate only — not tax advice.</span>'; }, 'Estimate tax') },
+    { id: 'pnl', name: 'Profit / Loss Calculator', cat: 'Finance', desc: 'Net P/L and ROI for a trade including fees on both sides.', run: calcPlugin([['buy', 'Buy price', '100'], ['sell', 'Sell price', '140'], ['qty', 'Quantity', '10'], ['fee', 'Fee % per side', '0.1']], function (v) { var cost = v.buy * v.qty * (1 + v.fee / 100); var proceeds = v.sell * v.qty * (1 - v.fee / 100); var pnl = proceeds - cost; return 'Cost (incl. fees): $' + fmt(cost) + '<br>Proceeds (after fees): $' + fmt(proceeds) + '<br>P/L: <b class="' + (pnl >= 0 ? 'pos' : 'neg') + '">$' + fmt(pnl) + '</b> · ROI ' + fmt(pnl / cost * 100) + '%'; }, 'Calculate P/L') },
+    { id: 'dca', name: 'DCA Calculator', cat: 'Finance', desc: 'Dollar-cost averaging projection: recurring buys, growth assumption, total invested vs value.', run: calcPlugin([['monthly', 'Buy per month $', '200'], ['months', 'Months', '24'], ['growth', 'Assumed yearly growth %', '10']], function (v) { var r = Math.pow(1 + v.growth / 100, 1 / 12); var val = 0; for (var i = 0; i < v.months; i++) val = (val + v.monthly) * r; var inv = v.monthly * v.months; return 'Total invested: $' + fmt(inv, 0) + '<br>Projected value: <b>$' + fmt(val, 0) + '</b><br>Projected gain: $' + fmt(val - inv, 0) + ' (assumes a steady ' + v.growth + '%/yr — real markets vary)'; }, 'Project DCA') },
+    { id: 'backup', name: 'Backup Exporter', cat: 'Data', desc: 'Download a full backup of your X20 data on this device (settings, plugin data, marketplace state) as one JSON file.', run: function (el, ctx) {
+      el.innerHTML = btn('bkGo', 'Download backup JSON', true) + outBox();
+      el.querySelector('#bkGo').addEventListener('click', function () { var data = {}; Object.keys(localStorage).forEach(function (k) { if (k.indexOf('x20-') === 0 && k.indexOf('session') < 0 && k.indexOf('admin') < 0) { try { data[k] = JSON.parse(localStorage.getItem(k)); } catch (e) { data[k] = localStorage.getItem(k); } } }); ctx.download('x20-backup-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ exported: new Date().toISOString(), data: data }, null, 2), 'application/json'); ctx.out('Backup downloaded with ' + Object.keys(data).length + ' data keys. Login credentials and sessions are never included.'); });
+    } },
+    { id: 'importexport', name: 'Import / Export Tools', cat: 'Data', desc: 'Restore an X20 backup JSON file, or copy your plugin data as text.', run: function (el, ctx) {
+      el.innerHTML = '<input type="file" id="ieFile" accept="application/json" />' + outBox();
+      el.querySelector('#ieFile').addEventListener('change', function () { var f = this.files[0]; if (!f) return; f.text().then(function (t) { try { var o = JSON.parse(t); var data = o.data || o; var n = 0; Object.keys(data).forEach(function (k) { if (k.indexOf('x20-') === 0 && k.indexOf('session') < 0 && k.indexOf('admin') < 0) { localStorage.setItem(k, typeof data[k] === 'string' ? data[k] : JSON.stringify(data[k])); n++; } }); ctx.out('Imported ' + n + ' data keys. Reopen plugins (and reload the page) to see restored data.'); } catch (e) { ctx.outText('Import error: ' + e.message); } }); });
+    } },
+    { id: 'themepacks', name: 'Theme Packs', cat: 'Appearance', desc: 'One-click color themes that write straight into X20 Settings and apply instantly.', run: function (el, ctx) {
+      var packs = { 'Cyber Cyan': { accent: '#00e5ff', bg: '#010a12', panel: '#03222e', ink: '#eaf7ff' }, 'Matrix Green': { accent: '#00ff9d', bg: '#011207', panel: '#032e1a', ink: '#eafff3' }, 'Solar Amber': { accent: '#ffc857', bg: '#120b01', panel: '#2e2003', ink: '#fff7e6' }, 'Crimson Ops': { accent: '#ff5d73', bg: '#120106', panel: '#2e0310', ink: '#ffeef1' }, 'Arctic Light': { accent: '#0288d1', bg: '#eef4f7', panel: '#ffffff', ink: '#0b2231' } };
+      el.innerHTML = '<div class="plug-row">' + Object.keys(packs).map(function (n) { return '<button class="btn" type="button" data-pack="' + esc(n) + '">' + esc(n) + '</button>'; }).join('') + '</div>' + outBox();
+      el.querySelectorAll('[data-pack]').forEach(function (b) { b.addEventListener('click', function () { var p = packs[b.getAttribute('data-pack')]; Object.keys(p).forEach(function (k) { window.X20SettingsV2.set(k, p[k]); }); ctx.out('Theme applied: <b>' + esc(b.getAttribute('data-pack')) + '</b> — the whole app just changed. Undo any time in X20 Settings.'); }); });
+    } },
+    { id: 'soundpacks', name: 'Sound Packs', cat: 'Appearance', desc: 'Preview and pick the chime pack X20 uses: Cyber, Soft, or Off.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="spPack"><option value="cyber">Cyber</option><option value="soft">Soft</option><option value="off">Off</option></select>' + btn('spApply', 'Apply pack', true) + btn('spTest', 'Test sound') + '</div>' + outBox();
+      el.querySelector('#spApply').addEventListener('click', function () { window.X20SettingsV2.set('chime', el.querySelector('#spPack').value); ctx.outText('Chime pack set to ' + el.querySelector('#spPack').value + ' (saved in Settings).'); });
+      el.querySelector('#spTest').addEventListener('click', function () { if (window.X20Sound && window.X20Sound.playCompletion) window.X20Sound.playCompletion('soundpack-test'); else ctx.outText('Sound engine not ready yet — interact with the app once and retry.'); });
+    } },
+    { id: 'shortcuts', name: 'Keyboard Shortcuts Manager', cat: 'System', desc: 'Real shortcuts: Alt+1…9 jump between views, Alt+P opens Plugins, Alt+S opens Settings.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="scOn"><option value="on">Shortcuts on</option><option value="off">Shortcuts off</option></select></div><ul class="plug-list"><li>Alt+1 Discovery · Alt+2 Market · Alt+3 Terminal</li><li>Alt+4 Saved Wallets · Alt+5 Live Wallets · Alt+6 Advanced Cyber</li><li>Alt+P Plugin Marketplace · Alt+S X20 Settings</li></ul>' + outBox();
+      el.querySelector('#scOn').value = ctx.store.get('shortcuts', 'on'); el.querySelector('#scOn').addEventListener('change', function () { ctx.store.set('shortcuts', this.value); ctx.outText('Shortcuts ' + this.value + '.'); });
+      if (!window.__x20ScBound) { window.__x20ScBound = true; document.addEventListener('keydown', function (e) { if (!e.altKey) return; var on = true; try { on = JSON.parse(localStorage.getItem('x20-plug-data-shortcuts') || '"on"') === 'on'; } catch (err) { } if (!on) return; var map = { '1': 'discovery', '2': 'market', '3': 'terminal', '4': 'saved', '5': 'live', '6': 'advanced', p: 'plugins', s: 'x20settings' }; var v = map[(e.key || '').toLowerCase()]; if (!v) return; e.preventDefault(); if (v === 'plugins') { openPlugins(); return; } var b = document.querySelector('.nav-btn[data-view="' + v + '"]'); if (b) b.click(); }); }
+      ctx.outText('Shortcuts are active as soon as this plugin is enabled.');
+    } },
+    { id: 'autorefresh', name: 'Auto-Refresh Manager', cat: 'System', desc: 'Control how often Market data refreshes while you work — writes into X20 Settings.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="arSel"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="0">Off</option></select>' + btn('arApply', 'Apply', true) + '</div>' + outBox();
+      el.querySelector('#arSel').value = String(window.X20SettingsV2.get().autoRefresh);
+      el.querySelector('#arApply').addEventListener('click', function () { window.X20SettingsV2.set('autoRefresh', el.querySelector('#arSel').value); ctx.outText('Market auto-refresh set to ' + el.querySelector('#arSel').value + 's and saved.'); });
+    } },
+    { id: 'modeswitch', name: 'Dark / Light Mode Switcher', cat: 'Appearance', desc: 'Switch the whole app between Dark, Light and Midnight instantly.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + btn('mdDark', 'Dark') + btn('mdLight', 'Light') + btn('mdMid', 'Midnight') + '</div>' + outBox();
+      function set(mode, bg, panel, ink) { var S = window.X20SettingsV2; S.set('mode', mode); S.set('bg', bg); S.set('panel', panel); S.set('ink', ink); ctx.outText('Mode: ' + mode + ' — applied everywhere and saved.'); }
+      el.querySelector('#mdDark').addEventListener('click', function () { set('dark', '#010a12', '#03222e', '#eaf7ff'); });
+      el.querySelector('#mdLight').addEventListener('click', function () { set('light', '#eef4f7', '#ffffff', '#0b2231'); });
+      el.querySelector('#mdMid').addEventListener('click', function () { set('midnight', '#000000', '#0a0a0a', '#eaf7ff'); });
+    } },
+    { id: 'fontswitch', name: 'Font Switcher', cat: 'Appearance', desc: 'Change the app font between Rajdhani, IBM Plex Mono, System and Serif.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="fsSel"><option value="rajdhani">Rajdhani</option><option value="mono">IBM Plex Mono</option><option value="system">System</option><option value="serif">Serif</option></select>' + btn('fsApply', 'Apply font', true) + '</div>' + outBox();
+      el.querySelector('#fsSel').value = window.X20SettingsV2.get().font;
+      el.querySelector('#fsApply').addEventListener('click', function () { window.X20SettingsV2.set('font', el.querySelector('#fsSel').value); ctx.outText('Font applied app-wide and saved.'); });
+    } },
+    { id: 'layout', name: 'Layout Switcher', cat: 'Appearance', desc: 'Sidebar density layouts: Standard, Compact sidebar, Roomy panels.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + btn('lyStd', 'Standard') + btn('lyCompact', 'Compact sidebar') + btn('lyRoomy', 'Roomy panels') + '</div>' + outBox();
+      el.querySelector('#lyStd').addEventListener('click', function () { document.body.classList.remove('x20-lay-compact'); window.X20SettingsV2.set('density', 'normal'); ctx.outText('Standard layout.'); });
+      el.querySelector('#lyCompact').addEventListener('click', function () { document.body.classList.add('x20-lay-compact'); window.X20SettingsV2.set('density', 'compact'); ctx.outText('Compact sidebar + compact panels.'); });
+      el.querySelector('#lyRoomy').addEventListener('click', function () { document.body.classList.remove('x20-lay-compact'); window.X20SettingsV2.set('density', 'roomy'); ctx.outText('Roomy panels.'); });
+    } },
+    { id: 'scheduler', name: 'Backup Scheduler', cat: 'System', desc: 'Automatic snapshots of your X20 plugin + settings data into local backup slots, on a schedule you pick.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="bsEvery"><option value="0">Off</option><option value="5">Every 5 minutes</option><option value="30">Every 30 minutes</option><option value="60">Every hour</option></select>' + btn('bsNow', 'Snapshot now', true) + btn('bsList', 'List snapshots') + '</div>' + outBox();
+      function snap() { var data = {}; Object.keys(localStorage).forEach(function (k) { if (k.indexOf('x20-plug-data-') === 0 || k === 'x20-settings-v2' || k === 'x20-mkt-admin-v1') data[k] = localStorage.getItem(k); }); var snaps = ctx.store.get('scheduler', []); snaps.unshift({ at: new Date().toISOString(), keys: Object.keys(data).length, data: data }); ctx.store.set('scheduler', snaps.slice(0, 5)); return snaps[0]; }
+      el.querySelector('#bsNow').addEventListener('click', function () { var s = snap(); ctx.out('Snapshot saved: ' + esc(s.at) + ' · ' + s.keys + ' data keys.'); });
+      el.querySelector('#bsList').addEventListener('click', function () { var snaps = ctx.store.get('scheduler', []); ctx.out(snaps.length ? snaps.map(function (s) { return esc(s.at) + ' — ' + s.keys + ' keys'; }).join('<br>') : 'No snapshots yet.'); });
+      el.querySelector('#bsEvery').addEventListener('change', function () { ctx.store.set('schedulerEvery', this.value); ctx.outText('Schedule saved. While this plugin stays open, snapshots run on that interval.'); });
+      var every = parseInt(ctx.store.get('schedulerEvery', '0'), 10); el.querySelector('#bsEvery').value = String(every);
+      if (every > 0) ctx.every(every * 60000, function () { snap(); ctx.notify('Scheduled backup snapshot saved.'); });
+    } },
+    { id: 'actexport', name: 'Activity Exporter', cat: 'Data', desc: 'Export everything X20 stored on this device for you — settings and plugin data — as JSON or a key summary.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + btn('aeJson', 'Download JSON', true) + btn('aeSummary', 'Show summary') + '</div>' + outBox();
+      function collect() { var data = {}; Object.keys(localStorage).forEach(function (k) { if (k.indexOf('x20-plug-data-') === 0 || k === 'x20-settings-v2') data[k] = localStorage.getItem(k); }); return data; }
+      el.querySelector('#aeJson').addEventListener('click', function () { ctx.download('x20-activity-export.json', JSON.stringify(collect(), null, 2), 'application/json'); ctx.outText('Export downloaded.'); });
+      el.querySelector('#aeSummary').addEventListener('click', function () { var d = collect(); var ks = Object.keys(d); ctx.out(ks.length ? ks.map(function (k) { return esc(k) + ' — ' + (d[k] || '').length + ' chars'; }).join('<br>') : 'Nothing stored yet.'); });
+    } },
+    { id: 'health', name: 'Wallet Health Checker', cat: 'Wallet', desc: 'Check any BTC or ETH address: balance, transaction count and status from live explorers.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('hAddr', 'BTC or 0x address') + btn('hGo', 'Check wallet', true) + '</div>' + outBox();
+      el.querySelector('#hGo').addEventListener('click', function () { var a = el.querySelector('#hAddr').value.trim(); if (!a) { ctx.outText('Enter an address.'); return; } ctx.outText('Checking…'); if (a.indexOf('0x') === 0) { ctx.fetchJson('https://eth.blockscout.com/api/v2/addresses/' + a).then(function (d) { ctx.out('<b>ETH address</b> ' + esc(a.slice(0, 18)) + '…<br>Balance: ' + ctx.fmt(Number(d.coin_balance || 0) / 1e18, 6) + ' ETH<br>Transactions: ' + ctx.fmt(d.transactions_count, 0) + '<br>Token transfers: ' + ctx.fmt(d.token_transfers_count, 0) + '<br>Status: ' + (d.transactions_count > 0 ? 'Active — history found' : 'No activity yet')); }).catch(function (e) { ctx.outText('Lookup error: ' + e.message); }); } else { ctx.fetchJson('https://mempool.space/api/address/' + a).then(function (d) { var cs = d.chain_stats || {}; var bal = (cs.funded_txo_sum - cs.spent_txo_sum) / 1e8; ctx.out('<b>BTC address</b> ' + esc(a.slice(0, 18)) + '…<br>Balance: ' + ctx.fmt(bal, 8) + ' BTC<br>Transactions: ' + ctx.fmt(cs.tx_count, 0) + '<br>Total received: ' + ctx.fmt(cs.funded_txo_sum / 1e8, 8) + ' BTC<br>Status: ' + (cs.tx_count > 0 ? 'Active — history found' : 'No activity yet')); }).catch(function (e) { ctx.outText('Lookup error: ' + e.message); }); } });
+    } },
+    { id: 'dupdetect', name: 'Duplicate Detector', cat: 'Data', desc: 'Paste a list — finds duplicate lines/addresses with counts.', run: function (el, ctx) {
+      el.innerHTML = area('ddIn', 'One item per line…') + '<div class="plug-row">' + btn('ddGo', 'Find duplicates', true) + '</div>' + outBox();
+      el.querySelector('#ddGo').addEventListener('click', function () { var lines = el.querySelector('#ddIn').value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean); var seen = {}, dups = {}; lines.forEach(function (l) { if (seen[l]) dups[l] = (dups[l] || 1) + 1; seen[l] = 1; }); var ks = Object.keys(dups); ctx.out('Total items: ' + lines.length + ' · Unique: ' + Object.keys(seen).length + ' · Duplicated: ' + ks.length + (ks.length ? '<br>' + ks.map(function (k) { return esc(k) + ' × ' + dups[k]; }).join('<br>') : '')); });
+    } },
+    { id: 'balhist', name: 'Balance History Chart', cat: 'Market', desc: '30-day price history chart for a coin from CoinGecko, drawn as SVG with stats.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="bhCoin"><option>bitcoin</option><option>ethereum</option><option>bnb</option><option>solana</option><option>tron</option></select>' + btn('bhGo', 'Load 30 days', true) + '</div><div id="bhSvg"></div>' + outBox();
+      el.querySelector('#bhGo').addEventListener('click', function () { var coin = el.querySelector('#bhCoin').value; ctx.fetchJson(CG + '/coins/' + coin + '/market_chart?vs_currency=usd&days=30').then(function (d) { var pts0 = d.prices.map(function (p) { return p[1]; }); var mx = Math.max.apply(null, pts0), mn = Math.min.apply(null, pts0), rg = (mx - mn) || 1, W = 640, H = 200; var pts = pts0.map(function (v, i) { return [(i / (pts0.length - 1)) * (W - 16) + 8, H - 14 - ((v - mn) / rg) * (H - 28)]; }); el.querySelector('#bhSvg').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;background:rgba(0,0,0,.3);border-radius:8px;margin-top:10px"><polyline fill="none" stroke="#00e5ff" stroke-width="2" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/></svg>'; var chg = (pts0[pts0.length - 1] - pts0[0]) / pts0[0] * 100; ctx.out('<b>' + esc(coin) + '</b> 30d · Low $' + ctx.fmt(mn) + ' · High $' + ctx.fmt(mx) + ' · Now $' + ctx.fmt(pts0[pts0.length - 1]) + ' · Change <span class="' + (chg >= 0 ? 'pos' : 'neg') + '">' + chg.toFixed(2) + '%</span>'); }).catch(function (e) { ctx.outText('History error: ' + e.message); }); });
+      el.querySelector('#bhGo').click();
+    } },
+    { id: 'fx', name: 'Exchange Rate Checker', cat: 'Market', desc: 'Live BTC/ETH rates in USD, EUR, GBP and NGN plus cross-rates (CoinGecko).', run: function (el, ctx) {
+      el.innerHTML = btn('fxGo', 'Refresh rates', true) + outBox();
+      function load() { priceCache.at = 0; ctx.prices().then(function (d) { ctx.out('<table class="plug-table"><tr><th>Coin</th><th>USD</th><th>EUR</th><th>GBP</th><th>NGN</th></tr>' + ['bitcoin', 'ethereum', 'bnb', 'solana', 'tron'].map(function (c) { var p = d[c]; return '<tr><td>' + c.toUpperCase() + '</td><td>$' + ctx.fmt(p.usd) + '</td><td>€' + ctx.fmt(p.eur) + '</td><td>£' + ctx.fmt(p.gbp) + '</td><td>₦' + ctx.fmt(p.ngn, 0) + '</td></tr>'; }).join('') + '</table>EUR/USD: ' + ctx.fmt(d.bitcoin.usd / d.bitcoin.eur, 4) + ' · GBP/USD: ' + ctx.fmt(d.bitcoin.usd / d.bitcoin.gbp, 4) + ' · USD/NGN: ' + ctx.fmt(d.bitcoin.ngn / d.bitcoin.usd, 2)); }).catch(function (e) { ctx.outText('Rates error: ' + e.message); }); }
+      el.querySelector('#fxGo').addEventListener('click', load); load();
+    } },
+    { id: 'netstatus', name: 'Network Status Monitor', cat: 'Network', desc: 'Live chain status: BTC tip height, ETH block, mempool congestion and your connection state.', run: function (el, ctx) {
+      el.innerHTML = btn('nsGo', 'Refresh status', true) + outBox();
+      function load() { Promise.all([ctx.fetchJson('https://mempool.space/api/blocks/tip/height'), ctx.fetchJson('https://eth.blockscout.com/api/v2/main-page/blocks').catch(function () { return null; }), ctx.fetchJson('https://mempool.space/api/mempool')]).then(function (r) { var eth = r[1] && r[1].items && r[1].items[0] ? r[1].items[0].height : 'n/a'; ctx.out('<b>Bitcoin</b> tip height: ' + ctx.fmt(r[0], 0) + '<br><b>Ethereum</b> latest block: ' + ctx.fmt(eth, 0) + '<br><b>BTC mempool:</b> ' + ctx.fmt(r[2].count, 0) + ' unconfirmed tx<br><b>Your connection:</b> ' + (navigator.onLine ? 'Online' : 'Offline') + ' · ' + new Date().toLocaleTimeString()); }).catch(function (e) { ctx.outText('Status error: ' + e.message); }); }
+      el.querySelector('#nsGo').addEventListener('click', load); load(); ctx.every(45000, load);
+    } },
+    { id: 'explorers', name: 'Block Explorer Quick-Links', cat: 'Wallet', desc: 'Paste any address or tx hash — get its page on every major explorer.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('exVal', 'Address or tx hash') + btn('exGo', 'Build links', true) + '</div>' + outBox();
+      el.querySelector('#exGo').addEventListener('click', function () { var v = el.querySelector('#exVal').value.trim(); if (!v) { ctx.outText('Enter an address or hash.'); return; } var isTx = v.length >= 60; var links; if (v.indexOf('0x') === 0) { links = [['Blockscout', 'https://eth.blockscout.com/' + (isTx ? 'tx/' : 'address/') + v], ['Etherscan', 'https://etherscan.io/' + (isTx ? 'tx/' : 'address/') + v], ['BscScan (BNB)', 'https://bscscan.com/' + (isTx ? 'tx/' : 'address/') + v]]; } else { links = [['mempool.space', 'https://mempool.space/' + (isTx ? 'tx/' : 'address/') + v], ['Blockstream', 'https://blockstream.info/' + (isTx ? 'tx/' : 'address/') + v], ['Blockchain.com', 'https://www.blockchain.com/explorer/' + (isTx ? 'transactions/' : 'addresses/') + v]]; } ctx.out(links.map(function (l) { return '• <a href="' + l[1] + '" target="_blank" rel="noopener" style="color:var(--cyan)">' + l[0] + '</a>'; }).join('<br>')); });
+    } },
+    { id: 'contract', name: 'Contract Checker', cat: 'Developer', desc: 'Look up an Ethereum address on Blockscout: contract or wallet, token balances, activity.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('ccAddr', '0x address') + btn('ccGo', 'Check', true) + '</div>' + outBox();
+      el.querySelector('#ccGo').addEventListener('click', function () { var a = el.querySelector('#ccAddr').value.trim(); if (a.indexOf('0x') !== 0) { ctx.outText('Enter a 0x address.'); return; } ctx.fetchJson('https://eth.blockscout.com/api/v2/addresses/' + a).then(function (d) { ctx.out('Address: ' + esc(a) + '<br>Type: <b>' + (d.is_contract ? 'Smart contract' + (d.creation_status ? ' (' + esc(d.creation_status) + ')' : '') : 'Wallet (EOA)') + '</b><br>ETH balance: ' + ctx.fmt(Number(d.coin_balance || 0) / 1e18, 6) + '<br>Transactions: ' + ctx.fmt(d.transactions_count, 0) + '<br>Has tokens: ' + (d.has_token_transfers ? 'yes' : 'no') + '<br>Verified/Scam flags: ' + (d.is_verified ? 'verified ' : '') + (d.is_scam ? '⚠ flagged scam' : 'none')); }).catch(function (e) { ctx.outText('Checker error: ' + e.message); }); });
+    } },
+    { id: 'tokenscan', name: 'Token Scanner', cat: 'Developer', desc: 'Scan an ERC-20 token contract: name, symbol, supply, holders (Blockscout).', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('tsAddr', 'Token contract 0x…') + btn('tsGo', 'Scan token', true) + '</div>' + outBox();
+      el.querySelector('#tsGo').addEventListener('click', function () { var a = el.querySelector('#tsAddr').value.trim(); if (a.indexOf('0x') !== 0) { ctx.outText('Enter a 0x contract address.'); return; } ctx.fetchJson('https://eth.blockscout.com/api/v2/tokens/' + a).then(function (d) { var dec = parseInt(d.decimals || '18', 10); var supply = d.total_supply ? Number(d.total_supply) / Math.pow(10, dec) : 0; ctx.out('<b>' + esc(d.name || '?') + ' (' + esc(d.symbol || '?') + ')</b><br>Type: ' + esc(d.type || '') + '<br>Total supply: ' + ctx.fmt(supply, 2) + '<br>Holders: ' + ctx.fmt(d.holders, 0) + '<br>Decimals: ' + dec); }).catch(function (e) { ctx.outText('Token scan error: ' + e.message + ' (not a token contract, or not indexed.)'); }); });
+    } },
+    { id: 'nft', name: 'NFT Viewer', cat: 'Wallet', desc: 'View an NFT by contract address and token ID — metadata and image from Blockscout.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('nfAddr', 'NFT contract 0x…') + num('nfId', 'Token ID') + btn('nfGo', 'View NFT', true) + '</div><div id="nfBox"></div>' + outBox();
+      el.querySelector('#nfGo').addEventListener('click', function () { var a = el.querySelector('#nfAddr').value.trim(), id = el.querySelector('#nfId').value.trim(); if (a.indexOf('0x') !== 0 || !id) { ctx.outText('Enter the contract address and a token ID.'); return; } ctx.fetchJson('https://eth.blockscout.com/api/v2/tokens/' + a + '/instances/' + id).then(function (d) { var md = d.metadata || {}; var img = d.image_url || md.image || ''; el.querySelector('#nfBox').innerHTML = img ? '<img src="' + esc(img) + '" alt="NFT artwork" style="max-width:280px;border-radius:10px;margin-top:10px" />' : ''; ctx.out('<b>' + esc(md.name || ('Token #' + id)) + '</b><br>' + esc(md.description || '') + '<br>Owner: ' + esc((d.owner && d.owner.hash) || 'unknown')); }).catch(function (e) { ctx.outText('NFT lookup error: ' + e.message + ' (instance not indexed on Blockscout.)'); }); });
+    } },
+    { id: 'defi', name: 'DeFi Dashboard', cat: 'Market', desc: 'Top DeFi protocols by total value locked, live from DefiLlama.', run: function (el, ctx) {
+      el.innerHTML = btn('dfGo', 'Refresh TVL', true) + outBox();
+      function load() { ctx.fetchJson('https://api.llama.fi/protocols').then(function (rows) { var top = rows.filter(function (r) { return r.tvl > 0; }).sort(function (a, b) { return b.tvl - a.tvl; }).slice(0, 12); var tot = rows.reduce(function (s, r) { return s + (r.tvl || 0); }, 0); ctx.out('<b>Total DeFi TVL: $' + ctx.fmt(tot / 1e9, 1) + 'B</b><table class="plug-table"><tr><th>Protocol</th><th>Chain</th><th>TVL</th><th>1d</th></tr>' + top.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.chain || '') + '</td><td>$' + ctx.fmt(r.tvl / 1e6, 0) + 'M</td><td class="' + ((r.change_1d || 0) >= 0 ? 'pos' : 'neg') + '">' + ctx.fmt(r.change_1d, 2) + '%</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('DeFi error: ' + e.message); }); }
+      el.querySelector('#dfGo').addEventListener('click', load); load();
+    } }
+  ];
+
+  /* ================= MARKETPLACE UI ================= */
+  var stageCtx = null, currentPlugin = null;
+  function closeStage() { if (stageCtx) { stageCtx.cleanup(); stageCtx = null; } currentPlugin = null; var st = $('plugStage'); if (st) { st.hidden = true; st.innerHTML = ''; } }
+  function openPlugin(id) {
+    var p = PLUGINS.find(function (x) { return x.id === id; }); if (!p) return;
+    closeStage();
+    var st = $('plugStage'); st.hidden = false;
+    st.innerHTML = '<div class="plug-stage"><div class="plug-row" style="justify-content:space-between;margin-top:0"><h3>' + esc(p.name) + '</h3><button class="btn" type="button" id="plugClose">Close</button></div><p style="margin:0;color:var(--ink-2)">' + esc(p.desc) + '</p><div id="plugRun"></div></div>';
+    st.querySelector('#plugClose').addEventListener('click', closeStage);
+    var runEl = st.querySelector('#plugRun');
+    stageCtx = makeCtx(runEl); currentPlugin = id;
+    try { p.run(runEl, stageCtx); } catch (e) { runEl.innerHTML = '<div class="plug-out">This plugin failed to start: ' + esc(e.message) + '</div>'; }
+    st.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function renderPlugins() {
+    var grid = $('plugGrid'); if (!grid) return;
+    var admin = isAdmin(), st = mstate();
+    var note = $('plugRoleNote');
+    if (note) note.textContent = admin ? ('Admin mode — you control all ' + PLUGINS.length + ' plugins: Install, Enable, Disable, Uninstall. Users only see the plugins you enable.') : 'Plugins your admin enabled for you. Tap Open to run one.';
+    var catSel = $('plugCat');
+    if (catSel && catSel.options.length <= 1) { var cats = []; PLUGINS.forEach(function (p) { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); }); cats.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; catSel.appendChild(o); }); }
+    var q = (($('plugSearch') || {}).value || '').toLowerCase(), cat = (catSel || {}).value || '';
+    var visible = PLUGINS.filter(function (p) { if (!admin && st[p.id] !== 'on') return false; if (cat && p.cat !== cat) return false; if (q && (p.name + ' ' + p.desc).toLowerCase().indexOf(q) < 0) return false; return true; });
+    if (!visible.length) { grid.innerHTML = '<p style="color:var(--ink-2)">' + (admin ? 'No plugins match.' : 'No plugins are enabled for you yet — ask the admin to enable some in this Marketplace.') + '</p>'; return; }
+    grid.innerHTML = visible.map(function (p) {
+      var s = st[p.id];
+      var badge = s === 'on' ? '<span class="plug-badge on">ENABLED</span>' : s === 'off' ? '<span class="plug-badge">INSTALLED · DISABLED</span>' : '<span class="plug-badge">NOT INSTALLED</span>';
+      var acts = '';
+      if (admin) {
+        if (!s) acts = '<button class="btn btn-cyan" type="button" data-act="install" data-id="' + p.id + '">Install</button>';
+        else {
+          if (s === 'on') acts += '<button class="btn btn-cyan" type="button" data-act="open" data-id="' + p.id + '">Open</button><button class="btn" type="button" data-act="disable" data-id="' + p.id + '">Disable</button>';
+          else acts += '<button class="btn btn-cyan" type="button" data-act="enable" data-id="' + p.id + '">Enable</button>';
+          acts += '<button class="btn" type="button" data-act="uninstall" data-id="' + p.id + '">Uninstall</button>';
+        }
+      } else if (s === 'on') acts = '<button class="btn btn-cyan" type="button" data-act="open" data-id="' + p.id + '">Open</button>';
+      return '<div class="plug-card"><h4>' + esc(p.name) + '</h4><span class="plug-badge">' + esc(p.cat) + '</span> ' + badge + '<p>' + esc(p.desc) + '</p><div class="plug-actions">' + acts + '</div></div>';
+    }).join('');
+    grid.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () {
+      var id = b.getAttribute('data-id'), act = b.getAttribute('data-act'), s2 = mstate();
+      if (act === 'install') { s2[id] = 'off'; setMstate(s2); notify('Plugin installed — enable it to make it available.'); }
+      if (act === 'enable') { s2[id] = 'on'; setMstate(s2); notify('Plugin enabled.'); }
+      if (act === 'disable') { if (currentPlugin === id) closeStage(); s2[id] = 'off'; setMstate(s2); notify('Plugin disabled.'); }
+      if (act === 'uninstall') { if (currentPlugin === id) closeStage(); delete s2[id]; setMstate(s2); notify('Plugin uninstalled.'); }
+      if (act === 'open') { openPlugin(id); return; }
+      renderPlugins();
+    }); });
+  }
+  function openPlugins() { var b = document.querySelector('.nav-btn[data-view="plugins"]'); if (b) b.click(); renderPlugins(); }
+  window.X20Plugins = { list: PLUGINS, open: openPlugin, render: renderPlugins, state: mstate };
+  function testAllPlugins() {
+    var box = $('plugTestOut'); box.hidden = false; box.textContent = 'Testing ' + PLUGINS.length + ' plugins — installing, enabling and opening each one…';
+    var results = [], i = 0;
+    function next() {
+      if (i >= PLUGINS.length) {
+        var ok = results.filter(function (r) { return r.ok; }).length;
+        box.innerHTML = '<b>Plugin test complete: ' + ok + ' / ' + results.length + ' working</b><br>' + results.map(function (r) { return (r.ok ? '✓ ' : '✗ ') + esc(r.name) + (r.ok ? '' : ' — ' + esc(r.err)); }).join('<br>');
+        return;
+      }
+      var p = PLUGINS[i++];
+      var host = document.createElement('div'); host.style.display = 'none'; document.body.appendChild(host);
+      var ctx = makeCtx(host);
+      try { p.run(host, ctx); } catch (e) { results.push({ name: p.name, ok: false, err: e.message }); ctx.cleanup(); host.remove(); setTimeout(next, 10); return; }
+      setTimeout(function () { var ok = host.innerHTML.trim().length > 0; results.push({ name: p.name, ok: ok, err: ok ? '' : 'rendered empty' }); ctx.cleanup(); host.remove(); next(); }, 120);
+    }
+    next();
+  }
+
+  /* ================= BOOT ================= */
+  applySettings();
+  bindSettings();
+  renderPlugins();
+  var ps = $('plugSearch'); if (ps) ps.addEventListener('input', renderPlugins);
+  var pc = $('plugCat'); if (pc) pc.addEventListener('change', renderPlugins);
+  var ta = $('plugTestAll'); if (ta) { if (!isAdmin()) ta.hidden = true; ta.addEventListener('click', testAllPlugins); }
+  var wp = $('wsPlugOpen'); if (wp) wp.addEventListener('click', function () { openPlugins(); var info = $('wsPlugInfo'); if (info) info.textContent = PLUGINS.length + ' plugins are available in the Plugin Marketplace. Admin state: ' + Object.keys(mstate()).length + ' installed.'; });
+  setTimeout(pullSettings, 2500);
+  setInterval(function () { renderPlugins(); }, 30000);
 })();
 </script>
 </body>
