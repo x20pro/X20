@@ -28,6 +28,7 @@ create extension if not exists pgcrypto;
 create table if not exists public.x20_profiles (
   user_id     uuid primary key,
   username    text not null unique,
+  email       text,
   role        text not null default 'user' check (role in ('admin', 'user')),
   created_by  uuid,
   is_enabled  boolean not null default true,
@@ -186,3 +187,30 @@ as $$
 $$;
 revoke all on function public.x20_admin_exists() from public;
 grant execute on function public.x20_admin_exists() to anon, authenticated;
+
+-- ------------------------------------------------------- username sign-in
+-- Accounts sign up with a REAL email (Supabase Auth rejects made-up
+-- addresses), stored on the profile row. The login screen accepts the
+-- username OR the email; this security-definer function resolves one
+-- exact username to its email (or NULL) for a not-yet-signed-in visitor,
+-- exposing nothing else. Safe for anon to call.
+alter table public.x20_profiles
+  add column if not exists email text;
+
+create or replace function public.x20_email_for_username(p_username text)
+returns text
+language sql
+stable
+security definer
+set search_path = public, auth
+as $$
+  select coalesce(p.email, u.email)
+  from public.x20_profiles p
+  join auth.users u on u.id = p.user_id
+  where lower(p.username) = lower(trim(p_username))
+    and p.is_enabled
+    and coalesce(p.email, u.email) is not null
+  limit 1;
+$$;
+revoke all on function public.x20_email_for_username(text) from public;
+grant execute on function public.x20_email_for_username(text) to anon, authenticated;

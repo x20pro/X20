@@ -617,7 +617,7 @@
 
         <!-- LOGIN VIEW -->
         <form id="authLoginView" class="gate-form" autocomplete="off" novalidate>
-          <label class="gate-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><input type="text" id="loginUser" placeholder="Username" aria-label="Username" autocomplete="username" autocapitalize="none" spellcheck="false" /></label>
+          <label class="gate-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><input type="text" id="loginUser" placeholder="Username or email" aria-label="Username or email" autocomplete="username" autocapitalize="none" spellcheck="false" /></label>
           <label class="gate-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="loginPass" placeholder="Password" aria-label="Password" autocomplete="current-password" /><button type="button" class="gate-eye" id="loginEye" aria-label="Show or hide password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
           <p class="form-error" id="loginError" hidden></p>
           <p class="gate-lock" id="loginLock" role="status" hidden></p>
@@ -636,8 +636,12 @@
         <form id="authSetupView" class="gate-form" autocomplete="off" novalidate hidden>
           <p class="gate-setup-title">FIRST-TIME ADMIN SETUP</p>
           <p class="gate-fine" style="text-align:left">Choose your own administrator credentials. This creates the one <strong style="color:var(--ink)">server</strong> admin account in Supabase Auth — the password lives on the server only, never in this browser, never in chat, never hard-coded, and there is no default password. Once it is created, <strong style="color:var(--ink)">every device shows login only</strong> and this setup is never shown again. An admin created only inside one browser before this fix cannot be transferred automatically — this server setup is the real one.</p>
+          <p class="gate-fine" style="text-align:left">Use a <strong style="color:var(--ink)">real email address you own</strong> (for example your Gmail). Supabase Auth requires a real address — a made-up one is rejected — and the confirmation link is sent there. Your <strong style="color:var(--ink)">username is stored separately</strong> on your server profile; afterwards you can sign in with either your username or that email address.</p>
           <p id="setupBlocked" role="alert" hidden>Server auth is not configured on this deployment — the admin account cannot be created safely yet. Configure the Supabase Publishable key and reload.</p>
+          <p id="setupPendingNotice" role="status" hidden style="text-align:left;background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.5);color:#ffe1a1;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5"></p>
+          <button type="button" class="btn btn-small" id="setupGoLogin" hidden>ALREADY CONFIRMED? GO TO LOGIN</button>
           <label class="gate-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><input type="text" id="setupUser" placeholder="Choose administrator username" aria-label="Administrator username" autocomplete="username" autocapitalize="none" spellcheck="false" /></label>
+          <label class="gate-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input type="email" id="setupEmail" placeholder="Your real email address (e.g. your Gmail)" aria-label="Your real email address" autocomplete="email" autocapitalize="none" spellcheck="false" /></label>
           <label class="gate-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="setupPass" placeholder="Choose password (min 12 characters)" aria-label="Choose password" autocomplete="new-password" /><button type="button" class="gate-eye" id="setupEye" aria-label="Show or hide password"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></label>
           <label class="gate-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><input type="password" id="setupPass2" placeholder="Confirm password" aria-label="Confirm password" autocomplete="new-password" /></label>
           <ul class="gate-rules" id="setupRules">
@@ -1219,6 +1223,10 @@
                     <div style="flex:1;min-width:200px">
                       <label class="ctl-label" for="newUserName">New username</label>
                       <input type="text" id="newUserName" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. staff1" />
+                    </div>
+                    <div style="flex:1;min-width:200px">
+                      <label class="ctl-label" for="newUserEmail">Email address — must be real (Supabase Auth signs the account up with it; the user can then sign in with username or email)</label>
+                      <input type="email" id="newUserEmail" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. staff1@gmail.com" />
                     </div>
                     <div style="flex:1;min-width:200px">
                       <label class="ctl-label" for="newUserPass">Password (12+ chars, upper + lower + number + symbol)</label>
@@ -3943,10 +3951,17 @@ function deriveAddressSet(mnemonic, count) {
         if (/does not exist|relation|42P01|schema cache/i.test(m)) m += ' — the one-time server setup SQL may not have been run yet (Supabase Dashboard → SQL Editor; the file is in supabase/migrations, steps in the README)';
         return m;
       }
-      function x20Email(username) {
-        var u = String(username || '').trim();
-        if (u.indexOf('@') > 0) return u.toLowerCase();
-        return (u.toLowerCase().replace(/[^a-z0-9._-]/g, '') || 'user') + '@x20.local';
+      /* Users are signed up with a REAL email address the admin types —
+         never an address invented from the username (Supabase Auth rejects
+         made-up addresses as invalid). The username is stored separately
+         on the profile row; login resolves username → real email. */
+      function isValidRealEmail(email) {
+        var e = String(email || '').trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return false;
+        var dom = e.split('@')[1]; if (!dom) return false;
+        var tld = dom.split('.').pop();
+        if (tld === 'local' || tld === 'invalid' || tld === 'test' || tld === 'example' || tld === 'localhost') return false;
+        return true;
       }
       function adminPwProblem(pw) {
         if (!pw || pw.length < 12) return 'Password must be at least 12 characters.';
@@ -4004,6 +4019,7 @@ function deriveAddressSet(mnemonic, count) {
         listEl.innerHTML = adminUsersCache.map(function (p) {
           var isUser = p.role === 'user';
           var head = '<div class="uc-head"><b style="font-size:15px">' + esc(p.username || '(no username)') + '</b>' +
+            (p.email ? '<span class="fineprint">' + esc(p.email) + '</span>' : '') +
             '<span class="pill ' + (isUser ? 'cyan' : 'green') + '">' + esc(String(p.role || '').toUpperCase()) + '</span>' +
             '<span class="pill ' + (p.is_enabled ? 'green' : 'amber') + '">' + (p.is_enabled ? 'ENABLED' : 'DISABLED') + '</span>' +
             '<span class="fineprint">created ' + (p.created_at ? new Date(p.created_at).toLocaleString('en-GB') : '—') + '</span></div>';
@@ -4037,9 +4053,11 @@ function deriveAddressSet(mnemonic, count) {
         function fail(msg) { if (errEl) { errEl.textContent = msg; errEl.hidden = false; } }
         if (errEl) errEl.hidden = true;
         var uname = ($('#newUserName').value || '').trim();
+        var uemail = ($('#newUserEmail').value || '').trim().toLowerCase();
         var pw = $('#newUserPass').value || '', pw2 = $('#newUserPass2').value || '';
         var perms = collectPerms($('#newUserPerms'));
         if (uname.length < 3) return fail('Username must be at least 3 characters.');
+        if (!isValidRealEmail(uemail)) return fail('Enter a real email address for this user (one they own — e.g. their Gmail). Supabase Auth rejects made-up addresses, and X20 never invents one from the username. A confirmation email is sent to this address if the server requires it.');
         var prob = adminPwProblem(pw);
         if (prob) return fail(prob);
         if (pw !== pw2) return fail('Password and confirm password do not match.');
@@ -4053,18 +4071,33 @@ function deriveAddressSet(mnemonic, count) {
           var cfg = saveSupaConfig();
           if (!cfg || !window.supabase || !window.supabase.createClient) throw new Error('Server sign-up is unavailable in this build. Nothing was created.');
           var tmp = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: 'x20-tmp-create-user' } });
-          var su = await tmp.auth.signUp({ email: x20Email(uname), password: pw });
+          var su = await tmp.auth.signUp({ email: uemail, password: pw, options: { data: { username: uname } } });
           if (su.error) throw new Error('Server sign-up failed: ' + su.error.message + ' No user was created.');
-          var newId = su.data && su.data.user && su.data.user.id;
+          var newUser = su.data && su.data.user;
+          var newId = newUser && newUser.id;
           if (!newId) throw new Error('The server did not return a new user id (the address may already be registered, or email confirmation is required before the account exists). No profile was created — check Supabase Dashboard → Authentication → Users.');
+          if (newUser.identities && newUser.identities.length === 0) throw new Error('That email address is already registered on the server. No user was created — the existing account keeps its own username and password.');
+          /* Profile insert carries the real email so login can resolve the
+             username server-side. If the email column is not on the server
+             yet (profile-email SQL update not run), retry without it and
+             say so — the Auth account itself is real either way. */
           var ins = await ctx.client.from('x20_profiles').insert({
-            user_id: newId, username: uname, role: 'user', created_by: ctx.user.id,
+            user_id: newId, username: uname, email: uemail, role: 'user', created_by: ctx.user.id,
             is_enabled: true, permissions: perms
           });
+          var emailNotStored = false;
+          if (ins.error && /email|column|schema cache/i.test(ins.error.message || '')) {
+            emailNotStored = true;
+            ins = await ctx.client.from('x20_profiles').insert({
+              user_id: newId, username: uname, role: 'user', created_by: ctx.user.id,
+              is_enabled: true, permissions: perms
+            });
+          }
           if (ins.error) throw new Error('The login account was created on the server, but saving its profile failed: ' + supaErrText(ins.error) + ' The account cannot sign in until its profile exists — fix the profile in Supabase or delete that Auth user and try again.');
           try { await tmp.auth.signOut(); } catch (e) { }
-          $('#newUserName').value = ''; $('#newUserPass').value = ''; $('#newUserPass2').value = '';
-          toast('User "' + uname + '" created on the server ✓ They sign in on the X20 login page with the password you just set.');
+          $('#newUserName').value = ''; $('#newUserEmail').value = ''; $('#newUserPass').value = ''; $('#newUserPass2').value = '';
+          var needsConfirm = !(su.data && su.data.session);
+          toast('User "' + uname + '" created on the server ✓ ' + (needsConfirm ? 'Supabase sent a confirmation email to their address — they must click that link before their first sign-in. After that they sign in ' : 'They sign in ') + 'on the X20 login page with their username (or email) and the password you just set.' + (emailNotStored ? ' Note: the profile-email SQL update has not been run yet, so the email is not stored on the profile and username sign-in will not resolve on other devices until it is (supabase/migrations/20261106193000_x20_profile_email.sql).' : ''));
           recordActivity('admin_create_user', 'adminusers', { username: uname });
           loadAdminUsers();
         } catch (e) { fail(e.message); }
@@ -7400,7 +7433,88 @@ function deriveAddressSet(mnemonic, count) {
         return supaClient;
       }
       supaInit();
-      function supaEmail(username) { return username.indexOf('@') > 0 ? username : username.toLowerCase().replace(/[^a-z0-9._-]/g, '') + '@x20.local'; }
+      /* ---------- real-email handling ----------
+         Supabase Auth signUp / signInWithPassword need a REAL email address
+         the account owner controls — a made-up address built from the
+         username is rejected by the server as invalid, so X20 never
+         constructs one. The username lives separately on the x20_profiles
+         row; at login a username is resolved to its real email via the
+         server (RPC x20_email_for_username, added by
+         supabase/migrations/20261106193000_x20_profile_email.sql), falling
+         back to the mapping this browser recorded at setup / last login.
+         Typing the email directly always works as-is. */
+      var PENDING_KEY = 'x20-pending-admin-v1', MAP_KEY = 'x20-username-email-v1';
+      function isEmailLike(s) { return typeof s === 'string' && s.indexOf('@') > 0; }
+      function isValidRealEmail(email) {
+        var e = String(email || '').trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) return false;
+        var dom = e.split('@')[1]; if (!dom) return false;
+        var tld = dom.split('.').pop();
+        /* Reserved / non-deliverable TLDs can never be real mailboxes —
+           Supabase rejects them as invalid. */
+        if (tld === 'local' || tld === 'invalid' || tld === 'test' || tld === 'example' || tld === 'localhost') return false;
+        return true;
+      }
+      function saveUsernameEmail(username, email) {
+        if (!username || !isEmailLike(String(email || ''))) return;
+        var map = lsGet(MAP_KEY, {}) || {};
+        map[String(username).trim().toLowerCase()] = String(email).trim().toLowerCase();
+        lsSet(MAP_KEY, map);
+      }
+      function localEmailForUsername(username) {
+        var u = String(username || '').trim().toLowerCase();
+        var map = lsGet(MAP_KEY, {}) || {};
+        if (map[u]) return map[u];
+        var recs = [lsGet(ADMIN_KEY, null), lsGet(PENDING_KEY, null)];
+        for (var i = 0; i < recs.length; i++) {
+          var r = recs[i];
+          if (r && r.email && ((r.username && r.username.toLowerCase() === u) || String(r.email).toLowerCase() === u)) return String(r.email).toLowerCase();
+        }
+        return null;
+      }
+      /* Resolve what the user typed on the login screen to the real email
+         Supabase Auth knows: an email is used as-is; a username is looked
+         up on the server first, then in this browser's recorded mapping. */
+      function resolveLoginEmail(input) {
+        var v = String(input || '').trim();
+        if (isEmailLike(v)) return Promise.resolve(v.toLowerCase());
+        var local = localEmailForUsername(v);
+        if (!supaClient) return Promise.resolve(local);
+        var uname = v;
+        var rpc;
+        try { rpc = Promise.resolve(supaClient.rpc('x20_email_for_username', { p_username: uname })); } catch (e) { rpc = Promise.reject(e); }
+        return rpc.then(function (res) {
+          if (res && !res.error && res.data && isEmailLike(String(res.data))) {
+            var em = String(res.data).trim().toLowerCase();
+            saveUsernameEmail(uname, em);
+            return em;
+          }
+          return local;
+        }, function () { return local; });
+      }
+      /* Insert an x20_profiles row carrying the account's real email. If
+         the email column is not on the server yet (the profile-email SQL
+         update has not been run), retry without it and report that, so
+         setup never fails for a missing column — it just cannot store the
+         email on the profile until the update is run. */
+      function insertProfileRow(row, cb) {
+        function attempt(r, isRetry) {
+          try {
+            supaClient.from('x20_profiles').insert(r).then(function (ins) {
+              if (ins && ins.error) {
+                var msg = ins.error.message || '';
+                if (!isRetry && Object.prototype.hasOwnProperty.call(r, 'email') && /email|column|schema cache/i.test(msg)) {
+                  var r2 = {}; Object.keys(r).forEach(function (k) { if (k !== 'email') r2[k] = r[k]; });
+                  attempt(r2, true); return;
+                }
+                cb(msg, isRetry); return;
+              }
+              cb(null, isRetry);
+            }, function (e) { cb(e && e.message ? e.message : 'profile request failed', isRetry); });
+          } catch (e2) { cb(e2 && e2.message ? e2.message : 'profile request failed', isRetry); }
+        }
+        attempt(row, false);
+      }
 
       /* ---------- PBKDF2 ---------- */
       function pbkdf2(password, saltBytes, iter) {
@@ -7436,7 +7550,7 @@ function deriveAddressSet(mnemonic, count) {
       function applySetupMode() {
         var blocked = serverAdminState === 'unconfigured';
         var b = $('setupBlocked'); if (b) b.hidden = !blocked;
-        ['setupUser', 'setupPass', 'setupPass2', 'setupBtn'].forEach(function (id) { var el = $(id); if (el) el.disabled = blocked; });
+        ['setupUser', 'setupEmail', 'setupPass', 'setupPass2', 'setupBtn'].forEach(function (id) { var el = $(id); if (el) el.disabled = blocked; });
       }
       function applyLoginNotice() {
         var n = $('loginServerNotice'), r = $('loginRetryCheck');
@@ -7499,9 +7613,25 @@ function deriveAddressSet(mnemonic, count) {
             var sess = res && res.data ? res.data.session : null;
             if (sess && sess.user) {
               serverAdminState = 'exists';
+              var em = (sess.user.email || '').toLowerCase();
+              var metaName = sess.user.user_metadata && sess.user.user_metadata.username ? String(sess.user.user_metadata.username) : '';
               if (!lsGet(ADMIN_KEY, null)) {
-                var em = sess.user.email || '';
-                lsSet(ADMIN_KEY, { username: em.replace(/@x20\.local$/i, '') || 'admin', mode: 'supabase', createdAt: new Date().toISOString() });
+                lsSet(ADMIN_KEY, { username: metaName || em, email: em || undefined, mode: 'supabase', createdAt: new Date().toISOString() });
+              }
+              if (em) {
+                /* Refine the recorded username from the server profile (the
+                   caller can read its own row) and cache username → email
+                   so login-by-username resolves on this device too. */
+                try {
+                  supaClient.from('x20_profiles').select('username, email').eq('user_id', sess.user.id).maybeSingle().then(function (pr) {
+                    var un = pr && pr.data && pr.data.username ? pr.data.username : metaName;
+                    if (un) {
+                      saveUsernameEmail(un, em);
+                      var rec = lsGet(ADMIN_KEY, null);
+                      if (rec && rec.mode === 'supabase') { rec.username = un; rec.email = em; lsSet(ADMIN_KEY, rec); }
+                    }
+                  }, function () { });
+                } catch (e9) { }
               }
               if (document.body.classList.contains('x20-locked')) showView('login');
             }
@@ -7685,7 +7815,7 @@ function deriveAddressSet(mnemonic, count) {
       if (setupForm) setupForm.addEventListener('submit', function (e) {
         e.preventDefault();
         var err = $('setupError'); err.hidden = true;
-        var user = $('setupUser').value.trim(), p = $('setupPass').value, p2 = $('setupPass2').value, r = checkRules();
+        var user = $('setupUser').value.trim(), email = $('setupEmail').value.trim().toLowerCase(), p = $('setupPass').value, p2 = $('setupPass2').value, r = checkRules();
         function fail(msg) { err.textContent = msg; err.hidden = false; }
         /* HARD BLOCK: no server, no setup. X20 never creates a local-only
            admin and pretends it is a real account — that was the bug that
@@ -7693,6 +7823,7 @@ function deriveAddressSet(mnemonic, count) {
         if (!supaClient) { fail(SETUP_BLOCKED_MSG); applySetupMode(); return; }
         if (serverAdminState === 'exists') { showView('login'); var le1 = $('loginError'); le1.textContent = 'An admin already exists on the server — setup is locked. Sign in instead.'; le1.hidden = false; return; }
         if (!user) return fail('Choose an administrator username.');
+        if (!isValidRealEmail(email)) return fail('Enter a real email address you own (for example your Gmail). Supabase Auth rejects made-up addresses, and the confirmation link is sent to this address — X20 never invents one from your username.');
         if (!r.len || !r['case'] || !r.num || !r.sym) return fail('Password must be at least 12 characters with mixed case, a number and a symbol.');
         if (p !== p2) return fail('Password confirmation does not match.');
         var btn = $('setupBtn'); btn.disabled = true; btn.querySelector('span').textContent = 'CHECKING SERVER…';
@@ -7705,39 +7836,71 @@ function deriveAddressSet(mnemonic, count) {
           if (state === 'exists') { doneBtn(); showView('login'); var le2 = $('loginError'); le2.textContent = 'An admin already exists on the server — setup is locked. Sign in instead.'; le2.hidden = false; return; }
           if (state !== 'none') { doneBtn(); fail('X20 could not confirm on the server that no admin exists yet, so setup stays blocked. Check your connection — and if the admin-check update has not been run, run supabase/migrations/20261106190000_x20_admin_exists.sql once in Supabase → SQL Editor — then reload and try again. Nothing was created.'); return; }
           btn.querySelector('span').textContent = 'CREATING SERVER ADMIN…';
-          supaClient.auth.signUp({ email: supaEmail(user), password: p }).then(function (res) {
+          /* Sign up with the REAL email the owner typed — never an address
+             invented from the username. The username travels as account
+             metadata and is stored separately on the profile row. */
+          supaClient.auth.signUp({ email: email, password: p, options: { data: { username: user } } }).then(function (res) {
             if (res.error) { doneBtn(); return fail('Server sign-up failed: ' + res.error.message + ' Nothing was created.'); }
             var newUser = res.data && res.data.user;
-            if (!newUser || !newUser.id) { doneBtn(); return fail('The server did not return the new admin account (email confirmation may be required before it exists). Nothing was recorded here — check Supabase Dashboard → Authentication → Users, then reload.'); }
-            if (newUser.identities && newUser.identities.length === 0) { doneBtn(); return fail('That username is already registered on the server. Sign in instead — setup is locked.'); }
-            /* The marker cached in this browser records ONLY that the real
-               admin lives on the server (mode 'supabase', NO password hash).
-               It is never used to decide setup vs login — the server check
-               is — it only labels the recorded owner for profile fallback. */
-            lsSet(ADMIN_KEY, { username: user, mode: 'supabase', createdAt: new Date().toISOString() });
-            serverAdminState = 'exists';
-            /* Create the owner's server profile (role=admin) so role checks,
-               user management and activity all key off Supabase + RLS. The
-               result is CHECKED: if the profile row fails, say so honestly
-               on the login screen instead of pretending all is well. */
-            function finish(profileError) {
-              $('setupPass').value = ''; $('setupPass2').value = ''; p = '';
-              doneBtn(); updateSupaIndicator(); showView('login');
-              var le = $('loginError');
-              if (profileError) {
-                le.textContent = 'Server admin account created in Supabase Auth, but saving its admin profile failed: ' + profileError + ' — sign in with the credentials you just chose; if sign-in is refused, run the X20 SQL file in Supabase → SQL Editor (see README) and try again.';
-                le.hidden = false; le.style.background = 'rgba(255,200,87,.1)'; le.style.borderColor = 'rgba(255,200,87,.5)'; le.style.color = '#ffe1a1';
-              } else {
-                le.textContent = 'Server admin account created. Sign in with the credentials you just chose — from now on every device shows this login, never setup.';
-                le.hidden = false; le.style.background = 'rgba(0,255,157,.1)'; le.style.borderColor = 'rgba(0,255,157,.5)'; le.style.color = '#b8ffe2';
-              }
-              $('loginUser').value = user; $('loginPass').focus();
+            if (!newUser || !newUser.id) { doneBtn(); return fail('The server did not return the new admin account. Nothing was recorded here — check Supabase Dashboard → Authentication → Users, then reload.'); }
+            if (newUser.identities && newUser.identities.length === 0) { doneBtn(); return fail('That email address is already registered on the server. If it is yours, confirm it from your inbox if asked, then sign in — setup cannot create a second account with it.'); }
+            /* Record the pending owner (username + real email, NO password)
+               in this browser so a later first sign-in can complete the
+               profile if email confirmation delays it. This record never
+               decides setup vs login — the server check does. */
+            lsSet(PENDING_KEY, { username: user, email: email, createdAt: new Date().toISOString() });
+            saveUsernameEmail(user, email);
+            /* Create the owner's server profile (role=admin, real email) so
+               role checks, user management and activity all key off
+               Supabase + RLS. Only callable once a session exists, i.e.
+               once sign-in has actually succeeded. The result is CHECKED:
+               if the profile row fails, say so honestly instead of
+               pretending all is well. */
+            function completeSetup(authUser) {
+              lsSet(ADMIN_KEY, { username: user, email: email, mode: 'supabase', createdAt: new Date().toISOString() });
+              serverAdminState = 'exists';
+              insertProfileRow({ user_id: authUser.id, username: user, email: email, role: 'admin', created_by: authUser.id, is_enabled: true, permissions: {} }, function (profileError, emailNotStored) {
+                try { localStorage.removeItem(PENDING_KEY); } catch (e7) { }
+                $('setupPass').value = ''; $('setupPass2').value = ''; p = '';
+                doneBtn(); updateSupaIndicator(); showView('login');
+                var le = $('loginError');
+                if (profileError) {
+                  le.textContent = 'Server admin account created in Supabase Auth, but saving its admin profile failed: ' + profileError + ' — sign in with the credentials you just chose; if sign-in is refused, run the X20 SQL file in Supabase → SQL Editor (see README) and try again.';
+                  le.hidden = false; le.style.background = 'rgba(255,200,87,.1)'; le.style.borderColor = 'rgba(255,200,87,.5)'; le.style.color = '#ffe1a1';
+                } else {
+                  le.textContent = 'Server admin account created. Sign in with your username (or your email address) and the password you just chose — from now on every device shows this login, never setup.' + (emailNotStored ? ' Note: the profile-email SQL update has not been run on the server yet, so the email could not be stored on your profile — username sign-in is remembered on this device; run supabase/migrations/20261106193000_x20_profile_email.sql once in Supabase → SQL Editor so it works on every device.' : '');
+                  le.hidden = false; le.style.background = 'rgba(0,255,157,.1)'; le.style.borderColor = 'rgba(0,255,157,.5)'; le.style.color = '#b8ffe2';
+                }
+                $('loginUser').value = user; $('loginPass').focus();
+              });
             }
-            try {
-              supaClient.from('x20_profiles').insert({ user_id: newUser.id, username: user, role: 'admin', created_by: newUser.id, is_enabled: true, permissions: {} }).then(function (ins) {
-                finish(ins && ins.error ? ins.error.message : null);
-              }, function (e6) { finish(e6 && e6.message ? e6.message : 'profile request failed'); });
-            } catch (e5) { finish(e5 && e5.message ? e5.message : 'profile request failed'); }
+            /* Email-confirmation honesty: signUp only counts as created
+               once sign-in actually succeeds. A returned session means it
+               already has. No session means Supabase wants the address
+               confirmed first — try one sign-in (it succeeds only if
+               confirmation is not actually required), otherwise tell the
+               owner plainly to check that inbox, and claim nothing yet. */
+            if (res.data.session) { completeSetup(newUser); return; }
+            supaClient.auth.signInWithPassword({ email: email, password: p }).then(function (res2) {
+              if (res2 && !res2.error && res2.data && res2.data.session && res2.data.user) { completeSetup(res2.data.user); return; }
+              doneBtn();
+              $('setupPass').value = ''; $('setupPass2').value = ''; p = '';
+              var note = $('setupPendingNotice'), goBtn = $('setupGoLogin');
+              if (note) {
+                note.textContent = 'Sign-up received — but Supabase requires email confirmation before this admin exists. Check the inbox of ' + email + ' for the confirmation link from Supabase and click it. Then come back here and sign in with your username (or that email) and the password you just chose: your admin setup completes on that first successful sign-in. Nothing is claimed as created until then.';
+                note.hidden = false;
+              }
+              if (goBtn) goBtn.hidden = false;
+              err.hidden = true;
+            }, function () {
+              doneBtn();
+              var note2 = $('setupPendingNotice'), goBtn2 = $('setupGoLogin');
+              if (note2) {
+                note2.textContent = 'Sign-up received — but sign-in could not be completed yet, most likely because Supabase requires email confirmation. Check the inbox of ' + email + ' for the confirmation link from Supabase and click it, then sign in with your username (or that email) and the password you just chose. Your admin setup completes on that first successful sign-in.';
+                note2.hidden = false;
+              }
+              if (goBtn2) goBtn2.hidden = false;
+            });
           }, function (er) { doneBtn(); fail('Server sign-up failed: ' + (er && er.message ? er.message : 'network error') + ' Nothing was created.'); });
         });
       });
@@ -7759,8 +7922,8 @@ function deriveAddressSet(mnemonic, count) {
           if (ls.clearFail) { $('loginPass').value = ''; $('loginUser').value = ''; $('loginUser').focus(); } else { $('loginPass').value = ''; $('loginPass').focus(); }
           if (window.X20Sound && window.X20Sound.taskFailed) window.X20Sound.taskFailed('login-' + Date.now());
         }
-        function ok(meta) {
-          noteSuccess(); startSession(user, meta);
+        function ok(meta, name) {
+          noteSuccess(); startSession(name || user, meta);
           btn.disabled = false; lbl.textContent = 'LOGIN';
           $('loginPass').value = '';
           recordActivity('login', 'login', {});
@@ -7774,34 +7937,81 @@ function deriveAddressSet(mnemonic, count) {
            A legacy local-only record on this device never diverts a login
            away from Supabase and never grants access on its own. */
         if (supaClient) {
-          supaClient.auth.signInWithPassword({ email: supaEmail(user), password: p }).then(function (res) {
+          /* Supabase Auth signs in with an EMAIL, but the user may type
+             their USERNAME: resolve it to the account's real email first
+             (server lookup, then this device's recorded mapping). An email
+             typed directly is used as-is. No address is ever invented. */
+          resolveLoginEmail(user).then(function (loginEmail) {
+            if (!loginEmail) {
+              btn.disabled = false; lbl.textContent = 'LOGIN';
+              err.textContent = 'That username could not be matched to an account email. Sign in with the email address used when the account was created — or, for username sign-in on a new device, run the profile-email SQL update (supabase/migrations/20261106193000_x20_profile_email.sql) once in Supabase → SQL Editor so usernames resolve on the server.';
+              err.hidden = false;
+              $('loginPass').value = ''; $('loginPass').focus();
+              return;
+            }
+          supaClient.auth.signInWithPassword({ email: loginEmail, password: p }).then(function (res) {
             if (res.error || !res.data || !res.data.session || !res.data.user) { fail(); return; }
             var uid = res.data.user.id;
+            var authEmail = (res.data.user.email || loginEmail || '').toLowerCase();
+            function recMatches(rec) {
+              if (!rec) return false;
+              if (rec.mode && rec.mode !== 'supabase') return false;
+              if (!rec.mode && !rec.email) return false; /* legacy local-only record: never an owner proof */
+              var typed = user.toLowerCase();
+              return !!((rec.username && rec.username.toLowerCase() === typed) || (rec.email && rec.email.toLowerCase() === typed) || (rec.email && rec.email.toLowerCase() === String(loginEmail).toLowerCase()));
+            }
             /* Role comes from the server profile — a valid Auth login alone
                is NOT enough: no profile, or a disabled profile, is denied. */
             supaClient.from('x20_profiles').select('*').eq('user_id', uid).then(function (pr) {
               var prof = pr && pr.data && pr.data.length ? pr.data[0] : null;
               var adminRec = lsGet(ADMIN_KEY, null);
-              var isRecordedOwner = !!(adminRec && adminRec.mode === 'supabase' && adminRec.username && adminRec.username.toLowerCase() === user.toLowerCase());
+              var pendRec = lsGet(PENDING_KEY, null);
+              var isRecordedOwner = recMatches(adminRec) || !!(pendRec && ((pendRec.username && pendRec.username.toLowerCase() === user.toLowerCase()) || (pendRec.email && pendRec.email.toLowerCase() === String(loginEmail).toLowerCase())));
               if (!prof) {
-                if (isRecordedOwner) { ok({ role: 'admin', permissions: null, mode: 'supabase', supaUserId: uid, profileBound: false }); return; }
+                if (isRecordedOwner) {
+                  /* First successful sign-in after an email-confirmed setup:
+                     complete the deferred admin profile now (this is the
+                     moment the admin actually exists on the server), then
+                     let the owner in. */
+                  var ownerName = (pendRec && pendRec.username) || (adminRec && adminRec.username) || user;
+                  insertProfileRow({ user_id: uid, username: ownerName, email: authEmail, role: 'admin', created_by: uid, is_enabled: true, permissions: {} }, function (insErr) {
+                    if (!insErr) {
+                      serverAdminState = 'exists';
+                      lsSet(ADMIN_KEY, { username: ownerName, email: authEmail, mode: 'supabase', createdAt: new Date().toISOString() });
+                      try { localStorage.removeItem(PENDING_KEY); } catch (e8) { }
+                      saveUsernameEmail(ownerName, authEmail);
+                    }
+                    ok({ role: 'admin', permissions: null, mode: 'supabase', supaUserId: uid, profileBound: !insErr }, ownerName);
+                  });
+                  return;
+                }
                 try { supaClient.auth.signOut(); } catch (e2) { }
                 fail(); return;
               }
               if (prof.is_enabled === false) { try { supaClient.auth.signOut(); } catch (e3) { } fail(); return; }
+              if (prof.username && authEmail) saveUsernameEmail(prof.username, authEmail);
+              /* Self-heal: a profile created before the email column existed
+                 gets its real email filled in (admin updating its own row;
+                 best-effort for users) so username sign-in resolves
+                 server-side from then on. */
+              if (authEmail && !prof.email && prof.role === 'admin') {
+                try { supaClient.from('x20_profiles').update({ email: authEmail }).eq('user_id', uid).then(function () { }, function () { }); } catch (e10) { }
+              }
+              var displayName = prof.username || user;
               if (prof.role === 'admin') {
-                if (!adminRec) lsSet(ADMIN_KEY, { username: prof.username || user, mode: 'supabase', createdAt: new Date().toISOString() });
-                ok({ role: 'admin', permissions: null, mode: 'supabase', supaUserId: uid, profileBound: true });
+                if (!adminRec) lsSet(ADMIN_KEY, { username: prof.username || user, email: authEmail, mode: 'supabase', createdAt: new Date().toISOString() });
+                ok({ role: 'admin', permissions: null, mode: 'supabase', supaUserId: uid, profileBound: true }, displayName);
               } else {
-                ok({ role: 'user', permissions: prof.permissions || {}, mode: 'supabase', supaUserId: uid, profileBound: true });
+                ok({ role: 'user', permissions: prof.permissions || {}, mode: 'supabase', supaUserId: uid, profileBound: true }, displayName);
               }
             }, function () {
               var adminRec2 = lsGet(ADMIN_KEY, null);
-              if (adminRec2 && adminRec2.mode === 'supabase' && adminRec2.username && adminRec2.username.toLowerCase() === user.toLowerCase()) { ok({ role: 'admin', permissions: null, mode: 'supabase', supaUserId: uid, profileBound: false }); return; }
+              if (recMatches(adminRec2)) { ok({ role: 'admin', permissions: null, mode: 'supabase', supaUserId: uid, profileBound: false }); return; }
               try { supaClient.auth.signOut(); } catch (e4) { }
               fail();
             });
           }, fail);
+          });
           return;
         }
         /* No server configured on this deployment: the ONLY login that can
@@ -7843,6 +8053,21 @@ function deriveAddressSet(mnemonic, count) {
       $('endedBackBtn').addEventListener('click', function () { showView(decideGateView()); if (supaClient && serverAdminState === 'pending') checkServerAdmin(); });
       var retryBtn = $('loginRetryCheck');
       if (retryBtn) retryBtn.addEventListener('click', function () { showView('checking'); checkServerAdmin(true); });
+      /* Pending email confirmation from an earlier setup attempt on THIS
+         device: keep the honest notice + a way to reach the login form,
+         since the first successful sign-in is what completes setup. */
+      (function () {
+        var pend = lsGet(PENDING_KEY, null), goBtn = $('setupGoLogin');
+        if (pend && pend.email) {
+          var note = $('setupPendingNotice');
+          if (note) {
+            note.textContent = 'Waiting for email confirmation: Supabase sent a confirmation link to ' + pend.email + '. Click it in that inbox, then sign in with your username (or that email) and the password you chose — your admin setup completes on that first successful sign-in.';
+            note.hidden = false;
+          }
+          if (goBtn) goBtn.hidden = false;
+        }
+        if (goBtn) goBtn.addEventListener('click', function () { showView('login'); var lu = $('loginUser'); if (lu && pend && pend.username && !lu.value) lu.value = pend.username; var lp2 = $('loginPass'); if (lp2) lp2.focus(); });
+      })();
       $('gateRestart').addEventListener('click', function () {
         var fx = $('gateRestartFx'), bar = $('gateRestartBar');
         fx.hidden = false; var pct = 0;
