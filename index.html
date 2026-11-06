@@ -808,9 +808,29 @@
           <main>
             <!-- ================= WALLET DISCOVERY ================= -->
             <section data-view-panel="discovery">
+              <div class="panel" style="margin-bottom:16px">
+                <h2 class="panel-title">Discover Existed Wallets On Chains — From Your Own Phrase</h2>
+                <p style="margin:0;color:var(--ink-2)">Paste a seed phrase <strong style="color:var(--ink)">you already have and own</strong> (12 or 24 words). X20 derives that wallet's addresses locally and live-checks every one on its public explorer, then returns the wallets that <strong style="color:var(--ink)">already exist</strong> — first-seen date, age, live balance, transaction count and history — together with any not-yet-used addresses from the same phrase. Existed wallets are shown first in Discovery Results below, with the same ACTIVE / WALLET IN USE status as any live wallet — nothing is skipped or hidden because a wallet is old. Your phrase never leaves this tab; only the public addresses are looked up.</p>
+                <label class="ctl-label" for="discPhraseInput" style="margin-top:14px">Your existing seed phrase — 12 or 24 words</label>
+                <textarea id="discPhraseInput" rows="3" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="firstword secondword thirdword …"></textarea>
+                <p class="form-error" id="discError" hidden></p>
+                <div class="controls-row" style="margin-top:14px">
+                  <div>
+                    <span class="ctl-label" id="discRangeLabel">Addresses per chain</span>
+                    <div class="seg" role="group" aria-labelledby="discRangeLabel" id="segDiscRange">
+                      <button type="button" data-value="5" aria-pressed="false">5</button>
+                      <button type="button" data-value="20" aria-pressed="true">20</button>
+                      <button type="button" data-value="50" aria-pressed="false">50</button>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" id="btnFetchExisting" type="button">Discover Existed Wallets</button>
+                  <span class="progress-line" id="discProgress" role="status"></span>
+                </div>
+                <div id="discSummary" hidden><div class="verdict" id="discVerdict"></div></div>
+              </div>
               <div class="engine-grid">
                 <div class="panel">
-                  <h2 class="panel-title center">Wallet Discovery Engine</h2>
+                  <h2 class="panel-title center">Generate New Wallets</h2>
                   <div class="stage">
                     <div class="holo" aria-hidden="true">
                       <svg class="rings" viewBox="0 0 280 280" width="280" height="280">
@@ -866,12 +886,12 @@
                     </div>
                     <button class="btn btn-primary" id="btnRun" type="button">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>
-                      Run Discovery
+                      Generate New Wallets
                     </button>
                     <span class="progress-line" id="runProgress" role="status"></span>
                   </div>
                   <p class="form-error" id="genError" hidden></p>
-                  <p class="fineprint" style="margin-top:14px">Runs 100% locally: fresh BIP39 phrases are rolled from your device’s secure random generator, addresses are derived in this tab, and — with the Wallet Address scan target on — each new address is looked up once on public explorers for its real balance. Nothing about a phrase is ever transmitted.</p>
+                  <p class="fineprint" style="margin-top:14px"><strong style="color:var(--ink)">Separate action — new wallets only.</strong> This generator rolls brand-new BIP39 phrases from your device’s secure random generator; every wallet it makes is labelled <strong style="color:var(--ink)">NEW — NO HISTORY YET</strong> and is never presented as an existing or recovered wallet. To discover wallets that already existed on the chains, paste your own phrase in “Discover Existed Wallets On Chains” above. Nothing about a phrase is ever transmitted.</p>
                 </div>
 
                 <div class="rail-stack">
@@ -912,8 +932,14 @@
                     <span class="chip">Phrases: <b id="chipPhrases">0</b></span>
                     <span class="chip">Wallets: <b id="chipWallets">0</b></span>
                     <span class="chip">Addresses: <b id="chipAddrs">0</b></span>
+                    <span class="chip">Recovered: <b id="chipRecovered">0</b></span>
                   </div>
                   <span class="spacer"></span>
+                  <div class="seg" role="group" aria-label="Filter results by history" id="segResultFilter">
+                    <button type="button" data-value="all" aria-pressed="true">All</button>
+                    <button type="button" data-value="used" aria-pressed="false">Used (old)</button>
+                    <button type="button" data-value="new" aria-pressed="false">New (unused)</button>
+                  </div>
                   <button class="btn btn-small" id="btnFetchBalances" type="button" disabled>Fetch Balances</button>
                   <button class="btn btn-small" id="btnExport" type="button" disabled>Export .txt</button>
                   <button class="btn btn-small" id="btnClearResults" type="button" disabled>Clear</button>
@@ -924,9 +950,10 @@
                 </div>
                 <div id="resultsWrap">
                   <p class="fineprint" style="margin:0 0 10px"><strong style="color:var(--amber)">Private Key column:</strong> keys are derived only in this browser, only from a seed phrase generated here or pasted by you — never share them, and they are <strong style="color:var(--ink)">never saved to the server</strong> (Save stores the address and its transaction history only). Address-only lookups have no key and show “—”.</p>
-                  <div class="empty-state" id="resultsEmpty"><strong>No results yet</strong>Run the discovery engine above, or check a phrase you own in Phrase Fetcher. This table only ever shows wallets generated in this session or addresses derived from your own pasted phrase — never pre-filled data.</div>
+                  <p class="fineprint" id="resultsSummary" style="margin:0 0 10px" hidden></p>
+                  <div class="empty-state" id="resultsEmpty"><strong>No results yet</strong>Discover existed wallets from your own phrase above, or check a phrase you own in Phrase Fetcher. This table only ever shows wallets generated in this session or addresses derived from your own pasted phrase — never pre-filled data.</div>
                   <table class="results" id="resultsTable" hidden>
-                    <thead><tr><th>#</th><th>Recovery Phrase (Seed Phrase)</th><th>Wallet Address</th><th>Balance</th><th>Network</th><th>Private Key</th><th>Status</th><th>Save</th></tr></thead>
+                    <thead><tr><th>#</th><th>Recovery Phrase (Seed Phrase)</th><th>Wallet Address</th><th>Balance</th><th>First Seen</th><th>Tx</th><th>Network</th><th>Private Key</th><th>On-chain Status</th><th>Status</th><th>Recover</th><th>Save</th></tr></thead>
                     <tbody id="resultsBody"></tbody>
                   </table>
                 </div>
@@ -937,7 +964,7 @@
             <section data-view-panel="fetcher" hidden>
               <div class="panel">
                 <h2 class="panel-title">Phrase Fetcher — First-Use Check</h2>
-                <p style="margin:0;color:var(--ink-2)">Paste the seed phrase of a wallet <strong style="color:var(--ink)">you own</strong>. The machine derives its first five Bitcoin, Ethereum, BNB, Solana and Tron receive addresses and asks the public blockchains when each was first used, how long ago that was, what it holds, and how many transactions it has made.</p>
+                <p style="margin:0;color:var(--ink-2)">Paste the seed phrase of an <strong style="color:var(--ink)">existing wallet you own</strong>. The machine derives its Bitcoin, Ethereum, BNB, Solana and Tron receive addresses across the range below (Bitcoin checks both SegWit and Legacy at every index) and asks the public blockchains when each was first used, how long ago that was, what it holds, and how many transactions it has made. Wallets that already exist — however old — are returned with their full history alongside any not-yet-used addresses; old wallets are never skipped, hidden or flagged.</p>
                 <div class="notice">
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
                   <p><strong>Your phrase never leaves this tab.</strong> It is typed, checksum-verified and derived locally — the phrase itself is never transmitted. Only the <em>public addresses</em> it produces are looked up on public explorers (mempool.space / Blockscout), the same lookup anyone can make for any address. Never paste a phrase someone else gave you.</p>
@@ -946,6 +973,14 @@
                 <textarea id="phraseInput" rows="3" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="firstword secondword thirdword …"></textarea>
                 <p class="form-error" id="phraseError" hidden></p>
                 <div class="controls-row" style="margin-top:14px">
+                  <div>
+                    <span class="ctl-label" id="fetchRangeLabel">Addresses per chain</span>
+                    <div class="seg" role="group" aria-labelledby="fetchRangeLabel" id="segFetchRange">
+                      <button type="button" data-value="5" aria-pressed="false">5</button>
+                      <button type="button" data-value="20" aria-pressed="true">20</button>
+                      <button type="button" data-value="50" aria-pressed="false">50</button>
+                    </div>
+                  </div>
                   <button class="btn btn-primary" id="btnCheck" type="button">Check This Wallet</button>
                   <button class="btn" id="btnClearPhrase" type="button">Clear</button>
                   <button class="btn btn-cyan" id="btnToAnalyzer" type="button" disabled>Open Full Analysis</button>
@@ -996,7 +1031,7 @@
                 <div id="analyzerBody">
                   <div class="empty-state"><strong>No analysis yet</strong>Run a check in Phrase Fetcher or Multi-Chain Scan and the full per-address breakdown — first-seen dates, ages, balances, transaction counts — will appear here.</div>
                 </div>
-                <p class="fineprint" style="margin-top:14px">Lookups cover the first 5 receive addresses of each type (external chain, index 0–4) — the addresses standard wallets show first. A wallet that only ever used later addresses or a different derivation path can look unused. “First seen” is the timestamp of the earliest confirmed transaction touching the address.</p>
+                <p class="fineprint" style="margin-top:14px">Lookups cover the receive addresses in the range chosen in Phrase Fetcher / Multi-Chain Scan (5, 20 or 50 per chain; Bitcoin checks SegWit and Legacy at every index). A wallet that only ever used addresses beyond the chosen range, or a different derivation path, can look unused — increase the range to check deeper. “First seen” is the timestamp of the earliest confirmed transaction touching the address.</p>
               </div>
             </section>
 
@@ -1020,7 +1055,7 @@
             <section data-view-panel="multichain" hidden>
               <div class="panel">
                 <h2 class="panel-title">Multi-Chain Scan</h2>
-                <p style="margin:0;color:var(--ink-2)">Run the first-use check for a phrase <strong style="color:var(--ink)">you own</strong> across the wired networks in one pass. Results also land in Discovery Results and Wallet Analyzer.</p>
+                <p style="margin:0;color:var(--ink-2)">Run the existing-wallet check for a phrase <strong style="color:var(--ink)">you own</strong> across the wired networks in one pass — old, already-used wallets and brand-new unused addresses are both returned, existed wallets first. Results also land in Discovery Results and Wallet Analyzer.</p>
                 <div style="margin-top:16px">
                   <span class="ctl-label">Networks</span>
                   <label class="check-row on"><input type="checkbox" id="mcBtc" checked />Bitcoin (BTC)</label>
@@ -1033,6 +1068,14 @@
                 <textarea id="mcPhraseInput" rows="3" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="firstword secondword thirdword …"></textarea>
                 <p class="form-error" id="mcError" hidden></p>
                 <div class="controls-row" style="margin-top:14px">
+                  <div>
+                    <span class="ctl-label" id="mcRangeLabel">Addresses per chain</span>
+                    <div class="seg" role="group" aria-labelledby="mcRangeLabel" id="segMcRange">
+                      <button type="button" data-value="5" aria-pressed="false">5</button>
+                      <button type="button" data-value="20" aria-pressed="true">20</button>
+                      <button type="button" data-value="50" aria-pressed="false">50</button>
+                    </div>
+                  </div>
                   <button class="btn btn-primary" id="btnMcRun" type="button">Run Multi-Chain Scan</button>
                   <span class="progress-line" id="mcProgress" role="status"></span>
                 </div>
@@ -2225,11 +2268,13 @@ function deriveAddressSet(mnemonic, count) {
         wallets: [],
         phrasesChecked: 0,
         rows: [],
+        recovered: [],
         checkedAddr: {},
         blocksSeen: {},
         lookupsFailed: 0,
         lastSpeed: null,
-        lastCheck: null
+        lastCheck: null,
+        resultFilter: 'all'
       };
       function markChecked(addr) { session.checkedAddr[addr] = true; updateStatus(); }
       function markBlock(h) { if (h != null && !isNaN(h)) { session.blocksSeen[h] = true; } }
@@ -2483,8 +2528,29 @@ function deriveAddressSet(mnemonic, count) {
         var cls = 'pill cyan';
         if (status === 'ACTIVE') cls = 'pill green';
         else if (status === 'ERROR') cls = 'pill red';
-        return '<span class="' + cls + '">' + (status === 'ACTIVE' ? '✓ ' : '') + esc(status) + '</span>';
+        var label = status === 'NEW' ? 'NEW — NO HISTORY YET' : status;
+        return '<span class="' + cls + '">' + (status === 'ACTIVE' ? '✓ ' : '') + esc(label) + '</span>';
       }
+      /* Recover is offered ONLY on rows whose On-chain Status is
+         "Existed on chain" — the live explorer confirmed real history for
+         an address derived from the user's own pasted phrase. Rows that are
+         "New — no history yet" or "Unknown — lookup failed" (and rows with
+         no on-chain history) get no Recover control at all. Once recovered,
+         the cell keeps a disabled "Recovered ✓" state and the row's Status
+         shows RECOVERED; Save stays available on the row either way. */
+      function recoverCellHtml(r, idx, existed) {
+        if (r.recovered) return '<button type="button" class="btn btn-small" disabled>Recovered ✓</button>';
+        if (!existed || r.status === 'ERROR') return '<span class="fineprint">—</span>';
+        return '<button type="button" class="btn btn-small btn-primary" data-recover-wallet data-row-index="' + idx + '">Recover</button>';
+      }
+      /* A row "has history" when the live explorer returned a balance, a
+         transaction count or a first-seen date for it. Age never changes
+         how a row is treated — used rows keep the plain ACTIVE status. */
+      function rowHasHistory(r) {
+        if (r.used != null) return !!r.used;
+        return r.status === 'ACTIVE' || !!r.firstSeen || (r.txCount != null && r.txCount > 0);
+      }
+      function balPositive(text) { var v = parseFloat(text); return !isNaN(v) && v > 0; }
       function renderRows() {
         var body = $('#resultsBody');
         var has = session.rows.length > 0;
@@ -2498,18 +2564,88 @@ function deriveAddressSet(mnemonic, count) {
         $('#chipPhrases').textContent = Object.keys(session.rows.reduce(function (m, r) { m[r.phrase] = 1; return m; }, {})).length;
         $('#chipWallets').textContent = session.wallets.length + session.phrasesChecked;
         $('#chipAddrs').textContent = session.rows.length;
-        body.innerHTML = session.rows.map(function (r, i) {
+        var recChip = $('#chipRecovered');
+        if (recChip) recChip.textContent = session.rows.filter(function (r) { return r.recovered; }).length;
+        var filter = session.resultFilter || 'all';
+        var decorated = session.rows.map(function (r, i) { return { r: r, i: i, used: rowHasHistory(r) }; });
+        var nUsed = decorated.filter(function (d) { return d.used; }).length;
+        var nErr = session.rows.filter(function (r) { return r.status === 'ERROR'; }).length;
+        var sumEl = $('#resultsSummary');
+        if (sumEl) {
+          sumEl.hidden = !has;
+          if (has) sumEl.innerHTML = '<strong style="color:var(--ink)">' + nUsed + ' existed on chain' + (nUsed === 1 ? '' : 's') + ' with history</strong> · ' + (session.rows.length - nUsed - nErr) + ' new / unused · ' + nErr + ' lookup error' + (nErr === 1 ? '' : 's') + ' — existence is decided only by live on-chain history from the explorers, never by this session. Existed wallets are listed first; the filter never hides a wallet because of its age.';
+        }
+        var shown = decorated.filter(function (d) {
+          if (filter === 'used') return d.used;
+          if (filter === 'new') return !d.used && d.r.status !== 'ERROR';
+          return true;
+        });
+        shown.sort(function (a, b) {
+          function rank(d) { if (d.used) return 0; if (d.r.status === 'ERROR' || !d.r.balanceKnown) return 1; return 2; }
+          return rank(a) - rank(b) || a.i - b.i;
+        });
+        if (!shown.length && has) {
+          body.innerHTML = '<tr><td colspan="12"><span class="fineprint">No ' + (filter === 'used' ? 'used (existed on chain)' : 'new (unused)') + ' wallets in the current results — switch the filter to All to see everything.</span></td></tr>';
+          return;
+        }
+        body.innerHTML = shown.map(function (d, i) {
+          var r = d.r;
+          var chainStatus = r.status === 'ERROR' ? '<span style="color:#ff8fa0">Unknown — lookup failed</span>'
+            : d.used ? 'Existed on chain'
+            : r.status === 'NEW' ? 'New — no history yet'
+            : (r.balanceKnown ? 'No on-chain history found' : 'Not checked yet');
+          var firstCell = r.status === 'ERROR' ? '<span style="color:#ff8fa0">Unknown — lookup failed' + (r.lookupError ? '<br>' + esc(r.lookupError) : '') + '</span>'
+            : r.firstSeen ? 'Existed on chain · first seen ' + fmtDate(r.firstSeen) + '<br><span class="fineprint">' + ageInfo(r.firstSeen).label + ' ago</span>'
+            : (r.balanceKnown ? 'No on-chain history found' : '—');
           return '<tr><td data-label="#">' + (i + 1) + '</td>' +
             '<td data-label="Recovery Phrase (Seed Phrase)"><span class="cell-phrase">' + esc(shortPhrase(r.phrase)) + '<button type="button" class="icon-btn" data-copy-text="' + esc(r.phrase) + '" data-copy-label="Seed phrase" aria-label="Copy full seed phrase">' + COPY_SVG + '</button></span></td>' +
             '<td data-label="Wallet Address"><span class="cell-addr">' + esc(shortAddr(r.address)) + '<button type="button" class="icon-btn" data-copy-text="' + esc(r.address) + '" data-copy-label="Address" aria-label="Copy address">' + COPY_SVG + '</button></span></td>' +
             '<td data-label="Balance"><span class="cell-bal' + (r.balanceKnown ? '' : ' dim') + '">' + esc(r.balanceText) + '</span></td>' +
+            '<td data-label="First Seen">' + firstCell + '</td>' +
+            '<td data-label="Tx">' + (r.txCount == null ? '—' : r.txCount) + '</td>' +
             '<td data-label="Network"><span class="net-chip"><span class="net-dot" style="background:' + (NET_DOT[r.network] || '#627eea') + '">' + (NET_GLYPH[r.network] || 'Ξ') + '</span>' + r.network + '</span></td>' +
             '<td data-label="Private Key">' + privKeyCell(r) + '</td>' +
-            '<td data-label="Status">' + statusPill(r.status) + '</td>' +
+            '<td data-label="On-chain Status">' + chainStatus + '</td>' +
+            '<td data-label="Status">' + (r.recovered ? '<span class="pill green">✓ RECOVERED</span>' : statusPill(r.status)) + '</td>' +
+            '<td data-label="Recover">' + recoverCellHtml(r, d.i, d.used) + '</td>' +
             '<td data-label="Save">' + saveBtnHtml(r.network, r.address, 'Wallet Discovery') + '</td></tr>';
         }).join('');
       }
-      $('#btnClearResults').addEventListener('click', function () { session.rows = []; renderRows(); toast('Results cleared'); });
+      var segFilterEl = $('#segResultFilter');
+      if (segFilterEl) segFilterEl.addEventListener('click', function () {
+        setTimeout(function () { session.resultFilter = segValue('segResultFilter') || 'all'; renderRows(); }, 0);
+      });
+      $('#btnClearResults').addEventListener('click', function () { session.rows = []; session.recovered = []; renderRows(); toast('Results cleared'); });
+      /* Recover action for Discovery Results. Same recovery path as the
+         Recovery Tools: the wallet must come from the user's own pasted
+         phrase, that phrase must pass the same BIP39 validation, and the
+         address must already have been live-checked by an explorer and
+         confirmed "Existed on chain" — all three are re-checked here, not
+         just trusted from the render. On success the row is marked
+         recovered in place (Status shows RECOVERED), added to the
+         recovered list (session.recovered + the Recovered chip above),
+         and its Save button keeps working unchanged. */
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-recover-wallet]');
+        if (!b || b.disabled) return;
+        var r = session.rows[parseInt(b.getAttribute('data-row-index'), 10)];
+        if (!r || r.recovered) return;
+        if (r.status === 'ERROR' || !rowHasHistory(r)) { toast('Only wallets confirmed as “Existed on chain” can be recovered.'); return; }
+        if (!r.phrase) { toast('This row has no seed phrase of yours to recover from — address-only rows cannot be recovered.'); return; }
+        if (typeof validateMnemonic === 'function') {
+          var v = validateMnemonic(r.phrase);
+          if (!v.valid) { toast('Recovery stopped: the phrase for this wallet did not validate. Nothing was recovered.'); return; }
+        }
+        r.recovered = true;
+        r.recoveredAt = new Date().toISOString();
+        if (!session.recovered.some(function (x) { return x.network === r.network && x.address === r.address; })) {
+          session.recovered.push({ network: r.network, address: r.address, phrase: r.phrase, balanceText: r.balanceText, firstSeen: r.firstSeen || null, txCount: r.txCount == null ? null : r.txCount, recoveredAt: r.recoveredAt });
+        }
+        if (typeof recordActivity === 'function') recordActivity('recover', 'Wallet Discovery', { network: r.network, address: r.address });
+        renderRows();
+        toast('Recovered ' + r.network + ' wallet ' + shortAddr(r.address) + ' — marked Recovered in Discovery Results, and Save is ready on its row.');
+        if (window.X20Sound) window.X20Sound.taskComplete('recover-' + Date.now(), 'Wallet recovery');
+      });
 
       /* ---------- engine (generator) ---------- */
       var engineStepsEl = $('#engineSteps');
@@ -2553,11 +2689,11 @@ function deriveAddressSet(mnemonic, count) {
           setStep(2, 'done'); setStep(3, 'active'); await nextFrame();
           newWallets.forEach(function (w) {
             session.wallets.push(w);
-            session.rows.push({ phrase: w.mnemonic, address: w.bitcoin.segwitAddress, network: 'BTC', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.bitcoin.segwitWIF });
-            session.rows.push({ phrase: w.mnemonic, address: w.ethereum.address, network: 'ETH', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.ethereum.privateKey });
-            session.rows.push({ phrase: w.mnemonic, address: w.bnb.address, network: 'BNB', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.bnb.privateKey });
-            session.rows.push({ phrase: w.mnemonic, address: w.solana.address, network: 'SOL', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.solana.secretKey });
-            session.rows.push({ phrase: w.mnemonic, address: w.tron.address, network: 'TRX', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.tron.privateKey });
+            session.rows.push({ phrase: w.mnemonic, address: w.bitcoin.segwitAddress, network: 'BTC', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.bitcoin.segwitWIF });
+            session.rows.push({ phrase: w.mnemonic, address: w.ethereum.address, network: 'ETH', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.ethereum.privateKey });
+            session.rows.push({ phrase: w.mnemonic, address: w.bnb.address, network: 'BNB', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.bnb.privateKey });
+            session.rows.push({ phrase: w.mnemonic, address: w.solana.address, network: 'SOL', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.solana.secretKey });
+            session.rows.push({ phrase: w.mnemonic, address: w.tron.address, network: 'TRX', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.tron.privateKey });
           });
           renderRows();
           setStep(3, 'done'); setEnginePct(60);
@@ -2598,13 +2734,16 @@ function deriveAddressSet(mnemonic, count) {
         row.status = 'CHECKING'; renderRows();
         markChecked(row.address);
         var okFlag = false;
-        return chainLookup(row.network, row.address, false).then(function (r) {
+        return chainLookup(row.network, row.address, true).then(function (r) {
           row.balanceText = r.balanceText;
-          row.status = (r.txCount && r.txCount > 0) || (r.balanceText !== '—' && !/^[0.]*\s/.test(r.balanceText) && parseFloat(r.balanceText) > 0) ? 'ACTIVE' : 'NO ACTIVITY';
+          row.firstSeen = r.firstSeen; row.txCount = r.txCount;
+          row.used = (r.txCount != null && r.txCount > 0) || !!r.firstSeen || balPositive(r.balanceText);
+          row.status = row.used ? 'ACTIVE' : (row.status === 'NEW' ? 'NEW' : 'NO ACTIVITY');
           row.balanceKnown = true; okFlag = true;
           if (window.X20Sound) window.X20Sound.noteWalletBalance(row.address, row.balanceText, 'fetchrow');
-        }).catch(function () {
-          row.balanceText = 'lookup failed'; row.status = 'ERROR'; session.lookupsFailed++;
+        }).catch(function (e) {
+          var EP = { BTC: 'mempool.space / blockstream.info', ETH: 'eth.blockscout.com', BNB: 'bsc.blockscout.com', SOL: 'api.mainnet-beta.solana.com', TRX: 'api.trongrid.io' };
+          row.balanceText = 'lookup failed'; row.status = 'ERROR'; row.lookupError = 'Lookup failed — ' + (EP[row.network] || 'explorer') + ': ' + ((e && e.message) || 'unreachable'); session.lookupsFailed++;
         }).then(function () { renderRows(); updateStatus(); return okFlag; });
       }
       $('#btnRun').addEventListener('click', runDiscovery);
@@ -2722,7 +2861,7 @@ function deriveAddressSet(mnemonic, count) {
         if (errors === total) return { cls: 'verdict', html: '<p class="v-title">Couldn’t reach the blockchain explorers</p><p class="v-sub">All ' + total + ' lookups failed. Check your connection and try again — no result was guessed or filled in.</p>' };
         return { cls: 'verdict', html: '<span class="v-flag" style="background:var(--ink-2)">NO ACTIVITY FOUND</span><p class="v-title">This wallet has never been used on-chain</p><p class="v-sub">None of its checked derived addresses has any transaction or balance. Either the phrase is brand new, or the wallet’s activity sits at later address indexes or a different derivation path.</p>' + note };
       }
-      async function runPhraseCheck(rawPhrase, chains, ui) {
+      async function runPhraseCheck(rawPhrase, chains, ui, range) {
         if (phraseChecking) return;
         if (!libsReady()) { ui.error.textContent = 'Crypto modules failed to load — check your connection and reload.'; ui.error.hidden = false; return; }
         var phrase = (rawPhrase || '').trim().toLowerCase().split(/\s+/).filter(Boolean).join(' ');
@@ -2730,12 +2869,13 @@ function deriveAddressSet(mnemonic, count) {
         if (!v.valid) { ui.error.textContent = v.error + ' Nothing was looked up.'; ui.error.hidden = false; return; }
         ui.error.hidden = true;
         var set;
-        try { set = deriveAddressSet(phrase, 5); } catch (e) { ui.error.textContent = 'Could not derive addresses: ' + e.message; ui.error.hidden = false; return; }
+        var count = Math.max(1, Math.min(50, parseInt(range, 10) || 20));
+        try { set = deriveAddressSet(phrase, count); } catch (e) { ui.error.textContent = 'Could not derive addresses: ' + e.message; ui.error.hidden = false; return; }
         phraseChecking = true;
         ui.btn.disabled = true; var btnHtml = ui.btn.innerHTML; ui.btn.textContent = 'Checking…';
         if (ui.summary) ui.summary.hidden = false;
         analyzerSkeleton(set, chains);
-        var total = (chains.btc ? 10 : 0) + (chains.eth ? 5 : 0) + (chains.bnb ? 5 : 0) + (chains.sol ? 5 : 0) + (chains.trx ? 5 : 0), done = 0, t0 = Date.now();
+        var total = (chains.btc ? count * 2 : 0) + (chains.eth ? count : 0) + (chains.bnb ? count : 0) + (chains.sol ? count : 0) + (chains.trx ? count : 0), done = 0, t0 = Date.now();
         var agg = { total: total, btc: { firstSeen: null, balSat: 0, tx: 0, errors: 0, used: 0 }, eth: { firstSeen: null, balWei: 0n, tx: 0, txKnown: true, errors: 0, used: 0 }, bnb: { firstSeen: null, balWei: 0n, tx: 0, errors: 0, used: 0 }, sol: { firstSeen: null, balLamp: 0, tx: 0, errors: 0, used: 0 }, trx: { firstSeen: null, balSun: 0, tx: 0, errors: 0, used: 0 } };
         if (chains.bnb) set.bnbBeacon.forEach(function (item) { setRowMeta('row-bnbb-' + item.index, resultMeta('Beacon', item.index, 'Derived locally · Beacon Chain network sunset — no live lookup')); });
         function tick() { done++; ui.progress.textContent = 'Checked ' + done + ' of ' + total + ' addresses…'; }
@@ -2750,15 +2890,16 @@ function deriveAddressSet(mnemonic, count) {
                 agg.btc.balSat += r.balanceSat; agg.btc.tx += r.txCount;
                 if (r.firstSeen) { agg.btc.used++; if (agg.btc.firstSeen === null || r.firstSeen < agg.btc.firstSeen) agg.btc.firstSeen = r.firstSeen; }
                 else if (r.txCount > 0) agg.btc.used++;
-                var status = r.txCount === 0 ? 'Never used' :
+                var status = r.txCount === 0 ? 'No on-chain history found' :
                   (r.firstSeen ? 'First seen ' + fmtDate(r.firstSeen) + ' (' + ageInfo(r.firstSeen).label + ' ago)' : 'Active — earliest transaction still unconfirmed') +
                   ' · ' + satsToBtcStr(r.balanceSat) + ' BTC · ' + r.txCount + ' tx';
                 setRowMeta('row-' + key + '-' + item.index, resultMeta(label, item.index, status));
-                pushCheckedRow(phrase, item.address, 'BTC', satsToBtcStr(r.balanceSat) + ' BTC', r.firstSeen, r.txCount, false, item.key);
-              }).catch(function () {
+                pushCheckedRow(phrase, item.address, 'BTC', satsToBtcStr(r.balanceSat) + ' BTC', r.firstSeen, r.txCount, false, item.key, r.txCount > 0 || !!r.firstSeen || r.balanceSat > 0, null);
+              }).catch(function (e) {
                 agg.btc.errors++; session.lookupsFailed++;
-                setRowMeta('row-' + key + '-' + item.index, resultMeta(label, item.index, 'Lookup failed — explorer unreachable'));
-                pushCheckedRow(phrase, item.address, 'BTC', 'lookup failed', null, 0, true, item.key);
+                var em = 'mempool.space / blockstream.info: ' + ((e && e.message) || 'unreachable');
+                setRowMeta('row-' + key + '-' + item.index, resultMeta(label, item.index, 'Unknown — lookup failed at ' + em));
+                pushCheckedRow(phrase, item.address, 'BTC', 'lookup failed', null, 0, true, item.key, null, em);
               }).then(tick);
             });
           });
@@ -2775,14 +2916,15 @@ function deriveAddressSet(mnemonic, count) {
                 else if (used) agg.eth.used++;
                 var bal = r.balanceWei != null ? weiToEthStr(r.balanceWei) + ' ETH' : 'balance unknown';
                 var txs = r.txCount != null ? r.txCount + ' tx' : 'tx count unknown';
-                var status = !used ? 'Never used' :
+                var status = !used ? 'No on-chain history found' :
                   (r.firstSeen ? 'First seen ' + fmtDate(r.firstSeen) + ' (' + ageInfo(r.firstSeen).label + ' ago)' : 'Has a balance, but no regular transactions found') + ' · ' + bal + ' · ' + txs;
                 setRowMeta('row-eth-' + item.index, resultMeta('ETH', item.index, status));
-                pushCheckedRow(phrase, item.address, 'ETH', bal, r.firstSeen, r.txCount || 0, false, item.key);
-              }).catch(function () {
+                pushCheckedRow(phrase, item.address, 'ETH', bal, r.firstSeen, r.txCount || 0, false, item.key, !!used, null);
+              }).catch(function (e) {
                 agg.eth.errors++; session.lookupsFailed++;
-                setRowMeta('row-eth-' + item.index, resultMeta('ETH', item.index, 'Lookup failed — explorer unreachable'));
-                pushCheckedRow(phrase, item.address, 'ETH', 'lookup failed', null, 0, true, item.key);
+                var em = 'Blockscout (eth.blockscout.com): ' + ((e && e.message) || 'unreachable');
+                setRowMeta('row-eth-' + item.index, resultMeta('ETH', item.index, 'Unknown — lookup failed at ' + em));
+                pushCheckedRow(phrase, item.address, 'ETH', 'lookup failed', null, 0, true, item.key, null, em);
               }).then(tick);
             });
           });
@@ -2799,14 +2941,15 @@ function deriveAddressSet(mnemonic, count) {
                 else if (used) agg.bnb.used++;
                 var bal = r.balanceWei != null ? weiToEthStr(r.balanceWei) + ' BNB' : 'balance unknown';
                 var txs = r.txCount != null ? r.txCount + ' tx' : 'tx count unknown';
-                var status = !used ? 'Never used' :
+                var status = !used ? 'No on-chain history found' :
                   (r.firstSeen ? 'First seen ' + fmtDate(r.firstSeen) + ' (' + ageInfo(r.firstSeen).label + ' ago)' : 'Has a balance, but no regular transactions found') + ' · ' + bal + ' · ' + txs;
                 setRowMeta('row-bnb-' + item.index, resultMeta('BSC', item.index, status));
-                pushCheckedRow(phrase, item.address, 'BNB', bal, r.firstSeen, r.txCount || 0, false, item.key);
-              }).catch(function () {
+                pushCheckedRow(phrase, item.address, 'BNB', bal, r.firstSeen, r.txCount || 0, false, item.key, !!used, null);
+              }).catch(function (e) {
                 agg.bnb.errors++; session.lookupsFailed++;
-                setRowMeta('row-bnb-' + item.index, resultMeta('BSC', item.index, 'Lookup failed — BSC Blockscout (bsc.blockscout.com) unreachable'));
-                pushCheckedRow(phrase, item.address, 'BNB', 'lookup failed', null, 0, true, item.key);
+                var em = 'BSC Blockscout (bsc.blockscout.com): ' + ((e && e.message) || 'unreachable');
+                setRowMeta('row-bnb-' + item.index, resultMeta('BSC', item.index, 'Unknown — lookup failed at ' + em));
+                pushCheckedRow(phrase, item.address, 'BNB', 'lookup failed', null, 0, true, item.key, null, em);
               }).then(tick);
             });
           });
@@ -2823,14 +2966,15 @@ function deriveAddressSet(mnemonic, count) {
                 else if (used) agg.sol.used++;
                 var bal = r.balanceLamports != null ? lamportsToSolStr(r.balanceLamports) + ' SOL' : 'balance unknown';
                 var txs = r.txCount != null ? r.txCount + ' tx' : 'tx count unknown';
-                var status = !used ? 'Never used' :
+                var status = !used ? 'No on-chain history found' :
                   (r.firstSeen ? 'First seen ' + fmtDate(r.firstSeen) + ' (' + ageInfo(r.firstSeen).label + ' ago)' : 'Active — earliest signature beyond the fetched history') + ' · ' + bal + ' · ' + txs;
                 setRowMeta('row-sol-' + item.index, resultMeta('SOL', item.index, status));
-                pushCheckedRow(phrase, item.address, 'SOL', bal, r.firstSeen, r.txCount || 0, false, item.key);
-              }).catch(function () {
+                pushCheckedRow(phrase, item.address, 'SOL', bal, r.firstSeen, r.txCount || 0, false, item.key, !!used, null);
+              }).catch(function (e) {
                 agg.sol.errors++; session.lookupsFailed++;
-                setRowMeta('row-sol-' + item.index, resultMeta('SOL', item.index, 'Lookup failed — Solana RPC (api.mainnet-beta.solana.com) unreachable'));
-                pushCheckedRow(phrase, item.address, 'SOL', 'lookup failed', null, 0, true, item.key);
+                var em = 'Solana RPC (api.mainnet-beta.solana.com): ' + ((e && e.message) || 'unreachable');
+                setRowMeta('row-sol-' + item.index, resultMeta('SOL', item.index, 'Unknown — lookup failed at ' + em));
+                pushCheckedRow(phrase, item.address, 'SOL', 'lookup failed', null, 0, true, item.key, null, em);
               }).then(tick);
             });
           });
@@ -2847,64 +2991,67 @@ function deriveAddressSet(mnemonic, count) {
                 else if (used) agg.trx.used++;
                 var bal = sunToTrxStr(r.balanceSun) + ' TRX';
                 var txs = r.txCount != null ? r.txCount + ' tx' : 'tx count unknown';
-                var status = !used ? 'Never used' :
+                var status = !used ? 'No on-chain history found' :
                   (r.firstSeen ? 'First seen ' + fmtDate(r.firstSeen) + ' (' + ageInfo(r.firstSeen).label + ' ago)' : 'Active') + ' · ' + bal + ' · ' + txs;
                 setRowMeta('row-trx-' + item.index, resultMeta('TRX', item.index, status));
-                pushCheckedRow(phrase, item.address, 'TRX', bal, r.firstSeen, r.txCount || 0, false, item.key);
-              }).catch(function () {
+                pushCheckedRow(phrase, item.address, 'TRX', bal, r.firstSeen, r.txCount || 0, false, item.key, !!used, null);
+              }).catch(function (e) {
                 agg.trx.errors++; session.lookupsFailed++;
-                setRowMeta('row-trx-' + item.index, resultMeta('TRX', item.index, 'Lookup failed — TronGrid (api.trongrid.io) unreachable'));
-                pushCheckedRow(phrase, item.address, 'TRX', 'lookup failed', null, 0, true, item.key);
+                var em = 'TronGrid (api.trongrid.io): ' + ((e && e.message) || 'unreachable');
+                setRowMeta('row-trx-' + item.index, resultMeta('TRX', item.index, 'Unknown — lookup failed at ' + em));
+                pushCheckedRow(phrase, item.address, 'TRX', 'lookup failed', null, 0, true, item.key, null, em);
               }).then(tick);
             });
           });
         }
-        for (var i = 0; i < jobs.length; i++) await jobs[i]();
+        var jobIdx = 0;
+        async function jobWorker() { while (jobIdx < jobs.length) { var myJob = jobs[jobIdx++]; await myJob(); } }
+        await Promise.all([jobWorker(), jobWorker(), jobWorker(), jobWorker()]);
         session.phrasesChecked++;
         session.lastCheck = { phrase: phrase, at: new Date(), agg: agg };
         session.lastSpeed = (total / Math.max(0.1, (Date.now() - t0) / 1000)).toFixed(1) + ' addr/s';
         updateStatus(); renderRows();
         if (chains.btc) {
           var bf = $('#anBtcFirst'), bb = $('#anBtcBal'), bt2 = $('#anBtcTx');
-          if (agg.btc.errors >= 10) { if (bf) bf.textContent = 'Lookup failed'; if (bb) bb.textContent = '—'; if (bt2) bt2.textContent = '—'; }
+          if (agg.btc.errors >= count * 2) { if (bf) bf.textContent = 'Lookup failed'; if (bb) bb.textContent = '—'; if (bt2) bt2.textContent = '—'; }
           else {
-            if (bf) { bf.textContent = agg.btc.firstSeen ? fmtDate(agg.btc.firstSeen) : (agg.btc.used ? 'Active' : 'Never used'); }
+            if (bf) { bf.textContent = agg.btc.firstSeen ? fmtDate(agg.btc.firstSeen) : (agg.btc.used ? 'Active' : 'No on-chain history'); }
             if (bb) bb.textContent = satsToBtcStr(agg.btc.balSat) + ' BTC';
             if (bt2) bt2.textContent = String(agg.btc.tx);
           }
         }
         if (chains.eth) {
           var ef = $('#anEthFirst'), eb = $('#anEthBal'), et = $('#anEthTx');
-          if (agg.eth.errors >= 5) { if (ef) ef.textContent = 'Lookup failed'; if (eb) eb.textContent = '—'; if (et) et.textContent = '—'; }
+          if (agg.eth.errors >= count) { if (ef) ef.textContent = 'Lookup failed'; if (eb) eb.textContent = '—'; if (et) et.textContent = '—'; }
           else {
-            if (ef) { ef.textContent = agg.eth.firstSeen ? fmtDate(agg.eth.firstSeen) : (agg.eth.used ? 'Active' : 'Never used'); }
+            if (ef) { ef.textContent = agg.eth.firstSeen ? fmtDate(agg.eth.firstSeen) : (agg.eth.used ? 'Active' : 'No on-chain history'); }
             if (eb) eb.textContent = weiToEthStr(agg.eth.balWei.toString()) + ' ETH';
             if (et) et.textContent = agg.eth.txKnown ? String(agg.eth.tx) : String(agg.eth.tx) + '+';
           }
         }
         if (chains.bnb) {
           var nf = $('#anBnbFirst'), nb2 = $('#anBnbBal'), nt = $('#anBnbTx');
-          if (agg.bnb.errors >= 5) { if (nf) nf.textContent = 'Lookup failed'; if (nb2) nb2.textContent = '—'; if (nt) nt.textContent = '—'; }
+          if (agg.bnb.errors >= count) { if (nf) nf.textContent = 'Lookup failed'; if (nb2) nb2.textContent = '—'; if (nt) nt.textContent = '—'; }
           else {
-            if (nf) { nf.textContent = agg.bnb.firstSeen ? fmtDate(agg.bnb.firstSeen) : (agg.bnb.used ? 'Active' : 'Never used'); }
+            if (nf) { nf.textContent = agg.bnb.firstSeen ? fmtDate(agg.bnb.firstSeen) : (agg.bnb.used ? 'Active' : 'No on-chain history'); }
             if (nb2) nb2.textContent = weiToEthStr(agg.bnb.balWei.toString()) + ' BNB';
             if (nt) nt.textContent = String(agg.bnb.tx);
           }
         }
         if (chains.sol) {
           var sf = $('#anSolFirst'), sb = $('#anSolBal'), st2 = $('#anSolTx');
-          if (agg.sol.errors >= 5) { if (sf) sf.textContent = 'Lookup failed'; if (sb) sb.textContent = '—'; if (st2) st2.textContent = '—'; }
+          if (agg.sol.errors >= count) { if (sf) sf.textContent = 'Lookup failed'; if (sb) sb.textContent = '—'; if (st2) st2.textContent = '—'; }
           else {
-            if (sf) { sf.textContent = agg.sol.firstSeen ? fmtDate(agg.sol.firstSeen) : (agg.sol.used ? 'Active' : 'Never used'); }
+            if (sf) { sf.textContent = agg.sol.firstSeen ? fmtDate(agg.sol.firstSeen) : (agg.sol.used ? 'Active' : 'No on-chain history'); }
             if (sb) sb.textContent = lamportsToSolStr(agg.sol.balLamp) + ' SOL';
             if (st2) st2.textContent = String(agg.sol.tx);
           }
         }
         if (chains.trx) {
           var tf = $('#anTrxFirst'), tb = $('#anTrxBal'), tt = $('#anTrxTx');
-          if (agg.trx.errors >= 5) { if (tf) tf.textContent = 'Lookup failed'; if (tb) tb.textContent = '—'; if (tt) tt.textContent = '—'; }
+          if (agg.trx.errors >= count) { if (tf) tf.textContent = 'Lookup failed'; if (tb) tb.textContent = '—'; if (tt) tt.textContent = '—'; }
           else {
-            if (tf) { tf.textContent = agg.trx.firstSeen ? fmtDate(agg.trx.firstSeen) : (agg.trx.used ? 'Active' : 'Never used'); }
+            if (tf) { tf.textContent = agg.trx.firstSeen ? fmtDate(agg.trx.firstSeen) : (agg.trx.used ? 'Active' : 'No on-chain history'); }
             if (tb) tb.textContent = sunToTrxStr(agg.trx.balSun) + ' TRX';
             if (tt) tt.textContent = String(agg.trx.tx);
           }
@@ -2919,25 +3066,33 @@ function deriveAddressSet(mnemonic, count) {
         ui.btn.disabled = false; ui.btn.innerHTML = btnHtml;
         phraseChecking = false;
       }
-      function pushCheckedRow(phrase, address, network, balanceText, firstSeen, txCount, failed, privKey) {
+      function pushCheckedRow(phrase, address, network, balanceText, firstSeen, txCount, failed, privKey, usedOverride, errText) {
+        /* "Used / existed" is set ONLY from the live explorer response for
+           this address (balance, tx count or first-seen) — never from the
+           fact that X20 derived or generated the address before. A failed
+           lookup stays used=null: existence Unknown, never new, never existed. */
+        var used = failed ? null : (usedOverride != null ? !!usedOverride : (!!firstSeen || (txCount || 0) > 0 || balPositive(balanceText)));
         var status;
         if (failed) status = 'ERROR';
-        else if (firstSeen) status = 'ACTIVE';
-        else status = txCount > 0 ? 'ACTIVE' : 'NO ACTIVITY';
-        session.rows.push({ phrase: phrase, address: address, network: network, balanceText: balanceText, balanceKnown: !failed, status: status, privKey: privKey || null });
+        else if (used) status = 'ACTIVE';
+        else status = 'NO ACTIVITY';
+        session.rows.push({ phrase: phrase, address: address, network: network, balanceText: balanceText, balanceKnown: !failed, status: status, privKey: privKey || null, firstSeen: firstSeen || null, txCount: txCount == null ? null : txCount, used: used, lookupError: failed ? (errText || 'Lookup failed — explorer unreachable') : null });
         if (!failed) if (window.X20Sound) window.X20Sound.noteWalletBalance(address, balanceText, 'checkedrow');
       }
       $('#btnCheck').addEventListener('click', function () {
-        runPhraseCheck($('#phraseInput').value, { btc: true, eth: true, bnb: true, sol: true, trx: true }, { error: $('#phraseError'), btn: $('#btnCheck'), progress: $('#checkProgress'), verdict: $('#fetchVerdict'), summary: $('#fetchSummary') });
+        runPhraseCheck($('#phraseInput').value, { btc: true, eth: true, bnb: true, sol: true, trx: true }, { error: $('#phraseError'), btn: $('#btnCheck'), progress: $('#checkProgress'), verdict: $('#fetchVerdict'), summary: $('#fetchSummary') }, parseInt(segValue('segFetchRange'), 10) || 20);
       });
       $('#btnClearPhrase').addEventListener('click', function () {
         $('#phraseInput').value = ''; $('#phraseError').hidden = true; $('#fetchSummary').hidden = true; $('#checkProgress').textContent = ''; $('#phraseInput').focus();
       });
       $('#btnToAnalyzer').addEventListener('click', function () { switchView('analyzer'); });
+      $('#btnFetchExisting').addEventListener('click', function () {
+        runPhraseCheck($('#discPhraseInput').value, { btc: true, eth: true, bnb: true, sol: true, trx: true }, { error: $('#discError'), btn: $('#btnFetchExisting'), progress: $('#discProgress'), verdict: $('#discVerdict'), summary: $('#discSummary') }, parseInt(segValue('segDiscRange'), 10) || 20);
+      });
       $('#btnMcRun').addEventListener('click', function () {
         var chains = { btc: $('#mcBtc').checked, eth: $('#mcEth').checked, bnb: $('#mcBnb').checked, sol: $('#mcSol').checked, trx: $('#mcTrx').checked };
         if (!chains.btc && !chains.eth && !chains.bnb && !chains.sol && !chains.trx) { var e = $('#mcError'); e.textContent = 'Select at least one network.'; e.hidden = false; return; }
-        runPhraseCheck($('#mcPhraseInput').value, chains, { error: $('#mcError'), btn: $('#btnMcRun'), progress: $('#mcProgress'), verdict: $('#mcVerdict'), summary: $('#mcSummary') });
+        runPhraseCheck($('#mcPhraseInput').value, chains, { error: $('#mcError'), btn: $('#btnMcRun'), progress: $('#mcProgress'), verdict: $('#mcVerdict'), summary: $('#mcSummary') }, parseInt(segValue('segMcRange'), 10) || 20);
       });
 
       /* ---------- address scanner ---------- */
@@ -2981,10 +3136,11 @@ function deriveAddressSet(mnemonic, count) {
         this.disabled = false; updateStatus();
       });
       function scanCard(chainName, addr, balance, txCount, firstSeen, usedOverride, network) {
-        var used = usedOverride !== undefined ? usedOverride : ((txCount != null && txCount > 0) || !!firstSeen);
-        var firstHtml = firstSeen ? fmtDate(firstSeen) + ' (' + ageInfo(firstSeen).label + ' ago)' : (used ? 'Active — date unread' : 'Never used');
+        var used = usedOverride !== undefined ? usedOverride : ((txCount != null && txCount > 0) || !!firstSeen || balPositive(balance));
+        var firstHtml = firstSeen ? fmtDate(firstSeen) + ' (' + ageInfo(firstSeen).label + ' ago)' : (used ? 'Existed on chain — first-seen date unread' : 'No on-chain history found');
         return '<div class="kv-grid">' +
           '<div class="kv"><span>Network</span><strong class="cy">' + chainName + '</strong></div>' +
+          '<div class="kv"><span>On-chain status</span><strong>' + (used ? 'Existed on chain' : 'No on-chain history found') + '</strong></div>' +
           '<div class="kv"><span>Balance</span><strong class="gr">' + esc(balance) + '</strong></div>' +
           '<div class="kv"><span>Transactions</span><strong>' + (txCount == null ? '—' : txCount) + '</strong></div>' +
           '<div class="kv"><span>First seen</span><strong style="font-size:15.5px">' + firstHtml + '</strong></div></div>' +
@@ -3009,23 +3165,25 @@ function deriveAddressSet(mnemonic, count) {
           for (var ni = 0; ni < nets.length; ni++) {
             var net2 = nets[ni];
             try {
-              var r = await chainLookup(net2, addr, false);
-              rowsHtml += balRow(addr, net2, r.balanceText, r.txCount == null ? '—' : r.txCount, (r.txCount && r.txCount > 0) || parseFloat(r.balanceText) > 0 ? 'ACTIVE' : 'NO ACTIVITY');
+              var r = await chainLookup(net2, addr, true);
+              var bUsed = (r.txCount != null && r.txCount > 0) || !!r.firstSeen || parseFloat(r.balanceText) > 0;
+              var bFirst = r.firstSeen ? fmtDate(r.firstSeen) + ' (' + ageInfo(r.firstSeen).label + ' ago)' : (bUsed ? 'Existed on chain — date unread' : 'No on-chain history found');
+              rowsHtml += balRow(addr, net2, r.balanceText, r.txCount == null ? '—' : r.txCount, bUsed ? 'ACTIVE' : 'NO ACTIVITY', bFirst);
               if (window.X20Sound) window.X20Sound.noteWalletBalance(addr, r.balanceText, 'balcheck');
-            } catch (e) { session.lookupsFailed++; rowsHtml += balRow(addr, net2, 'lookup failed', '—', 'ERROR'); }
+            } catch (e) { session.lookupsFailed++; var EP2 = { ETH: 'eth.blockscout.com', BNB: 'bsc.blockscout.com', BTC: 'mempool.space / blockstream.info', SOL: 'api.mainnet-beta.solana.com', TRX: 'api.trongrid.io' }; rowsHtml += balRow(addr, net2, 'lookup failed', '—', 'ERROR', 'Unknown — lookup failed at ' + (EP2[net2] || 'explorer') + ': ' + ((e && e.message) || 'unreachable')); }
           }
           doneN++;
         }
         recordActivity('check', 'balance', { count: doneN });
-        out.innerHTML = '<table class="results"><thead><tr><th>Address</th><th>Network</th><th>Balance</th><th>Tx</th><th>Status</th><th>Save</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>';
+        out.innerHTML = '<table class="results"><thead><tr><th>Address</th><th>Network</th><th>Balance</th><th>Tx</th><th>First Seen</th><th>Status</th><th>Save</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>';
         $('#balProgress').textContent = 'Done — ' + doneN + ' addresses checked live';
         if (window.X20Sound) window.X20Sound.taskComplete('balcheck-' + Date.now(), 'Balance check');
         this.disabled = false; updateStatus();
       });
-      function balRow(addr, net, bal, tx, status) {
+      function balRow(addr, net, bal, tx, status, firstSeenText) {
         return '<tr><td data-label="Address"><span class="cell-addr">' + esc(shortAddr(addr)) + '<button type="button" class="icon-btn" data-copy-text="' + esc(addr) + '" data-copy-label="Address" aria-label="Copy address">' + COPY_SVG + '</button></span></td>' +
           '<td data-label="Network">' + esc(net) + '</td><td data-label="Balance"><span class="cell-bal' + (status === 'ERROR' ? ' dim' : '') + '">' + esc(bal) + '</span></td>' +
-          '<td data-label="Tx">' + esc(String(tx)) + '</td><td data-label="Status">' + statusPill(status) + '</td>' +
+          '<td data-label="Tx">' + esc(String(tx)) + '</td><td data-label="First Seen">' + esc(firstSeenText || '—') + '</td><td data-label="Status">' + statusPill(status) + '</td>' +
           '<td data-label="Save">' + (net && net !== '—' ? saveBtnHtml(net, addr, 'Balance Checker') : '—') + '</td></tr>';
       }
 
@@ -3305,7 +3463,7 @@ function deriveAddressSet(mnemonic, count) {
           'Addresses checked: ' + Object.keys(session.checkedAddr).length,
           'Blocks scanned (distinct heights in fetched tx data): ' + Object.keys(session.blocksSeen).length,
           'Failed lookups: ' + session.lookupsFailed, '', 'RESULTS:'];
-        session.rows.forEach(function (r, i) { lines.push((i + 1) + '. [' + r.network + '] ' + r.address + ' — ' + r.balanceText + ' — ' + r.status); });
+        session.rows.forEach(function (r, i) { lines.push((i + 1) + '. [' + r.network + '] ' + r.address + ' — ' + r.balanceText + ' — ' + r.status + (r.firstSeen ? ' — existed on chain, first seen ' + fmtDate(r.firstSeen) + ' (' + ageInfo(r.firstSeen).label + ' ago), ' + (r.txCount == null ? '—' : r.txCount) + ' tx' : r.status === 'ERROR' ? ' — existence unknown (lookup failed)' : ' — no on-chain history found')); });
         if (session.lastCheck && session.lastCheck.agg) {
           var a = session.lastCheck.agg;
           lines.push('', 'LAST PHRASE CHECK (' + session.lastCheck.at.toLocaleString('en-GB') + '): BTC first seen ' + (a.btc.firstSeen ? fmtDate(a.btc.firstSeen) : '—') + ', ETH first seen ' + (a.eth.firstSeen ? fmtDate(a.eth.firstSeen) : '—') + '.');
@@ -4036,20 +4194,20 @@ function deriveAddressSet(mnemonic, count) {
         updateStatus: updateStatus, exportWallets: exportWallets, switchView: switchView,
         addGeneratedWallet: function (w) {
           session.wallets.push(w);
-          session.rows.push({ phrase: w.mnemonic, address: w.bitcoin.segwitAddress, network: 'BTC', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.bitcoin.segwitWIF });
-          session.rows.push({ phrase: w.mnemonic, address: w.ethereum.address, network: 'ETH', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.ethereum.privateKey });
-          if (w.bnb) session.rows.push({ phrase: w.mnemonic, address: w.bnb.address, network: 'BNB', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.bnb.privateKey });
-          if (w.solana) session.rows.push({ phrase: w.mnemonic, address: w.solana.address, network: 'SOL', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.solana.secretKey });
-          if (w.tron) session.rows.push({ phrase: w.mnemonic, address: w.tron.address, network: 'TRX', balanceText: '—', balanceKnown: false, status: 'GENERATED', privKey: w.tron.privateKey });
+          session.rows.push({ phrase: w.mnemonic, address: w.bitcoin.segwitAddress, network: 'BTC', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.bitcoin.segwitWIF });
+          session.rows.push({ phrase: w.mnemonic, address: w.ethereum.address, network: 'ETH', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.ethereum.privateKey });
+          if (w.bnb) session.rows.push({ phrase: w.mnemonic, address: w.bnb.address, network: 'BNB', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.bnb.privateKey });
+          if (w.solana) session.rows.push({ phrase: w.mnemonic, address: w.solana.address, network: 'SOL', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.solana.secretKey });
+          if (w.tron) session.rows.push({ phrase: w.mnemonic, address: w.tron.address, network: 'TRX', balanceText: '—', balanceKnown: false, status: 'NEW', privKey: w.tron.privateKey });
           renderRows(); renderGenCards();
         },
         setRowBalance: function (address, balanceText, status) {
-          session.rows.forEach(function (r) { if (r.address === address) { r.balanceText = balanceText; r.balanceKnown = true; r.status = status; } });
+          session.rows.forEach(function (r) { if (r.address === address) { r.balanceText = balanceText; r.balanceKnown = true; if (status === 'ACTIVE') { r.status = 'ACTIVE'; r.used = true; } else if (r.status !== 'NEW') { r.status = status; if (r.used == null) r.used = false; } } });
           renderRows();
           if (window.X20Sound) window.X20Sound.noteWalletBalance(address, balanceText, 'setrow');
         },
-        addCheckedRow: function (phrase, address, network, balanceText, firstSeen, txCount, failed, privKey) {
-          pushCheckedRow(phrase, address, network, balanceText, firstSeen, txCount, failed, privKey); renderRows();
+        addCheckedRow: function (phrase, address, network, balanceText, firstSeen, txCount, failed, privKey, usedOverride, errText) {
+          pushCheckedRow(phrase, address, network, balanceText, firstSeen, txCount, failed, privKey, usedOverride, errText); renderRows();
         },
         trxHexToBase58: trxHexToBase58
       };
@@ -5215,7 +5373,7 @@ function deriveAddressSet(mnemonic, count) {
         if (sub === 'help' || sub === '--help' || sub === '-h') {
           return ok(['x20 — wallet engine commands (same engine as the X20 screens):',
             '  x20 generate [--words 12|24] [--count N]   generate real BIP39 wallets and add them to Discovery Results',
-            '  x20 check "<your phrase>"                  derive addresses and check live first-seen / age / balance (your own phrase only)',
+            '  x20 check "<your phrase>" [--range N]      derive N addresses per chain (default 20, Bitcoin SegWit + Legacy) from YOUR OWN phrase and live-check each on its explorer — existed-on-chain wallets (first-seen / age / balance / tx) and unused ones are both reported',
             '  x20 balance <address>                      live balance + tx count for a BTC, ETH, BNB, SOL or TRX address',
             '  x20 scan <address>                         balance + first-seen date + age for an address',
             '  x20 save <address>                         save that wallet (with its balance + transaction history) to your server account — explicit only, never auto-saved',
@@ -5265,12 +5423,14 @@ function deriveAddressSet(mnemonic, count) {
           var EP = { btc: 'mempool.space / blockstream.info', eth: 'eth.blockscout.com', bnb: 'bsc.blockscout.com', sol: 'api.mainnet-beta.solana.com', trx: 'api.trongrid.io' };
           var NETNAME = { btc: 'Bitcoin', eth: 'Ethereum', bnb: 'BNB Chain (BSC)', sol: 'Solana', trx: 'Tron' };
           var p;
-          if (chain === 'btc') p = B.btcInfo(addr, sub === 'scan').then(function (r) { return { balanceText: B.satsToBtcStr(r.balanceSat) + ' BTC', txCount: r.txCount, firstSeen: r.firstSeen }; });
-          else if (chain === 'eth') p = B.ethInfo(addr, sub === 'scan').then(function (r) { return { balanceText: (r.balanceWei != null ? B.weiToEthStr(r.balanceWei) : '—') + ' ETH', txCount: r.txCount, firstSeen: r.firstSeen }; });
-          else p = B.chainLookup(chain.toUpperCase(), addr, sub === 'scan');
+          if (chain === 'btc') p = B.btcInfo(addr, true).then(function (r) { return { balanceText: B.satsToBtcStr(r.balanceSat) + ' BTC', txCount: r.txCount, firstSeen: r.firstSeen }; });
+          else if (chain === 'eth') p = B.ethInfo(addr, true).then(function (r) { return { balanceText: (r.balanceWei != null ? B.weiToEthStr(r.balanceWei) : '—') + ' ETH', txCount: r.txCount, firstSeen: r.firstSeen }; });
+          else p = B.chainLookup(chain.toUpperCase(), addr, true);
           return p.then(function (r) {
             var lines = [addr, 'network : ' + NETNAME[chain], 'balance : ' + r.balanceText, 'tx count: ' + (r.txCount == null ? '—' : r.txCount)];
-            if (sub === 'scan') lines.push('first seen: ' + (r.firstSeen ? B.fmtDate(r.firstSeen) + ' (' + B.ageInfo(r.firstSeen).label + ' ago)' : 'never used / no regular txs'));
+            var tUsed = (r.txCount != null && r.txCount > 0) || !!r.firstSeen || parseFloat(r.balanceText) > 0;
+            lines.push('on-chain: ' + (tUsed ? 'existed on chain' : 'no on-chain history found'));
+            lines.push('first seen: ' + (r.firstSeen ? B.fmtDate(r.firstSeen) + ' (' + B.ageInfo(r.firstSeen).label + ' ago)' : (tUsed ? 'existed — first-seen date unread' : 'no on-chain history found')));
             B.setRowBalance(addr, r.balanceText, (r.txCount && r.txCount > 0) ? 'ACTIVE' : 'NO ACTIVITY');
             return ok(lines.join('\n'));
           }, function (e) { return err('x20 ' + sub + ': lookup failed at ' + EP[chain] + ' — ' + (e && e.message || 'network/CORS error') + '. The real error is shown; no balance was guessed.'); });
@@ -5290,14 +5450,17 @@ function deriveAddressSet(mnemonic, count) {
         if (sub === 'check') {
           if (!B) return err('x20: wallet engine still loading');
           if (!needLibs()) return err('x20: crypto modules failed to load');
-          var phrase = argv.slice(2).join(' ').trim().toLowerCase();
+          var rangeN = 20, phraseParts = [];
+          for (var ai2 = 2; ai2 < argv.length; ai2++) { if (argv[ai2] === '--range') { rangeN = parseInt(argv[++ai2], 10) || 20; } else phraseParts.push(argv[ai2]); }
+          if (rangeN < 1 || rangeN > 100) return err('x20 check: --range must be 1–100');
+          var phrase = phraseParts.join(' ').trim().toLowerCase();
           if (!phrase) return err('x20 check: paste YOUR OWN phrase in quotes, e.g. x20 check "word word …"');
           var v = validateMnemonic(phrase);
           if (!v.valid) return err('x20 check: invalid phrase — ' + v.error);
           return (async function () {
-            var set = deriveAddressSet(phrase, 5);
-            out('Deriving 5 SegWit + 5 Legacy BTC, 5 ETH, 5 BNB, 5 SOL and 5 TRX addresses locally, then reading live chain data…', 't-dim');
-            var earliest = null, btcBal = 0, ethBal = 0n, txTotal = 0, errs = 0, n = 0, total = 30;
+            var set = deriveAddressSet(phrase, rangeN);
+            out('Deriving ' + rangeN + ' SegWit + ' + rangeN + ' Legacy BTC, ' + rangeN + ' ETH, ' + rangeN + ' BNB, ' + rangeN + ' SOL and ' + rangeN + ' TRX addresses locally, then reading live chain data — existed-on-chain and unused addresses are both reported…', 't-dim');
+            var earliest = null, btcBal = 0, ethBal = 0n, txTotal = 0, errs = 0, n = 0, total = rangeN * 6;
             var items = [];
             set.bitcoinSegwit.forEach(function (it) { items.push({ it: it, chain: 'btc', label: 'BTC SegWit' }); });
             set.bitcoinLegacy.forEach(function (it) { items.push({ it: it, chain: 'btc', label: 'BTC Legacy' }); });
@@ -5313,27 +5476,29 @@ function deriveAddressSet(mnemonic, count) {
                   var rb = await B.btcInfo(job.it.address, true);
                   btcBal += rb.balanceSat; txTotal += rb.txCount;
                   if (rb.firstSeen && (!earliest || rb.firstSeen < earliest)) earliest = rb.firstSeen;
-                  out('[' + n + '/' + total + '] ' + job.label + ' #' + (job.it.index + 1) + ' ' + job.it.address + ' → ' + B.satsToBtcStr(rb.balanceSat) + ' BTC · ' + rb.txCount + ' tx' + (rb.firstSeen ? ' · first seen ' + B.fmtDate(rb.firstSeen) : ''));
+                  out('[' + n + '/' + total + '] ' + job.label + ' #' + (job.it.index + 1) + ' ' + job.it.address + ' → ' + B.satsToBtcStr(rb.balanceSat) + ' BTC · ' + rb.txCount + ' tx' + (rb.firstSeen ? ' · existed on chain · first seen ' + B.fmtDate(rb.firstSeen) + ' (' + B.ageInfo(rb.firstSeen).label + ' ago)' : (rb.txCount > 0 || rb.balanceSat > 0 ? ' · existed on chain' : ' · no on-chain history found')));
                   B.addCheckedRow(phrase, job.it.address, 'BTC', B.satsToBtcStr(rb.balanceSat) + ' BTC', rb.firstSeen, rb.txCount, false, job.it.key);
                 } else if (job.chain === 'eth') {
                   var re = await B.ethInfo(job.it.address, true);
                   if (re.balanceWei != null) ethBal += BigInt(re.balanceWei);
                   if (re.txCount) txTotal += re.txCount;
                   if (re.firstSeen && (!earliest || re.firstSeen < earliest)) earliest = re.firstSeen;
-                  out('[' + n + '/' + total + '] ' + job.label + ' #' + (job.it.index + 1) + ' ' + job.it.address + ' → ' + (re.balanceWei != null ? B.weiToEthStr(re.balanceWei) : '—') + ' ETH · ' + (re.txCount == null ? '—' : re.txCount) + ' tx' + (re.firstSeen ? ' · first seen ' + B.fmtDate(re.firstSeen) : ''));
+                  out('[' + n + '/' + total + '] ' + job.label + ' #' + (job.it.index + 1) + ' ' + job.it.address + ' → ' + (re.balanceWei != null ? B.weiToEthStr(re.balanceWei) : '—') + ' ETH · ' + (re.txCount == null ? '—' : re.txCount) + ' tx' + (re.firstSeen ? ' · existed on chain · first seen ' + B.fmtDate(re.firstSeen) + ' (' + B.ageInfo(re.firstSeen).label + ' ago)' : ((re.txCount || 0) > 0 || (re.balanceWei != null && BigInt(re.balanceWei) > 0n) ? ' · existed on chain' : ' · no on-chain history found')));
                   B.addCheckedRow(phrase, job.it.address, 'ETH', (re.balanceWei != null ? B.weiToEthStr(re.balanceWei) : '—') + ' ETH', re.firstSeen, re.txCount || 0, false, job.it.key);
                 } else {
                   var NET = job.chain.toUpperCase();
                   var rl = await B.chainLookup(NET, job.it.address, true);
                   if (rl.txCount) txTotal += rl.txCount;
                   if (rl.firstSeen && (!earliest || rl.firstSeen < earliest)) earliest = rl.firstSeen;
-                  out('[' + n + '/' + total + '] ' + job.label + ' #' + (job.it.index + 1) + ' ' + job.it.address + ' → ' + rl.balanceText + ' · ' + (rl.txCount == null ? '—' : rl.txCount) + ' tx' + (rl.firstSeen ? ' · first seen ' + B.fmtDate(rl.firstSeen) : ''));
+                  out('[' + n + '/' + total + '] ' + job.label + ' #' + (job.it.index + 1) + ' ' + job.it.address + ' → ' + rl.balanceText + ' · ' + (rl.txCount == null ? '—' : rl.txCount) + ' tx' + (rl.firstSeen ? ' · existed on chain · first seen ' + B.fmtDate(rl.firstSeen) + ' (' + B.ageInfo(rl.firstSeen).label + ' ago)' : ((rl.txCount || 0) > 0 || parseFloat(rl.balanceText) > 0 ? ' · existed on chain' : ' · no on-chain history found')));
                   B.addCheckedRow(phrase, job.it.address, NET, rl.balanceText, rl.firstSeen, rl.txCount || 0, false, job.it.key);
                 }
               } catch (e) {
                 errs++;
-                out('[' + n + '/' + total + '] ' + job.label + ' #' + (job.it.index + 1) + ' lookup failed (explorer/RPC unreachable)', 't-err');
-                B.addCheckedRow(phrase, job.it.address, job.chain.toUpperCase(), 'lookup failed', null, 0, true, job.it.key);
+                var EP3 = { btc: 'mempool.space / blockstream.info', eth: 'Blockscout (eth.blockscout.com)', bnb: 'BSC Blockscout (bsc.blockscout.com)', sol: 'Solana RPC (api.mainnet-beta.solana.com)', trx: 'TronGrid (api.trongrid.io)' };
+                var em3 = (EP3[job.chain] || 'explorer') + ': ' + ((e && e.message) || 'unreachable');
+                out('[' + n + '/' + total + '] ' + job.label + ' #' + (job.it.index + 1) + ' — unknown, lookup failed at ' + em3, 't-err');
+                B.addCheckedRow(phrase, job.it.address, job.chain.toUpperCase(), 'lookup failed', null, 0, true, job.it.key, null, em3);
               }
             }
             B.session.phrasesChecked++;
@@ -5341,7 +5506,7 @@ function deriveAddressSet(mnemonic, count) {
               var ai = B.ageInfo(earliest);
               out('Result: first used ' + B.fmtDate(earliest) + ' (' + ai.label + ' ago)', 't-grn');
             } else if (errs === total) out('Result: all lookups failed — explorers unreachable. Nothing was guessed.', 't-err');
-            else out('Result: no activity on the checked addresses — this wallet looks unused (or used later indexes / another path).', 't-dim');
+            else out('Result: no on-chain history found on the checked addresses — this wallet has not been used on-chain in the checked range (or used later indexes / another path — rerun with --range to check deeper).', 't-dim');
             out('Totals: ' + B.satsToBtcStr(btcBal) + ' BTC · ' + B.weiToEthStr(ethBal.toString()) + ' ETH · ' + txTotal + ' tx across all chains (BNB/SOL/TRX balances shown per row above) · rows added to Discovery Results', 't-dim');
             return ok('');
           })();
@@ -5354,6 +5519,7 @@ function deriveAddressSet(mnemonic, count) {
           s.wallets.forEach(function (w, i) { lines.push('  #' + (i + 1) + ' BTC ' + w.bitcoin.segwitAddress + ' · ETH ' + w.ethereum.address); });
           lines.push('phrases checked: ' + s.phrasesChecked);
           lines.push('result rows    : ' + s.rows.length);
+          s.rows.forEach(function (r) { lines.push('  [' + r.network + '] ' + r.address + ' — ' + r.balanceText + (r.firstSeen ? ' — existed on chain · first seen ' + B.fmtDate(r.firstSeen) + ' (' + B.ageInfo(r.firstSeen).label + ' ago) · ' + (r.txCount == null ? '—' : r.txCount) + ' tx' : r.status === 'ERROR' ? ' — existence unknown (lookup failed)' : r.status === 'NEW' ? ' — new, generated this session, no on-chain history yet' : ' — no on-chain history found')); });
           lines.push('addresses seen : ' + Object.keys(s.checkedAddr).length);
           lines.push('failed lookups : ' + s.lookupsFailed);
           if (s.lastCheck) lines.push('last check     : ' + s.lastCheck.at.toLocaleString('en-GB') + ' — BTC first seen ' + (s.lastCheck.agg.btc.firstSeen ? B.fmtDate(s.lastCheck.agg.btc.firstSeen) : '—') + ', ETH first seen ' + (s.lastCheck.agg.eth.firstSeen ? B.fmtDate(s.lastCheck.agg.eth.firstSeen) : '—'));
