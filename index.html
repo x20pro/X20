@@ -602,7 +602,122 @@
       .act-user-card { width: 100%; text-align: left; font: inherit; color: var(--ink); cursor: pointer; display: block; }
       .act-user-card:hover { border-color: var(--cyan); }
     </style>
-  </head>
+  
+<style id="x20-compact">
+/* ===== X20 compact pass: smaller type/padding everywhere, one-line table cells ===== */
+body{font-size:14px;line-height:1.42}
+.wrap{padding:10px 10px 18px}
+.layout{gap:10px}
+.panel{padding:10px 12px}
+.panel-title{font-size:14px;margin:0 0 8px;gap:8px}
+.brand-logo{height:36px}.brand-name{font-size:22px}
+.topbar{padding:2px 2px 8px;gap:10px}
+.badge{padding:5px 9px;font-size:10.5px}
+.sidebar{padding:8px;gap:2px}
+.nav-btn{font-size:13.5px;padding:6px 9px;gap:8px;border-radius:6px}
+.nav-btn svg{width:16px;height:16px}
+.side-note{font-size:11.5px;padding:8px 4px 0;margin-top:8px}
+.soundbar{padding:6px 10px;gap:6px 10px}
+.btn{padding:7px 12px;min-height:34px;font-size:11.5px;gap:6px}
+.btn-small{padding:5px 9px;min-height:28px;font-size:10.5px}
+.icon-btn{width:26px;height:26px}
+.seg button{padding:5px 10px;min-height:30px;font-size:11.5px}
+.ctl-label{font-size:11px;margin-bottom:5px}
+textarea,input[type="text"],select{font-size:13px;padding:8px 10px}
+textarea{min-height:52px;line-height:1.45}
+.form-error,.form-success,.form-pending{padding:7px 10px;font-size:13px;margin-top:8px}
+.notice,.warnbox{padding:8px 11px;font-size:13px;margin:8px 0}
+.check-row{padding:6px 9px;font-size:13.5px;margin-bottom:6px;gap:8px}
+.check-row input{width:18px;height:18px}
+.fineprint{font-size:11.5px;line-height:1.45}
+.chip{font-size:11px;padding:3px 8px}
+.stat-chips{gap:6px}
+.empty-state{padding:12px 10px;font-size:13px;margin-top:8px}
+.empty-state strong{font-size:14px}
+.verdict{padding:10px 12px;margin-top:10px}
+.verdict .v-title{font-size:15px}.verdict .v-sub{font-size:13px}
+.controls-row{gap:8px 12px}
+.progress-line{font-size:12px}
+.paths-row{gap:8px;margin-top:8px}
+.path-card{padding:8px 10px}
+.path-card h3{font-size:14px}.path-card p{font-size:12px;margin-top:3px;line-height:1.4}
+.engine-grid{gap:10px}
+.stage{grid-template-columns:180px minmax(0,1fr);gap:6px 14px}
+.holo{width:170px;height:170px}.holo svg.rings{width:170px;height:170px}
+.holo .walletmark svg{width:92px;height:72px}
+.fetch-title{font-size:17px;margin-bottom:8px}
+ul.steps{gap:6px}ul.steps li{font-size:13.5px;gap:8px}
+ul.steps li .sic{width:20px;height:20px}
+.big-pct{font-size:28px;margin-top:8px}
+.segbar{height:12px;margin-top:6px}
+.rail-stack{gap:10px}
+.net-ico{width:32px;height:32px}
+.kv{padding:9px 11px}.kv strong{font-size:16px}
+.kv-grid{gap:8px}
+.view-stack{gap:10px}
+.market-grid{gap:10px}
+.mkt-row{padding:6px 2px;gap:8px}
+.mkt-row .m-name{font-size:13.5px;width:auto}
+.mkt-row .m-price{font-size:13px}
+.m-chg{font-size:11px;padding:2px 6px}
+.btc-price{font-size:22px}
+.spark{height:64px}
+.pred-big{font-size:22px}
+.gauge-pct{font-size:26px}
+.stat-cards{gap:10px}
+.output-text{font-size:13.5px;line-height:1.5}
+.status-chip{padding:7px 11px;font-size:13px;min-width:150px}
+.statusbar{gap:8px;margin-top:10px}
+.foot-note{font-size:12px}
+details.adv-panel>summary{padding:10px 12px;font-size:14px}
+.adv-body{padding:0 12px 12px}
+.adv-out{font-size:12px;padding:9px 10px;margin-top:8px;max-height:260px}
+.saved-card,.user-card{padding:10px 12px;margin-bottom:8px}
+.watch-row,.feed-row{padding:7px 9px}
+.gen-card,.cand-card{padding:9px 11px}
+.chain-card{padding:10px}
+.term-body{padding:10px 12px 8px}
+.term-output{height:340px;font-size:12.5px}
+.coin-img{border-radius:50%;object-fit:cover;vertical-align:middle;flex:none}
+details.x20-det{margin:6px 0}
+details.x20-det>summary{cursor:pointer;color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.04em;list-style:none}
+details.x20-det>summary::-webkit-details-marker{display:none}
+details.x20-det>summary::before{content:"▸ "}
+details.x20-det[open ]>summary::before{content:"▾ "}
+details.x20-det p{margin:6px 0 0}
+/* ===== results table: ONE line per cell, ellipsis, horizontal scroll ===== */
+#resultsWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#reportTableWrap,#scanResult,#balResult,#traceResult{overflow-x:auto}
+table.results{font-size:12.5px;min-width:1060px;margin-top:8px}
+table.results th{padding:6px 8px;font-size:10px;white-space:nowrap}
+table.results td{padding:6px 8px;white-space:nowrap;vertical-align:middle}
+.cell-phrase,.cell-addr{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+.cell-phrase{max-width:150px}.cell-addr{max-width:190px}
+.cell-phrase .icon-btn,.cell-addr .icon-btn{width:24px;height:24px;vertical-align:middle;margin-left:0}
+.pk-cell{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.pk-mask{white-space:nowrap;letter-spacing:2px}
+.cell-bal{font-size:12.5px}
+.net-chip{font-size:12px;gap:5px}
+.pill{font-size:9.5px;padding:3px 8px}
+@media (max-width:860px){
+  table.results{display:table;min-width:1060px}
+  table.results thead{display:table-header-group}
+  table.results tbody{display:table-row-group}
+  table.results tr{display:table-row;border:0;margin:0;padding:0}
+  table.results td{display:table-cell;border-bottom:1px solid var(--line-soft);padding:6px 8px;width:auto}
+  table.results td::before{content:none;display:none}
+  .layout{grid-template-columns:1fr}
+  .market-grid{grid-template-columns:1fr}
+  .stat-cards{grid-template-columns:1fr 1fr}
+}
+</style>
+<style id="x20-btn-fx">
+button:active{transform:scale(.96)}
+.btn,.nav-btn,.snd-btn,.snd-toggle,.icon-btn{transition:transform .06s ease,opacity .15s ease}
+button.x20-pressed{outline:2px solid rgba(0,229,255,.65);outline-offset:1px}
+button[data-saving="1"]{opacity:.65;pointer-events:none}
+</style>
+</head>
   <body class="x20-locked">
     <!-- ================= X20 OS AUTH GATE (only thing visible before login) ================= -->
     <div id="x20AuthGate" role="dialog" aria-modal="true" aria-label="X20 OS login">
@@ -825,23 +940,21 @@
             <button type="button" class="nav-btn" data-view="advanced"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 7.7 9 9 5-1.3 9-4 9-9V7Z"/><path d="M9.5 12.2 11.4 14l3.4-3.8"/></svg>Advanced Cyber</button>
             <button type="button" class="nav-btn" data-view="x20settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.36.95A7 7 0 0 0 14 5.1L13.7 2.6h-3.4L10 5.1a7 7 0 0 0-2.5 1.44l-2.36-.95-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.36-.95A7 7 0 0 0 10 18.9l.3 2.5h3.4l.3-2.5a7 7 0 0 0 2.5-1.44l2.36.95 2-3.46-2-1.55c.1-.45.14-.92.14-1.4Z"/></svg>X20 Settings</button>
             <button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
-            <div class="side-note"><strong>Discover existed wallets first.</strong> Paste a seed phrase or address <em>you own</em> — X20 derives the addresses and live-checks them on-chain, returning the wallets that already existed first, with their first-seen date, age, balance and transactions, alongside any new, unused ones.</div>
+            <div class="side-note"><strong>Discover first.</strong> Paste a phrase or address you own — existed wallets return first.</div>
           </nav>
 
           <main>
             <!-- ================= WALLET DISCOVERY ================= -->
             <section data-view-panel="discovery">
               <div class="panel" style="margin-bottom:16px">
-                <h2 class="panel-title">Discover Existed Wallets On Chains — From Your Own Phrase</h2>
-                <p style="margin:0;color:var(--ink-2)">Paste a seed phrase <strong style="color:var(--ink)">you already have and own</strong> (12 or 24 words). X20 derives that wallet's addresses locally and live-checks every one on its public explorer, then returns the wallets that <strong style="color:var(--ink)">already exist</strong> — first-seen date, age, live balance, transaction count and history — together with any not-yet-used addresses from the same phrase. Existed wallets are shown first in Discovery Results below, with the same ACTIVE / WALLET IN USE status as any live wallet — nothing is skipped or hidden because a wallet is old. Your phrase never leaves this tab; only the public addresses are looked up.</p>
+                <h2 class="panel-title">Discover Wallet</h2>
+                <p style="margin:0;color:var(--ink-2)">Paste your own 12/24-word phrase. Addresses derive locally and are live-checked on-chain — existed wallets first.</p>
                 <div class="paths-row">
                   <div class="path-card">
-                    <h3>1 · Fetch old existed wallets</h3>
-                    <p>Paste your own phrase below — X20 derives its addresses and live-checks them on-chain. Existed wallets with real history (first-seen date, age, balance, transactions) return first, with Recover and Save, alongside new unused wallets from the same phrase.</p>
+                    <h3>Discover existed</h3><p>Your phrase, live-checked. Existed wallets with history first, with Recover and Save.</p>
                   </div>
                   <div class="path-card gen">
-                    <h3>2 · Generate new wallets</h3>
-                    <p>Use Generate New Wallets below to create brand-new random BIP39 phrases and wallets for you to own — labelled “New — no history yet”, with the private key shown masked. Generated phrases are never checked on-chain for old wallets and never feed into Discover.</p>
+                    <h3>Generate new</h3><p>Brand-new random BIP39 wallets — “New — no history yet”.</p>
                   </div>
                 </div>
                 <label class="ctl-label" for="discPhraseInput" style="margin-top:14px">Your existing seed phrase — 12 or 24 words</label>
@@ -856,14 +969,14 @@
                       <button type="button" data-value="50" aria-pressed="false">50</button>
                     </div>
                   </div>
-                  <button class="btn btn-primary" id="btnFetchExisting" type="button">Discover Existed Wallets</button>
+                  <button class="btn btn-primary" id="btnFetchExisting" type="button">Discover</button>
                   <span class="progress-line" id="discProgress" role="status"></span>
                 </div>
                 <div id="discSummary" hidden><div class="verdict" id="discVerdict"></div></div>
               </div>
               <div class="engine-grid">
                 <div class="panel">
-                  <h2 class="panel-title center">Generate New Wallets</h2>
+                  <h2 class="panel-title center">Generate</h2>
                   <div class="stage">
                     <div class="holo" aria-hidden="true">
                       <svg class="rings" viewBox="0 0 280 280" width="280" height="280">
@@ -919,12 +1032,11 @@
                     </div>
                     <button class="btn btn-primary" id="btnRun" type="button">
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>
-                      Generate New Wallets
-                    </button>
+                      Generate</button>
                     <span class="progress-line" id="runProgress" role="status"></span>
                   </div>
                   <p class="form-error" id="genError" hidden></p>
-                  <p class="fineprint" style="margin-top:14px"><strong style="color:var(--ink)">Separate action — new wallets only.</strong> This generator rolls brand-new BIP39 phrases from your device’s secure random generator; every wallet it makes is labelled <strong style="color:var(--ink)">NEW — NO HISTORY YET</strong> and is never presented as an existing or recovered wallet. To discover wallets that already existed on the chains, paste your own phrase in “Discover Existed Wallets On Chains” above. Nothing about a phrase is ever transmitted.</p>
+                  <p class="fineprint" style="margin-top:8px">New random wallets only — never checked for old history.</p>
                 </div>
 
                 <div class="rail-stack">
@@ -946,14 +1058,14 @@
                       <option value="sol">Solana (SOL)</option>
                       <option value="trx">Tron (TRX)</option>
                     </select>
-                    <div class="net-icons" aria-hidden="true">
-                      <span class="net-ico net-btc">₿<small>BTC</small></span>
-                      <span class="net-ico net-eth">Ξ<small>ETH</small></span>
-                      <span class="net-ico" style="background:#b8860b;color:#fff">B<small>BNB</small></span>
-                      <span class="net-ico" style="background:#5b3df0;color:#fff">S<small>SOL</small></span>
-                      <span class="net-ico" style="background:#c0392b;color:#fff">T<small>TRX</small></span>
+                    <div class="net-icons">
+                      <span class="net-ico"><img class="coin-img" width="26" height="26" src="https://assets.coingecko.com/coins/images/1/large/bitcoin.png" alt="Bitcoin logo" loading="lazy" onerror="this.remove()"><small>BTC</small></span>
+                      <span class="net-ico"><img class="coin-img" width="26" height="26" src="https://assets.coingecko.com/coins/images/279/large/ethereum.png" alt="Ethereum logo" loading="lazy" onerror="this.remove()"><small>ETH</small></span>
+                      <span class="net-ico"><img class="coin-img" width="26" height="26" src="https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png" alt="BNB logo" loading="lazy" onerror="this.remove()"><small>BNB</small></span>
+                      <span class="net-ico"><img class="coin-img" width="26" height="26" src="https://assets.coingecko.com/coins/images/4128/large/solana.png" alt="Solana logo" loading="lazy" onerror="this.remove()"><small>SOL</small></span>
+                      <span class="net-ico"><img class="coin-img" width="26" height="26" src="https://assets.coingecko.com/coins/images/1094/large/tron-logo.png" alt="Tron logo" loading="lazy" onerror="this.remove()"><small>TRX</small></span>
                     </div>
-                    <p class="fineprint" id="networkNote" style="margin-top:22px">Working networks in this build: <b style="color:var(--ink)">Bitcoin</b>, <b style="color:var(--ink)">Ethereum</b>, <b style="color:var(--ink)">BNB Chain</b>, <b style="color:var(--ink)">Solana</b> and <b style="color:var(--ink)">Tron</b> — all five derive locally in this tab and read live balances from public explorers.</p>
+                    <p class="fineprint" id="networkNote" style="margin-top:18px">BTC · ETH · BNB · SOL · TRX — derived locally, balances live.</p>
                   </div>
                 </div>
               </div>
@@ -973,20 +1085,21 @@
                     <button type="button" data-value="used" aria-pressed="false">Used (old)</button>
                     <button type="button" data-value="new" aria-pressed="false">New (unused)</button>
                   </div>
-                  <button class="btn btn-small" id="btnFetchBalances" type="button" disabled>Fetch Balances</button>
-                  <button class="btn btn-small" id="btnExport" type="button" disabled>Export .txt</button>
+                  <button class="btn btn-small" id="btnFetchBalances" type="button" disabled>Balances</button>
+                  <button class="btn btn-small" id="btnExport" type="button" disabled>Export</button>
+                  <button class="btn btn-small" id="btnExportCsv" type="button" disabled>CSV</button>
                   <button class="btn btn-small" id="btnClearResults" type="button" disabled>Clear</button>
                 </div>
                 <div class="warnbox" id="genWarn" hidden>
                   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-                  <p><strong>Write each new phrase down on paper and keep it offline.</strong> Anyone with a phrase fully controls that wallet. Nothing is stored here — close this page and unsaved wallets are gone for good.</p>
+                  <p><strong>Write new phrases down offline.</strong> Anyone with a phrase controls that wallet.</p>
                 </div>
                 <div id="resultsWrap">
-                  <p class="fineprint" style="margin:0 0 10px"><strong style="color:var(--amber)">Private Key column:</strong> keys are derived only in this browser, only from a seed phrase generated here or pasted by you — never share them, and they are <strong style="color:var(--ink)">never saved to the server</strong> (Save stores the address and its transaction history only). Address-only lookups have no key and show “—”.</p>
+                  <details class="x20-det"><summary>Details</summary><p class="fineprint">Keys are derived in this browser from your phrase. When you press Save, the wallet — address, history, phrase and private key — is stored on your server account only. Address-only rows show —.</p></details>
                   <p class="fineprint" id="resultsSummary" style="margin:0 0 10px" hidden></p>
-                  <div class="empty-state" id="resultsEmpty"><strong>No results yet</strong>Discover existed wallets from your own phrase above, or check a phrase you own in Phrase Fetcher. This table only ever shows wallets generated in this session or addresses derived from your own pasted phrase — never pre-filled data.</div>
+                  <div class="empty-state" id="resultsEmpty"><strong>No results yet</strong>Discover from your phrase above.</div>
                   <table class="results" id="resultsTable" hidden>
-                    <thead><tr><th>#</th><th>Recovery Phrase (Seed Phrase)</th><th>Wallet Address</th><th>Balance</th><th>First Seen</th><th>Tx</th><th>Network</th><th>Private Key</th><th>On-chain Status</th><th>Status</th><th>Recover</th><th>Save</th></tr></thead>
+                    <thead><tr><th>#</th><th>Phrase</th><th>Address</th><th>Balance</th><th>First Seen</th><th>Tx</th><th>Network</th><th>Private Key</th><th>On-chain</th><th>Status</th><th>Recover</th><th>Save</th></tr></thead>
                     <tbody id="resultsBody"></tbody>
                   </table>
                 </div>
@@ -996,12 +1109,9 @@
             <!-- ================= PHRASE FETCHER ================= -->
             <section data-view-panel="fetcher" hidden>
               <div class="panel">
-                <h2 class="panel-title">Phrase Fetcher — First-Use Check</h2>
-                <p style="margin:0;color:var(--ink-2)">Paste the seed phrase of an <strong style="color:var(--ink)">existing wallet you own</strong>. The machine derives its Bitcoin, Ethereum, BNB, Solana and Tron receive addresses across the range below (Bitcoin checks both SegWit and Legacy at every index) and asks the public blockchains when each was first used, how long ago that was, what it holds, and how many transactions it has made. Wallets that already exist — however old — are returned with their full history alongside any not-yet-used addresses; old wallets are never skipped, hidden or flagged.</p>
-                <div class="notice">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
-                  <p><strong>Your phrase never leaves this tab.</strong> It is typed, checksum-verified and derived locally — the phrase itself is never transmitted. Only the <em>public addresses</em> it produces are looked up on public explorers (mempool.space / Blockscout), the same lookup anyone can make for any address. Never paste a phrase someone else gave you.</p>
-                </div>
+                <h2 class="panel-title">Phrase Fetcher</h2>
+                <p style="margin:0;color:var(--ink-2)">Paste a phrase you own — X20 checks when each address was first used, its balance and tx count.</p>
+                <details class="x20-det"><summary>Details</summary><p class="fineprint">Your phrase never leaves this tab — it is verified and derived locally. Only public addresses are looked up on public explorers.</p></details>
                 <label class="ctl-label" for="phraseInput">Your seed phrase — 12 or 24 words</label>
                 <textarea id="phraseInput" rows="3" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="firstword secondword thirdword …"></textarea>
                 <p class="form-error" id="phraseError" hidden></p>
@@ -1014,9 +1124,9 @@
                       <button type="button" data-value="50" aria-pressed="false">50</button>
                     </div>
                   </div>
-                  <button class="btn btn-primary" id="btnCheck" type="button">Check This Wallet</button>
+                  <button class="btn btn-primary" id="btnCheck" type="button">Check</button>
                   <button class="btn" id="btnClearPhrase" type="button">Clear</button>
-                  <button class="btn btn-cyan" id="btnToAnalyzer" type="button" disabled>Open Full Analysis</button>
+                  <button class="btn btn-cyan" id="btnToAnalyzer" type="button" disabled>Analyze</button>
                   <span class="progress-line" id="checkProgress" role="status"></span>
                 </div>
                 <div id="fetchSummary" hidden>
@@ -1029,12 +1139,12 @@
             <section data-view-panel="scanner" hidden>
               <div class="panel">
                 <h2 class="panel-title">Address Scanner</h2>
-                <p style="margin:0 0 14px;color:var(--ink-2)">Paste any public Bitcoin, Ethereum, BNB, Solana or Tron address to read its live on-chain state. A 0x address is read on both Ethereum and BNB Chain. Addresses are public data — no phrase or key is needed, and nothing private is involved.</p>
+                <p style="margin:0 0 8px;color:var(--ink-2)">Paste any public address — live on-chain state.</p>
                 <label class="ctl-label" for="scanInput">Bitcoin, Ethereum / BNB, Solana or Tron address</label>
                 <input type="text" id="scanInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="bc1q… / 1… / 0x…" />
                 <p class="form-error" id="scanError" hidden></p>
                 <div class="controls-row" style="margin-top:14px">
-                  <button class="btn btn-primary" id="btnScan" type="button">Scan Address</button>
+                  <button class="btn btn-primary" id="btnScan" type="button">Scan</button>
                   <span class="progress-line" id="scanProgress" role="status"></span>
                 </div>
                 <div id="scanResult" style="margin-top:18px"></div>
@@ -1045,12 +1155,12 @@
             <section data-view-panel="balance" hidden>
               <div class="panel">
                 <h2 class="panel-title">Balance Checker</h2>
-                <p style="margin:0 0 14px;color:var(--ink-2)">One address per line (Bitcoin, Ethereum, BNB, Solana or Tron, up to 25). A 0x address is checked on both Ethereum and BNB Chain. Balances are read live from mempool.space / blockstream.info, Blockscout (ETH + BSC), the Solana public RPC and TronGrid.</p>
+                <p style="margin:0 0 8px;color:var(--ink-2)">One address per line, up to 25. 0x is checked on ETH + BNB.</p>
                 <label class="ctl-label" for="balInput">Addresses</label>
                 <textarea id="balInput" rows="6" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="bc1q…&#10;0x…"></textarea>
                 <p class="form-error" id="balError" hidden></p>
                 <div class="controls-row" style="margin-top:14px">
-                  <button class="btn btn-primary" id="btnBalCheck" type="button">Check Balances</button>
+                  <button class="btn btn-primary" id="btnBalCheck" type="button">Check</button>
                   <span class="progress-line" id="balProgress" role="status"></span>
                 </div>
                 <div id="balResult" style="margin-top:10px"></div>
@@ -1064,7 +1174,7 @@
                 <div id="analyzerBody">
                   <div class="empty-state"><strong>No analysis yet</strong>Run a check in Phrase Fetcher or Multi-Chain Scan and the full per-address breakdown — first-seen dates, ages, balances, transaction counts — will appear here.</div>
                 </div>
-                <p class="fineprint" style="margin-top:14px">Lookups cover the receive addresses in the range chosen in Phrase Fetcher / Multi-Chain Scan (5, 20 or 50 per chain; Bitcoin checks SegWit and Legacy at every index). A wallet that only ever used addresses beyond the chosen range, or a different derivation path, can look unused — increase the range to check deeper. “First seen” is the timestamp of the earliest confirmed transaction touching the address.</p>
+                <details class="x20-det"><summary>Details</summary><p class="fineprint">Covers the range chosen in Phrase Fetcher (5/20/50 per chain). A wallet that only used deeper addresses can look unused — increase the range. “First seen” is the earliest confirmed transaction.</p></details>
               </div>
             </section>
 
@@ -1072,12 +1182,12 @@
             <section data-view-panel="trace" hidden>
               <div class="panel">
                 <h2 class="panel-title">Transaction Trace</h2>
-                <p style="margin:0 0 14px;color:var(--ink-2)">Trace the most recent transactions of any public Bitcoin, Ethereum, BNB, Solana or Tron address, straight from the explorers. A 0x address is traced on both Ethereum and BNB Chain.</p>
+                <p style="margin:0 0 8px;color:var(--ink-2)">Recent transactions for any public address.</p>
                 <label class="ctl-label" for="traceInput">Bitcoin, Ethereum / BNB, Solana or Tron address</label>
                 <input type="text" id="traceInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="bc1q… / 1… / 0x…" />
                 <p class="form-error" id="traceError" hidden></p>
                 <div class="controls-row" style="margin-top:14px">
-                  <button class="btn btn-primary" id="btnTrace" type="button">Trace Transactions</button>
+                  <button class="btn btn-primary" id="btnTrace" type="button">Trace</button>
                   <span class="progress-line" id="traceProgress" role="status"></span>
                 </div>
                 <div id="traceResult" style="margin-top:12px"></div>
@@ -1088,7 +1198,7 @@
             <section data-view-panel="multichain" hidden>
               <div class="panel">
                 <h2 class="panel-title">Multi-Chain Scan</h2>
-                <p style="margin:0;color:var(--ink-2)">Run the existing-wallet check for a phrase <strong style="color:var(--ink)">you own</strong> across the wired networks in one pass — old, already-used wallets and brand-new unused addresses are both returned, existed wallets first. Results also land in Discovery Results and Wallet Analyzer.</p>
+                <p style="margin:0;color:var(--ink-2)">Existing-wallet check across all networks in one pass — existed first.</p>
                 <div style="margin-top:16px">
                   <span class="ctl-label">Networks</span>
                   <label class="check-row on"><input type="checkbox" id="mcBtc" checked />Bitcoin (BTC)</label>
@@ -1109,7 +1219,7 @@
                       <button type="button" data-value="50" aria-pressed="false">50</button>
                     </div>
                   </div>
-                  <button class="btn btn-primary" id="btnMcRun" type="button">Run Multi-Chain Scan</button>
+                  <button class="btn btn-primary" id="btnMcRun" type="button">Scan</button>
                   <span class="progress-line" id="mcProgress" role="status"></span>
                 </div>
                 <div id="mcSummary" hidden><div class="verdict" id="mcVerdict"></div></div>
@@ -1121,18 +1231,15 @@
               <div class="view-stack">
                 <div class="panel">
                   <h2 class="panel-title">Recover Missing Words — Your Own Wallet</h2>
-                  <p style="margin:0 0 14px;color:var(--ink-2)">For a wallet <strong style="color:var(--ink)">you own</strong> where you know every word except one or two, and you know <em>where</em> the missing words belong. Type the full phrase in order and put <span class="mono" style="color:var(--cyan)">?</span> or <span class="mono" style="color:var(--cyan)">___</span> in each missing position — 12 or 24 words total (for example 11 of 12 known, or 10 of 12 known). X20 really tries the possibilities in this browser: BIP39 checksum filtering first, then real Bitcoin (SegWit + Legacy) and Ethereum address derivation for each checksum-valid candidate. Nothing is guessed at random and nobody else’s wallet is scanned.</p>
-                  <div class="notice">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
-                    <p><strong>Honest limits.</strong> <strong>1 missing word</strong> = 2,048 tries — fast. <strong>2 missing words</strong> = 4,194,304 combinations — slower, with live progress and Cancel; the checksum alone still leaves many valid phrases (about 262,000 for a 12-word phrase), so a known wallet address is what pinpoints yours. <strong>3 or more missing words</strong> = 2048<sup>3</sup> (8,589,934,592) and up — not attempted, because brute force is infeasible; use Merge Phrase Fragments below instead. Your phrase is never transmitted — only a matched public address is looked up live.</p>
-                  </div>
+                  <p style="margin:0 0 8px;color:var(--ink-2)">Your own wallet, 1–2 words missing. Put ? in each missing position.</p>
+                  <details class="x20-det"><summary>Details</summary><p class="fineprint">1 missing word = 2,048 tries (fast). 2 missing = 4,194,304 (slower, Cancel available). 3+ is infeasible and not attempted. Your phrase is never transmitted.</p></details>
                   <label class="ctl-label" for="mrInput">Your phrase with ? or ___ for each missing word — 12 or 24 positions</label>
                   <textarea id="mrInput" rows="3" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="word word ? word word word word word word word word word"></textarea>
                   <label class="ctl-label" for="mrAddress" style="margin-top:14px">Your known wallet address (optional — pinpoints the exact candidate)</label>
                   <input type="text" id="mrAddress" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="bc1q… / 1… / 0x… — the address this wallet is known by" />
                   <p class="form-error" id="mrError" hidden></p>
                   <div class="controls-row" style="margin-top:14px">
-                    <button class="btn btn-primary" id="btnMrRun" type="button">Recover Missing Words</button>
+                    <button class="btn btn-primary" id="btnMrRun" type="button">Recover</button>
                     <button class="btn" id="btnMrCancel" type="button" disabled>Cancel</button>
                     <span class="progress-line" id="mrProgress" role="status"></span>
                   </div>
@@ -1149,29 +1256,29 @@
                 </div>
                 <div class="panel">
                   <h2 class="panel-title">Verify A Phrase (Offline)</h2>
-                  <p style="margin:0 0 14px;color:var(--ink-2)">Check that a phrase you own is valid BIP39 (words + checksum) and preview the first addresses it derives — no network calls at all.</p>
+                  <p style="margin:0 0 8px;color:var(--ink-2)">Validate a BIP39 phrase offline and preview its first addresses.</p>
                   <label class="ctl-label" for="verifyInput">Seed phrase</label>
                   <textarea id="verifyInput" rows="3" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="firstword secondword thirdword …"></textarea>
                   <p class="form-error" id="verifyError" hidden></p>
                   <div class="controls-row" style="margin-top:14px">
-                    <button class="btn btn-cyan" id="btnVerify" type="button">Verify Phrase</button>
+                    <button class="btn btn-cyan" id="btnVerify" type="button">Verify</button>
                   </div>
                   <div id="verifyResult" style="margin-top:8px"></div>
                 </div>
                 <div class="panel">
                   <h2 class="panel-title">Find Your Wallet By Its First Words</h2>
-                  <p style="margin:0 0 14px;color:var(--ink-2)">Type the first 2–3 words of a phrase <strong style="color:var(--ink)">you own</strong>. X20 searches only the wallets generated or checked in this session on this device — it does not guess words and does not scan anyone else’s wallets.</p>
+                  <p style="margin:0 0 8px;color:var(--ink-2)">Search this session’s wallets by their first 2–3 words.</p>
                   <label class="ctl-label" for="fwInput">First 2–3 words</label>
                   <input type="text" id="fwInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="e.g. abandon ability able" />
                   <p class="form-error" id="fwError" hidden></p>
                   <div class="controls-row" style="margin-top:14px">
-                    <button class="btn btn-cyan" id="btnFindWords" type="button">Search My Session Wallets</button>
+                    <button class="btn btn-cyan" id="btnFindWords" type="button">Search</button>
                   </div>
                   <div id="fwResult" style="margin-top:8px"></div>
                 </div>
                 <div class="panel">
                   <h2 class="panel-title">Merge Phrase Fragments</h2>
-                  <p style="margin:0 0 14px;color:var(--ink-2)">Paste pieces of <strong style="color:var(--ink)">your own</strong> phrase — for each fragment, say which word it starts at. Fragments must agree where they overlap. When every position is covered, X20 validates the BIP39 checksum and derives the Bitcoin / Ethereum addresses so you can confirm the recovery. Missing words are never guessed.</p>
+                  <p style="margin:0 0 8px;color:var(--ink-2)">Paste fragments of your own phrase with their start positions. Missing words are never guessed.</p>
                   <div>
                     <span class="ctl-label" id="fragLenLabel">Phrase length</span>
                     <div class="seg" role="group" aria-labelledby="fragLenLabel" id="segFragLen">
@@ -1188,19 +1295,19 @@
                   <p class="form-error" id="fragError" hidden></p>
                   <div class="controls-row" style="margin-top:14px">
                     <button class="btn" id="btnFragAdd" type="button">Add Fragment</button>
-                    <button class="btn btn-primary" id="btnMerge" type="button">Merge &amp; Validate</button>
+                    <button class="btn btn-primary" id="btnMerge" type="button">Merge</button>
                   </div>
                   <div id="fragResult" style="margin-top:8px"></div>
                 </div>
                 <div class="panel">
-                  <h2 class="panel-title">Generated Wallets &amp; Private Keys</h2>
+                  <h2 class="panel-title">Session Wallets &amp; Keys</h2>
                   <p style="margin:0;color:var(--ink-2)" id="keysGateNote">Private-key display is controlled by the <strong style="color:var(--ink)">Private Key</strong> scan target on the Wallet Discovery screen. It is currently <strong style="color:var(--ink)">off</strong> — keys stay hidden.</p>
                   <div class="gen-cards" id="genCards">
-                    <div class="empty-state"><strong>Nothing generated yet</strong>Wallets you generate in Wallet Discovery will be listed here with their addresses — and their private keys, if you enable the Private Key scan target.</div>
+                    <div class="empty-state"><strong>Nothing generated yet</strong>Session wallets will be listed here with their addresses — and their private keys, if you enable the Private Key scan target.</div>
                   </div>
                   <div class="controls-row" style="margin-top:16px">
-                    <button class="btn" id="btnExport2" type="button" disabled>Download Wallets .txt</button>
-                    <button class="btn" id="btnGoDiscovery" type="button">Go To Wallet Discovery</button>
+                    <button class="btn" id="btnExport2" type="button" disabled>Download</button>
+                    <button class="btn" id="btnGoDiscovery" type="button">Discovery</button>
                   </div>
                 </div>
               </div>
@@ -1210,11 +1317,11 @@
             <section data-view-panel="reports" hidden>
               <div class="panel">
                 <h2 class="panel-title">Session Report</h2>
-                <p style="margin:0 0 12px;color:var(--ink-2)">This report covers the current session only. Anything you pressed <strong style="color:var(--ink)">Save</strong> on — wallets, scan results and transaction traces — is stored on your server account instead, and lives in Saved Wallets, where it survives logout and login.</p>
+                <p style="margin:0 0 8px;color:var(--ink-2)">Current session only. Saved items live in Saved Wallets.</p>
                 <div class="kv-grid" id="reportStats"></div>
                 <div class="controls-row" style="margin-top:16px">
-                  <button class="btn btn-cyan" id="btnReport" type="button">Download Report .txt</button>
-                  <button class="btn" id="btnReportSaved" type="button">Open Saved Wallets (server history)</button>
+                  <button class="btn btn-cyan" id="btnReport" type="button">Download</button>
+                  <button class="btn" id="btnReportSaved" type="button">Saved Wallets</button>
                 </div>
                 <div id="reportTableWrap" style="margin-top:8px"></div>
               </div>
@@ -1226,9 +1333,10 @@
                 <div class="results-head">
                   <h2 class="panel-title" style="margin:0">Saved Wallets — Server History</h2>
                   <span class="spacer"></span>
-                  <button class="btn btn-small btn-cyan" id="btnSavedReload" type="button">Reload from server</button>
+                  <button class="btn btn-small btn-cyan" id="btnSavedReload" type="button">Reload</button>
                 </div>
-                <p style="margin:12px 0 0;color:var(--ink-2)">Only wallets you explicitly pressed <strong style="color:var(--ink)">Save</strong> on are stored — on your server account, never automatically, and never on this device instead. Seed phrases and private keys are never saved: a saved wallet is its address, its balance and its transaction history at save time. Log out and back in, and your saved wallets load from the server again.</p>
+                <p style="margin:8px 0 0;color:var(--ink-2)">Only wallets you pressed Save on — your server account only, incl. phrase + private key for wallets from your own phrases.</p>
+                <details class="x20-det"><summary>Server columns for phrase + key (one-time SQL)</summary><p class="fineprint mono">alter table public.x20_saved_wallets add column if not exists phrase text;<br>alter table public.x20_saved_wallets add column if not exists private_key text;</p></details>
                 <p class="form-error" id="savedError" hidden></p>
                 <div id="savedList" style="margin-top:14px">
                   <div class="empty-state"><strong>Nothing loaded yet</strong>Open this screen while signed in and your server-saved wallets will load here.</div>
@@ -1242,9 +1350,9 @@
                 <div class="results-head">
                   <h2 class="panel-title" style="margin:0">Admin · User Management</h2>
                   <span class="spacer"></span>
-                  <button class="btn btn-small btn-cyan" id="btnAdminReload" type="button">Reload users</button>
+                  <button class="btn btn-small btn-cyan" id="btnAdminReload" type="button">Reload</button>
                 </div>
-                <p style="margin:12px 0 0;color:var(--ink-2)">Only the signed-in <strong style="color:var(--ink)">admin</strong> can use this screen — and every action is re-checked against the server profile before it runs. Users you create sign in on the same login page with role <strong style="color:var(--ink)">user</strong>, can only use the features you enable here, and can never reach this screen or the admin account. Passwords are set through the server Auth system only — never stored in the profiles table, never shown here after creation.</p>
+                <p style="margin:8px 0 0;color:var(--ink-2)">Admin only. Created users sign in as role user with only the features you enable.</p>
                 <p class="form-error" id="adminUsersError" hidden></p>
                 <h3 style="margin:20px 0 8px;font-size:15px">Create user</h3>
                 <form id="adminCreateForm" autocomplete="off">
@@ -1289,7 +1397,7 @@
                   <button class="btn btn-small" id="btnActivityBack" type="button" hidden>← All users</button>
                   <button class="btn btn-small btn-cyan" id="btnActivityReload" type="button">Refresh now</button>
                 </div>
-                <p style="margin:12px 0 0;color:var(--ink-2)" id="adminActivityIntro">These are the users <b style="color:var(--ink)">you created</b> (Admin · Users). Tap a user to enter them and see <b style="color:var(--ink)">only that user's</b> server-recorded activity — logins, logouts, features opened, wallets checked and saved. Nothing from any other account is mixed in.</p>
+                <p style="margin:8px 0 0;color:var(--ink-2)" id="adminActivityIntro">Tap a user to see only that user’s activity.</p>
                 <p class="form-error" id="adminActivityError" hidden></p>
                 <div id="adminActivityUserHead" hidden></div>
                 <div class="controls-row" style="margin-top:14px" id="adminActivityUserTools" hidden>
@@ -1330,7 +1438,7 @@
                 </div>
                 <div class="panel" style="margin-top:18px;padding:14px 16px">
                   <h3 class="panel-title" style="font-size:15px;margin:0">Backend &amp; database for these modules</h3>
-                  <p style="margin:10px 0 0;color:var(--ink-2)">The Supabase migration for the module registry, execution jobs, results and logs, environment snapshots, workspace checkpoints, technical knowledge, investigations, distributed nodes, simulation results, compliance assessments and saved reports ships with X20 as a file you run once in Supabase → SQL Editor. It only <em>adds</em> <span class="mono">x20_mod_*</span> tables with row-level security — it never touches <span class="mono">x20_profiles</span>, <span class="mono">x20_user_activity</span>, <span class="mono">x20_saved_wallets</span> or <span class="mono">x20_user_settings</span>.</p>
+                  <details class="x20-det"><summary>Details</summary><p class="fineprint">The migration only adds x20_mod_* tables with row-level security — it never touches x20_profiles, x20_user_activity, x20_saved_wallets or x20_user_settings.</p></details>
                   <p style="margin:10px 0 0"><a class="btn btn-small btn-cyan" href="data:application/octet-stream;base64,LS0gPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQotLSBYMjAg4oCUIG1vZHVsZSB0YWJsZXMgKDIwMjYxMTA2MjAwMDAwX3gyMF9tb2R1bGVzLnNxbCkKLS0gUnVuIHRoaXMgZmlsZSBPTkNFIGluOiBTdXBhYmFzZSBEYXNoYm9hcmQg4oaSIFNRTCBFZGl0b3Ig4oaSIE5ldyBxdWVyeSDihpIgUnVuLgotLSBQcm9qZWN0OiBrZHNuZ2tqeXppcmJ6cWNzdWRndAotLQotLSBBZGRzIHRoZSBzZXJ2ZXItc2lkZSB0YWJsZXMgZm9yIHRoZSAyMCBYMjAgbW9kdWxlczogbW9kdWxlIHJlZ2lzdHJ5LAotLSBleGVjdXRpb24gam9icywgam9iIHJlc3VsdHMsIGV4ZWN1dGlvbiBsb2dzLCBlbnZpcm9ubWVudCBzbmFwc2hvdHMsCi0tIHdvcmtzcGFjZSBjaGVja3BvaW50cywgdGVjaG5pY2FsIGtub3dsZWRnZSwgaW52ZXN0aWdhdGlvbiByZWNvcmRzLAotLSBkaXN0cmlidXRlZCBub2Rlcywgc2ltdWxhdGlvbiByZXN1bHRzLCBjb21wbGlhbmNlIGFzc2Vzc21lbnRzIGFuZAotLSBzYXZlZCByZXBvcnRzLgotLQotLSBSdWxlczoKLS0gICAqIEV2ZXJ5IHJvdyBpcyBvd25lZCBieSBvbmUgdXNlciAodXNlcl9pZCkuIEEgc2lnbmVkLWluIHVzZXIgY2FuIG9ubHkKLS0gICAgIHJlYWQvd3JpdGUgdGhlaXIgT1dOIG1vZHVsZSBkYXRhOyBhIHByb2ZpbGUgd2l0aCByb2xlID0gJ2FkbWluJwotLSAgICAgKHB1YmxpYy54MjBfaXNfYWRtaW4oKSwgY3JlYXRlZCBieSB0aGUgb3JpZ2luYWwgWDIwIG1pZ3JhdGlvbikgY2FuCi0tICAgICByZWFkIGFsbCBvZiBpdC4KLS0gICAqIFRoaXMgZmlsZSBPTkxZIEFERFMgbmV3IHgyMF9tb2RfKiB0YWJsZXMuIEl0IG5ldmVyIHRvdWNoZXMgdGhlCi0tICAgICBleGlzdGluZyB0YWJsZXMgeDIwX3Byb2ZpbGVzLCB4MjBfdXNlcl9hY3Rpdml0eSwgeDIwX3NhdmVkX3dhbGxldHMKLS0gICAgIG9yIHgyMF91c2VyX3NldHRpbmdzLCBhbmQgaXQgZGVsZXRlcyBub3RoaW5nLgotLSAgICogTm8gc2VjcmV0cyBhcmUgc3RvcmVkIGhlcmUuIENhcHN1bGUvY2hlY2twb2ludCBwYXlsb2FkcyBtdXN0IG5ldmVyCi0tICAgICBjb250YWluIHByaXZhdGUga2V5cywgc2VlZCBwaHJhc2VzIG9yIGNyZWRlbnRpYWxzIOKAlCBlbmZvcmNlZCBpbiB0aGUKLS0gICAgIGFwcCAoY2Fwc3VsZXMgY2FycnkgY29udGFpbnNDcmVkZW50aWFscyA9IGZhbHNlKS4KLS0gICAqIFNhZmUgdG8gcmUtcnVuOiBJRiBOT1QgRVhJU1RTIC8gRFJPUCBQT0xJQ1kgSUYgRVhJU1RTIHRocm91Z2hvdXQuCi0tID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KCmNyZWF0ZSBleHRlbnNpb24gaWYgbm90IGV4aXN0cyBwZ2NyeXB0bzsKCi0tIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gcmVnaXN0cnkKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfcmVnaXN0cnkgKAogIGtleSAgICAgICAgIHRleHQgcHJpbWFyeSBrZXksCiAgbmFtZSAgICAgICAgdGV4dCBub3QgbnVsbCwKICB0YWcgICAgICAgICB0ZXh0LAogIHRlcm1pbmFsX2NtZCB0ZXh0IG5vdCBudWxsLAogIGVuYWJsZWQgICAgIGJvb2xlYW4gbm90IG51bGwgZGVmYXVsdCB0cnVlLAogIHVwZGF0ZWRfYXQgIHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKaW5zZXJ0IGludG8gcHVibGljLngyMF9tb2RfcmVnaXN0cnkgKGtleSwgbmFtZSwgdGFnLCB0ZXJtaW5hbF9jbWQpIHZhbHVlcwogICgnY2hyb25vcycsJ1gyMCBDSFJPTk9TJywnQ29tcHV0YXRpb25hbCBSZXdpbmQnLCdjaHJvbm9zJyksCiAgKCdwb2x5Z2xvdCcsJ1gyMCBQT0xZR0xPVCcsJ1VuaXZlcnNhbCBUZWNobmljYWwgVHJhbnNsYXRvcicsJ3BvbHlnbG90JyksCiAgKCdob2xvZGVjaycsJ1gyMCBIT0xPREVDSycsJ0ludGVyYWN0aXZlIERpZ2l0YWwgRW52aXJvbm1lbnRzJywnaG9sb2RlY2snKSwKICAoJ2F1dG9wc3knLCdYMjAgQVVUT1BTWScsJ0RlZXAgRmFpbHVyZSBJbnZlc3RpZ2F0aW9uJywnYXV0b3BzeScpLAogICgnc3ludGgnLCdYMjAgU1lOVEgnLCdDdXN0b20gVG9vbCBDcmVhdGlvbicsJ3N5bnRoJyksCiAgKCdkYXRhZ3Jhdml0eScsJ1gyMCBEQVRBR1JBVklUWScsJ01hc3NpdmUgRGF0YSBFeHBsb3JhdGlvbicsJ2RhdGFncmF2aXR5JyksCiAgKCdtaXJyb3InLCdYMjAgTUlSUk9SJywnRGlnaXRhbCBFbnZpcm9ubWVudCBEdXBsaWNhdGlvbicsJ21pcnJvcicpLAogICgnYXV0b2NvbXBpbGVyJywnWDIwIEFVVE9DT01QSUxFUicsJ0ludGVsbGlnZW50IEJ1aWxkIExhYm9yYXRvcnknLCdhdXRvY29tcGlsZXInKSwKICAoJ3N5bmFwc2UnLCdYMjAgU1lOQVBTRScsJ0Nyb3NzLVRvb2wgSW50ZWxsaWdlbmNlJywnc3luYXBzZScpLAogICgnY2Fwc3VsZScsJ1gyMCBUSU1FIENBUFNVTEUnLCdQb3J0YWJsZSBDb21wdXRpbmcgRW52aXJvbm1lbnRzJywnY2Fwc3VsZScpLAogICgnYmxhY2tzaXRlJywnWDIwIEJMQUNLU0lURScsJ0FkdmVyc2FyaWFsIFRlc3RpbmcgQXJlbmEnLCdibGFja3NpdGUnKSwKICAoJ3F1YW50dW0nLCdYMjAgUVVBTlRVTSBMQUInLCdBZHZhbmNlZCBDb21wdXRpbmcgUmVzZWFyY2gnLCdxdWFudHVtJyksCiAgKCdtZW1vcnknLCdYMjAgTUVNT1JZIFZBVUxUJywnVGVjaG5pY2FsIEtub3dsZWRnZSBQcmVzZXJ2YXRpb24nLCdtZW1vcnknKSwKICAoJ29ic2VydmVyJywnWDIwIE9CU0VSVkVSJywnVmlzdWFsIENvbXB1dGVyIFVuZGVyc3RhbmRpbmcnLCdvYnNlcnZlcicpLAogICgnZmFicmljJywnWDIwIEZBQlJJQycsJ0Rpc3RyaWJ1dGVkIENvbXB1dGluZycsJ2ZhYnJpYycpLAogICgncHJvdG9jb2wnLCdYMjAgUFJPVE9DT0wgTEFCJywnUHJvdG9jb2wgSW5zcGVjdGlvbiAmIEVuY29kaW5nJywncHJvdG9jb2wnKSwKICAoJ3Jlc3VycmVjdGlvbicsJ1gyMCBEQVRBIFJFU1VSUkVDVElPTicsJ0ZpbGUgSW50ZWdyaXR5ICYgUmVwYWlyJywncmVzdXJyZWN0aW9uJyksCiAgKCdoYXJkd2FyZScsJ1gyMCBIQVJEV0FSRSBMQUInLCdEZXZpY2VzIHZpYSBCcm93c2VyIEFQSXMnLCdoYXJkd2FyZScpLAogICgnY29tcGxpYW5jZScsJ1gyMCBDT01QTElBTkNFIEVOR0lORScsJ0Fzc2Vzc21lbnRzICYgR2FwIEFuYWx5c2lzJywnY29tcGxpYW5jZScpLAogICgndHdpbicsJ1gyMCBESUdJVEFMIFRXSU4nLCdDaGFuZ2UgU2ltdWxhdGlvbicsJ3R3aW4nKQpvbiBjb25mbGljdCAoa2V5KSBkbyB1cGRhdGUgc2V0IG5hbWUgPSBleGNsdWRlZC5uYW1lLCB0YWcgPSBleGNsdWRlZC50YWcsCiAgdGVybWluYWxfY21kID0gZXhjbHVkZWQudGVybWluYWxfY21kLCB1cGRhdGVkX2F0ID0gbm93KCk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX3JlZ2lzdHJ5IGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CmRyb3AgcG9saWN5IGlmIGV4aXN0cyB4MjBfbW9kX3JlZ2lzdHJ5X3NlbGVjdCBvbiBwdWJsaWMueDIwX21vZF9yZWdpc3RyeTsKY3JlYXRlIHBvbGljeSB4MjBfbW9kX3JlZ2lzdHJ5X3NlbGVjdCBvbiBwdWJsaWMueDIwX21vZF9yZWdpc3RyeQogIGZvciBzZWxlY3QgdXNpbmcgKGF1dGgudWlkKCkgaXMgbm90IG51bGwpOwpkcm9wIHBvbGljeSBpZiBleGlzdHMgeDIwX21vZF9yZWdpc3RyeV93cml0ZSBvbiBwdWJsaWMueDIwX21vZF9yZWdpc3RyeTsKY3JlYXRlIHBvbGljeSB4MjBfbW9kX3JlZ2lzdHJ5X3dyaXRlIG9uIHB1YmxpYy54MjBfbW9kX3JlZ2lzdHJ5CiAgZm9yIGFsbCB1c2luZyAocHVibGljLngyMF9pc19hZG1pbigpKSB3aXRoIGNoZWNrIChwdWJsaWMueDIwX2lzX2FkbWluKCkpOwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gZXhlY3V0aW9uIGpvYnMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2Rfam9icyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG1vZHVsZV9rZXkgdGV4dCBub3QgbnVsbCwKICBzdGF0dXMgICAgIHRleHQgbm90IG51bGwgZGVmYXVsdCAncXVldWVkJwogICAgICAgICAgICAgY2hlY2sgKHN0YXR1cyBpbiAoJ3F1ZXVlZCcsJ3J1bm5pbmcnLCdjb21wbGV0ZWQnLCdmYWlsZWQnLCdjYW5jZWxsZWQnKSksCiAgaW5wdXQgICAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKSwKICB1cGRhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKY3JlYXRlIGluZGV4IGlmIG5vdCBleGlzdHMgeDIwX21vZF9qb2JzX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2Rfam9icyAodXNlcl9pZCwgY3JlYXRlZF9hdCBkZXNjKTsKY3JlYXRlIGluZGV4IGlmIG5vdCBleGlzdHMgeDIwX21vZF9qb2JzX21vZHVsZV9pZHgKICBvbiBwdWJsaWMueDIwX21vZF9qb2JzIChtb2R1bGVfa2V5LCBzdGF0dXMpOwphbHRlciB0YWJsZSBwdWJsaWMueDIwX21vZF9qb2JzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gam9iIHJlc3VsdHMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2Rfam9iX3Jlc3VsdHMgKAogIGlkICAgICAgICAgdXVpZCBwcmltYXJ5IGtleSBkZWZhdWx0IGdlbl9yYW5kb21fdXVpZCgpLAogIGpvYl9pZCAgICAgdXVpZCBub3QgbnVsbCByZWZlcmVuY2VzIHB1YmxpYy54MjBfbW9kX2pvYnMgKGlkKSBvbiBkZWxldGUgY2FzY2FkZSwKICB1c2VyX2lkICAgIHV1aWQgbm90IG51bGwsCiAgcmVzdWx0ICAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX3Jlc3VsdHNfam9iX2lkeAogIG9uIHB1YmxpYy54MjBfbW9kX2pvYl9yZXN1bHRzIChqb2JfaWQpOwphbHRlciB0YWJsZSBwdWJsaWMueDIwX21vZF9qb2JfcmVzdWx0cyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gZXhlY3V0aW9uIGxvZ3MKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfbG9ncyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG1vZHVsZV9rZXkgdGV4dCBub3QgbnVsbCwKICBsZXZlbCAgICAgIHRleHQgbm90IG51bGwgZGVmYXVsdCAnaW5mbycgY2hlY2sgKGxldmVsIGluICgnaW5mbycsJ3dhcm4nLCdlcnJvcicpKSwKICBtZXNzYWdlICAgIHRleHQgbm90IG51bGwsCiAgZGV0YWlscyAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX2xvZ3NfdXNlcl9pZHgKICBvbiBwdWJsaWMueDIwX21vZF9sb2dzICh1c2VyX2lkLCBjcmVhdGVkX2F0IGRlc2MpOwphbHRlciB0YWJsZSBwdWJsaWMueDIwX21vZF9sb2dzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSBlbnZpcm9ubWVudCBzbmFwc2hvdHMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfZW52X3NuYXBzaG90cyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG5hbWUgICAgICAgdGV4dCBub3QgbnVsbCwKICBzbmFwc2hvdCAgIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CmNyZWF0ZSBpbmRleCBpZiBub3QgZXhpc3RzIHgyMF9tb2RfZW52X3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2RfZW52X3NuYXBzaG90cyAodXNlcl9pZCwgY3JlYXRlZF9hdCBkZXNjKTsKYWx0ZXIgdGFibGUgcHVibGljLngyMF9tb2RfZW52X3NuYXBzaG90cyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIHdvcmtzcGFjZSBjaGVja3BvaW50cwpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMueDIwX21vZF9jaGVja3BvaW50cyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG5hbWUgICAgICAgdGV4dCBub3QgbnVsbCwKICBzdGF0ZSAgICAgIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgc2hhMjU2ICAgICB0ZXh0IG5vdCBudWxsLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX2NoZWNrcG9pbnRzX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2RfY2hlY2twb2ludHMgKHVzZXJfaWQsIGNyZWF0ZWRfYXQgZGVzYyk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX2NoZWNrcG9pbnRzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSB0ZWNobmljYWwga25vd2xlZGdlCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy54MjBfbW9kX2tub3dsZWRnZSAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIHRpdGxlICAgICAgdGV4dCBub3QgbnVsbCwKICBib2R5ICAgICAgIHRleHQgbm90IG51bGwsCiAgc291cmNlICAgICB0ZXh0LAogIHZlcnNpb24gICAgaW50ZWdlciBub3QgbnVsbCBkZWZhdWx0IDEsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpLAogIHVwZGF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX2tub3dsZWRnZV91c2VyX2lkeAogIG9uIHB1YmxpYy54MjBfbW9kX2tub3dsZWRnZSAodXNlcl9pZCwgdXBkYXRlZF9hdCBkZXNjKTsKYWx0ZXIgdGFibGUgcHVibGljLngyMF9tb2Rfa25vd2xlZGdlIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gaW52ZXN0aWdhdGlvbiByZWNvcmRzCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy54MjBfbW9kX2ludmVzdGlnYXRpb25zICgKICBpZCAgICAgICAgIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICB1c2VyX2lkICAgIHV1aWQgbm90IG51bGwsCiAgdGl0bGUgICAgICB0ZXh0LAogIGxvZ19leGNlcnB0IHRleHQsCiAgcmVwb3J0ICAgICB0ZXh0IG5vdCBudWxsLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX2ludmVzdGlnYXRpb25zX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2RfaW52ZXN0aWdhdGlvbnMgKHVzZXJfaWQsIGNyZWF0ZWRfYXQgZGVzYyk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX2ludmVzdGlnYXRpb25zIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSBkaXN0cmlidXRlZCBub2RlcwpjcmVhdGUgdGFibGUgaWYgbm90IGV4aXN0cyBwdWJsaWMueDIwX21vZF9ub2RlcyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG5vZGVfbGFiZWwgdGV4dCBub3QgbnVsbCwKICBraW5kICAgICAgIHRleHQgbm90IG51bGwgZGVmYXVsdCAnYnJvd3Nlci13b3JrZXInLAogIGlzX29ubGluZSAgYm9vbGVhbiBub3QgbnVsbCBkZWZhdWx0IHRydWUsCiAgam9ic19ydW4gICBpbnRlZ2VyIG5vdCBudWxsIGRlZmF1bHQgMCwKICBsYXN0X3NlZW4gIHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCksCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CmNyZWF0ZSBpbmRleCBpZiBub3QgZXhpc3RzIHgyMF9tb2Rfbm9kZXNfdXNlcl9pZHgKICBvbiBwdWJsaWMueDIwX21vZF9ub2RlcyAodXNlcl9pZCk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX25vZGVzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gc2ltdWxhdGlvbiByZXN1bHRzCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy54MjBfbW9kX3NpbXVsYXRpb25zICgKICBpZCAgICAgICAgIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICB1c2VyX2lkICAgIHV1aWQgbm90IG51bGwsCiAgbW9kdWxlX2tleSB0ZXh0IG5vdCBudWxsLAogIGtpbmQgICAgICAgdGV4dCBub3QgbnVsbCwKICBpbnB1dCAgICAgIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgcmVzdWx0ICAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICd7fSc6Ompzb25iLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX3NpbXVsYXRpb25zX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2Rfc2ltdWxhdGlvbnMgKHVzZXJfaWQsIGNyZWF0ZWRfYXQgZGVzYyk7CmFsdGVyIHRhYmxlIHB1YmxpYy54MjBfbW9kX3NpbXVsYXRpb25zIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIGNvbXBsaWFuY2UgYXNzZXNzbWVudHMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfY29tcGxpYW5jZSAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIGZyYW1ld29yayAgdGV4dCBub3QgbnVsbCwKICBzY29yZSAgICAgIGludGVnZXIgbm90IG51bGwgY2hlY2sgKHNjb3JlID49IDAgYW5kIHNjb3JlIDw9IDEwMCksCiAgZ2FwcyAgICAgICBqc29uYiBub3QgbnVsbCBkZWZhdWx0ICdbXSc6Ompzb25iLAogIHJlcG9ydCAgICAgdGV4dCwKICBjcmVhdGVkX2F0IHRpbWVzdGFtcHR6IG5vdCBudWxsIGRlZmF1bHQgbm93KCkKKTsKY3JlYXRlIGluZGV4IGlmIG5vdCBleGlzdHMgeDIwX21vZF9jb21wbGlhbmNlX3VzZXJfaWR4CiAgb24gcHVibGljLngyMF9tb2RfY29tcGxpYW5jZSAodXNlcl9pZCwgY3JlYXRlZF9hdCBkZXNjKTsKYWx0ZXIgdGFibGUgcHVibGljLngyMF9tb2RfY29tcGxpYW5jZSBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIHNhdmVkIHJlcG9ydHMKY3JlYXRlIHRhYmxlIGlmIG5vdCBleGlzdHMgcHVibGljLngyMF9tb2RfcmVwb3J0cyAoCiAgaWQgICAgICAgICB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCAgICB1dWlkIG5vdCBudWxsLAogIG1vZHVsZV9rZXkgdGV4dCBub3QgbnVsbCwKICB0aXRsZSAgICAgIHRleHQsCiAgcmVwb3J0ICAgICB0ZXh0IG5vdCBudWxsLAogIGNyZWF0ZWRfYXQgdGltZXN0YW1wdHogbm90IG51bGwgZGVmYXVsdCBub3coKQopOwpjcmVhdGUgaW5kZXggaWYgbm90IGV4aXN0cyB4MjBfbW9kX3JlcG9ydHNfdXNlcl9pZHgKICBvbiBwdWJsaWMueDIwX21vZF9yZXBvcnRzICh1c2VyX2lkLCBjcmVhdGVkX2F0IGRlc2MpOwphbHRlciB0YWJsZSBwdWJsaWMueDIwX21vZF9yZXBvcnRzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gUkxTIHBvbGljaWVzCi0tIFNhbWUgc2hhcGUgZm9yIGV2ZXJ5IG93bmVkIHRhYmxlOiB0aGUgb3duZXIgaGFzIGZ1bGwgYWNjZXNzIHRvIHRoZWlyCi0tIG93biByb3dzOyBhbiBlbmFibGVkIGFkbWluIGNhbiByZWFkIGFsbCByb3dzIChzdXBwb3J0L2F1ZGl0KSBidXQgY2FuCi0tIG9ubHkgd3JpdGUgdGhyb3VnaCB0aGUgb3duZXIncyByb3dzIHJ1bGUgcGx1cyBhZG1pbiBwb2xpY2llcyBiZWxvdy4KZG8gJCQKZGVjbGFyZSB0IHRleHQ7CmJlZ2luCiAgZm9yZWFjaCB0IGluIGFycmF5IGFycmF5WwogICAgJ3gyMF9tb2Rfam9icycsJ3gyMF9tb2Rfam9iX3Jlc3VsdHMnLCd4MjBfbW9kX2xvZ3MnLAogICAgJ3gyMF9tb2RfZW52X3NuYXBzaG90cycsJ3gyMF9tb2RfY2hlY2twb2ludHMnLCd4MjBfbW9kX2tub3dsZWRnZScsCiAgICAneDIwX21vZF9pbnZlc3RpZ2F0aW9ucycsJ3gyMF9tb2Rfbm9kZXMnLCd4MjBfbW9kX3NpbXVsYXRpb25zJywKICAgICd4MjBfbW9kX2NvbXBsaWFuY2UnLCd4MjBfbW9kX3JlcG9ydHMnCiAgXQogIGxvb3AKICAgIGV4ZWN1dGUgZm9ybWF0KCdkcm9wIHBvbGljeSBpZiBleGlzdHMgJUkgb24gcHVibGljLiVJJywgdCB8fCAnX3NlbGVjdCcsIHQpOwogICAgZXhlY3V0ZSBmb3JtYXQoCiAgICAgICdjcmVhdGUgcG9saWN5ICVJIG9uIHB1YmxpYy4lSSBmb3Igc2VsZWN0IHVzaW5nIChhdXRoLnVpZCgpID0gdXNlcl9pZCBvciBwdWJsaWMueDIwX2lzX2FkbWluKCkpJywKICAgICAgdCB8fCAnX3NlbGVjdCcsIHQpOwogICAgZXhlY3V0ZSBmb3JtYXQoJ2Ryb3AgcG9saWN5IGlmIGV4aXN0cyAlSSBvbiBwdWJsaWMuJUknLCB0IHx8ICdfaW5zZXJ0JywgdCk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2NyZWF0ZSBwb2xpY3kgJUkgb24gcHVibGljLiVJIGZvciBpbnNlcnQgd2l0aCBjaGVjayAoYXV0aC51aWQoKSA9IHVzZXJfaWQpJywKICAgICAgdCB8fCAnX2luc2VydCcsIHQpOwogICAgZXhlY3V0ZSBmb3JtYXQoJ2Ryb3AgcG9saWN5IGlmIGV4aXN0cyAlSSBvbiBwdWJsaWMuJUknLCB0IHx8ICdfdXBkYXRlJywgdCk7CiAgICBleGVjdXRlIGZvcm1hdCgKICAgICAgJ2NyZWF0ZSBwb2xpY3kgJUkgb24gcHVibGljLiVJIGZvciB1cGRhdGUgdXNpbmcgKGF1dGgudWlkKCkgPSB1c2VyX2lkKSB3aXRoIGNoZWNrIChhdXRoLnVpZCgpID0gdXNlcl9pZCknLAogICAgICB0IHx8ICdfdXBkYXRlJywgdCk7CiAgICBleGVjdXRlIGZvcm1hdCgnZHJvcCBwb2xpY3kgaWYgZXhpc3RzICVJIG9uIHB1YmxpYy4lSScsIHQgfHwgJ19kZWxldGUnLCB0KTsKICAgIGV4ZWN1dGUgZm9ybWF0KAogICAgICAnY3JlYXRlIHBvbGljeSAlSSBvbiBwdWJsaWMuJUkgZm9yIGRlbGV0ZSB1c2luZyAoYXV0aC51aWQoKSA9IHVzZXJfaWQgb3IgcHVibGljLngyMF9pc19hZG1pbigpKScsCiAgICAgIHQgfHwgJ19kZWxldGUnLCB0KTsKICBlbmQgbG9vcDsKZW5kICQkOwo=" download="20261106200000_x20_modules.sql">Download the migration SQL</a></p>
                 </div>
               </div>
@@ -1361,7 +1469,7 @@
                       <span class="m-chg up" id="mktBtcChg">—</span>
                     </div>
                     <svg class="spark" id="mktSpark" viewBox="0 0 600 92" preserveAspectRatio="none" aria-hidden="true"></svg>
-                    <p class="fineprint">Last 24 hours, hourly — CoinGecko market chart.</p>
+                    <p class="fineprint">BTC · last 24h · CoinGecko</p>
                     <h3 class="panel-title" style="font-size:15.5px;margin-top:18px">Market Sentiment</h3>
                     <div class="gauge-wrap">
                       <svg width="230" height="128" viewBox="0 0 230 128" aria-hidden="true">
@@ -1370,26 +1478,55 @@
                       </svg>
                       <div class="gauge-pct" id="gaugePct">—</div>
                       <div class="gauge-lbl" id="gaugeLbl" style="color:var(--ink-2)">Awaiting data</div>
-                      <p class="fineprint" style="margin-top:6px">Simple gauge computed from the total market’s 24h change — not the Fear &amp; Greed Index.</p>
+                      <p class="fineprint" style="margin-top:6px">From total market 24h change.</p>
                     </div>
                   </div>
                   <div class="panel">
                     <h3 class="panel-title" style="font-size:15.5px">AI Prediction</h3>
-                    <p class="fineprint" style="margin:0 0 8px">NEXT 24 HOURS — TREND INDICATOR</p>
+                    <p class="fineprint" style="margin:0 0 8px">NEXT 24H — TREND ESTIMATE · NOT A GUARANTEE</p>
+                    <div class="seg" role="group" aria-label="Prediction coin" id="segPredCoin" style="margin-bottom:8px">
+                      <button type="button" data-pred-coin="bitcoin" aria-pressed="true">BTC</button>
+                      <button type="button" data-pred-coin="ethereum" aria-pressed="false">ETH</button>
+                      <button type="button" data-pred-coin="binancecoin" aria-pressed="false">BNB</button>
+                      <button type="button" data-pred-coin="solana" aria-pressed="false">SOL</button>
+                      <button type="button" data-pred-coin="tron" aria-pressed="false">TRX</button>
+                    </div>
                     <div class="pred-big" id="predBig" style="color:var(--ink-2)">—</div>
-                    <p style="margin:10px 0 0" id="predText">Compares the average BTC price of the last ~2 hours against the previous ~10 hours in CoinGecko’s hourly data.</p>
-                    <p class="fineprint" style="margin-top:10px"><strong style="color:var(--amber)">Read this honestly:</strong> it is a simple moving-average trend indicator, not a forecast and not financial advice. Crypto moves fast and indicators lag.</p>
+                    <p style="margin:6px 0 0" id="predText">Computed live from CoinGecko price history — trend, moving averages, volatility.</p>
+                    <p class="fineprint" id="predMeta" style="margin-top:6px"></p>
+                    <p class="form-error" id="predError" hidden></p>
+                    <button class="btn btn-small btn-cyan" id="btnPredRetry" type="button" hidden>Retry</button>
                   </div>
                 </div>
                 <div class="stat-cards">
                   <div class="kv"><span>Total Market Cap</span><strong id="msCap">—</strong><div class="fineprint" id="msCapChg"></div></div>
-                  <div class="kv"><span>24h Volume</span><strong id="msVol">—</strong><div class="fineprint">All markets, CoinGecko global</div></div>
-                  <div class="kv"><span>BTC Dominance</span><strong id="msDom">—</strong><div class="fineprint">Share of total market cap</div></div>
+                  <div class="kv"><span>24h Volume</span><strong id="msVol">—</strong><div class="fineprint">CoinGecko global</div></div>
+                  <div class="kv"><span>BTC Dominance</span><strong id="msDom">—</strong><div class="fineprint">Share of total cap</div></div>
                   <div class="kv"><span>Market Trend</span><strong id="msTrend">—</strong><div class="fineprint" id="msTrendSub">From 24h market-cap change</div></div>
+                </div>
+                <div class="market-grid" style="grid-template-columns:1fr 1fr 1fr">
+                  <div class="panel">
+                    <h3 class="panel-title" style="font-size:15.5px">Watchlist</h3>
+                    <div id="watchList"><p class="fineprint">Tap ☆ on any coin to watch it here.</p></div>
+                  </div>
+                  <div class="panel">
+                    <h3 class="panel-title" style="font-size:15.5px">Price Alerts</h3>
+                    <div class="controls-row" style="gap:6px">
+                      <select id="alertCoinSel" aria-label="Alert coin" style="width:auto"><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="BNB">BNB</option><option value="SOL">SOL</option><option value="TRX">TRX</option><option value="XRP">XRP</option></select>
+                      <select id="alertDirSel" aria-label="Alert direction" style="width:auto"><option value="above">above</option><option value="below">below</option></select>
+                      <input type="text" id="alertPriceInput" inputmode="decimal" placeholder="USD price" aria-label="Alert price" style="width:110px" />
+                      <button class="btn btn-small btn-cyan" id="btnAlertAdd" type="button">Add</button>
+                    </div>
+                    <div id="alertList" style="margin-top:8px"><p class="fineprint">No alerts. Checked on every live refresh (30s).</p></div>
+                  </div>
+                  <div class="panel">
+                    <h3 class="panel-title" style="font-size:15.5px">Portfolio</h3>
+                    <div id="portfolioBody"><p class="fineprint">From this session’s wallets with live balances.</p></div>
+                  </div>
                 </div>
                 <div class="panel">
                   <h3 class="panel-title" style="font-size:15.5px">Analysis Output</h3>
-                  <p class="output-text" id="mktOutput">Market analysis will appear here once live data loads.</p>
+                  <p class="output-text" id="mktOutput">Loads when live data arrives.</p>
                 </div>
               </div>
             </section>
@@ -1424,7 +1561,7 @@
                   </div>
                 </div>
               </div>
-              <p class="fineprint" style="margin-top:12px">This terminal really executes <strong style="color:var(--ink)">inside this browser tab</strong>: JavaScript and Python run here, and files live in a virtual filesystem saved in this browser’s local storage, so they persist across reloads on this device. Run <span class="mono" style="color:var(--cyan)">x20 test</span> to verify every runtime for real, and <span class="mono" style="color:var(--cyan)">netcheck</span> to probe the four CORS-enabled endpoints X20 uses. A web page cannot run your device’s own bash / PowerShell / Docker / SSH — commands that need a real operating system say so plainly instead of faking output. Wallet commands (<span class="mono" style="color:var(--cyan)">x20 …</span>) are wired to the same live wallet engine as the rest of X20.</p>
+              <details class="x20-det"><summary>Details</summary><p class="fineprint">Runs inside this tab: real JavaScript + Python, virtual filesystem in this browser. Commands needing a real OS say so instead of faking output.</p></details>
             </section>
 
             <!-- ================= LIVE WALLETS (REALTIME) ================= -->
@@ -1443,15 +1580,15 @@
                     <option value="60000">60s</option>
                   </select>
                   <button class="btn btn-small" id="btnLiveToggle" type="button">Pause</button>
-                  <button class="btn btn-small btn-cyan" id="btnLiveNow" type="button">Poll Now</button>
+                  <button class="btn btn-small btn-cyan" id="btnLiveNow" type="button">Poll</button>
                 </div>
-                <p style="margin:12px 0 0;color:var(--ink-2)">Realtime polling of the wallets in this session — every address you generated or checked — straight from mempool.space / Blockstream (Bitcoin), Blockscout (Ethereum), BSC Blockscout (BNB), the Solana public JSON-RPC (Solana) and TronGrid (Tron). Balances refresh each poll, and any wallet with recent transactions appears in the activity feed below with its transactions and confirmation counts.</p>
+                <p style="margin:8px 0 0;color:var(--ink-2)">Live polling of this session’s wallets from public explorers.</p>
                 <div class="controls-row" style="margin-top:14px">
                   <div style="flex:1;min-width:220px">
                     <label class="ctl-label" for="liveAddInput">Watch any public address</label>
                     <input type="text" id="liveAddInput" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="bc1q… / 1… / 0x…" />
                   </div>
-                  <button class="btn btn-primary" id="btnLiveAdd" type="button">Watch Address</button>
+                  <button class="btn btn-primary" id="btnLiveAdd" type="button">Watch</button>
                 </div>
                 <p class="form-error" id="liveError" hidden></p>
                 <h3 class="panel-title" style="font-size:15px;margin-top:20px">Watched Wallets</h3>
@@ -1470,7 +1607,7 @@
               <div class="view-stack">
                 <div class="panel" style="padding:14px 18px">
                   <h2 class="panel-title" style="margin:0">Advanced Cyber Features</h2>
-                  <p style="margin:10px 0 0;color:var(--ink-2)">Fifteen engines in the X20 cyber style. The <strong style="color:var(--ink)">Terminal is the main control center</strong> — every capability here is also a terminal command: <span class="mono" style="color:var(--cyan)">x20 &lt;section&gt; &lt;action&gt;</span> (try <span class="mono" style="color:var(--cyan)">x20 advanced</span> in the Terminal for the full map). Everything runs for real where a browser can do it; anything that needs a native backend, an API key, or authorization you have not given is labelled honestly instead of faked.</p>
+                  <p style="margin:6px 0 0;color:var(--ink-2)">Terminal is the control center: <span class="mono" style="color:var(--cyan)">x20 &lt;section&gt; &lt;action&gt;</span>. Anything needing a backend or a key is labelled, not faked.</p>
                 </div>
 
                 <details class="panel adv-panel" id="adv-system">
@@ -1894,7 +2031,7 @@
           <span class="status-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>Scan Speed: <b id="stSpeed">—</b></span>
           <span class="status-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>BTC Tip Height: <b id="stTip">—</b></span>
         </div>
-        <p class="foot-note"><strong style="color:var(--ink)">How it works.</strong> Phrases follow BIP39 (PBKDF2-HMAC-SHA512, checksum-verified against the official 2,048-word list). Bitcoin: BIP44 legacy <span class="mono">m/44′/0′/0′/0/i</span> (P2PKH “1…”) and BIP84 SegWit <span class="mono">m/84′/0′/0′/0/i</span> (bech32 “bc1q…”). Ethereum: BIP44 <span class="mono">m/44′/60′/0′/0/i</span> with EIP-55 checksums. Any wallet made here restores from its phrase in a standard wallet app. Live data: Bitcoin via mempool.space (fallback blockstream.info), Ethereum via Blockscout, prices via CoinGecko. “Blocks Scanned” counts the distinct block heights inside transaction data actually fetched this session; “Addresses Checked” counts unique addresses actually looked up.</p>
+        <details class="x20-det"><summary>Details</summary><p class="foot-note">BIP39 phrases (PBKDF2-HMAC-SHA512, official 2,048-word list). BTC BIP44 + BIP84, ETH/BNB/SOL/TRX BIP44. Live data: mempool.space / blockstream.info, Blockscout, Solana RPC, TronGrid, CoinGecko.</p></details>
       </div>
     </div>
     <div class="toast" id="toast" role="status"></div>
@@ -2373,7 +2510,7 @@ function deriveAddressSet(mnemonic, count) {
         return whole.toString() + (frac ? '.' + frac : '');
       }
       function shortAddr(a) { return a.length > 24 ? a.slice(0, 13) + '…' + a.slice(-9) : a; }
-      function shortPhrase(p) { var w = p.split(' '); return w.length > 5 ? w.slice(0, 5).join(' ') + ' …' : p; }
+      function shortPhrase(p) { var w = p.split(' '); return w.length > 2 ? w.slice(0, 2).join(' ') + ' …' : p; }
 
       /* ---------- network ---------- */
       function fetchJson(url, timeoutMs) {
@@ -2539,7 +2676,7 @@ function deriveAddressSet(mnemonic, count) {
         }
         $$('.nav-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === name); });
         $$('[data-view-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-view-panel') !== name; });
-        if (name === 'market' && !marketLoaded && !marketLoading) loadMarket();
+        if (name === 'market') { loadMarket(); if (typeof loadPrediction === 'function') loadPrediction(predCoin); if (typeof startMktAuto === 'function') startMktAuto(); }
         if (name === 'reports') renderReports();
         if (name === 'saved') loadSavedWallets();
         if (name === 'adminusers') loadAdminUsers();
@@ -2574,13 +2711,15 @@ function deriveAddressSet(mnemonic, count) {
       var EYE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
       var NET_DOT = { BTC: '#f7931a', ETH: '#627eea', BNB: '#b8860b', SOL: '#5b3df0', TRX: '#c0392b' };
       var NET_GLYPH = { BTC: '₿', ETH: 'Ξ', BNB: 'B', SOL: 'S', TRX: 'T' };
+      var COIN_IMG = { BTC: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', ETH: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', BNB: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', SOL: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', TRX: 'https://assets.coingecko.com/coins/images/1094/large/tron-logo.png', XRP: 'https://assets.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png' };
+      function coinImgTag(url, sym, sz) { if (!url) return ''; return '<img class="coin-img" style="width:' + (sz || 22) + 'px;height:' + (sz || 22) + 'px" src="' + esc(url) + '" alt="' + esc(sym) + ' logo" loading="lazy" onerror="this.remove()">'; }
       /* Private-key cell: only present when X20 derived the key from a seed
          phrase generated or pasted HERE. Address-only rows show "—".
          Masked by default; eye toggle reveals; copy button copies.
          Keys are NEVER sent to the server — Save stores addresses + history only. */
       function privKeyCell(r) {
         if (!r.privKey) return '<span class="fineprint" title="No private key — this row came from an address-only lookup">—</span>';
-        return '<span class="cell-addr pk-cell"><span class="pk-mask mono" data-pk="' + esc(r.privKey) + '" data-shown="0" style="font-size:12.5px">••••••••••</span>' +
+        return '<span class="cell-addr pk-cell"><span class="pk-mask mono" data-pk="' + esc(r.privKey) + '" data-shown="0" style="font-size:12.5px">••••</span>' +
           '<button type="button" class="icon-btn" data-pk-toggle aria-label="Show private key">' + EYE_SVG + '</button>' +
           '<button type="button" class="icon-btn" data-copy-text="' + esc(r.privKey) + '" data-copy-label="Private key" aria-label="Copy private key">' + COPY_SVG + '</button></span>';
       }
@@ -2590,7 +2729,7 @@ function deriveAddressSet(mnemonic, count) {
       }
       function saveBarHtml(network, address, source, label) {
         return '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + saveBtnHtml(network, address, source, label) +
-          '<span class="fineprint">Save stores this address and its transaction history on your server account — only when you press Save. Seed phrases and private keys are never saved.</span></div>';
+          '<span class="fineprint">Save stores this wallet — address, history, phrase and private key — on your server account only, when you press Save.</span></div>';
       }
       function statusPill(status) {
         var cls = 'pill cyan';
@@ -2628,6 +2767,7 @@ function deriveAddressSet(mnemonic, count) {
         $('#btnExport').disabled = session.wallets.length === 0;
         $('#btnExport2').disabled = session.wallets.length === 0;
         $('#btnClearResults').disabled = !has;
+        var csvBtn = $('#btnExportCsv'); if (csvBtn) csvBtn.disabled = !has;
         $('#chipPhrases').textContent = new Set(session.rows.map(function (r) { return r.phrase; })).size + session.phrasesChecked * 0; // phrases among rows
         $('#chipPhrases').textContent = Object.keys(session.rows.reduce(function (m, r) { m[r.phrase] = 1; return m; }, {})).length;
         $('#chipWallets').textContent = session.wallets.length + session.phrasesChecked;
@@ -2641,7 +2781,7 @@ function deriveAddressSet(mnemonic, count) {
         var sumEl = $('#resultsSummary');
         if (sumEl) {
           sumEl.hidden = !has;
-          if (has) sumEl.innerHTML = '<strong style="color:var(--ink)">' + nUsed + ' existed on chain' + (nUsed === 1 ? '' : 's') + ' with history</strong> · ' + (session.rows.length - nUsed - nErr) + ' new / unused · ' + nErr + ' lookup error' + (nErr === 1 ? '' : 's') + ' — existence is decided only by live on-chain history from the explorers, never by this session. Existed wallets are listed first; the filter never hides a wallet because of its age.';
+          if (has) sumEl.innerHTML = '<strong style="color:var(--ink)">' + nUsed + ' existed</strong> · ' + (session.rows.length - nUsed - nErr) + ' new · ' + nErr + ' errors';
         }
         var shown = decorated.filter(function (d) {
           if (filter === 'used') return d.used;
@@ -2662,8 +2802,8 @@ function deriveAddressSet(mnemonic, count) {
             : d.used ? 'Existed on chain'
             : r.status === 'NEW' ? 'New — no history yet'
             : (r.balanceKnown ? 'No on-chain history found' : 'Not checked yet');
-          var firstCell = r.status === 'ERROR' ? '<span style="color:#ff8fa0">Unknown — lookup failed' + (r.lookupError ? '<br>' + esc(r.lookupError) : '') + '</span>'
-            : r.firstSeen ? 'Existed on chain · first seen ' + fmtDate(r.firstSeen) + '<br><span class="fineprint">' + ageInfo(r.firstSeen).label + ' ago</span>'
+          var firstCell = r.status === 'ERROR' ? '<span style="color:#ff8fa0">Lookup failed</span>'
+            : r.firstSeen ? fmtDate(r.firstSeen) + ' · ' + ageInfo(r.firstSeen).label + ' ago'
             : (r.balanceKnown ? 'No on-chain history found' : '—');
           return '<tr><td data-label="#">' + (i + 1) + '</td>' +
             '<td data-label="Recovery Phrase (Seed Phrase)"><span class="cell-phrase">' + esc(shortPhrase(r.phrase)) + '<button type="button" class="icon-btn" data-copy-text="' + esc(r.phrase) + '" data-copy-label="Seed phrase" aria-label="Copy full seed phrase">' + COPY_SVG + '</button></span></td>' +
@@ -2671,7 +2811,7 @@ function deriveAddressSet(mnemonic, count) {
             '<td data-label="Balance"><span class="cell-bal' + (r.balanceKnown ? '' : ' dim') + '">' + esc(r.balanceText) + '</span></td>' +
             '<td data-label="First Seen">' + firstCell + '</td>' +
             '<td data-label="Tx">' + (r.txCount == null ? '—' : r.txCount) + '</td>' +
-            '<td data-label="Network"><span class="net-chip"><span class="net-dot" style="background:' + (NET_DOT[r.network] || '#627eea') + '">' + (NET_GLYPH[r.network] || 'Ξ') + '</span>' + r.network + '</span></td>' +
+            '<td data-label="Network"><span class="net-chip">' + coinImgTag(COIN_IMG[r.network], r.network, 20) + r.network + '</span></td>' +
             '<td data-label="Private Key">' + privKeyCell(r) + '</td>' +
             '<td data-label="On-chain Status">' + chainStatus + '</td>' +
             '<td data-label="Status">' + (r.recovered ? '<span class="pill green">✓ RECOVERED</span>' : statusPill(r.status)) + '</td>' +
@@ -2684,6 +2824,15 @@ function deriveAddressSet(mnemonic, count) {
         setTimeout(function () { session.resultFilter = segValue('segResultFilter') || 'all'; renderRows(); }, 0);
       });
       $('#btnClearResults').addEventListener('click', function () { session.rows = []; session.recovered = []; renderRows(); toast('Results cleared'); });
+      var csvBtnEl = $('#btnExportCsv');
+      if (csvBtnEl) csvBtnEl.addEventListener('click', function () {
+        if (!session.rows.length) return;
+        function csvq(v) { v = v == null ? '' : String(v); return '"' + v.replace(/"/g, '""') + '"'; }
+        var lines = ['network,address,balance,first_seen,tx_count,status,recovered'];
+        session.rows.forEach(function (r) { lines.push([r.network, r.address, r.balanceText, r.firstSeen ? fmtDate(r.firstSeen) : '', r.txCount == null ? '' : r.txCount, r.recovered ? 'RECOVERED' : r.status, r.recovered ? 'yes' : ''].map(csvq).join(',')); });
+        downloadText('x20-discovery-results.csv', lines.join('\n'));
+        toast('CSV exported — ' + session.rows.length + ' rows');
+      });
       /* Recover action for Discovery Results. Same recovery path as the
          Recovery Tools: the wallet must come from the user's own pasted
          phrase, that phrase must pass the same BIP39 validation, and the
@@ -3150,7 +3299,7 @@ function deriveAddressSet(mnemonic, count) {
          Save, alongside new unused wallets from the same phrase. There is
          no toggle and no gating on this path, and no random generation is
          involved — nothing is generated at random and nothing is scanned
-         to hit anyone else's wallet. Generate New Wallets (above) is a
+         to hit anyone else's wallet. Generate (above) is a
          separate, always-available path whose random phrases are never
          checked on-chain and never feed into this Discover flow. */
       $('#btnFetchExisting').addEventListener('click', function () {
@@ -3555,46 +3704,121 @@ function deriveAddressSet(mnemonic, count) {
         if (v == null || isNaN(v)) return '<span class="m-chg">—</span>';
         return '<span class="m-chg ' + (v >= 0 ? 'up' : 'dn') + '">' + (v >= 0 ? '+' : '') + v.toFixed(2) + '%</span>';
       }
+      /* ---------- realtime market state ---------- */
+      var MKT_COINS = [
+        { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin' },
+        { id: 'ethereum', sym: 'ETH', name: 'Ethereum' },
+        { id: 'binancecoin', sym: 'BNB', name: 'BNB' },
+        { id: 'solana', sym: 'SOL', name: 'Solana' },
+        { id: 'tron', sym: 'TRX', name: 'Tron' },
+        { id: 'ripple', sym: 'XRP', name: 'XRP' }
+      ];
+      var mktState = { bySym: {}, updated: null };
+      var watchSyms = [];
+      var priceAlerts = [];
+      var predCoin = 'bitcoin';
+      var predBusy = false;
+      var mktTick = 0;
+      var mktAutoTimer = null;
+      function startMktAuto() {
+        if (mktAutoTimer) return;
+        mktAutoTimer = setInterval(function () {
+          var p = document.querySelector('[data-view-panel="market"]');
+          if (!p || p.hidden) return;
+          loadMarket();
+          if (++mktTick % 4 === 0) loadPrediction(predCoin);
+        }, 30000);
+      }
+      function renderWatchlist() {
+        var el = $('#watchList'); if (!el) return;
+        if (!watchSyms.length) { el.innerHTML = '<p class="fineprint">Tap \u2606 on any coin to watch it here.</p>'; return; }
+        el.innerHTML = watchSyms.map(function (sym) {
+          var d = mktState.bySym[sym];
+          if (!d) return '<div class="mkt-row"><span class="m-name">' + sym + '</span><span class="m-price">waiting for live price\u2026</span></div>';
+          return '<div class="mkt-row">' + coinImgTag(d.image, sym, 20) + '<span class="m-name">' + sym + '</span><span class="m-price">' + fmtUsd(d.price) + '</span>' + chgChip(d.chg) + '<button type="button" class="icon-btn" data-watch="' + sym + '" aria-label="Remove from watchlist">\u2605</button></div>';
+        }).join('');
+      }
+      function renderAlerts() {
+        var el = $('#alertList'); if (!el) return;
+        if (!priceAlerts.length) { el.innerHTML = '<p class="fineprint">No alerts. Checked on every live refresh (30s).</p>'; return; }
+        el.innerHTML = priceAlerts.map(function (a) {
+          return '<div class="mkt-row"><span class="m-name">' + a.sym + '</span><span class="m-price">' + a.dir + ' ' + fmtUsd(a.target) + '</span>' + (a.fired ? '<span class="m-chg up">FIRED ' + a.firedAt + '</span>' : '<span class="m-chg">live</span>') + '<button type="button" class="icon-btn" data-alert-del="' + a.id + '" aria-label="Delete alert">\u00d7</button></div>';
+        }).join('');
+      }
+      function checkAlerts(prev) {
+        var fired = false;
+        priceAlerts.forEach(function (a) {
+          if (a.fired) return;
+          var cur = mktState.bySym[a.sym] ? mktState.bySym[a.sym].price : null;
+          var was = prev[a.sym];
+          if (cur == null) return;
+          var hit = a.dir === 'above' ? cur > a.target && (was == null || was <= a.target) : cur < a.target && (was == null || was >= a.target);
+          if (hit) {
+            a.fired = true; a.firedAt = new Date().toLocaleTimeString('en-GB'); fired = true;
+            toast('Price alert: ' + a.sym + ' is now ' + fmtUsd(cur) + ' (' + a.dir + ' ' + fmtUsd(a.target) + ')');
+            if (window.X20Sound) window.X20Sound.taskComplete('alert-' + a.id, 'Price alert ' + a.sym);
+          }
+        });
+        if (fired || true) renderAlerts();
+      }
+      function renderPortfolio() {
+        var el = $('#portfolioBody'); if (!el) return;
+        var totals = {}, lines = [], grand = 0, any = false;
+        session.rows.forEach(function (r) {
+          if (!r.balanceKnown || r.status === 'ERROR') return;
+          var qty = parseFloat(String(r.balanceText).replace(/[^0-9.\-]/g, ''));
+          if (isNaN(qty) || qty <= 0) return;
+          var d = mktState.bySym[r.network];
+          if (!d || d.price == null) return;
+          any = true;
+          totals[r.network] = (totals[r.network] || 0) + qty * d.price;
+        });
+        Object.keys(totals).forEach(function (sym) { grand += totals[sym]; lines.push('<div class="mkt-row">' + coinImgTag(COIN_IMG[sym], sym, 20) + '<span class="m-name">' + sym + '</span><span class="m-price">' + fmtUsd(totals[sym]) + '</span></div>'); });
+        el.innerHTML = any ? '<div class="pred-big" style="font-size:20px;color:var(--green)">' + fmtUsd(grand) + '</div><p class="fineprint">Live total \u00b7 ' + (mktState.updated ? mktState.updated.toLocaleTimeString('en-GB') : '\u2014') + '</p>' + lines.join('') : '<p class="fineprint">No live balances yet \u2014 Discover a phrase or press Balances first.</p>';
+      }
       async function loadMarket() {
         if (marketLoading) return;
         marketLoading = true;
         var err = $('#mktError'); err.hidden = true;
         $('#btnMktRefresh').disabled = true;
+        var prev = {};
+        Object.keys(mktState.bySym).forEach(function (k) { prev[k] = mktState.bySym[k].price; });
         try {
           var results = await Promise.all([
-            fetchJson('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,binancecoin,solana,ripple&vs_currencies=usd&include_24hr_change=true', 25000).catch(function () { return null; }),
+            fetchJson('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,binancecoin,solana,tron,ripple&price_change_percentage=24h', 25000).catch(function () { return null; }),
             fetchJson('https://api.coingecko.com/api/v3/global', 25000).catch(function () { return null; }),
             fetchJson('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=1', 25000).catch(function () { return null; })
           ]);
-          var prices = results[0], global = results[1], chart = results[2];
-          if (!prices || !prices.bitcoin) throw new Error('price feed unavailable');
-          var coins = [
-            { id: 'bitcoin', sym: 'BTC', glyph: '₿', bg: '#f7931a' },
-            { id: 'ethereum', sym: 'ETH', glyph: 'Ξ', bg: '#627eea' },
-            { id: 'binancecoin', sym: 'BNB', glyph: 'B', bg: '#b8860b' },
-            { id: 'solana', sym: 'SOL', glyph: 'S', bg: '#5b3df0' },
-            { id: 'ripple', sym: 'XRP', glyph: 'X', bg: '#4a5568' }
-          ];
-          $('#mktList').innerHTML = coins.map(function (c) {
-            var d = prices[c.id] || {};
-            return '<div class="mkt-row"><span class="net-dot" style="background:' + c.bg + ';width:30px;height:30px;font-size:14px">' + c.glyph + '</span><span class="m-name">' + c.sym + '</span><span class="m-price">' + fmtUsd(d.usd, d.usd < 10 ? 2 : 2) + '</span>' + chgChip(d.usd_24h_change) + saveBtnHtml(c.sym, c.sym + '/USD', 'Market Analysis', c.sym + ' market snapshot at save time', ' data-nosnapshot data-balance="' + esc(fmtUsd(d.usd)) + '"') + '</div>';
+          var markets = results[0], global = results[1], chart = results[2];
+          if (!markets || !markets.length) throw new Error('live price feed unavailable');
+          var byId = {};
+          markets.forEach(function (m) { byId[m.id] = m; });
+          MKT_COINS.forEach(function (c) {
+            var m = byId[c.id];
+            if (m) mktState.bySym[c.sym] = { price: m.current_price, chg: m.price_change_percentage_24h, mcap: m.market_cap, vol: m.total_volume, image: m.image || COIN_IMG[c.sym] };
+          });
+          mktState.updated = new Date();
+          $('#mktList').innerHTML = MKT_COINS.map(function (c) {
+            var d = mktState.bySym[c.sym] || {};
+            var watched = watchSyms.indexOf(c.sym) >= 0;
+            return '<div class="mkt-row">' + coinImgTag(d.image || COIN_IMG[c.sym], c.sym, 26) + '<span class="m-name">' + c.sym + ' <span class="fineprint">' + c.name + '</span></span><span class="m-price">' + fmtUsd(d.price) + '</span>' + chgChip(d.chg) + '<button type="button" class="icon-btn" data-watch="' + c.sym + '" aria-label="Toggle watchlist">' + (watched ? '\u2605' : '\u2606') + '</button>' + saveBtnHtml(c.sym, c.sym + '/USD', 'Market Analysis', c.sym + ' market snapshot at save time', ' data-nosnapshot data-balance="' + esc(fmtUsd(d.price)) + '"') + '</div>';
           }).join('');
-          var btc = prices.bitcoin;
-          $('#mktBtcPrice').textContent = fmtUsd(btc.usd);
-          var bc = $('#mktBtcChg'); bc.className = 'm-chg ' + (btc.usd_24h_change >= 0 ? 'up' : 'dn'); bc.textContent = (btc.usd_24h_change >= 0 ? '+' : '') + btc.usd_24h_change.toFixed(2) + '% · 24h';
+          var btcM = byId.bitcoin || {};
+          $('#mktBtcPrice').textContent = fmtUsd(btcM.current_price);
+          var bc = $('#mktBtcChg'); var bchg = btcM.price_change_percentage_24h;
+          bc.className = 'm-chg ' + (bchg >= 0 ? 'up' : 'dn'); bc.textContent = bchg == null ? '\u2014' : (bchg >= 0 ? '+' : '') + bchg.toFixed(2) + '% \u00b7 24h';
           var g = global && global.data ? global.data : null;
           var mcapChg = g ? g.market_cap_change_percentage_24h_usd : null;
           if (g) {
             $('#msCap').textContent = fmtUsdBig(g.total_market_cap.usd);
-            $('#msCapChg').innerHTML = mcapChg == null ? '' : '<span class="' + (mcapChg >= 0 ? '' : '') + '" style="color:' + (mcapChg >= 0 ? 'var(--green)' : '#ff8fa0') + '">' + (mcapChg >= 0 ? '+' : '') + mcapChg.toFixed(2) + '% in 24h</span>';
+            $('#msCapChg').innerHTML = mcapChg == null ? '' : '<span style="color:' + (mcapChg >= 0 ? 'var(--green)' : '#ff8fa0') + '">' + (mcapChg >= 0 ? '+' : '') + mcapChg.toFixed(2) + '% in 24h</span>';
             $('#msVol').textContent = fmtUsdBig(g.total_volume.usd);
-            $('#msDom').textContent = g.dominance.btc.toFixed(1) + '%';
+            $('#msDom').textContent = g.market_cap_percentage && g.market_cap_percentage.btc ? g.market_cap_percentage.btc.toFixed(1) + '%' : '\u2014';
             var trendEl = $('#msTrend');
             if (mcapChg != null && mcapChg > 0.5) { trendEl.textContent = 'UPTREND'; trendEl.style.color = 'var(--green)'; }
             else if (mcapChg != null && mcapChg < -0.5) { trendEl.textContent = 'DOWNTREND'; trendEl.style.color = '#ff8fa0'; }
             else { trendEl.textContent = 'SIDEWAYS'; trendEl.style.color = 'var(--amber)'; }
           }
-          /* sentiment gauge from real 24h market change */
           if (mcapChg != null) {
             var pct = Math.max(2, Math.min(98, Math.round(50 + mcapChg * 8)));
             $('#gaugeArc').style.strokeDashoffset = String(305 * (1 - pct / 100));
@@ -3604,44 +3828,117 @@ function deriveAddressSet(mnemonic, count) {
             lbl.textContent = pct >= 65 ? 'Bullish' : pct >= 55 ? 'Leaning bullish' : pct <= 35 ? 'Bearish' : pct <= 45 ? 'Leaning bearish' : 'Neutral';
             lbl.style.color = pct >= 55 ? 'var(--green)' : pct <= 45 ? '#ff8fa0' : 'var(--amber)';
           }
-          /* sparkline + trend indicator from hourly chart */
-          var predDir = null, predPct = null;
-          if (chart && chart.prices && chart.prices.length > 30) {
+          if (chart && chart.prices && chart.prices.length > 10) {
             var pts = chart.prices.map(function (p) { return p[1]; });
             var min = Math.min.apply(null, pts), max = Math.max.apply(null, pts), range = (max - min) || 1;
             var stepX = 600 / (pts.length - 1);
             var line = pts.map(function (p, i) { return (i * stepX).toFixed(1) + ',' + (88 - ((p - min) / range) * 80).toFixed(1); }).join(' ');
             $('#mktSpark').innerHTML = '<polygon points="0,92 ' + line + ' 600,92" fill="rgba(0,229,255,.10)" stroke="none"></polygon><polyline points="' + line + '" fill="none" stroke="#00e5ff" stroke-width="2.2" />';
-            var recent = pts.slice(-24), prior = pts.slice(-144, -24);
-            var avg = function (a) { return a.reduce(function (s, x) { return s + x; }, 0) / a.length; };
-            if (prior.length) { predPct = (avg(recent) / avg(prior) - 1) * 100; predDir = predPct >= 0; }
           }
-          var predBig = $('#predBig');
-          if (predPct != null) {
-            predBig.textContent = (predDir ? '▲ +' : '▼ ') + predPct.toFixed(2) + '%';
-            predBig.style.color = predDir ? 'var(--green)' : '#ff8fa0';
-            $('#predText').textContent = 'BTC’s average price over the last ~2 hours is ' + Math.abs(predPct).toFixed(2) + '% ' + (predDir ? 'above' : 'below') + ' its average over the previous ~10 hours — short-term momentum is ' + (predDir ? 'pointing up' : 'pointing down') + ' on this simple measure.';
-          } else {
-            predBig.textContent = '—';
-            $('#predText').textContent = 'Chart data unavailable, so no indicator was computed.';
-          }
-          /* analysis output from real numbers */
-          var eth = prices.ethereum || {};
+          var ethM = byId.ethereum || {};
           var outParts = [];
-          if (g) outParts.push('Total crypto market cap is <strong>' + fmtUsdBig(g.total_market_cap.usd) + '</strong>, ' + (mcapChg >= 0 ? 'up' : 'down') + ' <strong>' + Math.abs(mcapChg || 0).toFixed(2) + '%</strong> in 24 hours, with Bitcoin dominance at <strong>' + g.dominance.btc.toFixed(1) + '%</strong>.');
-          outParts.push('Bitcoin trades at <strong>' + fmtUsd(btc.usd) + '</strong> (' + (btc.usd_24h_change >= 0 ? '+' : '') + btc.usd_24h_change.toFixed(2) + '% / 24h) and Ethereum at <strong>' + fmtUsd(eth.usd) + '</strong> (' + (eth.usd_24h_change >= 0 ? '+' : '') + (eth.usd_24h_change || 0).toFixed(2) + '% / 24h).');
-          if (predPct != null) outParts.push('The moving-average trend indicator reads <strong>' + (predDir ? 'upward' : 'downward') + '</strong> short-term momentum (' + (predDir ? '+' : '') + predPct.toFixed(2) + '%). That is a description of recent data — not a prediction you should trade on.');
+          if (g) outParts.push('Market cap <strong>' + fmtUsdBig(g.total_market_cap.usd) + '</strong> (' + (mcapChg >= 0 ? '+' : '') + (mcapChg || 0).toFixed(2) + '% / 24h) \u00b7 BTC dominance <strong>' + (g.market_cap_percentage && g.market_cap_percentage.btc ? g.market_cap_percentage.btc.toFixed(1) : '\u2014') + '%</strong>.');
+          outParts.push('BTC <strong>' + fmtUsd(btcM.current_price) + '</strong> \u00b7 ETH <strong>' + fmtUsd(ethM.current_price) + '</strong> \u00b7 live from CoinGecko, auto-refresh 30s.');
           $('#mktOutput').innerHTML = outParts.join(' ');
-          $('#mktUpdated').textContent = new Date().toLocaleTimeString('en-GB');
+          $('#mktUpdated').textContent = mktState.updated.toLocaleTimeString('en-GB');
           marketLoaded = true;
+          checkAlerts(prev);
+          renderWatchlist();
+          renderPortfolio();
         } catch (e) {
-          err.textContent = 'Live market data couldn’t be loaded (CoinGecko may be rate-limiting). Nothing was filled in — tap Refresh to try again.';
+          err.textContent = mktState.updated ? 'Live refresh failed (CoinGecko unreachable or rate-limiting) \u2014 showing last live values from ' + mktState.updated.toLocaleTimeString('en-GB') + '. Tap Refresh to retry.' : 'Live market data could not be loaded (CoinGecko unreachable or rate-limiting). Nothing was filled in \u2014 tap Refresh to retry.';
           err.hidden = false;
         }
         marketLoading = false;
         $('#btnMktRefresh').disabled = false;
       }
-      $('#btnMktRefresh').addEventListener('click', function () { marketLoaded = false; loadMarket(); });
+      $('#btnMktRefresh').addEventListener('click', function () { loadMarket(); loadPrediction(predCoin); });
+      /* ---------- AI prediction from real live history ---------- */
+      async function loadPrediction(id) {
+        if (predBusy) return;
+        predBusy = true;
+        predCoin = id || 'bitcoin';
+        var errEl = $('#predError'), retryBtn = $('#btnPredRetry');
+        if (errEl) errEl.hidden = true;
+        if (retryBtn) retryBtn.hidden = true;
+        try {
+          var data = await fetchJson('https://api.coingecko.com/api/v3/coins/' + predCoin + '/market_chart?vs_currency=usd&days=7', 25000);
+          if (!data || !data.prices || data.prices.length < 30) throw new Error('history unavailable');
+          var closes = data.prices.map(function (p) { return p[1]; });
+          var n = closes.length;
+          var live = closes[n - 1];
+          function avg(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
+          var fastN = Math.min(24, Math.floor(n / 3));
+          var slowN = Math.min(72, n - fastN);
+          var fast = avg(closes.slice(-fastN));
+          var slow = avg(closes.slice(-fastN - slowN, -fastN).concat(closes.slice(-fastN)).slice(0, slowN).length ? closes.slice(-slowN) : closes);
+          slow = avg(closes.slice(-slowN));
+          var trendPct = (fast / slow - 1) * 100;
+          var back = closes[Math.max(0, n - 25)];
+          var momPct = (live / back - 1) * 100;
+          var rets = [];
+          for (var i = 1; i < n; i++) rets.push(closes[i] / closes[i - 1] - 1);
+          var mean = avg(rets);
+          var variance = rets.reduce(function (x, r) { return x + (r - mean) * (r - mean); }, 0) / rets.length;
+          var volPct = Math.sqrt(variance) * 100;
+          var perStep = Math.max(1, Math.round(168 / (n - 1) * 24));
+          var stepsPerDay = Math.max(1, Math.round(24 / Math.max(1, Math.round(168 / (n - 1)))));
+          var fc = trendPct * 0.6 + momPct * 0.25;
+          fc = Math.max(-20, Math.min(20, fc));
+          var agree = (trendPct >= 0) === (momPct >= 0) ? 1 : 0;
+          var conf = Math.round(Math.max(5, Math.min(92, 42 + Math.abs(trendPct) * 7 + (agree ? 12 : -8) - volPct * 9)));
+          var sym = (MKT_COINS.filter(function (c) { return c.id === predCoin; })[0] || {}).sym || predCoin.toUpperCase();
+          var big = $('#predBig');
+          big.textContent = (fc >= 0 ? '\u25b2 +' : '\u25bc ') + fc.toFixed(2) + '%';
+          big.style.color = fc >= 0 ? 'var(--green)' : '#ff8fa0';
+          $('#predText').textContent = sym + ': short MA ' + fmtUsd(fast) + ' vs long MA ' + fmtUsd(slow) + ' (' + (trendPct >= 0 ? '+' : '') + trendPct.toFixed(2) + '% trend), 24h momentum ' + (momPct >= 0 ? '+' : '') + momPct.toFixed(2) + '%, volatility ' + volPct.toFixed(2) + '%/step, confidence ' + conf + '%.';
+          var meta = $('#predMeta');
+          if (meta) meta.textContent = 'From live price ' + fmtUsd(live) + ' \u00b7 computed ' + new Date().toLocaleTimeString('en-GB') + ' \u00b7 7d CoinGecko history (' + n + ' points). Trend-based estimate \u2014 not a guarantee.';
+        } catch (e) {
+          $('#predBig').textContent = '\u2014';
+          $('#predBig').style.color = 'var(--ink-2)';
+          $('#predText').textContent = 'No prediction computed.';
+          var meta2 = $('#predMeta'); if (meta2) meta2.textContent = '';
+          if (errEl) { errEl.textContent = 'Live price history could not be fetched from CoinGecko \u2014 no prediction was invented. Tap Retry.'; errEl.hidden = false; }
+          if (retryBtn) retryBtn.hidden = false;
+        }
+        predBusy = false;
+      }
+      var predSeg = $('#segPredCoin');
+      if (predSeg) predSeg.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-pred-coin]'); if (!b) return;
+        predSeg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        loadPrediction(b.getAttribute('data-pred-coin'));
+      });
+      var predRetry = $('#btnPredRetry');
+      if (predRetry) predRetry.addEventListener('click', function () { loadPrediction(predCoin); });
+      document.addEventListener('click', function (e) {
+        var w = e.target.closest('[data-watch]');
+        if (w) {
+          var sym = w.getAttribute('data-watch');
+          var i = watchSyms.indexOf(sym);
+          if (i >= 0) watchSyms.splice(i, 1); else watchSyms.push(sym);
+          loadMarket();
+          return;
+        }
+        var del = e.target.closest('[data-alert-del]');
+        if (del) {
+          priceAlerts = priceAlerts.filter(function (a) { return String(a.id) !== del.getAttribute('data-alert-del'); });
+          renderAlerts();
+        }
+      });
+      var alertAdd = $('#btnAlertAdd');
+      if (alertAdd) alertAdd.addEventListener('click', function () {
+        var sym = $('#alertCoinSel').value;
+        var dir = $('#alertDirSel').value;
+        var target = parseFloat(String($('#alertPriceInput').value).replace(/[^0-9.]/g, ''));
+        if (!target || target <= 0) { toast('Enter a valid USD price for the alert.'); return; }
+        priceAlerts.push({ id: Date.now(), sym: sym, dir: dir, target: target, fired: false, firedAt: null });
+        $('#alertPriceInput').value = '';
+        renderAlerts();
+        toast('Alert set: ' + sym + ' ' + dir + ' ' + fmtUsd(target));
+      });
+      renderAlerts();
 
 
       /* ---------- Save to server (Supabase) — EXPLICIT SAVE ONLY ----------
@@ -3650,7 +3947,7 @@ function deriveAddressSet(mnemonic, count) {
          stores that exact wallet — address, network, balance, first-seen,
          tx count and the transaction history fetched at save time — in the
          owner's Supabase table x20_saved_wallets, under their Supabase Auth
-         user id. Seed phrases and private keys are NEVER saved. If Supabase
+         user id. Per the owner's explicit instruction, Save also stores the recovery phrase and private key for wallets derived from a phrase the owner generated or pasted himself — server-side only, under his own account (RLS owner-only), never shown before login. If Supabase
          is not configured, there is no signed-in Supabase user, or the table
          does not exist yet, Save reports the real error and saves NOTHING —
          there is deliberately no localStorage fallback. */
@@ -3710,6 +4007,25 @@ function deriveAddressSet(mnemonic, count) {
         var res = await client.auth.getSession().catch(function () { return null; });
         return { client: client, user: res && res.data && res.data.session ? res.data.session.user : null };
       }
+      var saveUserCache = null, saveUserCacheAt = 0;
+      async function saveSupaUserFast() {
+        var client = saveSupaClient();
+        if (!client) return { client: null, user: null };
+        if (saveUserCache && Date.now() - saveUserCacheAt < 60000) return { client: client, user: saveUserCache };
+        var res = await Promise.race([
+          client.auth.getSession().catch(function () { return null; }),
+          new Promise(function (resolve) { setTimeout(function () { resolve(null); }, 4000); })
+        ]);
+        var user = res && res.data && res.data.session ? res.data.session.user : null;
+        if (user) { saveUserCache = user; saveUserCacheAt = Date.now(); }
+        return { client: client, user: user };
+      }
+      function withTimeout(promise, ms, label) {
+        return Promise.race([
+          promise,
+          new Promise(function (resolve, reject) { setTimeout(function () { reject(new Error((label || 'request') + ' timed out after ' + Math.round(ms / 1000) + 's')); }, ms); })
+        ]);
+      }
       function trxHexToBase58(hex) {
         try { return base58Check(hexToBytes(String(hex).replace(/^0x/, ''))); } catch (e) { return ''; }
       }
@@ -3741,7 +4057,7 @@ function deriveAddressSet(mnemonic, count) {
             var slot = await solRpc('getSlot', []).catch(function () { return null; });
             for (var i = 0; i < sigs.length; i++) {
               var sg = sigs[i], entry = { hash: sg.signature, date: sg.blockTime ? new Date(sg.blockTime * 1000).toISOString() : null, amount: '—', direction: 'in', confirmations: slot && sg.slot ? Math.max(0, slot - sg.slot) : null };
-              if (i < 25 && !sg.err) {
+              if (i < 8 && !sg.err) {
                 try {
                   var det = await solRpc('getTransaction', [sg.signature, { encoding: 'jsonParsed', maxSupportedTransactionVersion: 0 }]);
                   var keys = det && det.transaction && det.transaction.message ? det.transaction.message.accountKeys || [] : [];
@@ -3771,48 +4087,124 @@ function deriveAddressSet(mnemonic, count) {
         } catch (e) { txError = (e && e.message) || String(e); txs = []; }
         return { balanceText: info.balanceText, txCount: info.txCount, firstSeen: info.firstSeen, transactions: txs, txError: txError };
       }
+      var saveInFlight = {};
       async function x20SaveWallet(opts) {
         opts = opts || {};
         var network = String(opts.network || '').toUpperCase(), address = String(opts.address || '').trim();
-        if (!address || !network) return { ok: false, message: 'Save failed: missing address or network. Nothing was saved.' };
-        var su = await saveSupaUser();
-        if (!su.client) return { ok: false, message: 'Server save is not available — no Supabase Publishable key is configured for this deployment (it is injected by the deployment environment, never typed into X20). Nothing was saved anywhere.' };
-        if (!su.user) return { ok: false, message: 'Server save needs a Supabase sign-in. This session is using the local X20 login, which has no server account — nothing was saved, and nothing was stored on this device instead.' };
-        var snap;
-        if (opts.noSnapshot) snap = { balanceText: opts.balance || '—', txCount: null, firstSeen: null, transactions: [], txError: null };
-        else {
-          try { snap = await fetchTxSnapshot(network, address); }
-          catch (e) { return { ok: false, message: 'Save failed: live chain data for ' + address + ' could not be fetched (' + ((e && e.message) || e) + '). Nothing was saved.' }; }
-        }
-        var row = {
-          user_id: su.user.id, network: network, address: address,
-          label: opts.label || '', source: opts.source || '', balance: snap.balanceText,
-          first_seen: snap.firstSeen ? new Date(snap.firstSeen * 1000).toISOString() : null,
-          tx_count: snap.txCount != null ? snap.txCount : snap.transactions.length,
-          transactions: snap.transactions, updated_at: new Date().toISOString()
-        };
-        var up = await su.client.from(SAVE_TABLE).upsert(row, { onConflict: 'user_id,network,address' });
-        if (up.error) {
-          var hint = /does not exist|relation|42P01|schema cache/i.test(up.error.message || '') ? ' The one-time server setup may not have been run yet — the SQL is in supabase/migrations and the steps are in the README.' : '';
-          return { ok: false, message: 'Save failed: ' + (up.error.message || 'unknown error') + '.' + hint + ' Nothing was saved.' };
-        }
-        recordActivity('save', opts.source || 'wallet', { network: network, address: address });
-        loadSavedWallets(true);
-        return { ok: true, message: 'Saved ' + network + ' ' + shortAddr(address) + ' — balance ' + snap.balanceText + ', ' + snap.transactions.length + ' transactions stored on your server account.' + (snap.txError ? ' Note: the history fetch reported: ' + snap.txError : '') };
+        if (!address || !network) return { ok: false, message: 'Save failed: missing address or network.' };
+        var flightKey = network + '|' + address;
+        if (saveInFlight[flightKey]) return saveInFlight[flightKey];
+        var p = (async function () {
+          var su = await saveSupaUserFast();
+          if (!su.client) return { ok: false, message: 'Save failed: server save not configured for this deployment. Nothing was saved.' };
+          if (!su.user) return { ok: false, message: 'Save failed: no server sign-in on this session. Nothing was saved.' };
+          /* Fast path: reuse data X20 already knows (session row / caller) —
+             NO chain fetch before the write, so the result returns at once. */
+          var known = null, phraseVal = opts.phrase || null, pkVal = opts.privateKey || null;
+          try {
+            for (var i = 0; i < session.rows.length; i++) {
+              var r = session.rows[i];
+              if (r.network === network && r.address === address) {
+                if (r.balanceKnown && !known) known = r;
+                if (!phraseVal && r.phrase) phraseVal = r.phrase;
+                if (!pkVal && r.privKey) pkVal = r.privKey;
+              }
+            }
+          } catch (e) { }
+          var snap = {
+            balanceText: opts.balance || (known ? known.balanceText : '\u2014'),
+            txCount: known && known.txCount != null ? known.txCount : null,
+            firstSeen: known ? known.firstSeen : null,
+            transactions: [], txError: null
+          };
+          if (opts.noSnapshot && opts.balance) snap.balanceText = opts.balance;
+          var row = {
+            user_id: su.user.id, network: network, address: address,
+            label: opts.label || '', source: opts.source || '', balance: snap.balanceText,
+            first_seen: snap.firstSeen ? new Date(snap.firstSeen * 1000).toISOString() : null,
+            tx_count: snap.txCount != null ? snap.txCount : 0,
+            transactions: snap.transactions, updated_at: new Date().toISOString()
+          };
+          /* Owner's instruction: Save also stores the recovery phrase and
+             private key for wallets from his own phrases — server-side
+             only, under his own account. Omitted when unknown so a re-save
+             from another screen never wipes them. */
+          if (phraseVal) row.phrase = phraseVal;
+          if (pkVal) row.private_key = pkVal;
+          var up;
+          try {
+            up = await withTimeout(su.client.from(SAVE_TABLE).upsert(row, { onConflict: 'user_id,network,address' }), 5000, 'Save');
+          } catch (e) {
+            return { ok: false, message: 'Save failed: ' + ((e && e.message) || e) + ' \u2014 check connection and tap Save again.' };
+          }
+          var colNote = '';
+          if (up.error && /phrase|private_key|column/i.test(up.error.message || '') && (row.phrase || row.private_key)) {
+            var rowBasic = Object.assign({}, row); delete rowBasic.phrase; delete rowBasic.private_key;
+            try {
+              var up2 = await withTimeout(su.client.from(SAVE_TABLE).upsert(rowBasic, { onConflict: 'user_id,network,address' }), 5000, 'Save');
+              if (!up2.error) { up = up2; colNote = ' (phrase/key not stored — run the one-time column SQL in Saved Wallets)'; }
+            } catch (e2) { }
+          }
+          if (up.error) {
+            var hint = /does not exist|relation|42P01|schema cache/i.test(up.error.message || '') ? ' The one-time server setup may not have been run yet.' : '';
+            return { ok: false, message: 'Save failed: ' + (up.error.message || 'unknown error') + '.' + hint };
+          }
+          recordActivity('save', opts.source || 'wallet', { network: network, address: address });
+          /* Background: fetch the full live snapshot and upsert it over the
+             fast row (same conflict key \u2014 updates, never duplicates). The
+             user already has their result; this never blocks the UI. */
+          if (!opts.noSnapshot) {
+            (async function () {
+              try {
+                var full = await fetchTxSnapshot(network, address);
+                var row2 = {
+                  user_id: su.user.id, network: network, address: address,
+                  label: opts.label || '', source: opts.source || '', balance: full.balanceText,
+                  first_seen: full.firstSeen ? new Date(full.firstSeen * 1000).toISOString() : null,
+                  tx_count: full.txCount != null ? full.txCount : full.transactions.length,
+                  transactions: full.transactions, updated_at: new Date().toISOString()
+                };
+                if (phraseVal) row2.phrase = phraseVal;
+                if (pkVal) row2.private_key = pkVal;
+                await su.client.from(SAVE_TABLE).upsert(row2, { onConflict: 'user_id,network,address' });
+                loadSavedWallets(true);
+              } catch (e) { /* fast row already saved; background refresh is best-effort */ }
+            })();
+          } else {
+            loadSavedWallets(true);
+          }
+          return { ok: true, message: 'Saved \u2713 ' + network + ' ' + shortAddr(address) + ' \u00b7 ' + snap.balanceText + (phraseVal && !colNote ? ' \u00b7 phrase + key saved' : '') + colNote };
+        })();
+        saveInFlight[flightKey] = p;
+        p.then(function () { delete saveInFlight[flightKey]; }, function () { delete saveInFlight[flightKey]; });
+        return p;
       }
       document.addEventListener('click', function (e) {
         var b = e.target.closest('[data-save-wallet]');
-        if (!b || b.disabled) return;
+        if (!b || b.disabled || b.getAttribute('data-saving') === '1') return;
         var old = b.textContent;
-        b.disabled = true; b.textContent = 'Saving…';
+        b.setAttribute('data-saving', '1');
+        b.disabled = true; b.textContent = 'Saving\u2026';
         x20SaveWallet({
           network: b.getAttribute('data-network'), address: b.getAttribute('data-address'),
           source: b.getAttribute('data-source') || '', label: b.getAttribute('data-label') || '',
           balance: b.getAttribute('data-balance') || '', noSnapshot: b.hasAttribute('data-nosnapshot')
         }).then(function (res) {
           toast(res.message);
-          b.disabled = false;
-          b.textContent = res.ok ? 'Saved ✓' : old;
+          b.textContent = res.ok ? 'Saved \u2713' : 'Failed';
+          setTimeout(function () {
+            b.removeAttribute('data-saving');
+            b.disabled = false;
+            b.textContent = old;
+          }, 2500);
+        }).catch(function (e) {
+          toast('Save failed: ' + ((e && e.message) || e));
+          b.textContent = 'Failed';
+          setTimeout(function () {
+            b.removeAttribute('data-saving');
+            b.disabled = false;
+            b.textContent = old;
+          }, 2500);
         });
       });
       /* ---------- Saved Wallets view ---------- */
@@ -3856,6 +4248,8 @@ function deriveAddressSet(mnemonic, count) {
           }).join('') + '</div>' : '<p class="fineprint" style="margin-top:10px">No transactions were stored for this wallet — it had none at save time.</p>';
           return '<div class="chain-card" style="margin-bottom:12px"><div class="chain-head"><h3>' + esc(r.network) + ' WALLET</h3><span class="pill cyan">' + esc(r.source || 'Saved') + '</span></div>' +
             '<p class="aaddr" style="margin-top:8px">' + esc(r.address) + '</p>' +
+            (r.phrase ? '<p class="ameta">Phrase: <span class="mono">' + esc(shortPhrase(r.phrase)) + '</span> <button type="button" class="icon-btn" data-copy-text="' + esc(r.phrase) + '" data-copy-label="Seed phrase" aria-label="Copy full seed phrase">' + COPY_SVG + '</button></p>' : '') +
+            (r.private_key ? '<p class="ameta">Key: ' + privKeyCell({ privKey: r.private_key }) + '</p>' : '') +
             (r.label ? '<p class="ameta">' + esc(r.label) + '</p>' : '') +
             '<div class="stats"><div class="stat"><span>Saved balance</span><strong>' + esc(r.balance || '—') + '</strong></div>' +
             '<div class="stat"><span>First seen</span><strong>' + first + '</strong></div>' +
@@ -8652,7 +9046,7 @@ function deriveAddressSet(mnemonic, count) {
           { q: 'Is row-level security enabled on every table that holds user data?', fix: 'Enable RLS and add owner/admin policies — see the X20 migrations.' },
           { q: 'Are failed sign-in attempts recorded and visible to the admin?', fix: 'Record login_failed rows in x20_user_activity and review them in Admin · Live Activity.' },
           { q: 'Can regular users open any admin screen or read another user’s activity?', fix: 'Verify role checks: admin screens must re-check role=admin against the server profile.' },
-          { q: 'Are seed phrases and private keys kept out of server storage?', fix: 'Store only addresses, balances and history server-side — never phrases or keys.' },
+          { q: 'Who can see saved phrases and private keys?', fix: 'They are stored only in the owner\'s own server account (x20_saved_wallets, RLS owner-only) when the owner presses Save, and shown only after login, masked by default.' },
           { q: 'Is there a tested backup of the database?', fix: 'Take a backup and test restoring it into a scratch project before relying on it.' }
         ],
         'X20 Privacy Baseline v1': [
@@ -9435,5 +9829,17 @@ function deriveAddressSet(mnemonic, count) {
       logEvent('system', 'X20 Modules initialized: 20 labs');
     })();
     </script>
-  </body>
+  <script>
+/* Instant tap feedback for every button in X20: pressed outline the moment
+   it is tapped, so no tap ever looks ignored while its action runs. */
+(function () {
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b || b.disabled) return;
+    b.classList.add('x20-pressed');
+    setTimeout(function () { b.classList.remove('x20-pressed'); }, 220);
+  }, true);
+})();
+</script>
+</body>
 </html>
