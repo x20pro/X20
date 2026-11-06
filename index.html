@@ -603,112 +603,39 @@
       .act-user-card:hover { border-color: var(--cyan); }
     </style>
   
-<style id="x20-compact">
-/* ===== X20 compact pass: smaller type/padding everywhere, one-line table cells ===== */
-body{font-size:14px;line-height:1.42}
-.wrap{padding:10px 10px 18px}
-.layout{gap:10px}
-.panel{padding:10px 12px}
-.panel-title{font-size:14px;margin:0 0 8px;gap:8px}
-.brand-logo{height:36px}.brand-name{font-size:22px}
-.topbar{padding:2px 2px 8px;gap:10px}
-.badge{padding:5px 9px;font-size:10.5px}
-.sidebar{padding:8px;gap:2px}
-.nav-btn{font-size:13.5px;padding:6px 9px;gap:8px;border-radius:6px}
-.nav-btn svg{width:16px;height:16px}
-.side-note{font-size:11.5px;padding:8px 4px 0;margin-top:8px}
-.soundbar{padding:6px 10px;gap:6px 10px}
-.btn{padding:7px 12px;min-height:34px;font-size:11.5px;gap:6px}
-.btn-small{padding:5px 9px;min-height:28px;font-size:10.5px}
-.icon-btn{width:26px;height:26px}
-.seg button{padding:5px 10px;min-height:30px;font-size:11.5px}
-.ctl-label{font-size:11px;margin-bottom:5px}
-textarea,input[type="text"],select{font-size:13px;padding:8px 10px}
-textarea{min-height:52px;line-height:1.45}
-.form-error,.form-success,.form-pending{padding:7px 10px;font-size:13px;margin-top:8px}
-.notice,.warnbox{padding:8px 11px;font-size:13px;margin:8px 0}
-.check-row{padding:6px 9px;font-size:13.5px;margin-bottom:6px;gap:8px}
-.check-row input{width:18px;height:18px}
-.fineprint{font-size:11.5px;line-height:1.45}
-.chip{font-size:11px;padding:3px 8px}
-.stat-chips{gap:6px}
-.empty-state{padding:12px 10px;font-size:13px;margin-top:8px}
-.empty-state strong{font-size:14px}
-.verdict{padding:10px 12px;margin-top:10px}
-.verdict .v-title{font-size:15px}.verdict .v-sub{font-size:13px}
-.controls-row{gap:8px 12px}
-.progress-line{font-size:12px}
-.paths-row{gap:8px;margin-top:8px}
-.path-card{padding:8px 10px}
-.path-card h3{font-size:14px}.path-card p{font-size:12px;margin-top:3px;line-height:1.4}
-.engine-grid{gap:10px}
-.stage{grid-template-columns:180px minmax(0,1fr);gap:6px 14px}
-.holo{width:170px;height:170px}.holo svg.rings{width:170px;height:170px}
-.holo .walletmark svg{width:92px;height:72px}
-.fetch-title{font-size:17px;margin-bottom:8px}
-ul.steps{gap:6px}ul.steps li{font-size:13.5px;gap:8px}
-ul.steps li .sic{width:20px;height:20px}
-.big-pct{font-size:28px;margin-top:8px}
-.segbar{height:12px;margin-top:6px}
-.rail-stack{gap:10px}
-.net-ico{width:32px;height:32px}
-.kv{padding:9px 11px}.kv strong{font-size:16px}
-.kv-grid{gap:8px}
-.view-stack{gap:10px}
-.market-grid{gap:10px}
-.mkt-row{padding:6px 2px;gap:8px}
-.mkt-row .m-name{font-size:13.5px;width:auto}
-.mkt-row .m-price{font-size:13px}
-.m-chg{font-size:11px;padding:2px 6px}
-.btc-price{font-size:22px}
-.spark{height:64px}
-.pred-big{font-size:22px}
-.gauge-pct{font-size:26px}
-.stat-cards{gap:10px}
-.output-text{font-size:13.5px;line-height:1.5}
-.status-chip{padding:7px 11px;font-size:13px;min-width:150px}
-.statusbar{gap:8px;margin-top:10px}
-.foot-note{font-size:12px}
-details.adv-panel>summary{padding:10px 12px;font-size:14px}
-.adv-body{padding:0 12px 12px}
-.adv-out{font-size:12px;padding:9px 10px;margin-top:8px;max-height:260px}
-.saved-card,.user-card{padding:10px 12px;margin-bottom:8px}
-.watch-row,.feed-row{padding:7px 9px}
-.gen-card,.cand-card{padding:9px 11px}
-.chain-card{padding:10px}
-.term-body{padding:10px 12px 8px}
-.term-output{height:340px;font-size:12.5px}
-.coin-img{border-radius:50%;object-fit:cover;vertical-align:middle;flex:none}
+<style id="x20-results-tight">
+/* ===== X20: original UI sizes everywhere. ONLY the Discovery results output is tightened:
+   real table rows, one line per cell, small row height, minimal padding, no gaps between rows. ===== */
 details.x20-det{margin:6px 0}
-details.x20-det>summary{cursor:pointer;color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:.04em;list-style:none}
+details.x20-det>summary{cursor:pointer;color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:.04em;list-style:none}
 details.x20-det>summary::-webkit-details-marker{display:none}
-details.x20-det>summary::before{content:"▸ "}
-details.x20-det[open ]>summary::before{content:"▾ "}
+details.x20-det>summary::before{content:"\25B8 "}
+details.x20-det[open]>summary::before{content:"\25BE "}
 details.x20-det p{margin:6px 0 0}
-/* ===== results table: ONE line per cell, ellipsis, horizontal scroll ===== */
+.coin-img{border-radius:50%;object-fit:cover;vertical-align:middle;flex:none}
 #resultsWrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 #reportTableWrap,#scanResult,#balResult,#traceResult{overflow-x:auto}
-table.results{font-size:12.5px;min-width:1060px;margin-top:8px}
-table.results th{padding:6px 8px;font-size:10px;white-space:nowrap}
-table.results td{padding:6px 8px;white-space:nowrap;vertical-align:middle}
-.cell-phrase,.cell-addr{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
+table.results{font-size:13.5px;min-width:1060px;margin-top:8px}
+table.results thead{display:table-header-group}
+table.results tbody{display:table-row-group}
+table.results tr{display:table-row;border:0;margin:0;padding:0;background:transparent}
+table.results th{padding:5px 8px;font-size:10.5px;white-space:nowrap;text-align:left}
+table.results td{display:table-cell;width:auto;padding:4px 8px;white-space:nowrap;vertical-align:middle;line-height:1.3;border-bottom:1px solid var(--line-soft)}
+table.results td::before{content:none;display:none}
+.cell-phrase,.cell-addr{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal;display:inline-flex;align-items:center;gap:4px;vertical-align:middle}
 .cell-phrase{max-width:150px}.cell-addr{max-width:190px}
-.cell-phrase .icon-btn,.cell-addr .icon-btn{width:24px;height:24px;vertical-align:middle;margin-left:0}
+.cell-phrase .icon-btn,.cell-addr .icon-btn{vertical-align:middle;margin-left:0}
 .pk-cell{white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .pk-mask{white-space:nowrap;letter-spacing:2px}
-.cell-bal{font-size:12.5px}
-.net-chip{font-size:12px;gap:5px}
-.pill{font-size:9.5px;padding:3px 8px}
+.cell-bal{font-size:13px}
+.net-chip{white-space:nowrap}
 @media (max-width:860px){
   table.results{display:table;min-width:1060px}
   table.results thead{display:table-header-group}
   table.results tbody{display:table-row-group}
   table.results tr{display:table-row;border:0;margin:0;padding:0}
-  table.results td{display:table-cell;border-bottom:1px solid var(--line-soft);padding:6px 8px;width:auto}
+  table.results td{display:table-cell;border-bottom:1px solid var(--line-soft);padding:4px 8px;width:auto}
   table.results td::before{content:none;display:none}
-  .layout{grid-template-columns:1fr}
-  .market-grid{grid-template-columns:1fr}
-  .stat-cards{grid-template-columns:1fr 1fr}
 }
 </style>
 <style id="x20-btn-fx">
@@ -1171,8 +1098,27 @@ button[data-saving="1"]{opacity:.65;pointer-events:none}
             <section data-view-panel="analyzer" hidden>
               <div class="panel">
                 <h2 class="panel-title">Wallet Analyzer</h2>
-                <div id="analyzerBody">
-                  <div class="empty-state"><strong>No analysis yet</strong>Run a check in Phrase Fetcher or Multi-Chain Scan and the full per-address breakdown — first-seen dates, ages, balances, transaction counts — will appear here.</div>
+                <p style="margin:0 0 8px;color:var(--ink-2)">Paste any public address — or your own 12/24-word phrase — for a full live breakdown: balance, first-seen, age, tx count, recent transactions and a summary.</p>
+                <label class="ctl-label" for="anInput">Address or your seed phrase</label>
+                <textarea id="anInput" rows="2" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="bc1q… / 0x… / your 12 or 24 words">1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</textarea>
+                <p class="form-error" id="anError" hidden></p>
+                <div class="controls-row" style="margin-top:14px">
+                  <div>
+                    <span class="ctl-label" id="anChainLabel">Chain</span>
+                    <div class="seg" role="group" aria-labelledby="anChainLabel" id="segAnChain">
+                      <button type="button" data-value="ALL" aria-pressed="true">All</button>
+                      <button type="button" data-value="BTC" aria-pressed="false">BTC</button>
+                      <button type="button" data-value="ETH" aria-pressed="false">ETH</button>
+                      <button type="button" data-value="BNB" aria-pressed="false">BNB</button>
+                      <button type="button" data-value="SOL" aria-pressed="false">SOL</button>
+                      <button type="button" data-value="TRX" aria-pressed="false">TRX</button>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" id="btnAnalyze" type="button">Analyze</button>
+                  <span class="progress-line" id="anProgress" role="status"></span>
+                </div>
+                <div id="analyzerBody" style="margin-top:14px">
+                  <div class="empty-state"><strong>Ready</strong>Press Analyze — the address above is a real Bitcoin wallet (the genesis address), so you see live results right away. Replace it with any address or your own phrase.</div>
                 </div>
                 <details class="x20-det"><summary>Details</summary><p class="fineprint">Covers the range chosen in Phrase Fetcher (5/20/50 per chain). A wallet that only used deeper addresses can look unused — increase the range. “First seen” is the earliest confirmed transaction.</p></details>
               </div>
@@ -2678,6 +2624,7 @@ function deriveAddressSet(mnemonic, count) {
         $$('[data-view-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-view-panel') !== name; });
         if (name === 'market') { loadMarket(); if (typeof loadPrediction === 'function') loadPrediction(predCoin); if (typeof startMktAuto === 'function') startMktAuto(); }
         if (name === 'reports') renderReports();
+        if (name === 'analyzer' && typeof maybeAutoAnalyze === 'function') maybeAutoAnalyze();
         if (name === 'saved') loadSavedWallets();
         if (name === 'adminusers') loadAdminUsers();
         if (name === 'adminactivity') loadAdminActivity();
@@ -2727,8 +2674,11 @@ function deriveAddressSet(mnemonic, count) {
         return '<button type="button" class="btn btn-small" data-save-wallet data-network="' + esc(network) + '" data-address="' + esc(address) + '" data-source="' + esc(source) + '"' +
           (label ? ' data-label="' + esc(label) + '"' : '') + (extra || '') + '>Save</button>';
       }
+      function watchBtnHtml(network, address) {
+        return '<button type="button" class="btn btn-small" data-watch-wallet data-network="' + esc(network) + '" data-address="' + esc(address) + '">Watch</button>';
+      }
       function saveBarHtml(network, address, source, label) {
-        return '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + saveBtnHtml(network, address, source, label) +
+        return '<div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">' + saveBtnHtml(network, address, source, label) + watchBtnHtml(network, address) +
           '<span class="fineprint">Save stores this wallet — address, history, phrase and private key — on your server account only, when you press Save.</span></div>';
       }
       function statusPill(status) {
@@ -3917,7 +3867,11 @@ function deriveAddressSet(mnemonic, count) {
         if (w) {
           var sym = w.getAttribute('data-watch');
           var i = watchSyms.indexOf(sym);
-          if (i >= 0) watchSyms.splice(i, 1); else watchSyms.push(sym);
+          var nowOn;
+          if (i >= 0) { watchSyms.splice(i, 1); nowOn = false; } else { watchSyms.push(sym); nowOn = true; }
+          document.querySelectorAll('[data-watch]').forEach(function (b) { if (b.getAttribute('data-watch') === sym) b.textContent = nowOn ? '\u2605' : '\u2606'; });
+          renderWatchlist();
+          toast(nowOn ? 'Watching ' + sym + ' \u2713 — live prices in Watchlist' : sym + ' removed from watchlist');
           loadMarket();
           return;
         }
@@ -3940,6 +3894,146 @@ function deriveAddressSet(mnemonic, count) {
       });
       renderAlerts();
 
+
+      /* ---------- Wallet Analyzer: own input, live address/phrase analysis ---------- */
+      async function analyzerTxHtml(addr, net) {
+        try {
+          if (net === 'BTC') {
+            var txs = null, bi = 0;
+            while (txs === null && bi < BTC_BASES.length) { try { txs = await fetchJson(BTC_BASES[bi] + '/address/' + addr + '/txs'); } catch (e) { bi++; } }
+            if (!txs) return '<p class="fineprint">Transaction list unavailable — explorer unreachable.</p>';
+            if (!txs.length) return '<div class="empty-state"><strong>No transactions</strong>This address has never transacted.</div>';
+            var items = txs.slice(0, 15).map(function (tx) {
+              var netv = 0;
+              (tx.vout || []).forEach(function (o) { if (o.scriptpubkey_address === addr) netv += o.value || 0; });
+              (tx.vin || []).forEach(function (inp) { if (inp.prevout && inp.prevout.scriptpubkey_address === addr) netv -= inp.prevout.value || 0; });
+              if (tx.status) markBlock(tx.status.block_height);
+              var when = tx.status && tx.status.block_time ? fmtDateTime(tx.status.block_time) : 'Unconfirmed';
+              return '<div class="tx-row"><span class="tx-time">' + when + '</span><span class="tx-hash">' + esc(tx.txid) + '</span><span class="tx-val ' + (netv >= 0 ? 'in' : 'out') + '">' + (netv >= 0 ? '+' : '\u2212') + satsToBtcStr(Math.abs(netv)) + ' BTC</span></div>';
+            });
+            return '<div class="tx-list">' + items.join('') + '</div>';
+          }
+          if (net === 'ETH') return await traceEvmHtml(addr, 'https://eth.blockscout.com', 'ETH');
+          if (net === 'BNB') return await traceEvmHtml(addr, BSC_BASE, 'BNB');
+          if (net === 'SOL') {
+            var sigs = await solRpc('getSignaturesForAddress', [addr, { limit: 15 }]);
+            if (!sigs || !sigs.length) return '<div class="empty-state"><strong>No transactions</strong>This address has never transacted on Solana.</div>';
+            var rows = sigs.map(function (sg) {
+              var when = sg.blockTime ? fmtDateTime(sg.blockTime) : '—';
+              return '<div class="tx-row"><span class="tx-time">' + when + '</span><span class="tx-hash">' + esc(sg.signature) + '</span><span class="tx-val ' + (sg.err ? 'out' : 'in') + '">' + (sg.err ? 'failed' : 'confirmed') + '</span></div>';
+            });
+            return '<div class="tx-list">' + rows.join('') + '</div>';
+          }
+          if (net === 'TRX') {
+            var tr = await fetchJson('https://api.trongrid.io/v1/accounts/' + addr + '/transactions?limit=15');
+            var list = (tr && tr.data) || [];
+            if (!list.length) return '<div class="empty-state"><strong>No transactions</strong>This address has never transacted on Tron.</div>';
+            var trows = list.map(function (tx) {
+              var when = tx.block_timestamp ? fmtDateTime(Math.floor(tx.block_timestamp / 1000)) : '—';
+              return '<div class="tx-row"><span class="tx-time">' + when + '</span><span class="tx-hash">' + esc(tx.txID || '') + '</span><span class="tx-val in">TRX tx</span></div>';
+            });
+            return '<div class="tx-list">' + trows.join('') + '</div>';
+          }
+        } catch (e) { return '<p class="fineprint">Transaction list could not be loaded (' + esc((e && e.message) || 'error') + ').</p>'; }
+        return '';
+      }
+      async function analyzeAddress(addr, nets) {
+        var body = $('#analyzerBody'), prog = $('#anProgress'), btn = $('#btnAnalyze');
+        btn.disabled = true; prog.textContent = 'Analyzing — live lookup…';
+        body.innerHTML = '<div class="verdict"><p class="v-title">Analyzing…</p><p class="v-sub">Reading live on-chain data from public explorers.</p></div>';
+        var sections = [];
+        for (var i = 0; i < nets.length; i++) {
+          var net = nets[i];
+          try {
+            var r = await chainLookup(net, addr, true);
+            markChecked(addr);
+            var used = (r.txCount != null && r.txCount > 0) || !!r.firstSeen || balPositive(r.balanceText);
+            var age = r.firstSeen ? ageInfo(r.firstSeen) : null;
+            var firstHtml = r.firstSeen ? fmtDate(r.firstSeen) : (used ? 'Existed — date unread' : 'No history');
+            var activity = r.txCount == null ? 'unknown' : r.txCount === 0 ? 'none' : r.txCount < 10 ? 'low' : r.txCount < 100 ? 'moderate' : 'high';
+            var notes = [];
+            if (!used) notes.push('No on-chain history found — this address has never been used on ' + net + '.');
+            else {
+              if (age) notes.push('Active for ' + age.label + ' (first seen ' + fmtDate(r.firstSeen) + ').');
+              notes.push('Activity level: ' + activity + ' (' + (r.txCount == null ? '—' : r.txCount) + ' transactions).');
+              notes.push(balPositive(r.balanceText) ? 'Currently holds a balance.' : 'Current balance is zero — funds may have moved out.');
+            }
+            var txHtml = await analyzerTxHtml(addr, net);
+            sections.push('<div class="chain-card" style="margin-top:12px"><div class="chain-head"><h3>' + net + '</h3><span class="pill ' + (used ? 'green' : 'cyan') + '">' + (used ? 'WALLET IN USE' : 'NO HISTORY') + '</span></div>' +
+              '<div class="kv-grid">' +
+              '<div class="kv"><span>Balance</span><strong class="gr">' + esc(r.balanceText) + '</strong></div>' +
+              '<div class="kv"><span>First seen</span><strong style="font-size:15.5px">' + firstHtml + '</strong></div>' +
+              '<div class="kv"><span>Age</span><strong>' + (age ? age.label : '—') + '</strong></div>' +
+              '<div class="kv"><span>Transactions</span><strong>' + (r.txCount == null ? '—' : r.txCount) + '</strong></div></div>' +
+              '<p style="margin:10px 0 0;color:var(--ink-2)"><b style="color:var(--ink)">Summary:</b> ' + notes.join(' ') + '</p>' +
+              '<h3 class="panel-title" style="font-size:14.5px;margin-top:14px">Recent transactions</h3>' + txHtml +
+              saveBarHtml(net, addr, 'Wallet Analyzer') + '</div>');
+          } catch (e) {
+            sections.push('<div class="chain-card" style="margin-top:12px"><div class="chain-head"><h3>' + net + '</h3></div><p class="form-error">Live lookup failed — ' + esc((e && e.message) || 'explorer unreachable') + '. Nothing was guessed.</p></div>');
+          }
+        }
+        body.innerHTML = sections.join('');
+        prog.textContent = 'Done — live data as of ' + new Date().toLocaleTimeString('en-GB');
+        btn.disabled = false;
+        recordActivity('check', 'analyzer', { address: addr });
+      }
+      var anBusy = false;
+      $('#btnAnalyze').addEventListener('click', function () {
+        if (anBusy) return;
+        var err = $('#anError'), raw = $('#anInput').value.trim();
+        err.hidden = true;
+        if (!raw) { err.textContent = 'Paste an address or your seed phrase first.'; err.hidden = false; return; }
+        var words = raw.toLowerCase().split(/\s+/).filter(Boolean);
+        var chainSel = segValue('segAnChain') || 'ALL';
+        if (words.length >= 12) {
+          var chains = { btc: chainSel === 'ALL' || chainSel === 'BTC', eth: chainSel === 'ALL' || chainSel === 'ETH', bnb: chainSel === 'ALL' || chainSel === 'BNB', sol: chainSel === 'ALL' || chainSel === 'SOL', trx: chainSel === 'ALL' || chainSel === 'TRX' };
+          runPhraseCheck(raw, chains, { error: err, btn: $('#btnAnalyze'), progress: $('#anProgress') }, 20);
+          return;
+        }
+        var addr = raw.split(/\s+/)[0], nets;
+        if (chainSel !== 'ALL') nets = [chainSel];
+        else {
+          var dc = detectChain(addr);
+          if (!dc) { err.textContent = 'That doesn’t look like a Bitcoin, Ethereum/BNB, Solana or Tron address.'; err.hidden = false; return; }
+          nets = dc === 'eth' ? ['ETH', 'BNB'] : [dc.toUpperCase()];
+        }
+        anBusy = true;
+        analyzeAddress(addr, nets).then(function () { anBusy = false; }, function () { anBusy = false; });
+      });
+      var anAutoDone = false;
+      function maybeAutoAnalyze() {
+        if (anAutoDone) return; anAutoDone = true;
+        var inp = $('#anInput'); if (!inp || !inp.value.trim()) return;
+        var b = $('#btnAnalyze'); if (b) b.click();
+      }
+
+      /* ---------- Watch Wallet buttons (results, scanner, analyzer) ---------- */
+      document.addEventListener('click', function (e) {
+        var w = e.target.closest('[data-watch-wallet]');
+        if (!w) return;
+        var addr = w.getAttribute('data-address'), net = w.getAttribute('data-network') || 'ETH';
+        if (window.X20Watch && window.X20Watch.add(addr, net)) {
+          w.textContent = 'Watching \u2713'; w.disabled = true;
+          toast('Watching ' + shortAddr(addr) + ' — live in Live Wallets');
+        } else {
+          toast('Watchlist is still loading — try again in a moment.');
+        }
+      });
+
+      /* ---------- Enter = press the panel's primary button ---------- */
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (!t || (t.tagName !== 'INPUT' && t.tagName !== 'TEXTAREA')) return;
+        if (t.id === 'termInput') return; /* terminal runs its own Enter */
+        if (t.type === 'checkbox' || t.type === 'radio' || t.type === 'file' || t.type === 'hidden') return;
+        if (t.closest('form')) return; /* real forms (login / setup) submit natively on Enter */
+        var MAP = { discPhraseInput: 'btnFetchExisting', phraseInput: 'btnCheck', mcPhraseInput: 'btnMcRun', scanInput: 'btnScan', balInput: 'btnBalCheck', traceInput: 'btnTrace', anInput: 'btnAnalyze', liveAddInput: 'btnLiveAdd', fwInput: 'btnFindWords', verifyInput: 'btnVerify', mrInput: 'btnMrRun', mrAddress: 'btnMrRun', alertPriceInput: 'btnAlertAdd' };
+        var btn = null, bid = MAP[t.id];
+        if (bid) btn = document.getElementById(bid);
+        if (!btn) { var panel = t.closest('.panel') || t.closest('details') || t.closest('[data-view-panel]'); if (panel) btn = panel.querySelector('.btn-primary:not([disabled])'); }
+        if (btn && !btn.disabled) { e.preventDefault(); btn.click(); }
+      });
 
       /* ---------- Save to server (Supabase) — EXPLICIT SAVE ONLY ----------
          Nothing in X20 is saved automatically: not on scan, fetch, generate,
@@ -4842,7 +4936,14 @@ function deriveAddressSet(mnemonic, count) {
 
       /* ---------- init + loader finish ---------- */
       renderRows(); renderGenCards(); updateStatus();
-      fetchText(BTC_BASES[0] + '/blocks/tip/height', 8000).then(function (t) { $('#stTip').textContent = parseInt(t, 10).toLocaleString('en-US'); }).catch(function () { });
+      function refreshTip() {
+        function setTip(t) { var el = $('#stTip'); var v = parseInt(t, 10); if (el && !isNaN(v)) el.textContent = v.toLocaleString('en-US'); }
+        fetchText(BTC_BASES[0] + '/blocks/tip/height', 8000).then(setTip).catch(function () {
+          fetchText(BTC_BASES[1] + '/blocks/tip/height', 8000).then(setTip).catch(function () { });
+        });
+      }
+      refreshTip();
+      setInterval(refreshTip, 45000);
       var app = $('#app'), loader = $('#loader');
       app.hidden = false;
       if (libsReady()) {
@@ -6801,9 +6902,11 @@ function deriveAddressSet(mnemonic, count) {
           var meta = !w ? 'waiting for first poll…' : w.error ? '<span style="color:#ff8fa0">lookup failed — will retry</span>' :
             'balance <b>' + esc(w.balanceText) + '</b> · ' + (w.txCount == null ? '—' : w.txCount) + ' tx' + (w.lastTxTime ? ' · last activity ' + fmtTime(w.lastTxTime) : ' · no activity yet');
           var dot = DOT[e.network] || DOT.ETH;
+          var isManual = live.manual.some(function (m) { return m.address === e.address; });
           return '<div class="watch-row"><span class="net-dot" style="background:' + dot[0] + '">' + dot[1] + '</span>' +
-            '<span class="w-addr">' + esc(e.address) + '</span><span class="w-meta">' + meta + '</span>' +
-            '<button type="button" class="btn btn-small" data-save-wallet data-network="' + esc(e.network) + '" data-address="' + esc(e.address) + '" data-source="Live Wallets">Save</button></div>';
+            '<span class="w-addr">' + esc(e.address) + '</span><span class="pill green">Watching \u2713</span><span class="w-meta">' + meta + '</span>' +
+            '<button type="button" class="btn btn-small" data-save-wallet data-network="' + esc(e.network) + '" data-address="' + esc(e.address) + '" data-source="Live Wallets">Save</button>' +
+            (isManual ? '<button type="button" class="btn btn-small" data-unwatch="' + esc(e.address) + '">Remove</button>' : '') + '</div>';
         }).join('');
       }
       function renderFeed() {
@@ -6854,13 +6957,36 @@ function deriveAddressSet(mnemonic, count) {
       $('#btnLiveAdd').addEventListener('click', function () {
         var b = B(), inp = $('#liveAddInput'), err = $('#liveError');
         var addr = inp.value.trim(), chain = b ? b.detectChain(addr) : null;
-        if (!chain) { err.textContent = 'That doesn’t look like a Bitcoin or Ethereum address.'; err.hidden = false; return; }
+        if (!chain) { err.textContent = 'That doesn’t look like a Bitcoin, Ethereum/BNB, Solana or Tron address.'; err.hidden = false; return; }
         err.hidden = true;
-        live.manual.push({ address: addr, network: String(chain).toUpperCase() });
+        if (!live.manual.some(function (m) { return m.address === addr; })) live.manual.push({ address: addr, network: String(chain).toUpperCase() });
         b.markChecked(addr);
         inp.value = '';
+        renderWatch(collectAddresses());
+        var self = this; self.textContent = 'Watching \u2713'; setTimeout(function () { self.textContent = 'Watch'; }, 1800);
         if (!live.started) startLive(); else poll(false);
       });
+      document.addEventListener('click', function (e) {
+        var u = e.target.closest('[data-unwatch]');
+        if (!u) return;
+        var addr = u.getAttribute('data-unwatch');
+        live.manual = live.manual.filter(function (m) { return m.address !== addr; });
+        delete live.watch[addr];
+        renderWatch(collectAddresses());
+      });
+      window.X20Watch = {
+        add: function (addr, net) {
+          if (!addr) return false;
+          var exists = collectAddresses().some(function (x) { return x.address === addr; });
+          if (!exists) live.manual.push({ address: addr, network: String(net || 'ETH').toUpperCase() });
+          var b = B(); if (b) b.markChecked(addr);
+          renderWatch(collectAddresses());
+          if (!live.started) startLive(); else poll(true);
+          return true;
+        },
+        has: function (addr) { return collectAddresses().some(function (x) { return x.address === addr; }); },
+        remove: function (addr) { live.manual = live.manual.filter(function (m) { return m.address !== addr; }); renderWatch(collectAddresses()); }
+      };
     })();
     </script>
 
