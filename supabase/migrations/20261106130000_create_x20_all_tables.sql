@@ -166,3 +166,23 @@ create policy x20_settings_update on public.x20_user_settings
 drop policy if exists x20_settings_delete on public.x20_user_settings;
 create policy x20_settings_delete on public.x20_user_settings
   for delete using (auth.uid() = user_id);
+
+-- ------------------------------------------------------- admin existence
+-- X20 asks the server "does any admin exist?" on EVERY load, on EVERY
+-- device, BEFORE it decides between first-time setup and login. RLS above
+-- (correctly) stops an anonymous visitor from reading profile rows, so
+-- this security-definer function answers with a single boolean and nothing
+-- else — no usernames, no emails, no rows. Safe for anon to call.
+create or replace function public.x20_admin_exists()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.x20_profiles p where p.role = 'admin'
+  );
+$$;
+revoke all on function public.x20_admin_exists() from public;
+grant execute on function public.x20_admin_exists() to anon, authenticated;
