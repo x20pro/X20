@@ -686,6 +686,33 @@ body.x20-lay-compact .sidebar{gap:2px;padding:8px}
 .plug-list li{margin:4px 0}
 .hm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:10px}
 .hm-cell{border-radius:6px;padding:8px;font-family:var(--mono);font-size:12px;color:#04121c;text-align:center}
+/* ===== X20 v27: 3D cartoon plugin icons, launch animation, installed mini-apps, analyzer picker ===== */
+.plug-ico{position:relative;width:54px;height:54px;flex:none;border-radius:15px;display:inline-flex;align-items:center;justify-content:center;font-size:31px;line-height:1;background:linear-gradient(145deg,var(--ic1,#00e5ff),var(--ic2,#0077ff));box-shadow:inset 0 3px 5px rgba(255,255,255,.55),inset 0 -7px 11px rgba(0,0,0,.38),inset 2px 0 4px rgba(255,255,255,.18),0 7px 14px rgba(0,0,0,.5);text-shadow:0 2px 4px rgba(0,0,0,.45);transform:perspective(300px) rotateX(6deg)}
+.plug-ico::after{content:"";position:absolute;left:7px;right:7px;top:4px;height:38%;border-radius:12px 12px 50% 50%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.plug-ico.lg{width:76px;height:76px;border-radius:20px;font-size:44px}
+.plug-ico.sm{width:40px;height:40px;border-radius:11px;font-size:23px}
+.plug-head{display:flex;align-items:center;gap:11px}
+.plug-head h4{flex:1}
+@keyframes x20IcoLaunch{0%{transform:perspective(300px) rotateX(6deg) scale(1) rotate(0deg)}35%{transform:perspective(300px) rotateX(0deg) scale(1.35) rotate(160deg)}70%{transform:perspective(300px) rotateX(0deg) scale(1.6) rotate(320deg)}100%{transform:perspective(300px) rotateX(0deg) scale(1.25) rotate(360deg)}}
+.plug-ico.launching{animation:x20IcoLaunch .55s cubic-bezier(.34,1.4,.64,1) forwards;z-index:5}
+@keyframes x20StageIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.plug-stage.miniapp{animation:x20StageIn .28s ease}
+.miniapp-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.miniapp-head h3{font-size:19px}
+@media (prefers-reduced-motion:reduce){.plug-ico.launching{animation:none}.plug-stage.miniapp{animation:none}}
+.nav-btn.nav-plugins-cta{border:1px solid var(--cyan);background:linear-gradient(135deg,rgba(0,229,255,.22),rgba(0,255,157,.10));color:#fff;font-size:15.5px;padding-top:11px;padding-bottom:11px;box-shadow:0 0 14px rgba(0,229,255,.35),inset 0 0 12px rgba(0,229,255,.12)}
+.nav-btn.nav-plugins-cta .plug-count{margin-left:auto;background:var(--cyan);color:#03222e;font-family:var(--mono);font-weight:700;font-size:11.5px;border-radius:99px;padding:1px 8px}
+.top-plugins-btn{margin-left:10px;font-size:14.5px;padding:9px 16px;box-shadow:0 0 16px rgba(0,229,255,.4);white-space:nowrap}
+.an-pick-list{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:380px;overflow:auto}
+.an-pick-group{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.06em;margin-top:8px}
+.an-pick-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(0,0,0,.3);border:1px solid var(--line-soft);border-radius:8px;padding:8px 11px;color:var(--ink);cursor:pointer;font-size:13.5px}
+.an-pick-row:hover{border-color:var(--cyan)}
+.an-pick-row.picked{border-color:var(--green);background:rgba(0,255,157,.08)}
+.an-pick-row .aaddr{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+.an-pick-row .abal{font-family:var(--mono);font-size:12.5px;color:var(--green);white-space:nowrap}
+.an-pick-row .asrc{font-size:11px;color:var(--ink-2);white-space:nowrap}
+.an-picked{border:1px solid var(--green);border-radius:8px;background:rgba(0,255,157,.07);padding:11px 13px;margin-top:12px}
+.an-picked .ap-addr{font-family:var(--mono);word-break:break-all;color:var(--ink)}
 @media (max-width:640px){.plug-grid{grid-template-columns:1fr 1fr}.plug-table{display:block;overflow-x:auto}}
 </style>
 </head>
@@ -874,6 +901,7 @@ body.x20-lay-compact .sidebar{gap:2px;padding:8px}
             <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/></svg>SECURE</span>
             <span class="badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3Z"/></svg>MULTI-CHAIN</span>
           </div>
+          <button type="button" class="btn btn-cyan top-plugins-btn" id="topPlugBtn" aria-label="Open the Plugin Marketplace with 100 plugins">🧩 PLUGINS · MARKETPLACE</button>
           <div class="soundbar" id="x20SoundBar" role="group" aria-label="X20 sound alerts">
             <span class="snd-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>SOUND ALERTS</span>
             <button type="button" class="snd-toggle" id="sndToggle" aria-pressed="true">SOUND ON</button>
@@ -910,7 +938,8 @@ body.x20-lay-compact .sidebar{gap:2px;padding:8px}
             <button type="button" class="nav-btn" data-view="live"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.6 4.6a10.5 10.5 0 0 0 0 14.8M19.4 4.6a10.5 10.5 0 0 1 0 14.8"/></svg>Live Wallets</button>
             <button type="button" class="nav-btn" data-view="advanced"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 7.7 9 9 5-1.3 9-4 9-9V7Z"/><path d="M9.5 12.2 11.4 14l3.4-3.8"/></svg>Advanced Cyber</button>
             <button type="button" class="nav-btn" data-view="x20settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.36.95A7 7 0 0 0 14 5.1L13.7 2.6h-3.4L10 5.1a7 7 0 0 0-2.5 1.44l-2.36-.95-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.36-.95A7 7 0 0 0 10 18.9l.3 2.5h3.4l.3-2.5a7 7 0 0 0 2.5-1.44l2.36.95 2-3.46-2-1.55c.1-.45.14-.92.14-1.4Z"/></svg>X20 Settings</button>
-            <button type="button" class="nav-btn" data-view="plugins"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6v4H9zM3 9h4v6H3zM17 9h4v6h-4zM9 17h6v4H9z"/></svg>Plugin Marketplace</button>
+            <button type="button" class="nav-btn nav-plugins-cta" data-view="plugins"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6v4H9zM3 9h4v6H3zM17 9h4v6h-4zM9 17h6v4H9z"/></svg>Plugin Marketplace<span class="plug-count">100</span></button>
+            <button type="button" class="nav-btn" data-view="installed"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8M1 3h22v5H1zM10 12h4"/></svg>Installed Plugins</button>
             <button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
             <div class="side-note"><strong>Discover first.</strong> Paste a phrase or address you own — existed wallets return first.</div>
           </nav>
@@ -1161,6 +1190,34 @@ body.x20-lay-compact .sidebar{gap:2px;padding:8px}
                   </div>
                   <button class="btn btn-primary" id="btnAnalyze" type="button">Analyze</button>
                   <span class="progress-line" id="anProgress" role="status"></span>
+                </div>
+                <div style="margin-top:16px;border-top:1px solid var(--line-soft);padding-top:14px">
+                  <span class="ctl-label">Pick a wallet — then choose what to do with it</span>
+                  <div class="seg" role="group" aria-label="Filter wallets by coin type" id="segAnFilter">
+                    <button type="button" data-value="ALL" aria-pressed="true">All</button>
+                    <button type="button" data-value="BTC" aria-pressed="false">BTC</button>
+                    <button type="button" data-value="ETH" aria-pressed="false">ETH</button>
+                    <button type="button" data-value="BNB" aria-pressed="false">BNB</button>
+                    <button type="button" data-value="SOL" aria-pressed="false">SOL</button>
+                    <button type="button" data-value="TRX" aria-pressed="false">TRX</button>
+                  </div>
+                  <div class="plug-row">
+                    <input type="text" id="anPickAddr" placeholder="…or paste any address here" aria-label="Paste an address to pick" style="flex:1;min-width:200px" />
+                    <button class="btn" type="button" id="anPickUse">Use this address</button>
+                    <button class="btn" type="button" id="anPickRefresh">Refresh list</button>
+                  </div>
+                  <div class="an-pick-list" id="anPickList"><p class="fineprint">Loading your wallets…</p></div>
+                  <div class="an-picked" id="anPicked" hidden>
+                    <div>Picked wallet: <span class="net-chip" id="anPickedCoin"></span></div>
+                    <div class="ap-addr" id="anPickedAddr" style="margin-top:4px"></div>
+                    <div class="plug-row">
+                      <button class="btn btn-primary" type="button" id="anActAnalyze">Analyze</button>
+                      <button class="btn btn-cyan" type="button" id="anActTrace">Trace</button>
+                      <button class="btn btn-cyan" type="button" id="anActWatch">Watch</button>
+                      <button class="btn btn-cyan" type="button" id="anActScan">Scan</button>
+                    </div>
+                    <p class="fineprint" id="anPickedMeta" style="margin:8px 0 0"></p>
+                  </div>
                 </div>
                 <div id="analyzerBody" style="margin-top:14px">
                   <div class="empty-state"><strong>Ready</strong>Press Analyze — the address above is a real Bitcoin wallet (the genesis address), so you see live results right away. Replace it with any address or your own phrase.</div>
@@ -1905,6 +1962,21 @@ body.x20-lay-compact .sidebar{gap:2px;padding:8px}
     </div>
     <div id="plugStage" hidden></div>
     <div class="plug-grid" id="plugGrid"></div>
+  </div>
+</section>
+
+<!-- ================= INSTALLED PLUGINS / MINI APPS (v27) ================= -->
+<section data-view-panel="installed" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px">
+      <h2 class="panel-title" style="margin:0">Installed Plugins</h2>
+      <p style="margin:8px 0 0;color:var(--ink-2)" id="instRoleNote">Plugins installed from the Marketplace. Tap Open to launch one as a mini app.</p>
+      <div class="plug-row">
+        <button class="btn btn-cyan" type="button" id="instGoMarket">＋ Browse Plugin Marketplace</button>
+      </div>
+    </div>
+    <div id="instStage" hidden></div>
+    <div class="plug-grid" id="instGrid"></div>
   </div>
 </section>
 
@@ -5059,6 +5131,7 @@ function deriveAddressSet(mnemonic, count) {
         session: session,
         btcInfo: btcInfo, ethInfo: ethInfo, bnbInfo: bnbInfo, solInfo: solInfo, trxInfo: trxInfo,
         chainLookup: chainLookup, saveWallet: x20SaveWallet, loadSavedWallets: loadSavedWallets,
+        savedRows: function () { return savedRowsCache; },
         fetchJson: fetchJson, fetchText: fetchText,
         satsToBtcStr: satsToBtcStr, weiToEthStr: weiToEthStr,
         fmtDate: fmtDate, fmtDateTime: fmtDateTime, ageInfo: ageInfo,
@@ -7135,6 +7208,7 @@ function deriveAddressSet(mnemonic, count) {
           return true;
         },
         has: function (addr) { return collectAddresses().some(function (x) { return x.address === addr; }); },
+        list: function () { return live.manual.map(function (m) { return { address: m.address, network: m.network }; }); },
         remove: function (addr) { live.manual = live.manual.filter(function (m) { return m.address !== addr; }); renderWatch(collectAddresses()); }
       };
     })();
@@ -10125,7 +10199,8 @@ function deriveAddressSet(mnemonic, count) {
    #app and body), persists to this device (localStorage x20-settings-v2)
    and merges into the signed-in user's x20_user_settings row on the
    server (read-merge-write, so the existing ls/ws/sound keys are kept).
-   Plugins: 58 real in-browser tools. Admin installs/enables/disables/
+   Plugins: 100 real in-browser tools, each with its own 3D cartoon icon.
+   Admin installs/enables/disables/
    uninstalls; the catalog state lives in localStorage x20-mkt-admin-v1,
    shared by every account on this device, so a non-admin user only ever
    sees the plugins the admin enabled. */
@@ -10645,22 +10720,248 @@ function deriveAddressSet(mnemonic, count) {
       el.innerHTML = btn('dfGo', 'Refresh TVL', true) + outBox();
       function load() { ctx.fetchJson('https://api.llama.fi/protocols').then(function (rows) { var top = rows.filter(function (r) { return r.tvl > 0; }).sort(function (a, b) { return b.tvl - a.tvl; }).slice(0, 12); var tot = rows.reduce(function (s, r) { return s + (r.tvl || 0); }, 0); ctx.out('<b>Total DeFi TVL: $' + ctx.fmt(tot / 1e9, 1) + 'B</b><table class="plug-table"><tr><th>Protocol</th><th>Chain</th><th>TVL</th><th>1d</th></tr>' + top.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td>' + esc(r.chain || '') + '</td><td>$' + ctx.fmt(r.tvl / 1e6, 0) + 'M</td><td class="' + ((r.change_1d || 0) >= 0 ? 'pos' : 'neg') + '">' + ctx.fmt(r.change_1d, 2) + '%</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('DeFi error: ' + e.message); }); }
       el.querySelector('#dfGo').addEventListener('click', load); load();
+    } },
+    { id: 'btcfees', name: 'BTC Fee Estimator', cat: 'Network', desc: 'Live Bitcoin network fee rates from mempool.space — fastest to economy, in sat/vB.', run: function (el, ctx) {
+      el.innerHTML = btn('bfGo', 'Refresh fees', true) + outBox();
+      function load() { ctx.fetchJson('https://mempool.space/api/v1/fees/recommended').then(function (d) { ctx.out('<table class="plug-table"><tr><th>Priority</th><th>Fee rate</th><th>Target</th></tr>' + [['Fastest', d.fastestFee, 'next block'], ['Half hour', d.halfHourFee, '~3 blocks'], ['Hour', d.hourFee, '~6 blocks'], ['Economy', d.economyFee, 'no rush'], ['Minimum', d.minimumFee, 'relay minimum']].map(function (r) { return '<tr><td>' + r[0] + '</td><td><b>' + r[1] + ' sat/vB</b></td><td>' + r[2] + '</td></tr>'; }).join('') + '</table>Live from mempool.space · ' + new Date().toLocaleTimeString()); }).catch(function (e) { ctx.outText('Fee error: ' + e.message); }); }
+      el.querySelector('#bfGo').addEventListener('click', load); load(); ctx.every(60000, load);
+    } },
+    { id: 'btcblocks', name: 'Latest BTC Blocks', cat: 'Network', desc: 'The most recent Bitcoin blocks — height, time, transactions and total fees (mempool.space).', run: function (el, ctx) {
+      el.innerHTML = btn('bbGo', 'Refresh blocks', true) + outBox();
+      function load() { ctx.fetchJson('https://mempool.space/api/blocks').then(function (rows) { ctx.out('<table class="plug-table"><tr><th>Height</th><th>Time</th><th>Txs</th><th>Size (KB)</th><th>Fees (BTC)</th></tr>' + rows.slice(0, 10).map(function (b) { var fees = b.extras && b.extras.totalFees != null ? (b.extras.totalFees / 1e8).toFixed(4) : '—'; return '<tr><td>' + ctx.fmt(b.height, 0) + '</td><td>' + new Date(b.timestamp * 1000).toLocaleTimeString() + '</td><td>' + ctx.fmt(b.tx_count, 0) + '</td><td>' + ctx.fmt((b.size || 0) / 1000, 0) + '</td><td>' + fees + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Blocks error: ' + e.message); }); }
+      el.querySelector('#bbGo').addEventListener('click', load); load();
+    } },
+    { id: 'hashrate', name: 'Hashrate & Difficulty', cat: 'Network', desc: 'Live Bitcoin hashrate, current difficulty and the next difficulty adjustment estimate (mempool.space).', run: function (el, ctx) {
+      el.innerHTML = btn('hrGo', 'Refresh', true) + outBox();
+      function load() { Promise.all([ctx.fetchJson('https://mempool.space/api/v1/mining/hashrate/3m'), ctx.fetchJson('https://mempool.space/api/v1/difficulty-adjustment')]).then(function (r) { var h = r[0], d = r[1]; ctx.out('<b>Current hashrate:</b> ' + ctx.fmt((h.currentHashrate || 0) / 1e18, 2) + ' EH/s<br><b>Current difficulty:</b> ' + ctx.fmt((h.currentDifficulty || 0) / 1e12, 2) + ' T<br><b>Next adjustment:</b> <span class="' + ((d.difficultyChange || 0) >= 0 ? 'pos' : 'neg') + '">' + ctx.fmt(d.difficultyChange, 2) + '%</span> estimated<br><b>Progress this epoch:</b> ' + ctx.fmt(d.progressPercent, 1) + '% · ' + ctx.fmt(d.remainingBlocks, 0) + ' blocks to go<br><b>Estimated retarget:</b> ' + new Date(d.estimatedRetargetDate).toLocaleString()); }).catch(function (e) { ctx.outText('Hashrate error: ' + e.message); }); }
+      el.querySelector('#hrGo').addEventListener('click', load); load();
+    } },
+    { id: 'lightning', name: 'Lightning Network Stats', cat: 'Network', desc: 'Live Lightning Network size — nodes, channels and total capacity (mempool.space).', run: function (el, ctx) {
+      el.innerHTML = btn('lnGo', 'Refresh stats', true) + outBox();
+      function load() { ctx.fetchJson('https://mempool.space/api/v1/lightning/statistics/latest').then(function (d) { ctx.out('<b>Nodes:</b> ' + ctx.fmt(d.node_count, 0) + '<br><b>Channels:</b> ' + ctx.fmt(d.channel_count, 0) + '<br><b>Total capacity:</b> ' + ctx.fmt((d.total_capacity || 0) / 1e8, 2) + ' BTC<br><b>Average channel:</b> ' + ctx.fmt((d.avg_capacity || 0) / 1e8, 4) + ' BTC<br><b>Average fee rate:</b> ' + ctx.fmt(d.avg_fee_rate, 0) + ' ppm<br><span style="color:var(--ink-2)">Snapshot: ' + (d.added ? new Date(d.added).toLocaleString() : 'latest') + '</span>'); }).catch(function (e) { ctx.outText('Lightning error: ' + e.message); }); }
+      el.querySelector('#lnGo').addEventListener('click', load); load();
+    } },
+    { id: 'halving', name: 'BTC Halving Countdown', cat: 'Network', desc: 'Blocks remaining until the next Bitcoin halving, with an estimated date (live tip height).', run: function (el, ctx) {
+      el.innerHTML = btn('hvGo', 'Refresh', true) + outBox();
+      function load() { ctx.fetchJson('https://mempool.space/api/blocks/tip/height').then(function (h) { var next = (Math.floor(h / 210000) + 1) * 210000; var left = next - h; var eta = new Date(Date.now() + left * 600000); var era = Math.floor(h / 210000); var reward = 50 / Math.pow(2, era); ctx.out('<b>Current height:</b> ' + ctx.fmt(h, 0) + '<br><b>Next halving at block:</b> ' + ctx.fmt(next, 0) + '<br><b>Blocks remaining:</b> ' + ctx.fmt(left, 0) + ' (~' + ctx.fmt(left / 144, 0) + ' days)<br><b>Estimated date:</b> ' + eta.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '<br><b>Block reward:</b> ' + reward + ' BTC → ' + (reward / 2) + ' BTC after the halving'); }).catch(function (e) { ctx.outText('Halving error: ' + e.message); }); }
+      el.querySelector('#hvGo').addEventListener('click', load); load();
+    } },
+    { id: 'dominance', name: 'Market Dominance', cat: 'Market', desc: 'BTC and ETH dominance, total market cap and 24h volume for the whole crypto market (CoinGecko).', run: function (el, ctx) {
+      el.innerHTML = btn('dmGo', 'Refresh', true) + outBox();
+      function load() { ctx.fetchJson(CG + '/global').then(function (r) { var d = r.data; ctx.out('<b>BTC dominance:</b> ' + ctx.fmt(d.market_cap_percentage.btc, 2) + '%<br><b>ETH dominance:</b> ' + ctx.fmt(d.market_cap_percentage.eth, 2) + '%<br><b>Total market cap:</b> $' + ctx.fmt(d.total_market_cap.usd / 1e12, 3) + 'T <span class="' + (d.market_cap_change_percentage_24h_usd >= 0 ? 'pos' : 'neg') + '">' + ctx.fmt(d.market_cap_change_percentage_24h_usd, 2) + '% 24h</span><br><b>24h volume:</b> $' + ctx.fmt(d.total_volume.usd / 1e9, 1) + 'B<br><b>Active cryptocurrencies:</b> ' + ctx.fmt(d.active_cryptocurrencies, 0) + ' · <b>Markets:</b> ' + ctx.fmt(d.markets, 0)); }).catch(function (e) { ctx.outText('Dominance error: ' + e.message); }); }
+      el.querySelector('#dmGo').addEventListener('click', load); load();
+    } },
+    { id: 'trending', name: 'Trending Coins', cat: 'Market', desc: 'The coins trending on CoinGecko right now, with live prices and 24h change.', run: function (el, ctx) {
+      el.innerHTML = btn('trGo', 'Refresh trending', true) + outBox();
+      function load() { ctx.fetchJson(CG + '/search/trending').then(function (d) { ctx.out('<table class="plug-table"><tr><th>#</th><th>Coin</th><th>Price</th><th>24h</th><th>Rank</th></tr>' + d.coins.map(function (c, i) { var it = c.item, p = (it.data && it.data.price) || 0, ch = it.data && it.data.price_change_percentage_24h ? it.data.price_change_percentage_24h.usd : null; return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(it.name) + '</b> (' + esc(it.symbol) + ')</td><td>$' + ctx.fmt(p, p < 1 ? 6 : 2) + '</td><td class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch == null ? '—' : ctx.fmt(ch, 2) + '%') + '</td><td>' + (it.market_cap_rank || '—') + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Trending error: ' + e.message); }); }
+      el.querySelector('#trGo').addEventListener('click', load); load();
+    } },
+    { id: 'topmovers', name: 'Top Movers', cat: 'Market', desc: 'Biggest 24h gainers and losers among the top 100 coins by market cap (CoinGecko).', run: function (el, ctx) {
+      el.innerHTML = btn('tmGo', 'Refresh movers', true) + outBox();
+      function load() { ctx.fetchJson(CG + '/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h').then(function (rows) { var sorted = rows.filter(function (r) { return r.price_change_percentage_24h != null; }).sort(function (a, b) { return b.price_change_percentage_24h - a.price_change_percentage_24h; }); function tbl(list) { return list.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b> (' + esc((r.symbol || '').toUpperCase()) + ')</td><td>$' + ctx.fmt(r.current_price, r.current_price < 1 ? 6 : 2) + '</td><td class="' + (r.price_change_percentage_24h >= 0 ? 'pos' : 'neg') + '">' + ctx.fmt(r.price_change_percentage_24h, 2) + '%</td></tr>'; }).join(''); } ctx.out('<b>Gainers</b><table class="plug-table">' + tbl(sorted.slice(0, 7)) + '</table><b>Losers</b><table class="plug-table">' + tbl(sorted.slice(-7).reverse()) + '</table>'); }).catch(function (e) { ctx.outText('Movers error: ' + e.message); }); }
+      el.querySelector('#tmGo').addEventListener('click', load); load();
+    } },
+    { id: 'stablepeg', name: 'Stablecoin Peg Monitor', cat: 'Market', desc: 'Live prices of the big dollar stablecoins — see at a glance which ones hold their $1 peg.', run: function (el, ctx) {
+      el.innerHTML = btn('spGo', 'Check pegs', true) + outBox();
+      function load() { ctx.fetchJson(CG + '/simple/price?ids=tether,usd-coin,dai,ethena-usde,paypal-usd,true-usd,first-digital-usd&vs_currencies=usd&include_24hr_change=true').then(function (d) { var names = { tether: 'USDT', 'usd-coin': 'USDC', dai: 'DAI', 'ethena-usde': 'USDe', 'paypal-usd': 'PYUSD', 'true-usd': 'TUSD', 'first-digital-usd': 'FDUSD' }; ctx.out('<table class="plug-table"><tr><th>Stablecoin</th><th>Price</th><th>Deviation</th><th>Peg</th></tr>' + Object.keys(names).filter(function (k) { return d[k]; }).map(function (k) { var dev = (d[k].usd - 1) * 100; return '<tr><td><b>' + names[k] + '</b></td><td>$' + ctx.fmt(d[k].usd, 4) + '</td><td class="' + (Math.abs(dev) > 0.3 ? 'neg' : 'pos') + '">' + ctx.fmt(dev, 3) + '%</td><td>' + (Math.abs(dev) <= 0.3 ? '✓ on peg' : '⚠ off peg') + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Peg error: ' + e.message); }); }
+      el.querySelector('#spGo').addEventListener('click', load); load(); ctx.every(60000, load);
+    } },
+    { id: 'exchanges', name: 'Top Exchanges', cat: 'Market', desc: 'Top crypto exchanges by trust score and 24h BTC volume (CoinGecko).', run: function (el, ctx) {
+      el.innerHTML = btn('exGo2', 'Refresh exchanges', true) + outBox();
+      function load() { ctx.fetchJson(CG + '/exchanges?per_page=12&page=1').then(function (rows) { ctx.out('<table class="plug-table"><tr><th>Exchange</th><th>Trust</th><th>24h volume</th><th>Country</th><th>Since</th></tr>' + rows.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b></td><td>' + (r.trust_score || '—') + '/10</td><td>' + ctx.fmt(r.trade_volume_24h_btc, 0) + ' BTC</td><td>' + esc(r.country || '—') + '</td><td>' + (r.year_established || '—') + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Exchanges error: ' + e.message); }); }
+      el.querySelector('#exGo2').addEventListener('click', load); load();
+    } },
+    { id: 'ath', name: 'ATH Distance Tracker', cat: 'Market', desc: 'How far the top coins sit below their all-time highs right now (CoinGecko).', run: function (el, ctx) {
+      el.innerHTML = btn('athGo', 'Refresh ATH data', true) + outBox();
+      function load() { ctx.fetchJson(CG + '/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=15&page=1').then(function (rows) { ctx.out('<table class="plug-table"><tr><th>Coin</th><th>Price</th><th>ATH</th><th>From ATH</th></tr>' + rows.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b> (' + esc((r.symbol || '').toUpperCase()) + ')</td><td>$' + ctx.fmt(r.current_price) + '</td><td>$' + ctx.fmt(r.ath) + '</td><td class="neg">' + ctx.fmt(r.ath_change_percentage, 1) + '%</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('ATH error: ' + e.message); }); }
+      el.querySelector('#athGo').addEventListener('click', load); load();
+    } },
+    { id: 'yields', name: 'DeFi Yield Finder', cat: 'Market', desc: 'Highest-APY lending/farming pools right now, filtered to pools over $1M TVL (DefiLlama).', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-out">Loading live yield pools from DefiLlama…</div>' + btn('yfGo', 'Refresh yields', true);
+      function load() { ctx.fetchJson('https://yields.llama.fi/pools').then(function (r) { var rows = (r.data || []).filter(function (p) { return p.tvlUsd > 1e6 && p.apy != null && p.apy > 0 && p.apy < 1000; }).sort(function (a, b) { return b.apy - a.apy; }).slice(0, 12); ctx.out('<table class="plug-table"><tr><th>Pool</th><th>Project</th><th>Chain</th><th>APY</th><th>TVL</th></tr>' + rows.map(function (p) { return '<tr><td><b>' + esc(p.symbol || '') + '</b></td><td>' + esc(p.project || '') + '</td><td>' + esc(p.chain || '') + '</td><td class="pos">' + ctx.fmt(p.apy, 2) + '%</td><td>$' + ctx.fmt(p.tvlUsd / 1e6, 1) + 'M</td></tr>'; }).join('') + '</table><span style="color:var(--ink-2)">High APY usually means high risk — this is data, not advice.</span>'); }).catch(function (e) { ctx.outText('Yields error: ' + e.message); }); }
+      el.querySelector('#yfGo').addEventListener('click', load); load();
+    } },
+    { id: 'chaintvl', name: 'Chain TVL Rankings', cat: 'Market', desc: 'Blockchains ranked by total value locked across their DeFi apps (DefiLlama).', run: function (el, ctx) {
+      el.innerHTML = btn('ctGo', 'Refresh chains', true) + outBox();
+      function load() { ctx.fetchJson('https://api.llama.fi/v2/chains').then(function (rows) { var top = rows.filter(function (r) { return r.tvl > 0; }).sort(function (a, b) { return b.tvl - a.tvl; }).slice(0, 15); ctx.out('<table class="plug-table"><tr><th>#</th><th>Chain</th><th>TVL</th></tr>' + top.map(function (r, i) { return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(r.name) + '</b>' + (r.tokenSymbol ? ' (' + esc(r.tokenSymbol) + ')' : '') + '</td><td>$' + ctx.fmt(r.tvl / 1e9, 2) + 'B</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Chain TVL error: ' + e.message); }); }
+      el.querySelector('#ctGo').addEventListener('click', load); load();
+    } },
+    { id: 'ipinfo', name: 'My IP & Connection', cat: 'Network', desc: 'Your public IP address, location, ISP and timezone as seen by the internet (ipapi.co).', run: function (el, ctx) {
+      el.innerHTML = btn('ipGo', 'Look up my IP', true) + outBox();
+      function load() { ctx.fetchJson('https://ipapi.co/json/').then(function (d) { ctx.out('<b>Public IP:</b> ' + esc(d.ip || '—') + ' (' + esc(d.version || '') + ')<br><b>Location:</b> ' + esc(d.city || '') + ', ' + esc(d.region || '') + ', ' + esc(d.country_name || '') + '<br><b>ISP / org:</b> ' + esc(d.org || '—') + '<br><b>Timezone:</b> ' + esc(d.timezone || '—') + ' (UTC ' + esc(d.utc_offset || '') + ')<br><b>Currency:</b> ' + esc(d.currency || '—') + '<br><b>Browser online:</b> ' + (navigator.onLine ? 'yes' : 'no')); }).catch(function (e) { ctx.outText('IP lookup error: ' + e.message); }); }
+      el.querySelector('#ipGo').addEventListener('click', load); load();
+    } },
+    { id: 'dnslookup', name: 'DNS Lookup', cat: 'Developer', desc: 'Resolve any domain using Google Public DNS — A, AAAA, MX, TXT, CNAME and more.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('dnName', 'Domain, e.g. example.com', 'example.com') + '<select id="dnType"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>CNAME</option><option>NS</option></select>' + btn('dnGo', 'Resolve', true) + '</div>' + outBox();
+      el.querySelector('#dnGo').addEventListener('click', function () { var n = el.querySelector('#dnName').value.trim(), t = el.querySelector('#dnType').value; if (!n) { ctx.outText('Enter a domain.'); return; } ctx.outText('Resolving…'); ctx.fetchJson('https://dns.google/resolve?name=' + encodeURIComponent(n) + '&type=' + t).then(function (d) { var ans = d.Answer || []; ctx.out(ans.length ? '<table class="plug-table"><tr><th>Type</th><th>TTL</th><th>Data</th></tr>' + ans.map(function (a) { return '<tr><td>' + t + '</td><td>' + a.TTL + 's</td><td>' + esc(a.data) + '</td></tr>'; }).join('') + '</table>' : 'No ' + t + ' records found for ' + esc(n) + '.'); }).catch(function (e) { ctx.outText('DNS error: ' + e.message); }); });
+    } },
+    { id: 'github', name: 'GitHub Repo Lookup', cat: 'Developer', desc: 'Live stats for any public GitHub repository — stars, forks, issues, language, last push.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('ghRepo', 'owner/repo, e.g. bitcoin/bitcoin', 'bitcoin/bitcoin') + btn('ghGo', 'Look up', true) + '</div>' + outBox();
+      el.querySelector('#ghGo').addEventListener('click', function () { var v = el.querySelector('#ghRepo').value.trim(); if (v.indexOf('/') < 1) { ctx.outText('Enter a repo as owner/repo.'); return; } ctx.outText('Loading…'); ctx.fetchJson('https://api.github.com/repos/' + v).then(function (d) { ctx.out('<b>' + esc(d.full_name) + '</b><br>' + esc(d.description || '') + '<br>★ Stars: ' + ctx.fmt(d.stargazers_count, 0) + ' · Forks: ' + ctx.fmt(d.forks_count, 0) + ' · Watchers: ' + ctx.fmt(d.watchers_count, 0) + '<br>Open issues: ' + ctx.fmt(d.open_issues_count, 0) + ' · Language: ' + esc(d.language || '—') + '<br>License: ' + esc((d.license && d.license.name) || '—') + '<br>Last push: ' + new Date(d.pushed_at).toLocaleString() + '<br><a href="' + esc(d.html_url) + '" target="_blank" rel="noopener" style="color:var(--cyan)">Open on GitHub</a>'); }).catch(function (e) { ctx.outText('GitHub error: ' + e.message + ' (repo not found, or rate limit reached.)'); }); });
+    } },
+    { id: 'ens', name: 'ENS Name Resolver', cat: 'Wallet', desc: 'Resolve an Ethereum Name Service name (.eth) to its wallet address, or check what a name points to.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('enName', 'name.eth', 'vitalik.eth') + btn('enGo', 'Resolve', true) + '</div>' + outBox();
+      el.querySelector('#enGo').addEventListener('click', function () { var n = el.querySelector('#enName').value.trim().toLowerCase(); if (n.indexOf('.eth') < 0) { ctx.outText('Enter a .eth name.'); return; } ctx.outText('Resolving…'); ctx.fetchJson('https://api.ensideas.com/ens/resolve/' + encodeURIComponent(n)).then(function (d) { if (!d || !d.address) { ctx.outText(n + ' does not resolve to an address.'); return; } ctx.out('<b>' + esc(d.name || n) + '</b><br>Address: <span class="mono">' + esc(d.address) + '</span>' + (d.displayName ? '<br>Primary name: ' + esc(d.displayName) : '')); }).catch(function (e) { ctx.outText('ENS error: ' + e.message); }); });
+    } },
+    { id: 'positionsize', name: 'Position Size Calculator', cat: 'Finance', desc: 'Size a trade from your account, risk % and stop distance — units to buy and dollars at risk.', run: calcPlugin([['acct', 'Account size $', '10000'], ['risk', 'Risk % per trade', '1'], ['entry', 'Entry price', '50000'], ['stop', 'Stop price', '48000']], function (v) { var riskUsd = v.acct * v.risk / 100; var dist = Math.abs(v.entry - v.stop); if (!dist) return 'Entry and stop cannot be equal.'; var units = riskUsd / dist; return 'Risk amount: <b>$' + fmt(riskUsd) + '</b><br>Stop distance: $' + fmt(dist) + ' (' + fmt(dist / v.entry * 100) + '%)<br>Position size: <b>' + fmt(units, 6) + ' units</b><br>Position value: <b>$' + fmt(units * v.entry) + '</b>'; }, 'Calculate size') },
+    { id: 'liquidation', name: 'Liquidation Price Calculator', cat: 'Finance', desc: 'Approximate liquidation price for a leveraged long or short (0.5% maintenance margin).', run: calcPlugin([['entry', 'Entry price', '50000'], ['lev', 'Leverage ×', '10'], ['side', 'Side: 1 = long, -1 = short', '1']], function (v) { if (v.lev <= 0) return 'Leverage must be above 0.'; var mm = 0.005; var liq = v.side >= 0 ? v.entry * (1 - 1 / v.lev + mm) : v.entry * (1 + 1 / v.lev - mm); var move = Math.abs(liq - v.entry) / v.entry * 100; return (v.side >= 0 ? 'Long' : 'Short') + ' at ' + v.lev + '×<br>Approx. liquidation price: <b class="neg">$' + fmt(Math.max(liq, 0)) + '</b><br>Price move to liquidation: ' + fmt(move) + '%<br><span style="color:var(--ink-2)">Estimate only — real liquidation depends on the exchange, margin mode and fees.</span>'; }, 'Calculate liquidation') },
+    { id: 'impermanent', name: 'Impermanent Loss Calculator', cat: 'Finance', desc: 'Impermanent loss for a 50/50 liquidity pool when one token changes price.', run: calcPlugin([['start', 'Start price', '2000'], ['end', 'End price', '3000']], function (v) { if (v.start <= 0 || v.end <= 0) return 'Prices must be above 0.'; var r = v.end / v.start; var il = (2 * Math.sqrt(r) / (1 + r) - 1) * 100; return 'Price change: ' + fmt((r - 1) * 100) + '%<br>Impermanent loss vs holding: <b class="neg">' + fmt(il) + '%</b><br><span style="color:var(--ink-2)">Pool value kept ' + fmt(100 + il) + '% of what holding both tokens would be worth (before fees earned).</span>'; }, 'Calculate IL') },
+    { id: 'loan', name: 'Loan Payment Calculator', cat: 'Finance', desc: 'Monthly payment, total interest and total cost for any loan.', run: calcPlugin([['amt', 'Loan amount $', '25000'], ['apr', 'APR %', '7.5'], ['yrs', 'Term (years)', '5']], function (v) { var r = v.apr / 100 / 12, n = v.yrs * 12; if (n <= 0) return 'Term must be above 0.'; var pmt = r > 0 ? v.amt * r / (1 - Math.pow(1 + r, -n)) : v.amt / n; return 'Monthly payment: <b>$' + fmt(pmt) + '</b><br>Total paid: $' + fmt(pmt * n) + '<br>Total interest: <b>$' + fmt(pmt * n - v.amt) + '</b><br>Payments: ' + n; }, 'Calculate payment') },
+    { id: 'compound', name: 'Compound Interest Calculator', cat: 'Finance', desc: 'Grow a lump sum (plus optional monthly deposits) with compound interest.', run: calcPlugin([['prin', 'Starting amount $', '5000'], ['rate', 'Yearly rate %', '9'], ['yrs', 'Years', '10'], ['freq', 'Compounds per year', '12'], ['dep', 'Monthly deposit $', '100']], function (v) { var r = v.rate / 100 / v.freq, n = v.freq * v.yrs; var months = Math.round(v.yrs * 12), mr = v.rate / 100 / 12; var depFv = 0; for (var m = 0; m < months; m++) depFv = (depFv + v.dep) * (1 + mr); var total = v.prin * Math.pow(1 + r, n) + depFv; var invested = v.prin + v.dep * months; return 'Invested: $' + fmt(invested, 0) + '<br>Final value: <b>$' + fmt(total, 0) + '</b><br>Interest earned: <b class="pos">$' + fmt(total - invested, 0) + '</b>'; }, 'Grow my money') },
+    { id: 'fib', name: 'Fibonacci Levels', cat: 'Finance', desc: 'Fibonacci retracement and extension levels between any high and low.', run: calcPlugin([['high', 'High price', '70000'], ['low', 'Low price', '50000']], function (v) { if (v.high <= v.low) return 'High must be above low.'; var d = v.high - v.low; var lv = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1]; var out = '<table class="plug-table"><tr><th>Level</th><th>Retracement</th><th>Extension</th></tr>' + lv.map(function (f) { return '<tr><td>' + (f * 100).toFixed(1) + '%</td><td>$' + fmt(v.high - d * f) + '</td><td>$' + fmt(v.high + d * f) + '</td></tr>'; }).join('') + '</table>'; return out; }, 'Calculate levels') },
+    { id: 'percent', name: 'Percentage Calculator', cat: 'Finance', desc: 'Three everyday percentage answers at once: % of, % share, and % change.', run: calcPlugin([['a', 'First number (X)', '25'], ['b', 'Second number (Y)', '200']], function (v) { if (!v.b) return 'Second number cannot be 0.'; return '<b>' + v.a + '% of ' + v.b + '</b> = ' + fmt(v.a / 100 * v.b) + '<br><b>' + v.a + ' as a % of ' + v.b + '</b> = ' + fmt(v.a / v.b * 100) + '%<br><b>Change from ' + v.a + ' to ' + v.b + '</b> = <span class="' + (v.b >= v.a ? 'pos' : 'neg') + '">' + fmt((v.b - v.a) / v.a * 100) + '%</span>'; }, 'Calculate') },
+    { id: 'tipcalc', name: 'Tip & Bill Splitter', cat: 'Tools', desc: 'Add a tip and split a bill fairly between people.', run: calcPlugin([['bill', 'Bill total $', '120'], ['tip', 'Tip %', '15'], ['people', 'People splitting', '4']], function (v) { if (v.people < 1) return 'At least 1 person.'; var tip = v.bill * v.tip / 100, tot = v.bill + tip; return 'Tip: $' + fmt(tip) + '<br>Total with tip: <b>$' + fmt(tot) + '</b><br>Per person: <b>$' + fmt(tot / v.people) + '</b>'; }, 'Split it') },
+    { id: 'random', name: 'Random Picker', cat: 'Tools', desc: 'Cryptographically random numbers in a range, or pick a random entry from your own list.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + num('rnMin', 'Min', '1') + num('rnMax', 'Max', '100') + num('rnCnt', 'How many', '5') + btn('rnGo', 'Draw numbers', true) + '</div>' + area('rnList', '…or one item per line here, then Pick from list') + '<div class="plug-row">' + btn('rnPick', 'Pick from list') + '</div>' + outBox();
+      function rnd(max) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % max; }
+      el.querySelector('#rnGo').addEventListener('click', function () { var mn = parseInt(el.querySelector('#rnMin').value, 10), mx = parseInt(el.querySelector('#rnMax').value, 10), c = Math.min(100, Math.max(1, parseInt(el.querySelector('#rnCnt').value, 10) || 1)); if (!isFinite(mn) || !isFinite(mx) || mx <= mn) { ctx.outText('Give a valid min and max (max above min).'); return; } var out = []; for (var i = 0; i < c; i++) out.push(mn + rnd(mx - mn + 1)); ctx.out('<b>' + out.join(', ') + '</b>'); });
+      el.querySelector('#rnPick').addEventListener('click', function () { var items = el.querySelector('#rnList').value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean); if (!items.length) { ctx.outText('Add at least one item to the list.'); return; } ctx.out('Picked: <b>' + esc(items[rnd(items.length)]) + '</b> (1 of ' + items.length + ')'); });
+    } },
+    { id: 'dice', name: 'Dice & Coin Flip', cat: 'Tools', desc: 'Roll dice or flip a coin with crypto-grade randomness, with a roll history.', run: function (el, ctx) {
+      var hist = [];
+      el.innerHTML = '<div class="plug-row"><select id="dcDice"><option value="1">1 die</option><option value="2" selected>2 dice</option><option value="3">3 dice</option><option value="4">4 dice</option></select><select id="dcSides"><option value="6">6 sides</option><option value="4">4 sides</option><option value="8">8 sides</option><option value="10">10 sides</option><option value="20">20 sides</option><option value="100">100 sides</option></select>' + btn('dcRoll', 'Roll', true) + btn('dcFlip', 'Flip a coin') + '</div><div id="dcOut"></div>' + outBox();
+      function rnd(max) { var a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % max; }
+      function draw() { el.querySelector('#dcOut').innerHTML = hist.length ? '<ul class="plug-list">' + hist.slice(-10).reverse().map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : ''; }
+      el.querySelector('#dcRoll').addEventListener('click', function () { var n = parseInt(el.querySelector('#dcDice').value, 10), s = parseInt(el.querySelector('#dcSides').value, 10), rolls = [], tot = 0; for (var i = 0; i < n; i++) { var v = 1 + rnd(s); rolls.push(v); tot += v; } hist.push('🎲 ' + rolls.join(' + ') + ' = ' + tot); draw(); ctx.outText('Rolled ' + tot + ' (' + rolls.join(', ') + ')'); });
+      el.querySelector('#dcFlip').addEventListener('click', function () { var side = rnd(2) === 0 ? 'Heads' : 'Tails'; hist.push('🪙 Coin flip: ' + side); draw(); ctx.outText('Coin flip: ' + side); });
+      draw();
+    } },
+    { id: 'stopwatch', name: 'Stopwatch', cat: 'Productivity', desc: 'A precise stopwatch with laps, running right here.', run: function (el, ctx) {
+      var start = 0, elapsed = 0, running = false, laps = [];
+      el.innerHTML = '<div class="plug-out" style="font-size:30px;text-align:center" id="swDisp">00:00.0</div><div class="plug-row" style="justify-content:center">' + btn('swStart', 'Start', true) + btn('swLap', 'Lap') + btn('swReset', 'Reset') + '</div><div id="swLaps"></div>';
+      function fmtT(ms) { var t = Math.floor(ms / 100), s = Math.floor(t / 10), m = Math.floor(s / 60); return (m < 10 ? '0' : '') + m + ':' + ((s % 60) < 10 ? '0' : '') + (s % 60) + '.' + (t % 10); }
+      function tick() { if (running) el.querySelector('#swDisp').textContent = fmtT(elapsed + Date.now() - start); }
+      ctx.every(97, tick);
+      el.querySelector('#swStart').addEventListener('click', function () { if (running) { elapsed += Date.now() - start; running = false; this.textContent = 'Start'; } else { start = Date.now(); running = true; this.textContent = 'Pause'; } tick(); });
+      el.querySelector('#swLap').addEventListener('click', function () { var cur = elapsed + (running ? Date.now() - start : 0); if (cur <= 0) return; laps.push(cur); el.querySelector('#swLaps').innerHTML = '<ul class="plug-list">' + laps.map(function (l, i) { return '<li>Lap ' + (i + 1) + ': ' + fmtT(l) + '</li>'; }).join('') + '</ul>'; });
+      el.querySelector('#swReset').addEventListener('click', function () { running = false; elapsed = 0; laps = []; el.querySelector('#swStart').textContent = 'Start'; el.querySelector('#swDisp').textContent = '00:00.0'; el.querySelector('#swLaps').innerHTML = ''; });
+    } },
+    { id: 'pomodoro', name: 'Focus Timer', cat: 'Productivity', desc: 'Pomodoro timer — 25 minutes of focus, then a break. Keeps count of finished sessions.', run: function (el, ctx) {
+      var total = 25 * 60, left = total, running = false, sessions = ctx.store.get('pomodoro', 0);
+      el.innerHTML = '<div class="plug-out" style="font-size:32px;text-align:center" id="pmDisp">25:00</div><div class="plug-row" style="justify-content:center"><select id="pmMode"><option value="1500">Focus · 25 min</option><option value="300">Break · 5 min</option><option value="900">Long break · 15 min</option></select>' + btn('pmStart', 'Start', true) + btn('pmReset', 'Reset') + '</div><p style="color:var(--ink-2);text-align:center">Focus sessions completed: <b id="pmCount">' + sessions + '</b></p>';
+      function draw() { var m = Math.floor(left / 60), s = left % 60; el.querySelector('#pmDisp').textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+      ctx.every(1000, function () { if (!running) return; left--; draw(); if (left <= 0) { running = false; el.querySelector('#pmStart').textContent = 'Start'; var mode = parseInt(el.querySelector('#pmMode').value, 10); if (mode === 1500) { sessions++; ctx.store.set('pomodoro', sessions); el.querySelector('#pmCount').textContent = sessions; } ctx.notify('Timer finished.'); left = mode; draw(); } });
+      el.querySelector('#pmMode').addEventListener('change', function () { total = left = parseInt(this.value, 10); running = false; el.querySelector('#pmStart').textContent = 'Start'; draw(); });
+      el.querySelector('#pmStart').addEventListener('click', function () { running = !running; this.textContent = running ? 'Pause' : 'Start'; });
+      el.querySelector('#pmReset').addEventListener('click', function () { running = false; left = total; el.querySelector('#pmStart').textContent = 'Start'; draw(); });
+      draw();
+    } },
+    { id: 'countdown', name: 'Event Countdown', cat: 'Productivity', desc: 'Count down to any date — a launch, a halving, a deadline. Saved on this device.', run: function (el, ctx) {
+      var saved = ctx.store.get('countdown', null);
+      el.innerHTML = '<div class="plug-row">' + inp('cdLabel', 'Event name', saved ? saved.label : '') + '<input type="datetime-local" id="cdWhen" value="' + (saved ? saved.when : '') + '" style="flex:1;min-width:180px" />' + btn('cdSet', 'Set countdown', true) + '</div><div class="plug-out" style="font-size:22px;text-align:center" id="cdDisp">' + (saved ? 'Counting…' : 'Set an event above.') + '</div>';
+      function tick() { var s = ctx.store.get('countdown', null); var d = el.querySelector('#cdDisp'); if (!d) return; if (!s) { d.textContent = 'Set an event above.'; return; } var ms = new Date(s.when).getTime() - Date.now(); if (isNaN(ms)) { d.textContent = 'Invalid date.'; return; } if (ms <= 0) { d.innerHTML = '🎉 <b>' + esc(s.label) + '</b> — the moment has arrived!'; return; } var dd = Math.floor(ms / 86400000), hh = Math.floor(ms / 3600000) % 24, mm = Math.floor(ms / 60000) % 60, ss = Math.floor(ms / 1000) % 60; d.innerHTML = '<b>' + esc(s.label) + '</b><br>' + dd + 'd ' + hh + 'h ' + mm + 'm ' + ss + 's to go'; }
+      ctx.every(1000, tick); tick();
+      el.querySelector('#cdSet').addEventListener('click', function () { var label = el.querySelector('#cdLabel').value.trim(), when = el.querySelector('#cdWhen').value; if (!label || !when) { ctx.notify('Give the event a name and a date/time.'); return; } ctx.store.set('countdown', { label: label, when: when }); tick(); ctx.notify('Countdown set.'); });
+    } },
+    { id: 'datecalc', name: 'Date Calculator', cat: 'Productivity', desc: 'Days between two dates, and the date a number of days from any start date.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><input type="date" id="dcA" style="flex:1" /><input type="date" id="dcB" style="flex:1" />' + btn('dcGo', 'Days between', true) + '</div><div class="plug-row">' + num('dcAdd', 'Add days', '90') + btn('dcAddGo', 'Add to first date') + '</div>' + outBox();
+      function getA() { return el.querySelector('#dcA').value; }
+      el.querySelector('#dcGo').addEventListener('click', function () { var a = getA(), b = el.querySelector('#dcB').value; if (!a || !b) { ctx.outText('Pick both dates.'); return; } var days = Math.round((new Date(b) - new Date(a)) / 86400000); ctx.out('<b>' + Math.abs(days) + ' days</b> between the dates (' + ctx.fmt(Math.abs(days) / 7, 1) + ' weeks, ' + ctx.fmt(Math.abs(days) / 30.44, 1) + ' months)' + (days < 0 ? ' — second date is earlier' : '')); });
+      el.querySelector('#dcAddGo').addEventListener('click', function () { var a = getA(), n = parseInt(el.querySelector('#dcAdd').value, 10); if (!a || !isFinite(n)) { ctx.outText('Pick the first date and a day count.'); return; } var d = new Date(a); d.setDate(d.getDate() + n); ctx.out(n + ' days after ' + a + ' = <b>' + d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</b>'); });
+    } },
+    { id: 'sha256', name: 'Hash Generator', cat: 'Security', desc: 'SHA-256 / SHA-512 hash of any text, computed locally with Web Crypto — nothing leaves your device.', run: function (el, ctx) {
+      el.innerHTML = area('hgIn', 'Text to hash…') + '<div class="plug-row"><select id="hgAlgo"><option>SHA-256</option><option>SHA-512</option><option>SHA-1</option></select>' + btn('hgGo', 'Hash it', true) + '</div>' + outBox();
+      el.querySelector('#hgGo').addEventListener('click', function () { var t = el.querySelector('#hgIn').value, algo = el.querySelector('#hgAlgo').value; if (!window.crypto || !crypto.subtle) { ctx.outText('Web Crypto is unavailable in this browser context.'); return; } crypto.subtle.digest(algo, new TextEncoder().encode(t)).then(function (buf) { var hex = Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); ctx.out(algo + ' of ' + t.length + ' chars:<br><span class="mono">' + hex + '</span>'); }).catch(function (e) { ctx.outText('Hash error: ' + e.message); }); });
+    } },
+    { id: 'base64', name: 'Base64 Tool', cat: 'Developer', desc: 'Encode text to Base64 or decode Base64 back — Unicode-safe, fully local.', run: function (el, ctx) {
+      el.innerHTML = area('b6In', 'Type or paste text / Base64…') + '<div class="plug-row">' + btn('b6Enc', 'Encode →', true) + btn('b6Dec', '← Decode') + '</div>' + outBox();
+      el.querySelector('#b6Enc').addEventListener('click', function () { try { var bytes = new TextEncoder().encode(el.querySelector('#b6In').value); var bin = ''; bytes.forEach(function (b) { bin += String.fromCharCode(b); }); ctx.out('<span class="mono">' + esc(btoa(bin)) + '</span>'); } catch (e) { ctx.outText('Encode error: ' + e.message); } });
+      el.querySelector('#b6Dec').addEventListener('click', function () { try { var bin = atob(el.querySelector('#b6In').value.trim()); var bytes = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); ctx.out(esc(new TextDecoder().decode(bytes))); } catch (e) { ctx.outText('Decode error: that is not valid Base64.'); } });
+    } },
+    { id: 'urltools', name: 'URL Tools', cat: 'Developer', desc: 'URL-encode / decode text and turn titles into clean URL slugs.', run: function (el, ctx) {
+      el.innerHTML = area('utIn', 'Text or URL…', 3) + '<div class="plug-row">' + btn('utEnc', 'Encode', true) + btn('utDec', 'Decode') + btn('utSlug', 'Make slug') + '</div>' + outBox();
+      el.querySelector('#utEnc').addEventListener('click', function () { ctx.out('<span class="mono">' + esc(encodeURIComponent(el.querySelector('#utIn').value)) + '</span>'); });
+      el.querySelector('#utDec').addEventListener('click', function () { try { ctx.out(esc(decodeURIComponent(el.querySelector('#utIn').value.trim()))); } catch (e) { ctx.outText('Decode error: ' + e.message); } });
+      el.querySelector('#utSlug').addEventListener('click', function () { var s = el.querySelector('#utIn').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); ctx.out('<span class="mono">' + esc(s || '(empty)') + '</span>'); });
+    } },
+    { id: 'uuid', name: 'UUID Generator', cat: 'Developer', desc: 'Generate random UUIDs (v4) in bulk — for IDs, sessions, references.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + num('uuCnt', 'How many', '5') + btn('uuGo', 'Generate UUIDs', true) + btn('uuCopy', 'Copy all') + '</div>' + outBox();
+      var last = [];
+      el.querySelector('#uuGo').addEventListener('click', function () { var n = Math.min(100, Math.max(1, parseInt(el.querySelector('#uuCnt').value, 10) || 1)); last = []; for (var i = 0; i < n; i++) { if (crypto.randomUUID) last.push(crypto.randomUUID()); else { var b = new Uint8Array(16); crypto.getRandomValues(b); b[6] = (b[6] & 15) | 64; b[8] = (b[8] & 63) | 128; var h = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); last.push(h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20)); } } ctx.out('<span class="mono">' + last.join('<br>') + '</span>'); });
+      el.querySelector('#uuCopy').addEventListener('click', function () { if (!last.length) { ctx.outText('Generate some UUIDs first.'); return; } if (navigator.clipboard) navigator.clipboard.writeText(last.join('\n')).then(function () { ctx.notify('UUIDs copied.'); }); });
+    } },
+    { id: 'colorconv', name: 'Color Converter', cat: 'Tools', desc: 'Convert colors between HEX, RGB and HSL, with a big live swatch.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('cvIn', '#00e5ff or rgb(0,229,255)', '#00e5ff') + btn('cvGo', 'Convert', true) + '</div><div id="cvSw" style="height:74px;border-radius:10px;margin-top:10px;border:1px solid var(--line)"></div>' + outBox();
+      el.querySelector('#cvGo').addEventListener('click', function () { var v = el.querySelector('#cvIn').value.trim(); var r, g, b; var m = v.match(/^#?([0-9a-f]{6})$/i); var m3 = v.match(/^#?([0-9a-f]{3})$/i); var mr = v.match(/rgb\s*\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)/i); if (m) { var n = parseInt(m[1], 16); r = n >> 16 & 255; g = n >> 8 & 255; b = n & 255; } else if (m3) { r = parseInt(m3[1][0] + m3[1][0], 16); g = parseInt(m3[1][1] + m3[1][1], 16); b = parseInt(m3[1][2] + m3[1][2], 16); } else if (mr) { r = +mr[1]; g = +mr[2]; b = +mr[3]; } else { ctx.outText('Enter a color as #rrggbb, #rgb or rgb(r,g,b).'); return; } var hex = '#' + [r, g, b].map(function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); var rn = r / 255, gn = g / 255, bn = b / 255, mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), l = (mx + mn) / 2, s = 0, h = 0; if (mx !== mn) { var d = mx - mn; s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); if (mx === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60; else if (mx === gn) h = ((bn - rn) / d + 2) * 60; else h = ((rn - gn) / d + 4) * 60; } el.querySelector('#cvSw').style.background = hex; ctx.out('<b>HEX:</b> ' + hex + '<br><b>RGB:</b> rgb(' + r + ', ' + g + ', ' + b + ')<br><b>HSL:</b> hsl(' + Math.round(h) + ', ' + Math.round(s * 100) + '%, ' + Math.round(l * 100) + '%)'); });
+      el.querySelector('#cvGo').click();
+    } },
+    { id: 'markdown', name: 'Markdown Preview', cat: 'Developer', desc: 'Write Markdown and see it rendered live — headings, bold, italic, code, lists and links.', run: function (el, ctx) {
+      el.innerHTML = area('mdIn', '# Title\n\nWrite **bold**, *italic*, `code` and [links](https://example.com)\n\n- item one\n- item two', 7) + '<div id="mdPrev" style="border:1px solid var(--line-soft);border-radius:8px;padding:12px 16px;margin-top:10px;background:rgba(0,0,0,.25)"></div>';
+      function render() { var t = esc(el.querySelector('#mdIn').value); t = t.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>').replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener" style="color:var(--cyan)">$1</a>'); var lines = t.split(/\n/), html = '', inList = false; lines.forEach(function (ln) { if (/^### /.test(ln)) { html += '<h4>' + ln.slice(4) + '</h4>'; } else if (/^## /.test(ln)) { html += '<h3>' + ln.slice(3) + '</h3>'; } else if (/^# /.test(ln)) { html += '<h2>' + ln.slice(2) + '</h2>'; } else if (/^- /.test(ln)) { if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + ln.slice(2) + '</li>'; return; } else { if (inList) { html += '</ul>'; inList = false; } html += ln.trim() ? '<p>' + ln + '</p>' : ''; } return; }); if (inList) html += '</ul>'; el.querySelector('#mdPrev').innerHTML = html || '<p style="color:var(--ink-2)">Preview appears here…</p>'; }
+      el.querySelector('#mdIn').addEventListener('input', render); el.querySelector('#mdIn').value = '# My notes\n\nWrite **bold**, *italic* and `code`.\n\n- first point\n- second point\n\n[CoinGecko](https://www.coingecko.com)'; render();
+    } },
+    { id: 'regex', name: 'Regex Tester', cat: 'Developer', desc: 'Test a regular expression against your text — see every match, live.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('rxPat', 'Pattern, e.g. \\b\\w+@\\w+\\.\\w+\\b', '\\d+') + inp('rxFlags', 'Flags (g,i,m)', 'g') + '</div>' + area('rxText', 'Text to test against…', 4) + '<div class="plug-row">' + btn('rxGo', 'Test pattern', true) + '</div>' + outBox();
+      el.querySelector('#rxText').value = 'Order 1234 shipped on 2026-11-06, total 5678 coins, ref 90.';
+      el.querySelector('#rxGo').addEventListener('click', function () { var p = el.querySelector('#rxPat').value, f = (el.querySelector('#rxFlags').value || 'g').replace(/[^gimsuy]/g, ''); var t = el.querySelector('#rxText').value; try { var re = new RegExp(p, f.indexOf('g') < 0 ? f + 'g' : f); var ms = [], m; var guard = 0; while ((m = re.exec(t)) && guard++ < 500) { ms.push(m[0]); if (m[0] === '') re.lastIndex++; } ctx.out('<b>' + ms.length + ' match' + (ms.length === 1 ? '' : 'es') + '</b>' + (ms.length ? '<br>' + ms.slice(0, 60).map(function (x) { return '<span class="mono">' + esc(x) + '</span>'; }).join(' · ') : '')); } catch (e) { ctx.outText('Regex error: ' + e.message); } });
+    } },
+    { id: 'difftool', name: 'Text Diff Checker', cat: 'Developer', desc: 'Compare two texts line by line — see what was added, removed and kept.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row" style="align-items:flex-start"><div style="flex:1;min-width:200px">' + area('dfA', 'Original text…', 6) + '</div><div style="flex:1;min-width:200px">' + area('dfB', 'Changed text…', 6) + '</div></div><div class="plug-row">' + btn('dfGo', 'Compare', true) + '</div>' + outBox();
+      el.querySelector('#dfGo').addEventListener('click', function () { var A = el.querySelector('#dfA').value.split(/\n/), B = el.querySelector('#dfB').value.split(/\n/); var setB = {}; B.forEach(function (l) { setB[l] = true; }); var setA = {}; A.forEach(function (l) { setA[l] = true; }); var removed = A.filter(function (l) { return !setB[l]; }), added = B.filter(function (l) { return !setA[l]; }), kept = A.filter(function (l) { return setB[l]; }).length; ctx.out('<b>' + kept + ' lines kept · <span class="pos">' + added.length + ' added</span> · <span class="neg">' + removed.length + ' removed</span></b>' + (removed.length ? '<br><br>Removed:<br>' + removed.slice(0, 30).map(function (l) { return '<span class="neg">− ' + esc(l) + '</span>'; }).join('<br>') : '') + (added.length ? '<br><br>Added:<br>' + added.slice(0, 30).map(function (l) { return '<span class="pos">+ ' + esc(l) + '</span>'; }).join('<br>') : '')); });
+    } },
+    { id: 'jsoncsv', name: 'JSON ↔ CSV Converter', cat: 'Data', desc: 'Convert a JSON array to CSV, or CSV text back to JSON. Fully local.', run: function (el, ctx) {
+      el.innerHTML = area('jcIn', 'Paste JSON array or CSV…', 6) + '<div class="plug-row">' + btn('jcToCsv', 'JSON → CSV', true) + btn('jcToJson', 'CSV → JSON') + btn('jcDl', 'Download result') + '</div>' + outBox();
+      var result = '';
+      function show(t) { result = t; ctx.out('<span class="mono">' + esc(t.slice(0, 4000)) + (t.length > 4000 ? '\n…(truncated in preview — download for the full file)' : '') + '</span>'); }
+      el.querySelector('#jcToCsv').addEventListener('click', function () { try { var arr = JSON.parse(el.querySelector('#jcIn').value); if (!Array.isArray(arr) || !arr.length) { ctx.outText('JSON must be a non-empty array of objects.'); return; } var keys = []; arr.forEach(function (o) { Object.keys(o).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); }); }); function cell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; } show(keys.join(',') + '\n' + arr.map(function (o) { return keys.map(function (k) { return cell(o[k]); }).join(','); }).join('\n')); } catch (e) { ctx.outText('JSON error: ' + e.message); } });
+      el.querySelector('#jcToJson').addEventListener('click', function () { var lines = el.querySelector('#jcIn').value.split(/\n/).filter(function (l) { return l.trim(); }); if (lines.length < 2) { ctx.outText('CSV needs a header row and at least one data row.'); return; } function parseRow(line) { var out = [], cur = '', q = false; for (var i = 0; i < line.length; i++) { var c = line[i]; if (q) { if (c === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; } else if (c === '"') q = true; else if (c === ',') { out.push(cur); cur = ''; } else cur += c; } out.push(cur); return out; } var head = parseRow(lines[0]); var objs = lines.slice(1).map(function (l) { var cells = parseRow(l), o = {}; head.forEach(function (h, i) { o[h] = cells[i] || ''; }); return o; }); show(JSON.stringify(objs, null, 2)); });
+      el.querySelector('#jcDl').addEventListener('click', function () { if (!result) { ctx.outText('Convert something first.'); return; } ctx.download('converted.txt', result); });
+    } },
+    { id: 'airquality', name: 'Air Quality Checker', cat: 'Info', desc: 'Live air quality (US AQI, PM2.5, PM10) for any city, from Open-Meteo.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row">' + inp('aqCity', 'City, e.g. Lagos', 'Lagos') + btn('aqGo', 'Check air', true) + '</div>' + outBox();
+      el.querySelector('#aqGo').addEventListener('click', function () { var city = el.querySelector('#aqCity').value.trim(); if (!city) { ctx.outText('Enter a city name.'); return; } ctx.outText('Locating ' + city + '…'); ctx.fetchJson('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(city) + '&count=1&language=en&format=json').then(function (g) { if (!g.results || !g.results.length) { ctx.outText('City not found.'); return null; } var r = g.results[0]; return ctx.fetchJson('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=' + r.latitude + '&longitude=' + r.longitude + '&hourly=us_aqi,pm2_5,pm10,nitrogen_dioxide,ozone&forecast_days=2&timezone=auto').then(function (d) { var times = d.hourly.time, now = Date.now(), idx = 0; for (var i = 0; i < times.length; i++) { if (new Date(times[i]).getTime() <= now) idx = i; } var aqi = d.hourly.us_aqi[idx]; var label = aqi <= 50 ? 'Good' : aqi <= 100 ? 'Moderate' : aqi <= 150 ? 'Unhealthy for sensitive groups' : aqi <= 200 ? 'Unhealthy' : 'Very unhealthy'; ctx.out('<b>' + esc(r.name) + (r.country ? ', ' + esc(r.country) : '') + '</b><br>US AQI: <b style="font-size:19px">' + ctx.fmt(aqi, 0) + '</b> — ' + label + '<br>PM2.5: ' + ctx.fmt(d.hourly.pm2_5[idx], 1) + ' µg/m³ · PM10: ' + ctx.fmt(d.hourly.pm10[idx], 1) + ' µg/m³<br>NO₂: ' + ctx.fmt(d.hourly.nitrogen_dioxide[idx], 1) + ' µg/m³ · Ozone: ' + ctx.fmt(d.hourly.ozone[idx], 1) + ' µg/m³<br><span style="color:var(--ink-2)">Hour: ' + esc(times[idx]) + ' local</span>'); }); }).catch(function (e) { ctx.outText('Air quality error: ' + e.message); }); });
+    } },
+    { id: 'quakes', name: 'Earthquake Monitor', cat: 'Info', desc: 'Significant earthquakes worldwide in the last 24 hours (USGS live feed).', run: function (el, ctx) {
+      el.innerHTML = btn('qkGo', 'Refresh quakes', true) + outBox();
+      function load() { ctx.fetchJson('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson').then(function (d) { var rows = (d.features || []).slice(0, 12); ctx.out(rows.length ? '<table class="plug-table"><tr><th>Mag</th><th>Place</th><th>When</th></tr>' + rows.map(function (f) { var p = f.properties; return '<tr><td><b class="' + (p.mag >= 6 ? 'neg' : '') + '">' + ctx.fmt(p.mag, 1) + '</b></td><td>' + esc(p.place || '') + '</td><td>' + new Date(p.time).toLocaleString() + '</td></tr>'; }).join('') + '</table>' : 'No magnitude 4.5+ earthquakes in the last 24 hours.'); }).catch(function (e) { ctx.outText('Quakes error: ' + e.message); }); }
+      el.querySelector('#qkGo').addEventListener('click', load); load();
     } }
   ];
 
+  /* ================= 3D CARTOON ICONS (v27) =================
+     Every plugin has its own distinct 3D cartoon icon: a unique emoji
+     glyph on its own glossy gradient tile (hue per plugin). The glyph is
+     text, so it can never fail to load or show as a blank box. */
+  var PLUGIN_ICONS = {
+    ticker: ['📈', 140], portfolio: ['💼', 210], watchalerts: ['🔔', 45], converter: ['💱', 160], gas: ['⛽', 20], mempool: ['🌊', 200], whale: ['🐋', 195], txnotify: ['📬', 265], addressbook: ['📒', 40], qrgen: ['🔳', 230], qrscan: ['📷', 280], passgen: ['🔐', 150], notes: ['📝', 55], calc: ['🧮', 180], unitconv: ['📏', 90], worldclock: ['🌍', 205], weather: ['🌦️', 215], news: ['📰', 350], rss: ['📡', 275], todo: ['✅', 145], calendar: ['📅', 355], fileconv: ['🔄', 175], imgcomp: ['🖼️', 300], texttools: ['✂️', 320], jsonfmt: ['🧾', 35], csvview: ['📊', 125], codefmt: ['💻', 225], chartplot: ['📉', 5], candle: ['🕯️', 42], heatmap: ['🗺️', 110], orderbook: ['📚', 28], feargreed: ['😱', 290], staking: ['🥩', 15], yieldc: ['🌾', 95], tax: ['🏛️', 240], pnl: ['⚖️', 168], dca: ['🔁', 190], backup: ['💾', 235], importexport: ['📦', 30], themepacks: ['🎨', 310], soundpacks: ['🔊', 255], shortcuts: ['⌨️', 220], autorefresh: ['🔃', 185], modeswitch: ['🌓', 250], fontswitch: ['🔤', 330], layout: ['🧱', 18], scheduler: ['⏰', 48], actexport: ['📤', 158], health: ['❤️', 345], dupdetect: ['👥', 285], balhist: ['💹', 135], fx: ['💴', 152], netstatus: ['📶', 202], explorers: ['🧭', 65], contract: ['📜', 38], tokenscan: ['🪙', 46], nft: ['💎', 295], defi: ['🏦', 212],
+    btcfees: ['🚀', 22], btcblocks: ['🧊', 198], hashrate: ['⚡', 52], lightning: ['🌩️', 262], halving: ['🌗', 58], dominance: ['👑', 44], trending: ['🔥', 12], topmovers: ['🎢', 318], stablepeg: ['⚓', 208], exchanges: ['🏢', 232], ath: ['🏔️', 188], yields: ['🌱', 118], chaintvl: ['⛓️', 242], ipinfo: ['🌐', 204], dnslookup: ['🔍', 172], github: ['🐙', 268], ens: ['🏷️', 305], positionsize: ['🎯', 358], liquidation: ['⚠️', 8], impermanent: ['📐', 78], loan: ['🏠', 32], compound: ['💰', 50], fib: ['🌀', 282], percent: ['🔢', 142], tipcalc: ['🍽️', 26], random: ['🎲', 338], dice: ['🎰', 292], stopwatch: ['⏱️', 196], pomodoro: ['🍅', 4], countdown: ['⏳', 68], datecalc: ['📆', 352], sha256: ['🔒', 148], base64: ['🔣', 228], urltools: ['🔗', 182], uuid: ['🎫', 315], colorconv: ['🌈', 302], markdown: ['✒️', 245], regex: ['🧪', 122], difftool: ['🔀', 192], jsoncsv: ['📑', 88], airquality: ['🌬️', 176], quakes: ['🌋', 16]
+  };
+  function plugIconHtml(p, cls) {
+    var ic = PLUGIN_ICONS[p.id] || ['🧩', 200];
+    return '<span class="plug-ico ' + (cls || '') + '" style="--ic1:hsl(' + ic[1] + ',85%,58%);--ic2:hsl(' + ((ic[1] + 45) % 360) + ',85%,40%)" role="img" aria-label="' + esc(p.name) + ' icon">' + ic[0] + '</span>';
+  }
+
   /* ================= MARKETPLACE UI ================= */
-  var stageCtx = null, currentPlugin = null;
-  function closeStage() { if (stageCtx) { stageCtx.cleanup(); stageCtx = null; } currentPlugin = null; var st = $('plugStage'); if (st) { st.hidden = true; st.innerHTML = ''; } }
-  function openPlugin(id) {
+  var stageCtx = null, currentPlugin = null, stageFrom = 'market';
+  function closeStage() {
+    if (stageCtx) { stageCtx.cleanup(); stageCtx = null; }
+    currentPlugin = null;
+    ['plugStage', 'instStage'].forEach(function (sid) { var s0 = $(sid); if (s0) { s0.hidden = true; s0.innerHTML = ''; } });
+    var ig = $('instGrid'); if (ig) ig.hidden = false;
+  }
+  function openPlugin(id, from) {
     var p = PLUGINS.find(function (x) { return x.id === id; }); if (!p) return;
     closeStage();
-    var st = $('plugStage'); st.hidden = false;
-    st.innerHTML = '<div class="plug-stage"><div class="plug-row" style="justify-content:space-between;margin-top:0"><h3>' + esc(p.name) + '</h3><button class="btn" type="button" id="plugClose">Close</button></div><p style="margin:0;color:var(--ink-2)">' + esc(p.desc) + '</p><div id="plugRun"></div></div>';
+    stageFrom = from === 'installed' ? 'installed' : 'market';
+    var st = $(stageFrom === 'installed' ? 'instStage' : 'plugStage'); if (!st) return;
+    st.hidden = false;
+    if (stageFrom === 'installed') { var ig2 = $('instGrid'); if (ig2) ig2.hidden = true; }
+    var backLabel = stageFrom === 'installed' ? '← Back to Installed Plugins' : '← Back to Marketplace';
+    st.innerHTML = '<div class="plug-stage miniapp"><div class="miniapp-head">' + plugIconHtml(p, 'lg') + '<div style="flex:1;min-width:180px"><h3>' + esc(p.name) + '</h3><p style="margin:2px 0 0;color:var(--ink-2)">' + esc(p.desc) + '</p></div><button class="btn" type="button" id="plugBack">' + backLabel + '</button><button class="btn" type="button" id="plugClose">Close</button></div><div id="plugRun"></div></div>';
     st.querySelector('#plugClose').addEventListener('click', closeStage);
+    st.querySelector('#plugBack').addEventListener('click', closeStage);
     var runEl = st.querySelector('#plugRun');
     stageCtx = makeCtx(runEl); currentPlugin = id;
     try { p.run(runEl, stageCtx); } catch (e) { runEl.innerHTML = '<div class="plug-out">This plugin failed to start: ' + esc(e.message) + '</div>'; }
     st.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  /* Launch: the plugin's 3D icon spins/pops/zooms (~0.55s), then the mini
+     app opens immediately in the X20 workspace. */
+  function launchPlugin(id, from, icoEl) {
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!icoEl || reduced) { openPlugin(id, from); return; }
+    icoEl.classList.add('launching');
+    setTimeout(function () { icoEl.classList.remove('launching'); openPlugin(id, from); }, 560);
   }
   function renderPlugins() {
     var grid = $('plugGrid'); if (!grid) return;
@@ -10671,7 +10972,7 @@ function deriveAddressSet(mnemonic, count) {
     if (catSel && catSel.options.length <= 1) { var cats = []; PLUGINS.forEach(function (p) { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); }); cats.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = c; catSel.appendChild(o); }); }
     var q = (($('plugSearch') || {}).value || '').toLowerCase(), cat = (catSel || {}).value || '';
     var visible = PLUGINS.filter(function (p) { if (!admin && st[p.id] !== 'on') return false; if (cat && p.cat !== cat) return false; if (q && (p.name + ' ' + p.desc).toLowerCase().indexOf(q) < 0) return false; return true; });
-    if (!visible.length) { grid.innerHTML = '<p style="color:var(--ink-2)">' + (admin ? 'No plugins match.' : 'No plugins are enabled for you yet — ask the admin to enable some in this Marketplace.') + '</p>'; return; }
+    if (!visible.length) { grid.innerHTML = '<p style="color:var(--ink-2)">' + (admin ? 'No plugins match.' : 'No plugins are enabled for you yet — ask the admin to enable some in this Marketplace.') + '</p>'; renderInstalled(); return; }
     grid.innerHTML = visible.map(function (p) {
       var s = st[p.id];
       var badge = s === 'on' ? '<span class="plug-badge on">ENABLED</span>' : s === 'off' ? '<span class="plug-badge">INSTALLED · DISABLED</span>' : '<span class="plug-badge">NOT INSTALLED</span>';
@@ -10684,20 +10985,48 @@ function deriveAddressSet(mnemonic, count) {
           acts += '<button class="btn" type="button" data-act="uninstall" data-id="' + p.id + '">Uninstall</button>';
         }
       } else if (s === 'on') acts = '<button class="btn btn-cyan" type="button" data-act="open" data-id="' + p.id + '">Open</button>';
-      return '<div class="plug-card"><h4>' + esc(p.name) + '</h4><span class="plug-badge">' + esc(p.cat) + '</span> ' + badge + '<p>' + esc(p.desc) + '</p><div class="plug-actions">' + acts + '</div></div>';
+      return '<div class="plug-card"><div class="plug-head">' + plugIconHtml(p) + '<h4>' + esc(p.name) + '</h4></div><span class="plug-badge">' + esc(p.cat) + '</span> ' + badge + '<p>' + esc(p.desc) + '</p><div class="plug-actions">' + acts + '</div></div>';
     }).join('');
     grid.querySelectorAll('[data-act]').forEach(function (b) { b.addEventListener('click', function () {
       var id = b.getAttribute('data-id'), act = b.getAttribute('data-act'), s2 = mstate();
-      if (act === 'install') { s2[id] = 'off'; setMstate(s2); notify('Plugin installed — enable it to make it available.'); }
+      if (act === 'install') { s2[id] = 'on'; setMstate(s2); notify('Plugin installed and enabled — tap Open to use it now, or find it in Installed Plugins.'); }
       if (act === 'enable') { s2[id] = 'on'; setMstate(s2); notify('Plugin enabled.'); }
       if (act === 'disable') { if (currentPlugin === id) closeStage(); s2[id] = 'off'; setMstate(s2); notify('Plugin disabled.'); }
       if (act === 'uninstall') { if (currentPlugin === id) closeStage(); delete s2[id]; setMstate(s2); notify('Plugin uninstalled.'); }
-      if (act === 'open') { openPlugin(id); return; }
+      if (act === 'open') { var card = b.closest('.plug-card'); launchPlugin(id, 'market', card ? card.querySelector('.plug-ico') : null); return; }
+      renderPlugins();
+    }); });
+    renderInstalled();
+  }
+  /* ================= INSTALLED PLUGINS (v27) ================= */
+  function renderInstalled() {
+    var grid = $('instGrid'); if (!grid) return;
+    var admin = isAdmin(), st = mstate();
+    var installed = PLUGINS.filter(function (p) { return !!st[p.id] && (admin || st[p.id] === 'on'); });
+    var note = $('instRoleNote');
+    if (note) note.textContent = admin ? ('You have ' + installed.length + ' of ' + PLUGINS.length + ' plugins installed. Tap Open — the plugin\u2019s 3D icon animates, then its mini app opens right here in X20.') : 'Plugins your admin installed and enabled for you. Tap Open to launch one as a mini app.';
+    if (!installed.length) { grid.innerHTML = '<p style="color:var(--ink-2)">' + (admin ? 'Nothing installed yet — open the Plugin Marketplace and tap Install on any plugin; it lands here instantly.' : 'No plugins are installed for you yet — ask the admin to install some from the Marketplace.') + '</p>'; return; }
+    grid.innerHTML = installed.map(function (p) {
+      var s = st[p.id];
+      var badge = s === 'on' ? '<span class="plug-badge on">ENABLED</span>' : '<span class="plug-badge">DISABLED</span>';
+      var acts = '<button class="btn btn-cyan" type="button" data-iact="open" data-id="' + p.id + '"' + (s !== 'on' ? ' disabled' : '') + '>▶ Open</button>';
+      if (admin) {
+        acts += s === 'on' ? '<button class="btn" type="button" data-iact="disable" data-id="' + p.id + '">Disable</button>' : '<button class="btn" type="button" data-iact="enable" data-id="' + p.id + '">Enable</button>';
+        acts += '<button class="btn" type="button" data-iact="uninstall" data-id="' + p.id + '">Uninstall</button>';
+      }
+      return '<div class="plug-card"><div class="plug-head">' + plugIconHtml(p) + '<h4>' + esc(p.name) + '</h4></div><span class="plug-badge">' + esc(p.cat) + '</span> ' + badge + '<p>' + esc(p.desc) + '</p><div class="plug-actions">' + acts + '</div></div>';
+    }).join('');
+    grid.querySelectorAll('[data-iact]').forEach(function (b) { b.addEventListener('click', function () {
+      var id = b.getAttribute('data-id'), act = b.getAttribute('data-iact'), s2 = mstate();
+      if (act === 'open') { var card = b.closest('.plug-card'); launchPlugin(id, 'installed', card ? card.querySelector('.plug-ico') : null); return; }
+      if (act === 'enable') { s2[id] = 'on'; setMstate(s2); notify('Plugin enabled.'); }
+      if (act === 'disable') { if (currentPlugin === id) closeStage(); s2[id] = 'off'; setMstate(s2); notify('Plugin disabled.'); }
+      if (act === 'uninstall') { if (currentPlugin === id) closeStage(); delete s2[id]; setMstate(s2); notify('Plugin uninstalled — it is back in the Marketplace, ready to install again.'); }
       renderPlugins();
     }); });
   }
   function openPlugins() { var b = document.querySelector('.nav-btn[data-view="plugins"]'); if (b) b.click(); renderPlugins(); }
-  window.X20Plugins = { list: PLUGINS, open: openPlugin, render: renderPlugins, state: mstate };
+  window.X20Plugins = { list: PLUGINS, open: openPlugin, launch: launchPlugin, render: renderPlugins, renderInstalled: renderInstalled, icons: PLUGIN_ICONS, state: mstate };
   function testAllPlugins() {
     var box = $('plugTestOut'); box.hidden = false; box.textContent = 'Testing ' + PLUGINS.length + ' plugins — installing, enabling and opening each one…';
     var results = [], i = 0;
@@ -10720,12 +11049,171 @@ function deriveAddressSet(mnemonic, count) {
   applySettings();
   bindSettings();
   renderPlugins();
+  var tp = $('topPlugBtn'); if (tp) tp.addEventListener('click', function () { openPlugins(); });
+  var igm = $('instGoMarket'); if (igm) igm.addEventListener('click', function () { openPlugins(); });
+  /* Marketplace + Installed sit right under Wallet Discovery in the sidebar
+     so they are visible the second the admin logs in. */
+  (function () { var pb = document.querySelector('.nav-btn[data-view="plugins"]'), ib = document.querySelector('.nav-btn[data-view="installed"]'), fb = document.querySelector('.nav-btn[data-view="fetcher"]'); if (pb && fb && fb.parentNode) { fb.parentNode.insertBefore(pb, fb); if (ib) fb.parentNode.insertBefore(ib, fb); } })();
   var ps = $('plugSearch'); if (ps) ps.addEventListener('input', renderPlugins);
   var pc = $('plugCat'); if (pc) pc.addEventListener('change', renderPlugins);
   var ta = $('plugTestAll'); if (ta) { if (!isAdmin()) ta.hidden = true; ta.addEventListener('click', testAllPlugins); }
   var wp = $('wsPlugOpen'); if (wp) wp.addEventListener('click', function () { openPlugins(); var info = $('wsPlugInfo'); if (info) info.textContent = PLUGINS.length + ' plugins are available in the Plugin Marketplace. Admin state: ' + Object.keys(mstate()).length + ' installed.'; });
   setTimeout(pullSettings, 2500);
   setInterval(function () { renderPlugins(); }, 30000);
+})();
+</script>
+<script>
+/* ================= X20 v27 — WALLET ANALYZER PICKER =================
+   Pick any wallet — Discovery results, Saved Wallets, Watchlist, or a
+   pasted address — filtered strictly by coin type (BTC wallets under BTC,
+   ETH under ETH, …), then run Analyze / Trace / Watch / Scan on it. All
+   four actions drive the existing live engines on this page. */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var COIN_IMG = { BTC: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png', ETH: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png', BNB: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png', SOL: 'https://assets.coingecko.com/coins/images/4128/large/solana.png', TRX: 'https://assets.coingecko.com/coins/images/1094/large/tron-logo.png' };
+  var NETS = ['BTC', 'ETH', 'BNB', 'SOL', 'TRX'];
+  var filter = 'ALL', picked = null, inflight = {};
+  function collectWallets() {
+    var out = [], seen = {};
+    function add(address, network, balance, txCount, firstSeen, source) {
+      if (!address || !network) return;
+      network = String(network).toUpperCase();
+      if (NETS.indexOf(network) < 0) return;
+      var key = network + '|' + address;
+      if (seen[key]) { var ex = seen[key]; if (!ex.balance && balance) ex.balance = balance; if (ex.txCount == null && txCount != null) ex.txCount = txCount; if (!ex.firstSeen && firstSeen) ex.firstSeen = firstSeen; if (ex.source.indexOf(source) < 0) ex.source += ' · ' + source; return; }
+      var w = { address: address, network: network, balance: balance || '', txCount: txCount == null ? null : txCount, firstSeen: firstSeen || null, source: source };
+      seen[key] = w; out.push(w);
+    }
+    var X = window.X20;
+    if (X && X.session && X.session.rows) X.session.rows.forEach(function (r) { add(r.address, r.network, r.balanceText, r.txCount, r.firstSeen, 'Discovery'); });
+    if (X && X.savedRows) { try { (X.savedRows() || []).forEach(function (r) { add(r.address, r.network, r.balance, r.tx_count, r.first_seen ? Math.floor(new Date(r.first_seen).getTime() / 1000) : null, 'Saved'); }); } catch (e) { } }
+    if (window.X20Watch && window.X20Watch.list) { try { window.X20Watch.list().forEach(function (m) { add(m.address, m.network, '', null, null, 'Watchlist'); }); } catch (e) { } }
+    return out;
+  }
+  function setSeg(id, value) { var seg = $(id); if (!seg) return; seg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-value') === value ? 'true' : 'false'); }); }
+  function fillBalance(w) {
+    var X = window.X20; if (!X || !X.chainLookup) return;
+    var key = w.network + '|' + w.address;
+    if (inflight[key]) return; inflight[key] = true;
+    X.chainLookup(w.network, w.address, false).then(function (r) {
+      w.balance = r.balanceText; w.txCount = r.txCount; w.firstSeen = r.firstSeen;
+      document.querySelectorAll('[data-bal]').forEach(function (s) { if (s.getAttribute('data-bal') === key) s.textContent = r.balanceText; });
+      if (picked && picked.address === w.address && picked.network === w.network) showPicked();
+    }).catch(function () { }).then(function () { delete inflight[key]; });
+  }
+  function renderPickList() {
+    var list = $('anPickList'); if (!list) return;
+    var wallets = collectWallets();
+    var shown = wallets.filter(function (w) { return filter === 'ALL' || w.network === filter; });
+    if (!wallets.length) { list.innerHTML = '<p class="fineprint">No wallets yet — run a Discovery, save a wallet, or watch one in Live Wallets, then press Refresh list. You can also paste any address above.</p>'; return; }
+    if (!shown.length) { list.innerHTML = '<p class="fineprint">No ' + filter + ' wallets found in Discovery, Saved Wallets or Watchlist. Choose another coin type, or paste a ' + filter + ' address above.</p>'; return; }
+    var groups = {};
+    shown.forEach(function (w) { (groups[w.network] = groups[w.network] || []).push(w); });
+    var html = '';
+    NETS.forEach(function (net) {
+      var g = groups[net]; if (!g) return;
+      html += '<div class="an-pick-group">' + net + ' · ' + g.length + ' wallet' + (g.length === 1 ? '' : 's') + '</div>';
+      html += g.map(function (w) {
+        var key = w.network + '|' + w.address;
+        var isP = picked && picked.address === w.address && picked.network === w.network;
+        return '<button type="button" class="an-pick-row' + (isP ? ' picked' : '') + '" data-pick="' + esc(key) + '"><span class="net-chip"><img src="' + COIN_IMG[w.network] + '" alt="" width="18" height="18" loading="lazy" onerror="this.remove()" />' + w.network + '</span><span class="aaddr">' + esc(w.address) + '</span><span class="abal" data-bal="' + esc(key) + '">' + esc(w.balance || '…') + '</span><span class="asrc">' + esc(w.source) + '</span></button>';
+      }).join('');
+    });
+    list.innerHTML = html;
+    list.querySelectorAll('[data-pick]').forEach(function (b) { b.addEventListener('click', function () { var parts = b.getAttribute('data-pick').split('|'); pickWallet(parts[1], parts[0]); }); });
+    shown.forEach(function (w) { if (!w.balance) fillBalance(w); });
+  }
+  function showPicked() {
+    var box = $('anPicked'); if (!box || !picked) return;
+    box.hidden = false;
+    $('anPickedCoin').innerHTML = '<img src="' + COIN_IMG[picked.network] + '" alt="" width="18" height="18" onerror="this.remove()" />' + picked.network + ' wallet';
+    $('anPickedAddr').textContent = picked.address;
+    var meta = ['Source: ' + picked.source];
+    if (picked.balance) meta.push('Balance: ' + picked.balance);
+    if (picked.txCount != null) meta.push('Transactions: ' + picked.txCount);
+    if (picked.firstSeen) meta.push('First seen: ' + new Date(picked.firstSeen * 1000).toLocaleDateString('en-GB'));
+    $('anPickedMeta').textContent = meta.join(' · ');
+    var wb = $('anActWatch');
+    if (wb) { var watching = !!(window.X20Watch && window.X20Watch.has && window.X20Watch.has(picked.address)); wb.textContent = watching ? 'Watching ✓' : 'Watch'; wb.disabled = watching; }
+  }
+  function pickWallet(address, network) {
+    var w = null;
+    collectWallets().forEach(function (x) { if (x.address === address && x.network === network) w = x; });
+    if (!w) w = { address: address, network: network, balance: '', txCount: null, firstSeen: null, source: 'Pasted address' };
+    picked = w;
+    var inp = $('anInput'); if (inp) inp.value = address;
+    setSeg('segAnChain', network);
+    showPicked();
+    renderPickList();
+    if (!w.balance) fillBalance(w);
+  }
+  function flashErr(msg) { var err = $('anError'); if (err) { err.textContent = msg; err.hidden = false; } }
+  function currentTarget() {
+    if (picked) return picked;
+    var raw = (($('anInput') || {}).value || '').trim();
+    var addr = raw.split(/\s+/)[0];
+    if (!addr || raw.split(/\s+/).length >= 12) return null;
+    var X = window.X20, dc = X && X.detectChain ? X.detectChain(addr) : null;
+    if (!dc) return null;
+    return { address: addr, network: dc === 'eth' ? 'ETH' : String(dc).toUpperCase(), balance: '', txCount: null, firstSeen: null, source: 'Pasted address' };
+  }
+  function doAnalyze() {
+    var t = currentTarget(); if (!t) { flashErr('Pick a wallet from the list, or paste an address first.'); return; }
+    picked = t; $('anInput').value = t.address; setSeg('segAnChain', t.network); showPicked();
+    var b = $('btnAnalyze'); if (b) b.click();
+  }
+  function doTrace() {
+    var t = currentTarget(); if (!t) { flashErr('Pick a wallet from the list, or paste an address first.'); return; }
+    picked = t; showPicked();
+    var ti = $('traceInput'); if (ti) ti.value = t.address;
+    if (window.X20 && window.X20.switchView) window.X20.switchView('trace');
+    var b = $('btnTrace'); if (b) b.click();
+  }
+  function doScan() {
+    var t = currentTarget(); if (!t) { flashErr('Pick a wallet from the list, or paste an address first.'); return; }
+    picked = t; showPicked();
+    var si = $('scanInput'); if (si) si.value = t.address;
+    if (window.X20 && window.X20.switchView) window.X20.switchView('scanner');
+    var b = $('btnScan'); if (b) b.click();
+  }
+  function doWatch() {
+    var t = currentTarget(); if (!t) { flashErr('Pick a wallet from the list, or paste an address first.'); return; }
+    picked = t;
+    if (window.X20Watch && window.X20Watch.add(t.address, t.network)) {
+      showPicked();
+      var m = $('anPickedMeta'); if (m) m.textContent += ' · Watching ✓ — live now in Live Wallets';
+      renderPickList();
+    } else {
+      flashErr('Watchlist is still loading — try again in a moment.');
+    }
+  }
+  var fseg = $('segAnFilter');
+  if (fseg) fseg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; setTimeout(function () { filter = b.getAttribute('data-value') || 'ALL'; renderPickList(); }, 0); });
+  var cseg = $('segAnChain');
+  if (cseg) cseg.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var v = b.getAttribute('data-value'); if (v && v !== filter) { filter = v; setSeg('segAnFilter', v); setTimeout(renderPickList, 0); } });
+  var useBtn = $('anPickUse');
+  if (useBtn) useBtn.addEventListener('click', function () {
+    var addr = ($('anPickAddr').value || '').trim();
+    var X = window.X20, dc = X && X.detectChain ? X.detectChain(addr) : null;
+    if (!dc) { flashErr('That doesn\u2019t look like a Bitcoin, Ethereum/BNB, Solana or Tron address.'); return; }
+    var err = $('anError'); if (err) err.hidden = true;
+    var net = dc === 'eth' ? 'ETH' : String(dc).toUpperCase();
+    if (filter !== 'ALL' && filter !== net) { filter = 'ALL'; setSeg('segAnFilter', 'ALL'); }
+    pickWallet(addr, net);
+  });
+  var pickAddr = $('anPickAddr');
+  if (pickAddr) pickAddr.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (useBtn) useBtn.click(); } });
+  var refBtn = $('anPickRefresh');
+  if (refBtn) refBtn.addEventListener('click', function () { renderPickList(); if (window.X20 && window.X20.loadSavedWallets) { window.X20.loadSavedWallets(true); setTimeout(renderPickList, 900); } });
+  var aA = $('anActAnalyze'); if (aA) aA.addEventListener('click', doAnalyze);
+  var aT = $('anActTrace'); if (aT) aT.addEventListener('click', doTrace);
+  var aW = $('anActWatch'); if (aW) aW.addEventListener('click', doWatch);
+  var aS = $('anActScan'); if (aS) aS.addEventListener('click', doScan);
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.nav-btn[data-view="analyzer"]')) setTimeout(renderPickList, 80); });
+  renderPickList();
+  setTimeout(renderPickList, 1800);
 })();
 </script>
 </body>
