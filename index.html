@@ -538,6 +538,7 @@
       .supa-dot.on { background: var(--green); box-shadow: 0 0 8px var(--green); }
       .gate-lock { font-family: var(--mono); font-size: 13px; color: var(--amber); border: 1px solid rgba(255,200,87,.45); background: rgba(255,200,87,.08); border-radius: 8px; padding: 10px 12px; margin: 0; }
       .gate-setup-title { font-family: var(--disp); font-weight: 700; letter-spacing: .1em; color: #fff; font-size: 16px; margin: 0; }
+      .gate-spinner { width: 56px; height: 56px; margin: 12px auto; border-radius: 50%; border: 3px solid rgba(0,229,255,.22); border-top-color: var(--cyan); animation: spin .8s linear infinite; }
       .gate-rules { list-style: none; margin: 0; padding: 0; text-align: left; display: grid; gap: 5px; font-size: 13.5px; color: var(--ink-2); }
       .gate-rules li::before { content: "○ "; color: var(--ink-2); }
       .gate-rules li.ok { color: var(--green); }
@@ -624,22 +625,19 @@
           <p class="form-error" id="loginError" hidden></p>
           <p class="gate-lock" id="loginLock" role="status" hidden></p>
           <button type="submit" class="btn gate-login-btn" id="loginBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span>LOGIN</span></button>
-          <p class="gate-lock" id="loginServerNotice" role="status" hidden></p>
-          <button type="button" class="btn btn-small" id="loginRetryCheck" hidden>RE-CHECK SERVER</button>
         </form>
 
-        <!-- SERVER CHECK VIEW (shown only while the server admin check runs) -->
+        <!-- LOADING VIEW (animation only, no text) -->
         <div id="authCheckingView" class="gate-form" hidden>
-          <p class="gate-setup-title">CHECKING SERVER…</p>
-          <p class="gate-fine" style="text-align:left">X20 is asking the server whether an admin account already exists before it decides between setup and login. This takes a moment — setup is never shown until the server confirms no admin exists.</p>
+          <div class="gate-spinner" role="status" aria-label="Loading"></div>
         </div>
 
         <!-- FIRST-TIME SETUP VIEW -->
         <form id="authSetupView" class="gate-form" autocomplete="off" novalidate hidden>
           <p class="gate-setup-title">FIRST-TIME ADMIN SETUP</p>
-          <p class="gate-fine" style="text-align:left">Choose your own administrator credentials. This creates the one <strong style="color:var(--ink)">server</strong> admin account in Supabase Auth — the password lives on the server only, never in this browser, never in chat, never hard-coded, and there is no default password. Once it is created, <strong style="color:var(--ink)">every device shows login only</strong> and this setup is never shown again. An admin created only inside one browser before this fix cannot be transferred automatically — this server setup is the real one.</p>
-          <p class="gate-fine" style="text-align:left">Use a <strong style="color:var(--ink)">real email address you own</strong> (for example your Gmail). Supabase Auth requires a real address — a made-up one is rejected — and the confirmation link is sent there. Your <strong style="color:var(--ink)">username is stored separately</strong> on your server profile; afterwards you can sign in with either your username or that email address.</p>
-          <p id="setupBlocked" role="alert" hidden>Server auth is not configured on this deployment — the admin account cannot be created safely yet. Configure the Supabase Publishable key and reload.</p>
+          <p class="gate-fine" style="text-align:left">Choose your own administrator credentials. This creates the one <strong style="color:var(--ink)">administrator</strong> account — the password is never stored in this browser, never in chat, never hard-coded, and there is no default password. Once it is created, <strong style="color:var(--ink)">every device shows login only</strong> and this setup is never shown again.</p>
+          <p class="gate-fine" style="text-align:left">Use a <strong style="color:var(--ink)">real email address you own</strong> (for example your Gmail). A real address is required — a made-up one is rejected — and the confirmation link is sent there. Your <strong style="color:var(--ink)">username is stored separately</strong> on your profile; afterwards you can sign in with either your username or that email address.</p>
+          <p id="setupBlocked" role="alert" hidden>Setup is unavailable right now. Please try again later.</p>
           <p id="setupPendingNotice" role="status" hidden style="text-align:left;background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.5);color:#ffe1a1;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.5"></p>
           <button type="button" class="btn btn-small" id="setupGoLogin" hidden>ALREADY CONFIRMED? GO TO LOGIN</button>
           <label class="gate-field"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><input type="text" id="setupUser" placeholder="Choose administrator username" aria-label="Administrator username" autocomplete="username" autocapitalize="none" spellcheck="false" /></label>
@@ -3952,7 +3950,7 @@ function deriveAddressSet(mnemonic, count) {
       document.addEventListener('x20-session', function () { applyPermissions(); });
       function supaErrText(e) {
         var m = (e && e.message) || 'unknown error';
-        if (/does not exist|relation|42P01|schema cache/i.test(m)) m += ' — the one-time server setup SQL may not have been run yet (Supabase Dashboard → SQL Editor; the file is in supabase/migrations, steps in the README)';
+        if (/does not exist|relation|42P01|schema cache/i.test(m)) m += ' — part of this feature is not available yet.';
         return m;
       }
       /* Users are signed up with a REAL email address the admin types —
@@ -7484,9 +7482,8 @@ function deriveAddressSet(mnemonic, count) {
          username is rejected by the server as invalid, so X20 never
          constructs one. The username lives separately on the x20_profiles
          row; at login a username is resolved to its real email via the
-         server (RPC x20_email_for_username, added by
-         supabase/migrations/20261106193000_x20_profile_email.sql), falling
-         back to the mapping this browser recorded at setup / last login.
+         server (RPC x20_email_for_username), falling back to the
+         mapping this browser recorded at setup / last login.
          Typing the email directly always works as-is. */
       var PENDING_KEY = 'x20-pending-admin-v1', MAP_KEY = 'x20-username-email-v1';
       function isEmailLike(s) { return typeof s === 'string' && s.indexOf('@') > 0; }
@@ -7538,10 +7535,9 @@ function deriveAddressSet(mnemonic, count) {
         }, function () { return local; });
       }
       /* Insert an x20_profiles row carrying the account's real email. If
-         the email column is not on the server yet (the profile-email SQL
-         update has not been run), retry without it and report that, so
-         setup never fails for a missing column — it just cannot store the
-         email on the profile until the update is run. */
+         the email column is not available yet, retry without it and
+         report that, so setup never fails for a missing column — it just
+         cannot store the email on the profile yet. */
       function insertProfileRow(row, cb) {
         function attempt(r, isRetry) {
           try {
@@ -7570,7 +7566,7 @@ function deriveAddressSet(mnemonic, count) {
 
       /* ---------- gate elements / views ---------- */
       var gate = $('x20AuthGate');
-      var SETUP_BLOCKED_MSG = 'Server auth is not configured on this deployment — the admin account cannot be created safely yet. Configure the Supabase Publishable key and reload.';
+      var SETUP_BLOCKED_MSG = 'Setup is unavailable right now. Please try again later.';
       /* Server admin state — the ONLY authority for setup vs login:
            pending      still asking the server; show neither form yet
            exists       server has an admin → login straight, setup NEVER
@@ -7598,15 +7594,11 @@ function deriveAddressSet(mnemonic, count) {
         ['setupUser', 'setupEmail', 'setupPass', 'setupPass2', 'setupBtn'].forEach(function (id) { var el = $(id); if (el) el.disabled = blocked; });
       }
       function applyLoginNotice() {
+        /* The login screen never shows any server / connection status
+           text — no notices, no retry prompts, nothing about the backend. */
         var n = $('loginServerNotice'), r = $('loginRetryCheck');
-        if (!n) return;
-        if (serverAdminState === 'unknown') {
-          n.textContent = 'X20 could not verify on the server whether an admin already exists, so setup stays locked. If the admin-check update has not been run yet, run supabase/migrations/20261106190000_x20_admin_exists.sql once in Supabase → SQL Editor, then press RE-CHECK SERVER. You can still sign in below.';
-          n.hidden = false; if (r) r.hidden = false;
-        } else if (!supaClient && localAdmin() && localAdmin().mode !== 'supabase') {
-          n.textContent = 'Server auth is not configured on this deployment — the admin on this device exists only in this browser and will not work on other devices. Configure the Supabase Publishable key and reload to create the real server admin.';
-          n.hidden = false; if (r) r.hidden = true;
-        } else { n.hidden = true; if (r) r.hidden = true; }
+        if (n) { n.textContent = ''; n.hidden = true; }
+        if (r) r.hidden = true;
       }
       function showView(name) {
         /* Account creation is permanently locked once ONE admin exists on
@@ -7866,29 +7858,29 @@ function deriveAddressSet(mnemonic, count) {
            admin and pretends it is a real account — that was the bug that
            made every new device show setup again. */
         if (!supaClient) { fail(SETUP_BLOCKED_MSG); applySetupMode(); return; }
-        if (serverAdminState === 'exists') { showView('login'); var le1 = $('loginError'); le1.textContent = 'An admin already exists on the server — setup is locked. Sign in instead.'; le1.hidden = false; return; }
+        if (serverAdminState === 'exists') { showView('login'); var le1 = $('loginError'); le1.textContent = 'An admin already exists — setup is locked. Sign in instead.'; le1.hidden = false; return; }
         if (!user) return fail('Choose an administrator username.');
-        if (!isValidRealEmail(email)) return fail('Enter a real email address you own (for example your Gmail). Supabase Auth rejects made-up addresses, and the confirmation link is sent to this address — X20 never invents one from your username.');
+        if (!isValidRealEmail(email)) return fail('Enter a real email address you own (for example your Gmail). A real address is required — a made-up one is rejected — and the confirmation link is sent to this address. X20 never invents one from your username.');
         if (!r.len || !r['case'] || !r.num || !r.sym) return fail('Password must be at least 12 characters with mixed case, a number and a symbol.');
         if (p !== p2) return fail('Password confirmation does not match.');
-        var btn = $('setupBtn'); btn.disabled = true; btn.querySelector('span').textContent = 'CHECKING SERVER…';
+        var btn = $('setupBtn'); btn.disabled = true; btn.querySelector('span').textContent = 'PLEASE WAIT…';
         function doneBtn() { btn.disabled = false; btn.querySelector('span').textContent = 'CREATE ADMIN & GO TO LOGIN'; }
         /* Re-verify against the SERVER at submit time (not the state cached
            at load): only a fresh 'none' may proceed. This closes the race
            where an admin was created on another device after this page
            loaded — and the localStorage record is never consulted here. */
         checkServerAdmin(true).then(function (state) {
-          if (state === 'exists') { doneBtn(); showView('login'); var le2 = $('loginError'); le2.textContent = 'An admin already exists on the server — setup is locked. Sign in instead.'; le2.hidden = false; return; }
-          if (state !== 'none') { doneBtn(); fail('X20 could not confirm on the server that no admin exists yet, so setup stays blocked. Check your connection — and if the admin-check update has not been run, run supabase/migrations/20261106190000_x20_admin_exists.sql once in Supabase → SQL Editor — then reload and try again. Nothing was created.'); return; }
-          btn.querySelector('span').textContent = 'CREATING SERVER ADMIN…';
+          if (state === 'exists') { doneBtn(); showView('login'); var le2 = $('loginError'); le2.textContent = 'An admin already exists — setup is locked. Sign in instead.'; le2.hidden = false; return; }
+          if (state !== 'none') { doneBtn(); fail('Setup could not be completed right now. Nothing was created — please reload and try again.'); return; }
+          btn.querySelector('span').textContent = 'CREATING ADMIN…';
           /* Sign up with the REAL email the owner typed — never an address
              invented from the username. The username travels as account
              metadata and is stored separately on the profile row. */
           supaClient.auth.signUp({ email: email, password: p, options: { data: { username: user } } }).then(function (res) {
-            if (res.error) { doneBtn(); return fail('Server sign-up failed: ' + res.error.message + ' Nothing was created.'); }
+            if (res.error) { doneBtn(); return fail('Sign-up failed. Nothing was created.'); }
             var newUser = res.data && res.data.user;
-            if (!newUser || !newUser.id) { doneBtn(); return fail('The server did not return the new admin account. Nothing was recorded here — check Supabase Dashboard → Authentication → Users, then reload.'); }
-            if (newUser.identities && newUser.identities.length === 0) { doneBtn(); return fail('That email address is already registered on the server. If it is yours, confirm it from your inbox if asked, then sign in — setup cannot create a second account with it.'); }
+            if (!newUser || !newUser.id) { doneBtn(); return fail('The new admin account could not be created. Nothing was recorded here — please reload and try again.'); }
+            if (newUser.identities && newUser.identities.length === 0) { doneBtn(); return fail('That email address is already registered. If it is yours, confirm it from your inbox if asked, then sign in — setup cannot create a second account with it.'); }
             /* Record the pending owner (username + real email, NO password)
                in this browser so a later first sign-in can complete the
                profile if email confirmation delays it. This record never
@@ -7910,10 +7902,10 @@ function deriveAddressSet(mnemonic, count) {
                 doneBtn(); updateSupaIndicator(); showView('login');
                 var le = $('loginError');
                 if (profileError) {
-                  le.textContent = 'Server admin account created in Supabase Auth, but saving its admin profile failed: ' + profileError + ' — sign in with the credentials you just chose; if sign-in is refused, run the X20 SQL file in Supabase → SQL Editor (see README) and try again.';
+                  le.textContent = 'Admin account created, but saving its profile failed. Sign in with the credentials you just chose and try again.';
                   le.hidden = false; le.style.background = 'rgba(255,200,87,.1)'; le.style.borderColor = 'rgba(255,200,87,.5)'; le.style.color = '#ffe1a1';
                 } else {
-                  le.textContent = 'Server admin account created. Sign in with your username (or your email address) and the password you just chose — from now on every device shows this login, never setup.' + (emailNotStored ? ' Note: the profile-email SQL update has not been run on the server yet, so the email could not be stored on your profile — username sign-in is remembered on this device; run supabase/migrations/20261106193000_x20_profile_email.sql once in Supabase → SQL Editor so it works on every device.' : '');
+                  le.textContent = 'Admin account created. Sign in with your username (or your email address) and the password you just chose — from now on every device shows this login, never setup.';
                   le.hidden = false; le.style.background = 'rgba(0,255,157,.1)'; le.style.borderColor = 'rgba(0,255,157,.5)'; le.style.color = '#b8ffe2';
                 }
                 $('loginUser').value = user; $('loginPass').focus();
@@ -7932,7 +7924,7 @@ function deriveAddressSet(mnemonic, count) {
               $('setupPass').value = ''; $('setupPass2').value = ''; p = '';
               var note = $('setupPendingNotice'), goBtn = $('setupGoLogin');
               if (note) {
-                note.textContent = 'Sign-up received — but Supabase requires email confirmation before this admin exists. Check the inbox of ' + email + ' for the confirmation link from Supabase and click it. Then come back here and sign in with your username (or that email) and the password you just chose: your admin setup completes on that first successful sign-in. Nothing is claimed as created until then.';
+                note.textContent = 'Sign-up received — but email confirmation is required before this admin exists. Check the inbox of ' + email + ' for the confirmation link and click it. Then come back here and sign in with your username (or that email) and the password you just chose: your admin setup completes on that first successful sign-in. Nothing is claimed as created until then.';
                 note.hidden = false;
               }
               if (goBtn) goBtn.hidden = false;
@@ -7941,12 +7933,12 @@ function deriveAddressSet(mnemonic, count) {
               doneBtn();
               var note2 = $('setupPendingNotice'), goBtn2 = $('setupGoLogin');
               if (note2) {
-                note2.textContent = 'Sign-up received — but sign-in could not be completed yet, most likely because Supabase requires email confirmation. Check the inbox of ' + email + ' for the confirmation link from Supabase and click it, then sign in with your username (or that email) and the password you just chose. Your admin setup completes on that first successful sign-in.';
+                note2.textContent = 'Sign-up received — but sign-in could not be completed yet, most likely because email confirmation is required. Check the inbox of ' + email + ' for the confirmation link and click it, then sign in with your username (or that email) and the password you just chose. Your admin setup completes on that first successful sign-in.';
                 note2.hidden = false;
               }
               if (goBtn2) goBtn2.hidden = false;
             });
-          }, function (er) { doneBtn(); fail('Server sign-up failed: ' + (er && er.message ? er.message : 'network error') + ' Nothing was created.'); });
+          }, function (er) { doneBtn(); fail('Sign-up failed. Nothing was created.'); });
         });
       });
 
@@ -7987,13 +7979,7 @@ function deriveAddressSet(mnemonic, count) {
              (server lookup, then this device's recorded mapping). An email
              typed directly is used as-is. No address is ever invented. */
           resolveLoginEmail(user).then(function (loginEmail) {
-            if (!loginEmail) {
-              btn.disabled = false; lbl.textContent = 'LOGIN';
-              err.textContent = 'That username could not be matched to an account email. Sign in with the email address used when the account was created — or, for username sign-in on a new device, run the profile-email SQL update (supabase/migrations/20261106193000_x20_profile_email.sql) once in Supabase → SQL Editor so usernames resolve on the server.';
-              err.hidden = false;
-              $('loginPass').value = ''; $('loginPass').focus();
-              return;
-            }
+            if (!loginEmail) { fail(); return; }
           supaClient.auth.signInWithPassword({ email: loginEmail, password: p }).then(function (res) {
             if (res.error || !res.data || !res.data.session || !res.data.user) { fail(); return; }
             var uid = res.data.user.id;
@@ -8066,7 +8052,7 @@ function deriveAddressSet(mnemonic, count) {
         if (!admin) { fail(); return; }
         if (admin.mode === 'supabase') {
           btn.disabled = false; lbl.textContent = 'LOGIN';
-          err.textContent = 'This account lives on the server, but server auth is not configured on this deployment — no Publishable key reached this page. Configure the Supabase Publishable key (Cloudflare build command, see README) and reload.';
+          err.textContent = GENERIC_ERR;
           err.hidden = false;
           $('loginPass').value = '';
           return;
@@ -8106,7 +8092,7 @@ function deriveAddressSet(mnemonic, count) {
         if (pend && pend.email) {
           var note = $('setupPendingNotice');
           if (note) {
-            note.textContent = 'Waiting for email confirmation: Supabase sent a confirmation link to ' + pend.email + '. Click it in that inbox, then sign in with your username (or that email) and the password you chose — your admin setup completes on that first successful sign-in.';
+            note.textContent = 'Waiting for email confirmation: a confirmation link was sent to ' + pend.email + '. Click it in that inbox, then sign in with your username (or that email) and the password you chose — your admin setup completes on that first successful sign-in.';
             note.hidden = false;
           }
           if (goBtn) goBtn.hidden = false;
