@@ -902,6 +902,51 @@ table.results td .btn{white-space:nowrap}
   .topbar .badges{margin-left:0}
 }
 </style>
+<style id="x20-v32-style">
+/* ===== X20 v32 — DIGITAL CREATION & OPERATIONS ===== */
+.exp-cat{margin:14px 2px 4px;font-size:11px;letter-spacing:.14em;color:var(--cyan,#22d3ee);font-weight:700;border-top:1px solid rgba(34,211,238,.25);padding-top:12px}
+.exp-head{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+.exp-head h2{margin:0}
+.exp-desc{margin:6px 0 0;color:var(--ink-2,#9fb3c8);max-width:70ch}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.exp-card{background:rgba(255,255,255,.03);border:1px solid rgba(148,197,255,.16);border-radius:12px;padding:14px}
+.exp-card h3{margin:0 0 8px;font-size:15px;color:#e8f6ff}
+.exp-card p{color:var(--ink-2,#9fb3c8)}
+.exp-in,.exp-sel,.exp-ta{width:100%;box-sizing:border-box;background:#050b14;color:#e8f6ff;border:1px solid rgba(148,197,255,.25);border-radius:8px;padding:9px 10px;margin:4px 0 8px;font:inherit}
+.exp-ta{min-height:110px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.exp-ta.tall{min-height:220px}
+.exp-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.exp-btn{background:linear-gradient(180deg,#123043,#0a1c2c);color:#a5f3fc;border:1px solid rgba(34,211,238,.45);border-radius:8px;padding:8px 14px;cursor:pointer;font:inherit;font-weight:600}
+.exp-btn:hover{border-color:#22d3ee;color:#fff}
+.exp-btn.primary{background:linear-gradient(180deg,#0e7490,#155e75);color:#fff}
+.exp-btn.danger{border-color:rgba(248,113,113,.5);color:#fca5a5}
+.exp-out{background:#02070d;border:1px solid rgba(148,197,255,.18);border-radius:8px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;white-space:pre-wrap;word-break:break-word;max-height:320px;overflow:auto;color:#c9e7ff}
+.exp-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.exp-item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.03);border:1px solid rgba(148,197,255,.14);border-radius:8px;padding:8px 10px}
+.exp-item b{color:#e8f6ff}
+.exp-tag{font-size:11px;border:1px solid rgba(34,211,238,.4);color:#a5f3fc;border-radius:999px;padding:2px 8px}
+.exp-tag.warn{border-color:rgba(250,204,21,.5);color:#fde68a}
+.exp-tag.bad{border-color:rgba(248,113,113,.5);color:#fca5a5}
+.exp-tag.ok{border-color:rgba(74,222,128,.5);color:#86efac}
+.exp-frame{width:100%;height:340px;border:1px solid rgba(148,197,255,.25);border-radius:8px;background:#fff}
+.exp-frame.narrow{max-width:390px;margin:0 auto;display:block}
+.exp-frame.wide{max-width:none}
+.exp-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.exp-table th,.exp-table td{border:1px solid rgba(148,197,255,.15);padding:5px 7px;text-align:left;color:#dbeafe}
+.exp-table th{color:#a5f3fc;background:rgba(34,211,238,.08)}
+.exp-scroll{overflow:auto;max-height:300px}
+.exp-canvas{width:100%;border:1px solid rgba(148,197,255,.25);border-radius:8px;background:#02070d;display:block}
+.exp-help{color:var(--ink-2,#9fb3c8);font-size:13px}
+.exp-help summary{cursor:pointer;color:#a5f3fc;font-weight:600}
+.exp-desk{position:relative;height:480px;border:1px solid rgba(148,197,255,.25);border-radius:10px;background:radial-gradient(circle at 30% 20%,rgba(34,211,238,.08),transparent 55%),#02070d;overflow:hidden}
+.exp-win{position:absolute;min-width:170px;background:#081120;border:1px solid rgba(34,211,238,.45);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.exp-win header{cursor:move;background:rgba(34,211,238,.14);color:#e0faff;padding:6px 9px;font-size:12.5px;font-weight:700;display:flex;justify-content:space-between;gap:8px;border-radius:8px 8px 0 0}
+.exp-win .wb{padding:8px 9px;font-size:12.5px;color:#c9e7ff}
+.exp-win textarea{width:100%;box-sizing:border-box;background:transparent;border:0;color:#e8f6ff;resize:both;min-height:56px;font:inherit}
+label.exp-lbl{font-size:12.5px;color:#a5f3fc;font-weight:600;display:block}
+input[type=range].exp-range{width:100%}
+@media (max-width:720px){.exp-frame{height:280px}.exp-desk{height:380px}}
+</style>
 </head>
   <body class="x20-locked">
     <!-- ================= X20 OS AUTH GATE (only thing visible before login) ================= -->
@@ -1127,6 +1172,22 @@ table.results td .btn{white-space:nowrap}
             <button type="button" class="nav-btn" data-view="x20settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.14-1.4l2-1.55-2-3.46-2.36.95A7 7 0 0 0 14 5.1L13.7 2.6h-3.4L10 5.1a7 7 0 0 0-2.5 1.44l-2.36-.95-2 3.46 2 1.55a7 7 0 0 0 0 2.8l-2 1.55 2 3.46 2.36-.95A7 7 0 0 0 10 18.9l.3 2.5h3.4l.3-2.5a7 7 0 0 0 2.5-1.44l2.36.95 2-3.46-2-1.55c.1-.45.14-.92.14-1.4Z"/></svg>X20 Settings</button>
             <button type="button" class="nav-btn nav-plugins-cta" data-view="plugins"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6v4H9zM3 9h4v6H3zM17 9h4v6h-4zM9 17h6v4H9z"/></svg>Plugin Marketplace<span class="plug-count">100</span></button>
             <button type="button" class="nav-btn" data-view="installed"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8M1 3h22v5H1zM10 12h4"/></svg>Installed Plugins</button>
+            <div class="exp-cat">DIGITAL CREATION &amp; OPERATIONS</div>
+            <button type="button" class="nav-btn" data-view="creator"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>Creator Factory</button>
+            <button type="button" class="nav-btn" data-view="bridge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>Universal Bridge</button>
+            <button type="button" class="nav-btn" data-view="reality"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>Reality Studio</button>
+            <button type="button" class="nav-btn" data-view="alchemy"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7.5 15h9"/></svg>Data Alchemy</button>
+            <button type="button" class="nav-btn" data-view="language"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>Global Language Engine</button>
+            <button type="button" class="nav-btn" data-view="commerce"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9l1.5-6h15L21 9M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9M3 9h18M9 21v-6h6v6"/></svg>Commerce Studio</button>
+            <button type="button" class="nav-btn" data-view="mediaeng"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M7 4v5M17 4v5M10 13l5 2.5-5 2.5z"/></svg>Media Engine</button>
+            <button type="button" class="nav-btn" data-view="knowledge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Knowledge Constructor</button>
+            <button type="button" class="nav-btn" data-view="appuniverse"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>App Universe</button>
+            <button type="button" class="nav-btn" data-view="resourcex"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>Resource Exchange</button>
+            <button type="button" class="nav-btn" data-view="holodesk"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="13" height="10" rx="2"/><rect x="12" y="10" width="10" height="9" rx="2"/></svg>Holographic Desk</button>
+            <button type="button" class="nav-btn" data-view="usearch"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Universal Search</button>
+            <button type="button" class="nav-btn" data-view="pfactory"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 20h20M4 20V9l5 3V9l5 3V4h6v16"/></svg>Personal Factory</button>
+            <button type="button" class="nav-btn" data-view="collab"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Live Collaboration</button>
+            <button type="button" class="nav-btn" data-view="identity"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5 17c.7-1.8 2-2.7 3.5-2.7S11.3 15.2 12 17M14 9h5M14 13h5"/></svg>Identity Studio</button>
             <button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
             <div class="side-note"><strong>Discover first.</strong> Paste a phrase or address you own — existed wallets return first.</div>
           </nav>
@@ -2184,6 +2245,411 @@ table.results td .btn{white-space:nowrap}
     </div>
     <div id="instStage" hidden></div>
     <div class="plug-grid" id="instGrid"></div>
+  </div>
+</section>
+
+<!-- ================= X20 v32 — DIGITAL CREATION & OPERATIONS ================= -->
+<section data-view-panel="creator" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Creator Factory</h2><p class="exp-desc">Create websites, apps and graphics from a description. Generated code is fully editable, previewed live, and exportable as a complete project file. A project is only production-ready after your own build and validation.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>1 · Describe &amp; generate</h3>
+        <label class="exp-lbl">Project type</label>
+        <select class="exp-sel" id="cfType"><option value="landing">Landing page</option><option value="multi">Multi-page website</option><option value="app">Web app shell (nav + auth interface + schema)</option><option value="form">Interactive form / prototype</option><option value="logo">Logo / graphic (SVG)</option></select>
+        <label class="exp-lbl">Describe what to build</label>
+        <textarea class="exp-ta" id="cfPrompt" placeholder="e.g. A bakery in Lagos selling cakes and bread, warm colors, menu and contact section">A coffee shop in Abuja with a menu, prices and a contact section</textarea>
+        <label class="exp-lbl">Accent color</label><input class="exp-in" id="cfColor" type="color" value="#0e7490" style="height:42px;padding:2px">
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="cfGen">Generate project</button><button class="exp-btn" type="button" id="cfSave">Save project</button></div>
+        <div class="exp-out" id="cfStatus">No project generated yet.</div>
+        <label class="exp-lbl" style="margin-top:8px">Saved projects (this browser)</label><div class="exp-list" id="cfProjects"></div>
+      </div>
+      <div class="exp-card"><h3>2 · Code editor</h3>
+        <label class="exp-lbl">index.html — edit freely, preview updates from this code</label>
+        <textarea class="exp-ta tall" id="cfCode" spellcheck="false"></textarea>
+        <div class="exp-row"><button class="exp-btn" type="button" id="cfPreviewBtn">Update preview</button><button class="exp-btn" type="button" id="cfExport">Export project (.html)</button><button class="exp-btn" type="button" id="cfSendApp">Send to App Universe</button><button class="exp-btn" type="button" id="cfSendLoc">Send to Language Engine</button></div>
+        <div class="exp-out" id="cfBuild">Build &amp; test: run a preview to validate the markup.</div>
+      </div>
+      <div class="exp-card"><h3>3 · Visual preview &amp; responsive test</h3>
+        <div class="exp-row"><button class="exp-btn" type="button" data-cf-width="wide">Desktop</button><button class="exp-btn" type="button" data-cf-width="narrow">Phone (390px)</button></div>
+        <iframe class="exp-frame wide" id="cfFrame" title="Creator Factory preview" sandbox="allow-scripts"></iframe>
+        <details class="exp-help"><summary>Help — Creator Factory</summary><p>Generate → edit the code → preview at desktop and phone widths → export. “Send to App Universe” registers the page as a private app; “Send to Language Engine” extracts its visible text strings for localization. SVG logos export as .svg from the code editor content.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="bridge" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Universal Bridge</h2><p class="exp-desc">Connect external services through real HTTP endpoints you control. Secrets are never stored in this page — enter an endpoint and test it; keep API keys in your own server or vault. Availability below is honest: only “Testable now” connectors can be exercised from the browser.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Connector catalog</h3><div class="exp-list" id="brCatalog"></div>
+        <details class="exp-help"><summary>Help — Universal Bridge</summary><p>Pick a service, paste an endpoint you own, choose permitted operations, run Test connection (a real fetch from your browser — CORS-blocked endpoints report that honestly), then save. Saved connections can be reused by Commerce Studio. Revoke removes a saved connection immediately. Webhooks: register a URL and use “Send test ping” to POST a JSON test event.</p></details></div>
+      <div class="exp-card"><h3>Integration builder</h3>
+        <label class="exp-lbl">Connection name</label><input class="exp-in" id="brName" placeholder="e.g. My store API">
+        <label class="exp-lbl">Service</label><select class="exp-sel" id="brService"><option>REST API</option><option>Webhook endpoint</option><option>Database (via HTTPS API)</option><option>Cloud storage (via HTTPS API)</option><option>File service (via HTTPS API)</option><option>OAuth provider (authorize URL)</option></select>
+        <label class="exp-lbl">Endpoint URL (https)</label><input class="exp-in" id="brUrl" placeholder="https://api.example.com/health">
+        <label class="exp-lbl">Permitted operations</label>
+        <div class="exp-row"><label><input type="checkbox" class="br-op" value="read" checked> Read</label><label><input type="checkbox" class="br-op" value="write"> Write</label><label><input type="checkbox" class="br-op" value="webhooks"> Webhooks</label></div>
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="brTest">Test connection</button><button class="exp-btn" type="button" id="brSave">Save connection</button><button class="exp-btn" type="button" id="brPing">Send test ping (POST)</button></div>
+        <div class="exp-out" id="brResult">No test run yet.</div>
+      </div>
+      <div class="exp-card"><h3>Saved connections · health · logs</h3><div class="exp-list" id="brSaved"></div><label class="exp-lbl" style="margin-top:10px">Integration log</label><div class="exp-out" id="brLog">Log empty.</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="reality" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Reality Studio</h2><p class="exp-desc">A real-time 3D scene editor rendered on canvas: add objects, transform them, orbit the camera, set lighting and materials, play the animation timeline, and export the scene as JSON.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>3D viewport</h3><canvas class="exp-canvas" id="rsCanvas" width="640" height="400"></canvas>
+        <div class="exp-row"><button class="exp-btn" type="button" id="rsPlay">▶ Play timeline</button><button class="exp-btn" type="button" id="rsStop">■ Stop</button><span class="exp-tag" id="rsCamNote">Drag on the viewport to orbit · scroll to zoom</span></div>
+        <label class="exp-lbl">Camera orbit</label><input type="range" class="exp-range" id="rsOrbit" min="0" max="360" value="35">
+        <label class="exp-lbl">Light intensity</label><input type="range" class="exp-range" id="rsLight" min="10" max="100" value="70">
+      </div>
+      <div class="exp-card"><h3>Add object · asset library</h3>
+        <div class="exp-row"><button class="exp-btn" type="button" data-rs-add="box">＋ Box</button><button class="exp-btn" type="button" data-rs-add="pyramid">＋ Pyramid</button><button class="exp-btn" type="button" data-rs-add="building">＋ Building</button><button class="exp-btn" type="button" data-rs-add="room">＋ Room frame</button></div>
+        <label class="exp-lbl">Scene hierarchy (select to edit)</label><div class="exp-list" id="rsList"></div>
+        <div class="exp-row"><button class="exp-btn" type="button" id="rsSave">Save scene</button><button class="exp-btn" type="button" id="rsExport">Export scene (.json)</button><button class="exp-btn" type="button" id="rsToMedia">Send scene to Media Engine</button></div>
+        <div class="exp-list" id="rsSaved"></div>
+      </div>
+      <div class="exp-card"><h3>Properties inspector · material editor</h3>
+        <label class="exp-lbl">Position X</label><input type="range" class="exp-range" id="rsX" min="-5" max="5" step="0.1" value="0">
+        <label class="exp-lbl">Position Y (height)</label><input type="range" class="exp-range" id="rsY" min="0" max="4" step="0.1" value="0.5">
+        <label class="exp-lbl">Position Z</label><input type="range" class="exp-range" id="rsZ" min="-5" max="5" step="0.1" value="0">
+        <label class="exp-lbl">Scale</label><input type="range" class="exp-range" id="rsS" min="0.3" max="2.5" step="0.1" value="1">
+        <label class="exp-lbl">Rotation speed (timeline)</label><input type="range" class="exp-range" id="rsSpin" min="0" max="3" step="0.1" value="0">
+        <label class="exp-lbl">Material color</label><input class="exp-in" id="rsColor" type="color" value="#22d3ee" style="height:42px;padding:2px">
+        <div class="exp-row"><button class="exp-btn danger" type="button" id="rsDel">Delete selected object</button></div>
+        <div class="exp-out" id="rsStatus">Scene ready — 0 objects.</div>
+        <details class="exp-help"><summary>Help — Reality Studio</summary><p>Select an object in the hierarchy, then move it with the sliders. Play rotates objects that have rotation speed. Export produces a portable scene JSON you can re-import in Data Alchemy or attach to a Media Engine project.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="alchemy" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Data Alchemy</h2><p class="exp-desc">Transform data in your browser: load CSV, JSON, XML or text, inspect it, clean it, validate it, chart it, and convert between JSON, CSV and SQL. Nothing is silently discarded — parse problems are reported in the validation report. XLSX/PDF files are reported as unsupported in-browser rather than mangled.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Upload &amp; preview</h3>
+        <label class="exp-lbl">Load a file (CSV / JSON / XML / TXT / MD)</label><input class="exp-in" type="file" id="daFile" accept=".csv,.json,.xml,.txt,.md,.tsv">
+        <label class="exp-lbl">…or paste data</label><textarea class="exp-ta" id="daInput" placeholder="name,price&#10;Bread,500&#10;Cake,4500">name,price,city
+Bread,500,Lagos
+Cake,4500,Abuja
+Bread,500,Lagos</textarea>
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="daParse">Parse &amp; inspect</button><button class="exp-btn" type="button" id="daDedupe">Remove duplicates</button><button class="exp-btn" type="button" id="daTrim">Trim &amp; clean cells</button></div>
+        <div class="exp-out" id="daReport">Validation report: no data parsed yet.</div>
+      </div>
+      <div class="exp-card"><h3>Data table · schema · stats</h3><div class="exp-scroll" id="daTable"><p class="exp-help">Parsed rows appear here.</p></div>
+        <label class="exp-lbl" style="margin-top:8px">Schema inspector</label><div class="exp-out" id="daSchema">—</div>
+        <label class="exp-lbl" style="margin-top:8px">Chart — pick a numeric column</label><select class="exp-sel" id="daChartCol"></select><div id="daChart"></div>
+      </div>
+      <div class="exp-card"><h3>Convert &amp; export</h3>
+        <label class="exp-lbl">Output format</label><select class="exp-sel" id="daFormat"><option value="json">JSON</option><option value="csv">CSV</option><option value="sql">SQL INSERT statements</option><option value="api">API-ready JSON (with meta)</option></select>
+        <label class="exp-lbl">Table name (for SQL)</label><input class="exp-in" id="daTableName" value="records">
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="daConvert">Convert</button><button class="exp-btn" type="button" id="daExport">Download output</button><button class="exp-btn" type="button" id="daToSearch">Index for Universal Search</button></div>
+        <textarea class="exp-ta tall" id="daOutput" spellcheck="false" placeholder="Converted output appears here"></textarea>
+        <details class="exp-help"><summary>Help — Data Alchemy</summary><p>Parse first, then clean, then convert. “Index for Universal Search” registers the dataset name and columns so Universal Search can find it. Commerce reports exported from Commerce Studio paste straight in here.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="language" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Global Language Engine</h2><p class="exp-desc">Translation and localization workspace. Built-in machine translation covers a core phrase dictionary for common interface text — output is machine translation for review, never certified translation. Locale, currency and date formatting use your browser's real Intl engine.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Translate</h3>
+        <label class="exp-lbl">Source text (English core phrases translate best)</label><textarea class="exp-ta" id="lgInput" placeholder="e.g. Welcome · Add to cart · Checkout">Welcome
+Add to cart
+Checkout
+Thank you</textarea>
+        <label class="exp-lbl">Target language</label><select class="exp-sel" id="lgTarget"><option value="fr">French (fr)</option><option value="es">Spanish (es)</option><option value="de">German (de)</option><option value="ar">Arabic (ar) — RTL</option><option value="pt">Portuguese (pt)</option><option value="yo">Yoruba (yo)</option><option value="ha">Hausa (ha)</option><option value="ig">Igbo (ig)</option></select>
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="lgTranslate">Translate lines</button><button class="exp-btn" type="button" id="lgExport">Export language file (.json)</button></div>
+        <div class="exp-out" id="lgOutput">Translations appear here. Untranslated words are marked [untranslated] — never hidden.</div>
+        <label class="exp-lbl" style="margin-top:8px">Review status</label><select class="exp-sel" id="lgReview"><option>Machine translation — unreviewed</option><option>Human reviewed</option><option>Needs correction</option></select>
+      </div>
+      <div class="exp-card"><h3>Localization tools</h3>
+        <label class="exp-lbl">Extract strings — paste app JSON or a Creator Factory export</label><textarea class="exp-ta" id="lgExtractIn" placeholder='{"title":"Welcome","cta":"Add to cart"}'></textarea>
+        <div class="exp-row"><button class="exp-btn" type="button" id="lgExtract">Extract translatable strings</button></div>
+        <div class="exp-out" id="lgExtractOut">Extracted strings appear here.</div>
+        <label class="exp-lbl" style="margin-top:8px">Glossary (term = translation, one per line)</label><textarea class="exp-ta" id="lgGlossary" placeholder="checkout = caisse">cart = panier</textarea>
+        <div class="exp-row"><button class="exp-btn" type="button" id="lgSaveGloss">Save glossary</button></div>
+        <div class="exp-out" id="lgHistory">Translation history: empty.</div>
+      </div>
+      <div class="exp-card"><h3>Locale formatting (real Intl)</h3>
+        <label class="exp-lbl">Amount</label><input class="exp-in" id="lgAmount" type="number" value="4500">
+        <label class="exp-lbl">Currency</label><select class="exp-sel" id="lgCurrency"><option>NGN</option><option>USD</option><option>EUR</option><option>GBP</option></select>
+        <label class="exp-lbl">Locale</label><select class="exp-sel" id="lgLocale"><option>en-NG</option><option>en-US</option><option>fr-FR</option><option>de-DE</option><option>ar-EG</option><option>es-ES</option></select>
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="lgFormat">Format amount &amp; today's date</button></div>
+        <div class="exp-out" id="lgFormatOut">—</div>
+        <details class="exp-help"><summary>Help — Global Language Engine</summary><p>One phrase per line. Arabic output renders right-to-left. Use Extract to pull strings out of JSON language files or app exports, translate them, then Export to download a language JSON you can ship with the app.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="commerce" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Digital Commerce Studio</h2><p class="exp-desc">Build a storefront, manage products and inventory, take orders, and generate invoices. No payment provider is connected by default and no card data is ever entered or stored here — connect a legitimate provider (Stripe, Paystack, Flutterwave) through Universal Bridge to take live payments.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Store &amp; settings</h3>
+        <label class="exp-lbl">Store name</label><input class="exp-in" id="cmStore" value="My X20 Store">
+        <label class="exp-lbl">Tax rate %</label><input class="exp-in" id="cmTax" type="number" value="7.5" step="0.1">
+        <label class="exp-lbl">Flat shipping</label><input class="exp-in" id="cmShip" type="number" value="1000">
+        <label class="exp-lbl">Payment provider status</label><div class="exp-out" id="cmPayStatus">Not connected. Add a connection in Universal Bridge, then it will be listed here. Orders below are recorded locally as “unpaid — record only”.</div>
+        <div class="exp-row"><button class="exp-btn" type="button" id="cmSaveStore">Save store settings</button><button class="exp-btn" type="button" data-exp-goto="bridge">Open Universal Bridge</button></div>
+      </div>
+      <div class="exp-card"><h3>Products &amp; inventory</h3>
+        <label class="exp-lbl">Product name</label><input class="exp-in" id="cmPName" placeholder="e.g. Ankara Tote Bag">
+        <div class="exp-row"><input class="exp-in" id="cmPPrice" type="number" placeholder="Price" style="flex:1"><input class="exp-in" id="cmPStock" type="number" placeholder="Stock" style="flex:1"></div>
+        <label class="exp-lbl">Type</label><select class="exp-sel" id="cmPType"><option>Physical product</option><option>Digital download</option><option>Software license</option><option>Subscription</option><option>Membership</option><option>Online service</option></select>
+        <label class="exp-lbl">Category</label><input class="exp-in" id="cmPCat" placeholder="e.g. Fashion">
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="cmAddProduct">Add product</button><button class="exp-btn" type="button" id="cmExportReport">Export sales report (CSV)</button></div>
+        <div class="exp-list" id="cmProducts"></div>
+      </div>
+      <div class="exp-card"><h3>Cart · orders · invoices</h3>
+        <label class="exp-lbl">Customer name</label><input class="exp-in" id="cmCustomer" placeholder="Customer name">
+        <div class="exp-out" id="cmCart">Cart is empty — use “Add” on a product.</div>
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="cmCheckout">Record order</button><button class="exp-btn" type="button" id="cmInvoice">Download invoice</button><button class="exp-btn" type="button" id="cmClearCart">Clear cart</button></div>
+        <label class="exp-lbl" style="margin-top:8px">Order history</label><div class="exp-list" id="cmOrders"></div>
+        <div class="exp-out" id="cmTotals">Sales: 0 orders · ₦0 recorded.</div>
+        <details class="exp-help"><summary>Help — Commerce Studio</summary><p>Recording an order decrements stock and stores the order locally with status “unpaid — record only” until a real payment provider is connected. Invoices download as printable HTML. Export the sales report and open it in Data Alchemy to transform or chart it.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="mediaeng" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Media Engine</h2><p class="exp-desc">Real in-browser media production: edit images on canvas with filters and export them, preview video files with trim points, draw audio waveforms from files, and build keyframe animations. Exports only claim success when the browser actually produced the file.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Image editor</h3>
+        <label class="exp-lbl">Open an image</label><input class="exp-in" type="file" id="meImgFile" accept="image/*">
+        <canvas class="exp-canvas" id="meCanvas" width="560" height="340"></canvas>
+        <label class="exp-lbl">Brightness</label><input type="range" class="exp-range" id="meBright" min="30" max="200" value="100">
+        <label class="exp-lbl">Contrast</label><input type="range" class="exp-range" id="meContrast" min="30" max="200" value="100">
+        <label class="exp-lbl">Saturation</label><input type="range" class="exp-range" id="meSat" min="0" max="200" value="100">
+        <div class="exp-row"><button class="exp-btn" type="button" id="meGray">Grayscale</button><button class="exp-btn" type="button" id="meReset">Reset filters</button><button class="exp-btn primary" type="button" id="meExportImg">Export PNG</button><button class="exp-btn" type="button" id="meToCreator">Send to Creator Factory assets</button></div>
+        <div class="exp-out" id="meImgStatus">No image loaded.</div>
+      </div>
+      <div class="exp-card"><h3>Video &amp; audio bench</h3>
+        <label class="exp-lbl">Open a video file (plays locally, nothing uploads)</label><input class="exp-in" type="file" id="meVidFile" accept="video/*">
+        <video id="meVideo" controls style="width:100%;border-radius:8px;background:#000" ></video>
+        <div class="exp-row"><button class="exp-btn" type="button" id="meSetIn">Set trim start = current</button><button class="exp-btn" type="button" id="meSetOut">Set trim end = current</button><button class="exp-btn" type="button" id="mePlayTrim">Play trimmed range</button></div>
+        <div class="exp-out" id="meVidStatus">Trim: not set. Browser export of re-encoded video is not supported here — trimming sets in/out points for playback and project notes; the original file is never altered.</div>
+        <label class="exp-lbl" style="margin-top:8px">Open an audio file — real waveform</label><input class="exp-in" type="file" id="meAudFile" accept="audio/*">
+        <canvas class="exp-canvas" id="meWave" width="560" height="110"></canvas>
+        <div class="exp-row"><button class="exp-btn" type="button" id="mePlayAud">Play / pause audio</button></div>
+        <div class="exp-out" id="meAudStatus">No audio loaded.</div>
+      </div>
+      <div class="exp-card"><h3>Animation studio &amp; projects</h3>
+        <label class="exp-lbl">Keyframe animation — move the box across 3 keyframes</label>
+        <div style="position:relative;height:90px;background:#02070d;border:1px solid rgba(148,197,255,.2);border-radius:8px;overflow:hidden"><div id="meAnimBox" style="position:absolute;top:28px;left:4px;width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#22d3ee,#0e7490)"></div></div>
+        <label class="exp-lbl">Duration (seconds)</label><input type="range" class="exp-range" id="meAnimDur" min="1" max="8" value="3">
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="meAnimPlay">▶ Play animation</button><button class="exp-btn" type="button" id="meAnimCss">Export as CSS</button></div>
+        <div class="exp-out" id="meAnimOut">CSS export appears here.</div>
+        <label class="exp-lbl" style="margin-top:8px">Project name</label><input class="exp-in" id="meProjName" placeholder="e.g. Launch teaser">
+        <div class="exp-row"><button class="exp-btn" type="button" id="meSaveProj">Save project snapshot</button></div>
+        <div class="exp-list" id="meProjects"></div>
+        <details class="exp-help"><summary>Help — Media Engine</summary><p>Image edits are non-destructive until export. “Send to Creator Factory assets” registers the edited image name in the shared asset library. Reality Studio scenes can be attached as project snapshots.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="knowledge" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Knowledge Constructor</h2><p class="exp-desc">Build courses with sections, lessons and quizzes, preview the learner experience, track progress, and export the whole course. Also generates documentation starters you can edit.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Course builder</h3>
+        <label class="exp-lbl">Course title</label><input class="exp-in" id="knTitle" placeholder="e.g. Intro to Bookkeeping">
+        <label class="exp-lbl">Section title</label><input class="exp-in" id="knSection" placeholder="e.g. Getting started">
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="knCreate">Create course</button><button class="exp-btn" type="button" id="knAddSection">Add section</button></div>
+        <label class="exp-lbl">Lesson title</label><input class="exp-in" id="knLesson" placeholder="Lesson title">
+        <label class="exp-lbl">Lesson content</label><textarea class="exp-ta" id="knLessonBody" placeholder="Lesson text…"></textarea>
+        <div class="exp-row"><button class="exp-btn" type="button" id="knAddLesson">Add lesson to last section</button></div>
+        <label class="exp-lbl">Quiz — question</label><input class="exp-in" id="knQ" placeholder="Question">
+        <label class="exp-lbl">Correct answer</label><input class="exp-in" id="knQA" placeholder="Correct answer">
+        <label class="exp-lbl">Wrong option</label><input class="exp-in" id="knQW" placeholder="Distractor">
+        <div class="exp-row"><button class="exp-btn" type="button" id="knAddQuiz">Add quiz question</button><button class="exp-btn" type="button" id="knExport">Export course (.json)</button></div>
+        <div class="exp-out" id="knStatus">No course yet.</div>
+      </div>
+      <div class="exp-card"><h3>Course outline</h3><div class="exp-list" id="knOutline"><p class="exp-help">Your course structure appears here.</p></div>
+        <label class="exp-lbl" style="margin-top:8px">Documentation builder</label>
+        <select class="exp-sel" id="knDocType"><option>User guide</option><option>API documentation</option><option>Installation instructions</option><option>Troubleshooting guide</option><option>Technical manual</option></select>
+        <label class="exp-lbl">Product / topic</label><input class="exp-in" id="knDocTopic" placeholder="e.g. X20 Wallet Analyzer">
+        <div class="exp-row"><button class="exp-btn" type="button" id="knGenDoc">Generate editable doc</button><button class="exp-btn" type="button" id="knDocExport">Download doc (.md)</button></div>
+        <textarea class="exp-ta" id="knDocOut" spellcheck="false" placeholder="Generated documentation appears here — edit freely"></textarea>
+      </div>
+      <div class="exp-card"><h3>Learner preview &amp; progress</h3><div class="exp-out" id="knPreview">Create a course to preview it here. Quiz answers are checked instantly.</div>
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="knRefreshPreview">Refresh preview</button></div>
+        <div class="exp-out" id="knProgress">Progress: 0 of 0 lessons marked complete.</div>
+        <details class="exp-help"><summary>Help — Knowledge Constructor</summary><p>In the preview, mark lessons complete and answer quiz questions — progress is tracked for this browser. Export downloads the full course JSON (title, sections, lessons, quizzes) for use in App Universe apps or Holographic Desk boards.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="appuniverse" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 App Universe</h2><p class="exp-desc">Your private app ecosystem: create apps, declare their permissions, install, launch and remove them. Apps run sandboxed in an iframe with only the permissions you grant — they cannot reach other X20 data.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Create an app</h3>
+        <label class="exp-lbl">App name</label><input class="exp-in" id="auName" placeholder="e.g. Invoice Helper">
+        <label class="exp-lbl">Description</label><input class="exp-in" id="auDesc" placeholder="What it does">
+        <label class="exp-lbl">App page (HTML body content)</label><textarea class="exp-ta" id="auHtml" placeholder="&lt;h1&gt;Hello&lt;/h1&gt;"><h1 style="font-family:sans-serif">Hello from my app</h1><p style="font-family:sans-serif">Edit this HTML to build the app interface.</p></textarea>
+        <label class="exp-lbl">Declared permissions (apps get only these)</label>
+        <div class="exp-row"><label><input type="checkbox" class="au-perm" value="display"> Display</label><label><input type="checkbox" class="au-perm" value="storage"> Own storage</label><label><input type="checkbox" class="au-perm" value="network"> Network</label></div>
+        <label class="exp-lbl">Version</label><input class="exp-in" id="auVer" value="1.0.0">
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="auCreate">Create &amp; install app</button></div>
+        <div class="exp-out" id="auStatus">Registry empty.</div>
+      </div>
+      <div class="exp-card"><h3>Registry &amp; installed apps</h3><div class="exp-list" id="auList"><p class="exp-help">Apps you create or receive from Creator Factory appear here.</p></div>
+        <label class="exp-lbl" style="margin-top:8px">Storage used by App Universe (this browser)</label><div class="exp-out" id="auStorage">—</div></div>
+      <div class="exp-card"><h3>App launcher</h3><div class="exp-out" id="auLaunchNote">Open an app from the registry to run it here, sandboxed.</div>
+        <iframe class="exp-frame" id="auFrame" title="App Universe sandbox" sandbox="allow-scripts"></iframe>
+        <div class="exp-row"><button class="exp-btn" type="button" id="auCloseApp">Close running app</button></div>
+        <details class="exp-help"><summary>Help — App Universe</summary><p>Create → the app is packaged with its version and permissions → Open launches it in the sandbox → Remove deletes it and its record. Creator Factory projects sent here arrive as registry apps automatically.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="resourcex" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Resource Exchange</h2><p class="exp-desc">Discover compute, storage, GPU and rendering resources. Prices shown are indicative catalog estimates — not live provider quotes; live prices are only shown when retrieved from a connected provider. Nothing is provisioned, and nothing is charged, without your explicit confirmation.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Catalog</h3><div class="exp-list" id="rxCatalog"></div>
+        <details class="exp-help"><summary>Help — Resource Exchange</summary><p>Select a resource, set quantity/hours and your budget, review the estimate, tick the explicit confirmation, then Allocate. Allocation here records the reservation in X20 and tracks usage against your budget — actual provisioning happens with the provider once it is connected via Universal Bridge.</p></details></div>
+      <div class="exp-card"><h3>Configure &amp; approve</h3>
+        <label class="exp-lbl">Selected resource</label><input class="exp-in" id="rxName" readonly placeholder="Pick from the catalog">
+        <label class="exp-lbl">Hours</label><input class="exp-in" id="rxHours" type="number" value="4" min="1">
+        <label class="exp-lbl">Monthly budget limit (USD)</label><input class="exp-in" id="rxBudget" type="number" value="50">
+        <label class="exp-lbl">Attach to project (section)</label><select class="exp-sel" id="rxProject"><option>Creator Factory</option><option>Media Engine</option><option>Reality Studio</option><option>Data Alchemy</option></select>
+        <div class="exp-out" id="rxEstimate">Estimate: —</div>
+        <label style="display:block;margin:8px 0"><input type="checkbox" id="rxConfirm"> I explicitly confirm this allocation and understand it is recorded in X20; no provider charge is made from this page.</label>
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="rxAllocate">Allocate resource</button></div>
+      </div>
+      <div class="exp-card"><h3>My allocations · usage · billing record</h3><div class="exp-list" id="rxList"><p class="exp-help">No allocations yet.</p></div><div class="exp-out" id="rxUsage">Budget used: $0 of $50.</div></div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="holodesk" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Holographic Desk</h2><p class="exp-desc">A spatial desk that works with mouse and touch — no VR required. Drag panels anywhere, resize them from their corner, save layouts, and load desk templates for development, design, research and media work.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="panel" style="padding:14px 18px">
+      <div class="exp-row"><button class="exp-btn" type="button" id="hdAddNote">＋ Note panel</button><button class="exp-btn" type="button" id="hdAddBoard">＋ Project board</button><button class="exp-btn" type="button" id="hdAddTasks">＋ Task list</button>
+      <select class="exp-sel" id="hdTemplate" style="max-width:230px"><option value="">Load a desk template…</option><option value="dev">Development desk</option><option value="design">Design desk</option><option value="research">Research desk</option><option value="media">Media production desk</option></select>
+      <button class="exp-btn primary" type="button" id="hdSave">Save layout</button><button class="exp-btn" type="button" id="hdClear">Clear desk</button></div>
+      <div class="exp-desk" id="hdDesk"></div>
+      <div class="exp-row" style="margin-top:10px"><span class="exp-tag" id="hdStatus">Desk empty — add a panel or load a template.</span><button class="exp-btn" type="button" id="hdOpenCreator">Open Creator Factory</button><button class="exp-btn" type="button" id="hdOpenMedia">Open Media Engine</button><button class="exp-btn" type="button" id="hdOpenKnowledge">Open Knowledge Constructor</button></div>
+      <div class="exp-list" id="hdSaved"></div>
+      <details class="exp-help"><summary>Help — Holographic Desk</summary><p>Drag a panel by its title bar; resize with the textarea corner or panel edge. Save layout stores panel positions and text in this browser; loading a saved desk restores it exactly.</p></details>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="usearch" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Universal Search</h2><p class="exp-desc">One search across your X20 environment in this browser: all 20 original modules, the 100 plugins, and everything you create in the 15 new sections — projects, products, courses, apps, datasets and desks. Results only ever come from your own data on this device.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="panel" style="padding:14px 18px">
+      <label class="exp-lbl">Search X20</label>
+      <div class="exp-row"><input class="exp-in" id="usQuery" placeholder="Try “wallet”, “course”, a plugin name, or your project name…" style="flex:1;min-width:200px"><button class="exp-btn primary" type="button" id="usGo">Search</button></div>
+      <div class="exp-row"><label class="exp-lbl" style="margin:0">Type filter</label><select class="exp-sel" id="usType" style="max-width:220px"><option value="">All types</option><option>Module</option><option>Plugin</option><option>Project</option><option>Product</option><option>Course</option><option>App</option><option>Dataset</option><option>Desk</option><option>Connection</option></select><button class="exp-btn" type="button" id="usSaveSearch">Save this search</button><button class="exp-btn" type="button" id="usExport">Export results (.json)</button></div>
+      <div class="exp-out" id="usStatus">Type a query and press Enter or Search. Small typos are tolerated.</div>
+      <div class="exp-list" id="usResults"></div>
+      <label class="exp-lbl" style="margin-top:10px">Saved searches &amp; history</label><div class="exp-list" id="usSaved"></div>
+      <details class="exp-help"><summary>Help — Universal Search</summary><p>“Open” jumps straight to the owning section. Datasets indexed from Data Alchemy and items created in any v32 section are searchable here immediately.</p></details>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="pfactory" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Personal Factory</h2><p class="exp-desc">Repeatable product production — distinct from Creator Factory's one-off creations. Configure a product from reusable templates and components, brand it, generate the complete editable source, version it, and reuse the winning configuration again and again.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Configure product</h3>
+        <label class="exp-lbl">Product name</label><input class="exp-in" id="pfName" placeholder="e.g. Salon Booking Site">
+        <label class="exp-lbl">Template</label><select class="exp-sel" id="pfTemplate"><option value="business">Business site</option><option value="store">Online store</option><option value="portfolio">Portfolio</option><option value="saas">SaaS landing</option></select>
+        <label class="exp-lbl">Visual style</label><select class="exp-sel" id="pfStyle"><option value="dark">X20 dark cyan</option><option value="light">Clean light</option><option value="warm">Warm boutique</option></select>
+        <label class="exp-lbl">Target platform</label><select class="exp-sel" id="pfPlatform"><option>Web (responsive)</option><option>Mobile-first web</option><option>Desktop web</option></select>
+        <label class="exp-lbl">Components to include</label>
+        <div class="exp-row"><label><input type="checkbox" class="pf-comp" value="Hero" checked> Hero</label><label><input type="checkbox" class="pf-comp" value="Pricing" checked> Pricing</label><label><input type="checkbox" class="pf-comp" value="Gallery"> Gallery</label><label><input type="checkbox" class="pf-comp" value="Booking form"> Booking form</label><label><input type="checkbox" class="pf-comp" value="Testimonials"> Testimonials</label><label><input type="checkbox" class="pf-comp" value="FAQ"> FAQ</label></div>
+        <label class="exp-lbl">Brand color</label><input class="exp-in" id="pfColor" type="color" value="#0e7490" style="height:42px;padding:2px">
+        <label class="exp-lbl">Brand tagline</label><input class="exp-in" id="pfTagline" placeholder="e.g. Book in under a minute">
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="pfGenerate">Generate product</button><button class="exp-btn" type="button" id="pfSaveConfig">Save configuration</button></div>
+        <div class="exp-out" id="pfStatus">No product generated yet.</div>
+        <label class="exp-lbl" style="margin-top:8px">Saved configurations</label><div class="exp-list" id="pfConfigs"></div>
+      </div>
+      <div class="exp-card"><h3>Generated source (editable)</h3><textarea class="exp-ta tall" id="pfCode" spellcheck="false"></textarea>
+        <div class="exp-row"><button class="exp-btn" type="button" id="pfPreviewBtn">Preview</button><button class="exp-btn" type="button" id="pfExport">Export product (.html)</button><button class="exp-btn" type="button" id="pfToCreator">Open in Creator Factory</button></div>
+        <div class="exp-out" id="pfVersion">Version: —</div></div>
+      <div class="exp-card"><h3>Preview</h3><iframe class="exp-frame" id="pfFrame" title="Personal Factory preview" sandbox="allow-scripts"></iframe>
+        <details class="exp-help"><summary>Help — Personal Factory</summary><p>Save a configuration once, then regenerate the same product for a new brand in seconds: load the config, change the name, color and tagline, and Generate again — each generation bumps the version.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="collab" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Live Collaboration</h2><p class="exp-desc">Shared workspaces with roles, comments and a full activity trail. This page runs your local collaboration workspace honestly: you are shown as the present user; invited people appear here when they join through your X20 server account — no fake teammates are invented.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Workspace &amp; members</h3>
+        <label class="exp-lbl">Workspace name</label><input class="exp-in" id="cbName" value="Team Workspace">
+        <label class="exp-lbl">Your display name</label><input class="exp-in" id="cbMe" value="You (Owner)">
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="cbCreate">Create / open workspace</button></div>
+        <label class="exp-lbl" style="margin-top:8px">Presence</label><div class="exp-list" id="cbPresence"><p class="exp-help">Create the workspace to appear online.</p></div>
+        <label class="exp-lbl" style="margin-top:8px">Invite by username / email</label><input class="exp-in" id="cbInvite" placeholder="teammate@example.com">
+        <label class="exp-lbl">Role</label><select class="exp-sel" id="cbRole"><option>Administrator</option><option>Editor</option><option>Contributor</option><option>Viewer</option></select>
+        <div class="exp-row"><button class="exp-btn" type="button" id="cbSendInvite">Create invitation</button><button class="exp-btn" type="button" id="cbCopyInvite">Copy invitation text</button></div>
+        <div class="exp-list" id="cbInvites"></div>
+      </div>
+      <div class="exp-card"><h3>Shared document (live editing)</h3>
+        <label class="exp-lbl">Shared notes — edits are tracked in the activity trail</label>
+        <textarea class="exp-ta tall" id="cbDoc" placeholder="Write together here…"></textarea>
+        <div class="exp-row"><button class="exp-btn" type="button" id="cbSaveDoc">Save document version</button><span class="exp-tag" id="cbDocState">Version 0 · unsaved</span></div>
+        <label class="exp-lbl" style="margin-top:8px">Comment</label><input class="exp-in" id="cbComment" placeholder="Add a comment…">
+        <div class="exp-row"><button class="exp-btn" type="button" id="cbAddComment">Post comment</button></div>
+        <div class="exp-list" id="cbComments"></div>
+      </div>
+      <div class="exp-card"><h3>Activity &amp; change history</h3><div class="exp-out" id="cbActivity">No activity yet.</div>
+        <details class="exp-help"><summary>Help — Live Collaboration &amp; roles</summary><p>Owner controls the workspace; Administrator manages members; Editor edits documents; Contributor comments and adds files; Viewer is read-only. Invitations are recorded as pending until the invited person signs in to X20 and accepts — this page never marks anyone “joined” on its own. Conflicts: the newest saved version wins and the replaced version stays in the activity trail.</p></details></div>
+    </div>
+  </div>
+</section>
+
+<section data-view-panel="identity" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Digital Identity Studio</h2><p class="exp-desc">Manage your identity profile and a personal credential vault. This studio never creates government IDs, never marks you “verified”, and never stores secret keys or passwords — vault entries keep labels, issuers and fingerprints only. Verification happens only with legitimate external providers.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="exp-grid">
+      <div class="exp-card"><h3>Identity profile</h3>
+        <label class="exp-lbl">Display name</label><input class="exp-in" id="idName" placeholder="Your display name">
+        <label class="exp-lbl">Public username</label><input class="exp-in" id="idUser" placeholder="e.g. michael-x20">
+        <label class="exp-lbl">Bio</label><textarea class="exp-ta" id="idBio" placeholder="Short public bio"></textarea>
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="idSaveProfile">Save profile</button><button class="exp-btn" type="button" id="idFingerprint">Compute profile fingerprint (SHA-256)</button></div>
+        <div class="exp-out" id="idProfileOut">No profile saved.</div>
+        <label class="exp-lbl" style="margin-top:8px">Device capabilities (checked live)</label><div class="exp-out" id="idCaps">Checking…</div>
+      </div>
+      <div class="exp-card"><h3>Credential vault</h3>
+        <label class="exp-lbl">Credential label</label><input class="exp-in" id="idCredLabel" placeholder="e.g. GitHub developer credential">
+        <label class="exp-lbl">Type</label><select class="exp-sel" id="idCredType"><option>Verifiable credential</option><option>Passkey record</option><option>MFA method</option><option>Provider connection</option><option>Certificate</option></select>
+        <label class="exp-lbl">Issuer</label><input class="exp-in" id="idCredIssuer" placeholder="Who issued it">
+        <label class="exp-lbl">Expiry date (optional)</label><input class="exp-in" id="idCredExp" type="date">
+        <label class="exp-lbl">Consent — I choose to record this credential reference</label>
+        <div class="exp-row"><label><input type="checkbox" id="idConsent"> I consent to storing this label, issuer and expiry in this browser</label></div>
+        <div class="exp-row"><button class="exp-btn primary" type="button" id="idAddCred">Add to vault</button></div>
+        <div class="exp-list" id="idCreds"><p class="exp-help">Vault is empty.</p></div>
+      </div>
+      <div class="exp-card"><h3>Sharing &amp; activity</h3>
+        <label class="exp-lbl">Share profile card</label>
+        <div class="exp-row"><button class="exp-btn" type="button" id="idShareCard">Copy public profile card</button><button class="exp-btn" type="button" id="idExportVault">Export vault record (.json)</button></div>
+        <div class="exp-out" id="idShareOut">Sharing is always your explicit action — nothing is shared automatically.</div>
+        <label class="exp-lbl" style="margin-top:8px">Identity activity history</label><div class="exp-out" id="idActivity">No activity yet.</div>
+        <details class="exp-help"><summary>Help — Digital Identity Studio</summary><p>Expiry tracking flags credentials within 30 days of expiry. Revoke removes a credential from the vault and logs it. Passkey support is detected from your actual browser — if WebAuthn is unavailable here, the studio says so instead of pretending.</p></details></div>
+    </div>
   </div>
 </section>
 
@@ -12525,5 +12991,260 @@ function deriveAddressSet(mnemonic, count) {
   setTimeout(pollSaved, 10000);
 })();
 </script>
+<script>
+/* ================= X20 v32 — DIGITAL CREATION & OPERATIONS =================
+   All 15 sections run real client-side logic in this build: generation,
+   parsing, canvas rendering, Intl formatting, WebCrypto fingerprints and
+   downloads all happen in the browser. State is kept in this browser under
+   one key, the same pattern the rest of X20 uses. External services are
+   only ever contacted at endpoints the user enters and tests themselves. */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function now() { return new Date().toLocaleString(); }
+  function uid(p) { return (p || 'id') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function download(name, text, type) { var b = new Blob([text], { type: type || 'text/plain;charset=utf-8' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400); }
+  function gotoView(v) { var b = document.querySelector('.nav-btn[data-view="' + v + '"]'); if (b) b.click(); }
+  var KEY = 'x20-v32-store';
+  var S = { creator: [], bridge: [], bridgeLog: [], scenes: [], datasets: [], glossary: {}, langHistory: [], store: { name: 'My X20 Store', tax: 7.5, ship: 1000 }, products: [], orders: [], cart: [], mediaProjects: [], sceneInbox: [], assets: [], course: null, docProgress: {}, apps: [], allocations: [], desks: [], searches: [], searchHistory: [], pfConfigs: {}, pfVersion: 0, collab: null, profile: null, creds: [], idActivity: [] };
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); Object.keys(S).forEach(function (k) { if (p[k] !== undefined) S[k] = p[k]; }); } } catch (e) { }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  window.X20V32 = { store: S, save: save, goto: gotoView };
+  qsa('[data-exp-goto]').forEach(function (b) { b.addEventListener('click', function () { gotoView(b.getAttribute('data-exp-goto')); }); });
+
+  /* ================= 1 · CREATOR FACTORY ================= */
+  function cfTemplate(type, prompt, color) {
+    var title = esc(prompt.split(/[.,\n]/)[0].slice(0, 60) || 'My Project');
+    var head = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1220;color:#e8f6ff}header{background:' + color + ';padding:28px 20px}nav a{color:#fff;margin-right:14px;text-decoration:none}main{padding:24px 20px;max-width:900px;margin:auto}.card{background:#111c30;border-radius:10px;padding:16px;margin:12px 0}button{background:' + color + ';color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}input,textarea{width:100%;padding:9px;margin:6px 0;border-radius:6px;border:1px solid #355}footer{padding:18px;text-align:center;color:#8aa}</style>';
+    if (type === 'logo') return '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><rect width="480" height="320" fill="#0b1220"/><circle cx="240" cy="130" r="70" fill="' + color + '"/><text x="240" y="145" font-family="sans-serif" font-size="44" fill="#fff" text-anchor="middle" font-weight="700">' + esc(title.slice(0, 2).toUpperCase()) + '</text><text x="240" y="250" font-family="sans-serif" font-size="26" fill="#e8f6ff" text-anchor="middle">' + title + '</text></svg>';
+    if (type === 'multi') return '<!DOCTYPE html><html><head>' + head + '</head><body><header><h1>' + title + '</h1><nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></header><main><section id="home" class="card"><h2>Home</h2><p>' + esc(prompt) + '</p></section><section id="about" class="card"><h2>About</h2><p>Tell your story here.</p></section><section id="services" class="card"><h2>Services</h2><p>List what you offer.</p></section><section id="contact" class="card"><h2>Contact</h2><p>Add your phone, email and address.</p></section></main><footer>Generated with X20 Creator Factory</footer></body></html>';
+    if (type === 'app') return '<!DOCTYPE html><html><head>' + head + '</head><body><header><h1>' + title + ' — App</h1><nav><a href="#dash">Dashboard</a><a href="#login">Sign in</a></nav></header><main><section id="dash" class="card"><h2>Dashboard</h2><p>' + esc(prompt) + '</p><p>Frontend structure: navigation, cards and actions are ready to wire to your API.</p></section><section id="login" class="card"><h2>Sign in (interface)</h2><label>Email<input type="email" placeholder="you@example.com"></label><label>Password<input type="password" placeholder="••••••••"></label><button type="button">Sign in</button><p style="color:#8aa">Connect this form to your authentication API — no credentials are stored in this file.</p></section><section class="card"><h2>Database schema (starter)</h2><pre>users(id, email, password_hash, created_at)\nitems(id, owner_id → users.id, title, created_at)</pre></section></main><footer>Generated with X20 Creator Factory</footer></body></html>';
+    if (type === 'form') return '<!DOCTYPE html><html><head>' + head + '</head><body><header><h1>' + title + '</h1></header><main><form class="card" onsubmit="document.getElementById(\'done\').textContent=\'Submitted: \'+new FormData(this).get(\'name\');return false;"><h2>' + esc(prompt) + '</h2><label>Full name<input name="name" required></label><label>Email<input type="email" required></label><label>Message<textarea rows="4"></textarea></label><button>Submit</button><p id="done" style="color:#7ee787"></p></form></main><footer>Interactive prototype — X20 Creator Factory</footer></body></html>';
+    return '<!DOCTYPE html><html><head>' + head + '</head><body><header><h1>' + title + '</h1><nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header><main><section class="card"><h2>Welcome</h2><p>' + esc(prompt) + '</p><button type="button">Get started</button></section><section id="menu" class="card"><h2>Highlights</h2><p>Add your products, prices and photos here — everything is editable.</p></section><section id="contact" class="card"><h2>Contact</h2><p>Add your phone, email and address.</p></section></main><footer>Generated with X20 Creator Factory</footer></body></html>';
+  }
+  function cfValidate() { var code = $('cfCode').value; var ok = /<html|<svg/.test(code); var tags = (code.match(/</g) || []).length; $('cfBuild').textContent = 'Build & test: ' + (ok ? 'markup recognised (' + tags + ' tags, ' + code.length + ' chars). Preview renders the exact code in the editor. Validate in your own pipeline before calling it production-ready.' : 'no HTML/SVG markup found yet — generate a project first.'); return ok; }
+  if ($('cfGen')) {
+    $('cfGen').addEventListener('click', function () { var t = $('cfType').value, pr = $('cfPrompt').value.trim(); if (!pr) { $('cfStatus').textContent = 'Error: describe what to build first.'; return; } var code = cfTemplate(t, pr, $('cfColor').value); $('cfCode').value = code; $('cfFrame').srcdoc = code; $('cfStatus').textContent = 'Generated ' + t + ' project at ' + now() + ' (' + code.length + ' chars). Edit the code, then Update preview.'; cfValidate(); });
+    $('cfPreviewBtn').addEventListener('click', function () { $('cfFrame').srcdoc = $('cfCode').value; cfValidate(); });
+    qsa('[data-cf-width]').forEach(function (b) { b.addEventListener('click', function () { $('cfFrame').className = 'exp-frame ' + b.getAttribute('data-cf-width'); }); });
+    $('cfExport').addEventListener('click', function () { if (!cfValidate()) return; var isSvg = $('cfCode').value.trim().indexOf('<svg') === 0; download(isSvg ? 'creator-logo.svg' : 'creator-project.html', $('cfCode').value, isSvg ? 'image/svg+xml' : 'text/html'); });
+    $('cfSave').addEventListener('click', function () { if (!$('cfCode').value) { $('cfStatus').textContent = 'Nothing to save — generate first.'; return; } S.creator.unshift({ id: uid('cf'), type: $('cfType').value, prompt: $('cfPrompt').value, code: $('cfCode').value, at: now() }); if (S.creator.length > 20) S.creator.length = 20; save(); cfRenderProjects(); $('cfStatus').textContent = 'Project saved (' + S.creator.length + ' total).'; });
+    $('cfSendApp').addEventListener('click', function () { if (!$('cfCode').value) return; S.apps.unshift({ id: uid('app'), name: ($('cfPrompt').value.split(/[.,\n]/)[0].slice(0, 40) || 'Creator App'), desc: 'Sent from Creator Factory', html: $('cfCode').value, perms: ['display'], ver: '1.0.0', installed: true }); save(); auRender(); gotoView('appuniverse'); });
+    $('cfSendLoc').addEventListener('click', function () { if (!$('cfCode').value) return; $('lgExtractIn').value = $('cfCode').value; gotoView('language'); });
+  }
+  function cfRenderProjects() { var el = $('cfProjects'); if (!el) return; el.innerHTML = S.creator.length ? '' : '<p class="exp-help">No saved projects yet.</p>'; S.creator.forEach(function (p) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(p.type) + '</b> · ' + esc(p.prompt.slice(0, 42)) + '<br><span class="exp-tag">' + esc(p.at) + '</span></span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Load'; b.addEventListener('click', function () { $('cfCode').value = p.code; $('cfPrompt').value = p.prompt; $('cfFrame').srcdoc = p.code; cfValidate(); }); d.appendChild(b); el.appendChild(d); }); }
+  cfRenderProjects();
+
+  /* ================= 2 · UNIVERSAL BRIDGE ================= */
+  var CATALOG = [ { n: 'Any REST API (your endpoint)', a: 'Testable now', p: 'Read/Write as permitted' }, { n: 'Webhook receiver / sender', a: 'Testable now', p: 'POST JSON events' }, { n: 'GitHub API (public endpoints)', a: 'Testable now', p: 'Read public data' }, { n: 'Database via HTTPS API (e.g. Supabase REST)', a: 'Needs your project URL + key in your own server', p: 'Per your RLS policies' }, { n: 'Stripe / Paystack / Flutterwave', a: 'Needs provider account — connect server-side', p: 'Payments, webhooks' }, { n: 'OAuth providers (Google, GitHub…)', a: 'Needs your OAuth app credentials', p: 'Sign-in scopes you approve' }, { n: 'Cloud storage (S3-compatible)', a: 'Needs provider account — connect server-side', p: 'File read/write' } ];
+  function brLog(msg) { S.bridgeLog.unshift(now() + ' — ' + msg); if (S.bridgeLog.length > 30) S.bridgeLog.length = 30; save(); var el = $('brLog'); if (el) el.textContent = S.bridgeLog.join('\n') || 'Log empty.'; }
+  function brRenderCatalog() { var el = $('brCatalog'); if (!el) return; el.innerHTML = ''; CATALOG.forEach(function (c) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(c.n) + '</b><br><span class="exp-tag ' + (c.a === 'Testable now' ? 'ok' : 'warn') + '">' + esc(c.a) + '</span> <span class="exp-tag">' + esc(c.p) + '</span></span>'; el.appendChild(d); }); }
+  function brRenderSaved() { var el = $('brSaved'); if (!el) return; el.innerHTML = S.bridge.length ? '' : '<p class="exp-help">No saved connections.</p>'; S.bridge.forEach(function (c) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(c.name) + '</b> · ' + esc(c.service) + '<br><span class="exp-tag">' + esc(c.url) + '</span> <span class="exp-tag ' + (c.health === 'Reachable' ? 'ok' : c.health === 'Untested' ? '' : 'bad') + '">' + esc(c.health) + '</span></span>'; var t = document.createElement('button'); t.className = 'exp-btn'; t.type = 'button'; t.textContent = 'Retest'; t.addEventListener('click', function () { brTestUrl(c); }); var r = document.createElement('button'); r.className = 'exp-btn danger'; r.type = 'button'; r.textContent = 'Revoke'; r.addEventListener('click', function () { S.bridge = S.bridge.filter(function (x) { return x.id !== c.id; }); save(); brRenderSaved(); cmPayStatus(); brLog('Revoked connection “' + c.name + '”.'); }); var w = document.createElement('span'); w.className = 'exp-row'; w.appendChild(t); w.appendChild(r); d.appendChild(w); el.appendChild(d); }); var lg = $('brLog'); if (lg) lg.textContent = S.bridgeLog.join('\n') || 'Log empty.'; }
+  function brTestUrl(conn) { var url = conn ? conn.url : $('brUrl').value.trim(); var out = $('brResult'); if (!/^https:\/\//i.test(url)) { if (out) out.textContent = 'Error: enter a valid https:// endpoint first.'; return; } if (out) out.textContent = 'Testing ' + url + ' …'; var started = Date.now(); fetch(url, { method: 'GET' }).then(function (res) { var ms = Date.now() - started; if (conn) { conn.health = 'Reachable'; save(); brRenderSaved(); } if (out) out.textContent = 'Reachable — HTTP ' + res.status + ' in ' + ms + ' ms. The endpoint responded; check its body in your own tools for content validation.'; brLog('Test ' + url + ' → HTTP ' + res.status + ' (' + ms + ' ms).'); }).catch(function (err) { if (conn) { conn.health = 'Blocked / unreachable'; save(); brRenderSaved(); } if (out) out.textContent = 'Could not read the endpoint from this browser (' + err.message + '). Common causes: CORS not enabled on the endpoint, offline, or an invalid URL. The connection itself may still work server-side.'; brLog('Test ' + url + ' failed in browser: ' + err.message); }); }
+  if ($('brTest')) { brRenderCatalog(); brRenderSaved(); $('brTest').addEventListener('click', function () { brTestUrl(null); }); $('brPing').addEventListener('click', function () { var url = $('brUrl').value.trim(); if (!/^https:\/\//i.test(url)) { $('brResult').textContent = 'Error: enter a valid https:// webhook URL first.'; return; } $('brResult').textContent = 'Sending test ping…'; fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ event: 'x20.test', at: new Date().toISOString() }) }).then(function (r) { $('brResult').textContent = 'Ping delivered — HTTP ' + r.status + '.'; brLog('Webhook ping to ' + url + ' → HTTP ' + r.status + '.'); }).catch(function (e) { $('brResult').textContent = 'Ping could not be read back (' + e.message + ') — the endpoint may have received it but blocked the browser response (CORS).'; brLog('Webhook ping to ' + url + ': ' + e.message); }); });
+    $('brSave').addEventListener('click', function () { var name = $('brName').value.trim(), url = $('brUrl').value.trim(); if (!name || !/^https:\/\//i.test(url)) { $('brResult').textContent = 'Error: a name and a valid https:// endpoint are required.'; return; } var ops = qsa('.br-op').filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); S.bridge.unshift({ id: uid('br'), name: name, service: $('brService').value, url: url, ops: ops, health: 'Untested' }); save(); brRenderSaved(); cmPayStatus(); brLog('Saved connection “' + name + '” (' + ops.join(', ') + ').'); $('brResult').textContent = 'Connection saved. Use Retest any time to check health.'; }); }
+
+  /* ================= 3 · REALITY STUDIO ================= */
+  var RS = { objs: [], sel: null, orbit: 35, playing: false, raf: null };
+  function rsProject(p, cam) { var th = cam * Math.PI / 180, x = p[0], y = p[1], z = p[2]; var rx = x * Math.cos(th) - z * Math.sin(th), rz = x * Math.sin(th) + z * Math.cos(th); var sc = 260 / (260 + rz * 28); return [320 + rx * 46 * sc, 300 - y * 46 * sc, sc]; }
+  function rsCube(o) { var s = 0.5 * o.s; var v = [[-s, -s, -s], [s, -s, -s], [s, s, -s], [-s, s, -s], [-s, -s, s], [s, -s, s], [s, s, s], [-s, s, s]]; if (o.type === 'pyramid') v = [[-s, -s, -s], [s, -s, -s], [s, -s, s], [-s, -s, s], [0, s * 1.6, 0], [0, s * 1.6, 0], [0, s * 1.6, 0], [0, s * 1.6, 0]]; if (o.type === 'building') v = v.map(function (p) { return [p[0], p[1] * 2.2, p[2]]; }); return v.map(function (p) { return [p[0] + o.x, p[1] + o.y, p[2] + o.z]; }); }
+  function rsDraw() { var cv = $('rsCanvas'); if (!cv) return; var ctx = cv.getContext('2d'); var light = ($('rsLight') ? +$('rsLight').value : 70) / 100; ctx.fillStyle = '#02070d'; ctx.fillRect(0, 0, 640, 400); ctx.strokeStyle = 'rgba(34,211,238,.18)'; for (var g = -5; g <= 5; g++) { var a = rsProject([g, 0, -5], RS.orbit), b = rsProject([g, 0, 5], RS.orbit), c = rsProject([-5, 0, g], RS.orbit), d = rsProject([5, 0, g], RS.orbit); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.moveTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke(); } var edges = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]; RS.objs.forEach(function (o) { var pts = rsCube(o).map(function (p) { return rsProject(p, RS.orbit); }); ctx.strokeStyle = o.color; ctx.globalAlpha = 0.35 + light * 0.65; ctx.lineWidth = RS.sel === o.id ? 3 : 1.6; edges.forEach(function (e) { ctx.beginPath(); ctx.moveTo(pts[e[0]][0], pts[e[0]][1]); ctx.lineTo(pts[e[1]][0], pts[e[1]][1]); ctx.stroke(); }); ctx.globalAlpha = 1; }); var st = $('rsStatus'); if (st) st.textContent = 'Scene: ' + RS.objs.length + ' object(s)' + (RS.sel ? ' · selected object ready to edit' : '') + ' · light ' + Math.round(light * 100) + '%'; }
+  function rsRenderList() { var el = $('rsList'); if (!el) return; el.innerHTML = RS.objs.length ? '' : '<p class="exp-help">No objects — add one above.</p>'; RS.objs.forEach(function (o) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(o.type) + '</b> <span class="exp-tag">x ' + o.x.toFixed(1) + ' · y ' + o.y.toFixed(1) + ' · z ' + o.z.toFixed(1) + '</span></span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = RS.sel === o.id ? 'Selected ✓' : 'Select'; b.addEventListener('click', function () { rsSelect(o.id); }); d.appendChild(b); el.appendChild(d); }); }
+  function rsSelect(id) { RS.sel = id; var o = RS.objs.filter(function (x) { return x.id === id; })[0]; if (o) { $('rsX').value = o.x; $('rsY').value = o.y; $('rsZ').value = o.z; $('rsS').value = o.s; $('rsSpin').value = o.spin; $('rsColor').value = o.color; } rsRenderList(); rsDraw(); }
+  function rsBindSliders() { ['rsX', 'rsY', 'rsZ', 'rsS', 'rsSpin'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('input', function () { var o = RS.objs.filter(function (x) { return x.id === RS.sel; })[0]; if (!o) return; o.x = +$('rsX').value; o.y = +$('rsY').value; o.z = +$('rsZ').value; o.s = +$('rsS').value; o.spin = +$('rsSpin').value; rsDraw(); }); }); var col = $('rsColor'); if (col) col.addEventListener('input', function () { var o = RS.objs.filter(function (x) { return x.id === RS.sel; })[0]; if (o) { o.color = col.value; rsDraw(); } }); var orb = $('rsOrbit'); if (orb) orb.addEventListener('input', function () { RS.orbit = +orb.value; rsDraw(); }); var li = $('rsLight'); if (li) li.addEventListener('input', rsDraw); }
+  function rsRenderSaved() { var el = $('rsSaved'); if (!el) return; el.innerHTML = S.scenes.length ? '<label class="exp-lbl">Saved scenes</label>' : ''; S.scenes.forEach(function (sc) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(sc.name) + '</b> <span class="exp-tag">' + sc.objs.length + ' objects · ' + esc(sc.at) + '</span></span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Load'; b.addEventListener('click', function () { RS.objs = JSON.parse(JSON.stringify(sc.objs)); RS.sel = RS.objs[0] ? RS.objs[0].id : null; rsRenderList(); rsDraw(); }); d.appendChild(b); el.appendChild(d); }); }
+  if ($('rsCanvas')) { qsa('[data-rs-add]').forEach(function (b) { b.addEventListener('click', function () { var o = { id: uid('obj'), type: b.getAttribute('data-rs-add'), x: Math.round((Math.random() * 4 - 2) * 10) / 10, y: 0.5, z: Math.round((Math.random() * 4 - 2) * 10) / 10, s: 1, spin: 0, color: '#22d3ee' }; if (o.type === 'room') { o.s = 2.2; o.y = 1.1; } RS.objs.push(o); rsSelect(o.id); }); });
+    var cv = $('rsCanvas'), drag = null; cv.addEventListener('pointerdown', function (e) { drag = e.clientX; cv.setPointerCapture(e.pointerId); }); cv.addEventListener('pointermove', function (e) { if (drag === null) return; RS.orbit = (RS.orbit + (e.clientX - drag) * 0.4 + 360) % 360; drag = e.clientX; $('rsOrbit').value = RS.orbit; rsDraw(); }); cv.addEventListener('pointerup', function () { drag = null; }); cv.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
+    $('rsPlay').addEventListener('click', function () { if (RS.playing) return; RS.playing = true; var step = function () { if (!RS.playing) return; RS.objs.forEach(function (o) { if (o.spin) o.x = Math.max(-5, Math.min(5, o.x + Math.sin(Date.now() / 900 + o.x) * 0.004 * o.spin * 10)); }); rsDraw(); RS.raf = requestAnimationFrame(step); }; step(); });
+    $('rsStop').addEventListener('click', function () { RS.playing = false; if (RS.raf) cancelAnimationFrame(RS.raf); });
+    $('rsDel').addEventListener('click', function () { RS.objs = RS.objs.filter(function (o) { return o.id !== RS.sel; }); RS.sel = RS.objs[0] ? RS.objs[0].id : null; rsRenderList(); rsDraw(); });
+    $('rsSave').addEventListener('click', function () { if (!RS.objs.length) { $('rsStatus').textContent = 'Add an object before saving.'; return; } S.scenes.unshift({ id: uid('scene'), name: 'Scene ' + (S.scenes.length + 1), objs: JSON.parse(JSON.stringify(RS.objs)), at: now() }); save(); rsRenderSaved(); });
+    $('rsExport').addEventListener('click', function () { download('reality-scene.json', JSON.stringify({ format: 'x20-reality-scene', version: 1, objects: RS.objs }, null, 2), 'application/json'); });
+    $('rsToMedia').addEventListener('click', function () { S.sceneInbox.unshift({ name: 'Reality scene (' + RS.objs.length + ' objects)', at: now() }); save(); gotoView('mediaeng'); });
+    rsBindSliders(); RS.objs = [{ id: uid('obj'), type: 'building', x: -1.6, y: 1.1, z: 0, s: 1, spin: 0, color: '#22d3ee' }, { id: uid('obj'), type: 'box', x: 1.4, y: 0.5, z: 0.6, s: 1, spin: 0.6, color: '#f0abfc' }]; RS.sel = RS.objs[0].id; rsRenderList(); rsRenderSaved(); rsDraw(); document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.nav-btn[data-view="reality"]')) setTimeout(rsDraw, 80); }); }
+
+  /* ================= 4 · DATA ALCHEMY ================= */
+  var DA = { rows: [], cols: [] };
+  function daParseText(text, name) { var errors = []; text = (text || '').replace(/^\uFEFF/, ''); var t = text.trim(); if (!t) { return { rows: [], cols: [], errors: ['Input is empty.'] }; }
+    if (/\.xlsx$|\.pdf$/i.test(name || '')) return { rows: [], cols: [], errors: ['“' + name + '” is a binary format that this in-browser parser does not convert — export it to CSV first. Nothing was discarded silently.'] };
+    if (t[0] === '[' || t[0] === '{') { try { var j = JSON.parse(t); var arr = Array.isArray(j) ? j : [j]; var cols = []; arr.forEach(function (r) { Object.keys(r || {}).forEach(function (k) { if (cols.indexOf(k) < 0) cols.push(k); }); }); return { rows: arr, cols: cols, errors: errors }; } catch (e) { errors.push('JSON parse error: ' + e.message); return { rows: [], cols: [], errors: errors }; } }
+    if (t[0] === '<') { var doc = new DOMParser().parseFromString(t, 'text/xml'); if (doc.querySelector('parsererror')) return { rows: [], cols: [], errors: ['XML parse error — the document is not well-formed.'] }; var root = doc.documentElement; var items = Array.prototype.slice.call(root.children); var cols2 = [], rows2 = items.map(function (it) { var r = {}; Array.prototype.slice.call(it.children).forEach(function (c) { r[c.tagName] = c.textContent; if (cols2.indexOf(c.tagName) < 0) cols2.push(c.tagName); }); return r; }); return { rows: rows2, cols: cols2, errors: errors }; }
+    var lines = t.split(/\r?\n/).filter(function (l) { return l.length; }); var delim = lines[0].indexOf('\t') >= 0 ? '\t' : ','; var head = lines[0].split(delim).map(function (h) { return h.trim(); }); var rows = []; for (var i = 1; i < lines.length; i++) { var cells = lines[i].split(delim); if (cells.length !== head.length) errors.push('Line ' + (i + 1) + ': expected ' + head.length + ' columns, found ' + cells.length + ' — kept and padded, not dropped.'); var r = {}; head.forEach(function (h, ix) { var v = (cells[ix] || '').trim(); r[h] = v !== '' && !isNaN(v) ? Number(v) : v; }); rows.push(r); } return { rows: rows, cols: head, errors: errors }; }
+  function daRender(report) { var tbl = $('daTable'); if (!DA.rows.length) { tbl.innerHTML = '<p class="exp-help">No rows.</p>'; } else { var h = '<table class="exp-table"><thead><tr>' + DA.cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>'; DA.rows.slice(0, 60).forEach(function (r) { h += '<tr>' + DA.cols.map(function (c) { return '<td>' + esc(r[c]) + '</td>'; }).join('') + '</tr>'; }); h += '</tbody></table>' + (DA.rows.length > 60 ? '<p class="exp-help">Showing first 60 of ' + DA.rows.length + ' rows.</p>' : ''); tbl.innerHTML = h; }
+    var dupes = DA.rows.length - new Set(DA.rows.map(function (r) { return JSON.stringify(r); })).size; var missing = 0; DA.rows.forEach(function (r) { DA.cols.forEach(function (c) { if (r[c] === '' || r[c] === undefined) missing++; }); });
+    $('daReport').textContent = 'Validation report: ' + DA.rows.length + ' rows · ' + DA.cols.length + ' columns · ' + dupes + ' exact duplicate row(s) · ' + missing + ' empty cell(s).' + (report && report.length ? '\n' + report.join('\n') : '');
+    $('daSchema').textContent = DA.cols.map(function (c) { var nums = DA.rows.filter(function (r) { return typeof r[c] === 'number'; }).length; return c + ': ' + (nums > DA.rows.length / 2 ? 'number' : 'text') + ' (' + nums + '/' + DA.rows.length + ' numeric)'; }).join('\n') || '—';
+    var sel = $('daChartCol'); sel.innerHTML = DA.cols.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join(''); daChart(); }
+  function daChart() { var col = $('daChartCol').value; var box = $('daChart'); if (!col) { box.innerHTML = ''; return; } var vals = DA.rows.map(function (r) { return typeof r[col] === 'number' ? r[col] : 0; }).slice(0, 24); var max = Math.max.apply(null, vals.concat([1])); var bars = vals.map(function (v, i) { var h = Math.round(v / max * 110); return '<div title="Row ' + (i + 1) + ': ' + v + '" style="flex:1;background:linear-gradient(180deg,#22d3ee,#0e7490);height:' + Math.max(h, 2) + 'px;border-radius:3px 3px 0 0"></div>'; }).join(''); box.innerHTML = '<div style="display:flex;gap:3px;align-items:flex-end;height:118px;padding-top:8px">' + bars + '</div><p class="exp-help">Bar chart of “' + esc(col) + '” (first 24 rows, max ' + max + ').</p>'; }
+  if ($('daParse')) { $('daParse').addEventListener('click', function () { var r = daParseText($('daInput').value, ''); DA.rows = r.rows; DA.cols = r.cols; daRender(r.errors); });
+    $('daFile').addEventListener('change', function () { var f = $('daFile').files[0]; if (!f) return; if (/\.(xlsx|pdf)$/i.test(f.name)) { DA.rows = []; DA.cols = []; daRender(['“' + f.name + '” is a binary format (' + f.type + ') that this in-browser parser does not convert — export it to CSV first. Nothing was discarded silently.']); return; } var rd = new FileReader(); rd.onload = function () { $('daInput').value = String(rd.result); var r = daParseText(String(rd.result), f.name); DA.rows = r.rows; DA.cols = r.cols; daRender(r.errors); }; rd.readAsText(f); });
+    $('daChartCol').addEventListener('change', daChart);
+    $('daDedupe').addEventListener('click', function () { var seen = {}, before = DA.rows.length; DA.rows = DA.rows.filter(function (r) { var k = JSON.stringify(r); if (seen[k]) return false; seen[k] = 1; return true; }); daRender(['Removed ' + (before - DA.rows.length) + ' duplicate row(s).']); });
+    $('daTrim').addEventListener('click', function () { DA.rows.forEach(function (r) { DA.cols.forEach(function (c) { if (typeof r[c] === 'string') r[c] = r[c].replace(/\s+/g, ' ').trim(); }); }); daRender(['Cells trimmed and whitespace normalised.']); });
+    $('daConvert').addEventListener('click', function () { var f = $('daFormat').value; var out = ''; if (!DA.rows.length) { $('daOutput').value = ''; $('daReport').textContent = 'Parse some data first — nothing to convert.'; return; } if (f === 'json') out = JSON.stringify(DA.rows, null, 2); else if (f === 'api') out = JSON.stringify({ meta: { rows: DA.rows.length, columns: DA.cols, generatedBy: 'X20 Data Alchemy', at: new Date().toISOString() }, data: DA.rows }, null, 2); else if (f === 'csv') out = DA.cols.join(',') + '\n' + DA.rows.map(function (r) { return DA.cols.map(function (c) { var v = String(r[c] == null ? '' : r[c]); return v.indexOf(',') >= 0 ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n'); else if (f === 'sql') { var tn = ($('daTableName').value || 'records').replace(/[^A-Za-z0-9_]/g, '_'); out = 'CREATE TABLE IF NOT EXISTS ' + tn + ' (\n' + DA.cols.map(function (c) { return '  ' + c.replace(/[^A-Za-z0-9_]/g, '_') + ' TEXT'; }).join(',\n') + '\n);\n' + DA.rows.map(function (r) { return 'INSERT INTO ' + tn + ' (' + DA.cols.map(function (c) { return c.replace(/[^A-Za-z0-9_]/g, '_'); }).join(', ') + ') VALUES (' + DA.cols.map(function (c) { return typeof r[c] === 'number' ? r[c] : "'" + String(r[c] == null ? '' : r[c]).replace(/'/g, "''") + "'"; }).join(', ') + ');'; }).join('\n'); } $('daOutput').value = out; });
+    $('daExport').addEventListener('click', function () { if (!$('daOutput').value) { $('daReport').textContent = 'Convert first, then download.'; return; } var f = $('daFormat').value; download('alchemy-output.' + (f === 'sql' ? 'sql' : f === 'csv' ? 'csv' : 'json'), $('daOutput').value, 'text/plain'); });
+    $('daToSearch').addEventListener('click', function () { if (!DA.rows.length) return; S.datasets.unshift({ id: uid('ds'), name: 'Dataset (' + DA.cols.join(', ') + ')', rows: DA.rows.length, at: now() }); save(); gotoView('usearch'); }); }
+
+  /* ================= 5 · GLOBAL LANGUAGE ENGINE ================= */
+  var DICT = { 'welcome': { fr: 'Bienvenue', es: 'Bienvenido', de: 'Willkommen', ar: 'مرحباً', pt: 'Bem-vindo', yo: 'Kaabo', ha: 'Barka da zuwa', ig: 'Nnọọ' }, 'add to cart': { fr: 'Ajouter au panier', es: 'Añadir al carrito', de: 'In den Warenkorb', ar: 'أضف إلى السلة', pt: 'Adicionar ao carrinho', yo: 'Fi kun rira', ha: 'Ƙara zuwa kwando', ig: 'Tinye na nkata' }, 'checkout': { fr: 'Passer la commande', es: 'Finalizar compra', de: 'Zur Kasse', ar: 'إتمام الشراء', pt: 'Finalizar compra', yo: 'Sanwo', ha: 'Biya', ig: 'Kwụọ ụgwọ' }, 'thank you': { fr: 'Merci', es: 'Gracias', de: 'Danke', ar: 'شكراً لك', pt: 'Obrigado', yo: 'E se', ha: 'Na gode', ig: 'Daalu' }, 'home': { fr: 'Accueil', es: 'Inicio', de: 'Start', ar: 'الرئيسية', pt: 'Início', yo: 'Ile', ha: 'Gida', ig: 'Ụlọ' }, 'search': { fr: 'Rechercher', es: 'Buscar', de: 'Suchen', ar: 'بحث', pt: 'Pesquisar', yo: 'Wa', ha: 'Nema', ig: 'Chọọ' }, 'price': { fr: 'Prix', es: 'Precio', de: 'Preis', ar: 'السعر', pt: 'Preço', yo: 'Iye', ha: 'Farashi', ig: 'Ọnụ ahịa' }, 'buy now': { fr: 'Acheter maintenant', es: 'Comprar ahora', de: 'Jetzt kaufen', ar: 'اشترِ الآن', pt: 'Comprar agora', yo: 'Ra bayi', ha: 'Saya yanzu', ig: 'Zụta ugbu a' }, 'contact us': { fr: 'Contactez-nous', es: 'Contáctenos', de: 'Kontakt', ar: 'اتصل بنا', pt: 'Fale conosco', yo: 'Kan si wa', ha: 'Tuntuɓe mu', ig: 'Kpọtụrụ anyị' }, 'sign in': { fr: 'Se connecter', es: 'Iniciar sesión', de: 'Anmelden', ar: 'تسجيل الدخول', pt: 'Entrar', yo: 'Wo ile', ha: 'Shiga', ig: 'Banye' }, 'menu': { fr: 'Menu', es: 'Menú', de: 'Menü', ar: 'القائمة', pt: 'Menu', yo: 'Akojọ', ha: 'Menu', ig: 'Nchịkọta' }, 'about': { fr: 'À propos', es: 'Acerca de', de: 'Über uns', ar: 'حول', pt: 'Sobre', yo: 'Nipa', ha: 'Game da', ig: 'Banyere' } };
+  function lgTranslateLine(line, lang) { var key = line.trim().toLowerCase(); var gloss = S.glossary[key]; if (gloss) return gloss; if (DICT[key] && DICT[key][lang]) return DICT[key][lang]; return line.split(/\s+/).map(function (w) { var k = w.toLowerCase().replace(/[^a-z' -]/g, ''); return (DICT[k] && DICT[k][lang]) ? DICT[k][lang] : '[untranslated: ' + w + ']'; }).join(' '); }
+  if ($('lgTranslate')) { $('lgTranslate').addEventListener('click', function () { var lang = $('lgTarget').value; var lines = $('lgInput').value.split(/\n/).filter(function (l) { return l.trim(); }); if (!lines.length) { $('lgOutput').textContent = 'Enter at least one line of text.'; return; } var out = lines.map(function (l) { return l + '  →  ' + lgTranslateLine(l, lang); }); $('lgOutput').textContent = out.join('\n') + '\n\nStatus: ' + $('lgReview').value + ' · target: ' + lang + (lang === 'ar' ? ' · renders right-to-left in Arabic interfaces' : ''); $('lgOutput').dir = lang === 'ar' ? 'rtl' : 'ltr'; S.langHistory.unshift({ at: now(), lang: lang, lines: lines.length, status: $('lgReview').value }); save(); lgHistoryRender(); });
+    $('lgExport').addEventListener('click', function () { var lang = $('lgTarget').value; var obj = {}; $('lgInput').value.split(/\n/).filter(function (l) { return l.trim(); }).forEach(function (l) { obj[l.trim()] = lgTranslateLine(l, lang).replace(/\[untranslated: [^\]]+\]/g, function (m) { return m; }); }); download('lang-' + lang + '.json', JSON.stringify(obj, null, 2), 'application/json'); });
+    $('lgExtract').addEventListener('click', function () { var src = $('lgExtractIn').value; var found = []; try { var j = JSON.parse(src); (function walk(o) { if (typeof o === 'string') found.push(o); else if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { walk(o[k]); }); })(j); } catch (e) { var m, re = />([^<]{2,80})</g; while ((m = re.exec(src))) { if (m[1].trim()) found.push(m[1].trim()); } } found = found.filter(function (v, i) { return found.indexOf(v) === i; }).slice(0, 60); $('lgExtractOut').textContent = found.length ? found.join('\n') : 'No translatable strings found.'; if (found.length) $('lgInput').value = found.join('\n'); });
+    $('lgSaveGloss').addEventListener('click', function () { $('lgGlossary').value.split(/\n/).forEach(function (l) { var i = l.indexOf('='); if (i > 0) S.glossary[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim(); }); save(); $('lgExtractOut').textContent = 'Glossary saved — its terms win over the built-in dictionary.'; });
+    $('lgFormat').addEventListener('click', function () { try { var loc = $('lgLocale').value, amt = +$('lgAmount').value || 0; var money = new Intl.NumberFormat(loc, { style: 'currency', currency: $('lgCurrency').value }).format(amt); var date = new Intl.DateTimeFormat(loc, { dateStyle: 'full' }).format(new Date()); $('lgFormatOut').textContent = 'Amount: ' + money + '\nToday: ' + date + '\nLocale: ' + loc; } catch (e) { $('lgFormatOut').textContent = 'Formatting error: ' + e.message; } }); }
+  function lgHistoryRender() { var el = $('lgHistory'); if (el) el.textContent = S.langHistory.length ? S.langHistory.slice(0, 8).map(function (h) { return h.at + ' — ' + h.lines + ' line(s) → ' + h.lang + ' · ' + h.status; }).join('\n') : 'Translation history: empty.'; }
+  lgHistoryRender();
+
+  /* ================= 6 · COMMERCE STUDIO ================= */
+  function money(n) { return '₦' + Number(n || 0).toLocaleString('en-NG', { maximumFractionDigits: 2 }); }
+  function cmPayStatus() { var el = $('cmPayStatus'); if (!el) return; var pays = S.bridge.filter(function (c) { return /stripe|paystack|flutterwave|payment/i.test(c.name + ' ' + c.service); }); el.textContent = pays.length ? 'Connected via Universal Bridge: ' + pays.map(function (p) { return p.name + ' (' + p.health + ')'; }).join(', ') + '. Live charging still runs through the provider’s own hosted checkout — this page never touches card numbers.' : 'Not connected. Add a connection in Universal Bridge, then it will be listed here. Orders below are recorded locally as “unpaid — record only”.'; }
+  function cmRenderProducts() { var el = $('cmProducts'); if (!el) return; el.innerHTML = S.products.length ? '' : '<p class="exp-help">No products yet — add one.</p>'; S.products.forEach(function (p) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(p.name) + '</b> · ' + money(p.price) + '<br><span class="exp-tag">' + esc(p.type) + '</span> <span class="exp-tag">' + esc(p.cat || 'General') + '</span> <span class="exp-tag ' + (p.stock > 0 ? 'ok' : 'bad') + '">Stock ' + p.stock + '</span></span>'; var w = document.createElement('span'); w.className = 'exp-row'; var add = document.createElement('button'); add.className = 'exp-btn'; add.type = 'button'; add.textContent = 'Add to cart'; add.addEventListener('click', function () { if (p.stock <= 0) { $('cmCart').textContent = '“' + p.name + '” is out of stock.'; return; } S.cart.push(p.id); save(); cmRenderCart(); }); var del = document.createElement('button'); del.className = 'exp-btn danger'; del.type = 'button'; del.textContent = 'Remove'; del.addEventListener('click', function () { S.products = S.products.filter(function (x) { return x.id !== p.id; }); save(); cmRenderProducts(); }); w.appendChild(add); w.appendChild(del); d.appendChild(w); el.appendChild(d); }); }
+  function cmTotals() { var sub = 0; S.cart.forEach(function (id) { var p = S.products.filter(function (x) { return x.id === id; })[0]; if (p) sub += +p.price; }); var tax = sub * ((S.store.tax || 0) / 100); var ship = S.cart.length ? (+S.store.ship || 0) : 0; return { sub: sub, tax: tax, ship: ship, total: sub + tax + ship }; }
+  function cmRenderCart() { var el = $('cmCart'); if (!el) return; if (!S.cart.length) { el.textContent = 'Cart is empty — use “Add” on a product.'; return; } var names = {}; S.cart.forEach(function (id) { var p = S.products.filter(function (x) { return x.id === id; })[0]; if (p) names[p.name] = (names[p.name] || 0) + 1; }); var t = cmTotals(); el.textContent = Object.keys(names).map(function (n) { return n + ' × ' + names[n]; }).join('\n') + '\nSubtotal ' + money(t.sub) + ' · Tax ' + money(t.tax) + ' · Shipping ' + money(t.ship) + '\nTOTAL ' + money(t.total); }
+  function cmRenderOrders() { var el = $('cmOrders'); if (!el) return; el.innerHTML = S.orders.length ? '' : '<p class="exp-help">No orders recorded yet.</p>'; S.orders.slice(0, 12).forEach(function (o) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(o.id) + '</b> · ' + esc(o.customer) + ' · ' + money(o.total) + '<br><span class="exp-tag warn">' + esc(o.status) + '</span> <span class="exp-tag">' + esc(o.at) + '</span></span>'; var rf = document.createElement('button'); rf.className = 'exp-btn'; rf.type = 'button'; rf.textContent = o.status.indexOf('Refunded') === 0 ? 'Refunded ✓' : 'Mark refunded'; rf.addEventListener('click', function () { o.status = 'Refunded — recorded locally'; save(); cmRenderOrders(); cmTotalsRender(); }); d.appendChild(rf); el.appendChild(d); }); cmTotalsRender(); }
+  function cmTotalsRender() { var el = $('cmTotals'); if (el) el.textContent = 'Sales: ' + S.orders.length + ' order(s) · ' + money(S.orders.reduce(function (a, o) { return a + (+o.total || 0); }, 0)) + ' recorded.'; }
+  var lastInvoice = '';
+  if ($('cmAddProduct')) { $('cmStore').value = S.store.name; $('cmTax').value = S.store.tax; $('cmShip').value = S.store.ship; cmPayStatus(); cmRenderProducts(); cmRenderCart(); cmRenderOrders();
+    $('cmSaveStore').addEventListener('click', function () { S.store = { name: $('cmStore').value.trim() || 'My X20 Store', tax: +$('cmTax').value || 0, ship: +$('cmShip').value || 0 }; save(); cmRenderCart(); });
+    $('cmAddProduct').addEventListener('click', function () { var n = $('cmPName').value.trim(); if (!n) { $('cmCart').textContent = 'Error: product name is required.'; return; } S.products.unshift({ id: uid('prod'), name: n, price: +$('cmPPrice').value || 0, stock: parseInt($('cmPStock').value, 10) || 0, type: $('cmPType').value, cat: $('cmPCat').value.trim() }); save(); cmRenderProducts(); });
+    $('cmClearCart').addEventListener('click', function () { S.cart = []; save(); cmRenderCart(); });
+    $('cmCheckout').addEventListener('click', function () { if (!S.cart.length) { $('cmCart').textContent = 'Cart is empty — nothing to record.'; return; } var t = cmTotals(); var counts = {}; S.cart.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; }); Object.keys(counts).forEach(function (id) { var p = S.products.filter(function (x) { return x.id === id; })[0]; if (p) p.stock = Math.max(0, p.stock - counts[id]); }); var order = { id: 'ORD-' + Date.now().toString(36).toUpperCase(), customer: $('cmCustomer').value.trim() || 'Walk-in customer', items: S.cart.length, total: Math.round(t.total * 100) / 100, status: 'Unpaid — record only (no payment provider connected)', at: now() }; S.orders.unshift(order); lastInvoice = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Invoice ' + order.id + '</title></head><body style="font-family:sans-serif"><h1>' + esc(S.store.name) + '</h1><p>Invoice <b>' + order.id + '</b> · ' + esc(order.at) + '</p><p>Customer: ' + esc(order.customer) + '</p><p>Items: ' + order.items + '</p><p>Subtotal: ' + money(t.sub) + '<br>Tax: ' + money(t.tax) + '<br>Shipping: ' + money(t.ship) + '</p><h2>Total: ' + money(t.total) + '</h2><p>Status: ' + esc(order.status) + '</p></body></html>'; S.cart = []; save(); cmRenderProducts(); cmRenderCart(); cmRenderOrders(); });
+    $('cmInvoice').addEventListener('click', function () { if (!lastInvoice) { $('cmCart').textContent = 'Record an order first — its invoice becomes downloadable.'; return; } download('invoice.html', lastInvoice, 'text/html'); });
+    $('cmExportReport').addEventListener('click', function () { var csv = 'order_id,customer,items,total,status,date\n' + S.orders.map(function (o) { return [o.id, '"' + String(o.customer).replace(/"/g, '""') + '"', o.items, o.total, '"' + o.status + '"', '"' + o.at + '"'].join(','); }).join('\n'); download('sales-report.csv', csv, 'text/csv'); }); }
+
+  /* ================= 7 · MEDIA ENGINE ================= */
+  var ME = { img: null, audioCtx: null, audioBuf: null, audioSrc: null, trimIn: null, trimOut: null, gray: false };
+  function meDrawImage() { var cv = $('meCanvas'); if (!cv || !ME.img) return; var ctx = cv.getContext('2d'); var f = 'brightness(' + $('meBright').value + '%) contrast(' + $('meContrast').value + '%) saturate(' + $('meSat').value + '%)' + (ME.gray ? ' grayscale(100%)' : ''); ctx.filter = f; ctx.clearRect(0, 0, cv.width, cv.height); var sc = Math.min(cv.width / ME.img.width, cv.height / ME.img.height); var w = ME.img.width * sc, h = ME.img.height * sc; ctx.drawImage(ME.img, (cv.width - w) / 2, (cv.height - h) / 2, w, h); ctx.filter = 'none'; $('meImgStatus').textContent = 'Image loaded: ' + ME.img.width + '×' + ME.img.height + ' · filters: ' + f; }
+  function meRenderProjects() { var el = $('meProjects'); if (!el) return; var items = S.mediaProjects.concat(S.assets.map(function (a) { return { name: a, at: 'from asset library' }; })).concat(S.sceneInbox.map(function (a) { return { name: a.name, at: a.at }; })); el.innerHTML = items.length ? '' : '<p class="exp-help">No media projects yet.</p>'; items.slice(0, 12).forEach(function (p) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(p.name) + '</b> <span class="exp-tag">' + esc(p.at) + '</span></span>'; el.appendChild(d); }); }
+  if ($('meImgFile')) { ['meBright', 'meContrast', 'meSat'].forEach(function (id) { $(id).addEventListener('input', meDrawImage); });
+    $('meImgFile').addEventListener('change', function () { var f = $('meImgFile').files[0]; if (!f) return; var img = new Image(); img.onload = function () { ME.img = img; meDrawImage(); }; img.onerror = function () { $('meImgStatus').textContent = 'That file could not be read as an image.'; }; img.src = URL.createObjectURL(f); });
+    $('meGray').addEventListener('click', function () { ME.gray = !ME.gray; meDrawImage(); });
+    $('meReset').addEventListener('click', function () { $('meBright').value = 100; $('meContrast').value = 100; $('meSat').value = 100; ME.gray = false; meDrawImage(); });
+    $('meExportImg').addEventListener('click', function () { if (!ME.img) { $('meImgStatus').textContent = 'Load an image first — nothing to export.'; return; } $('meCanvas').toBlob(function (b) { if (!b) { $('meImgStatus').textContent = 'Export failed in this browser.'; return; } var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'x20-media-image.png'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 400); $('meImgStatus').textContent = 'PNG exported with the current filters applied.'; }, 'image/png'); });
+    $('meToCreator').addEventListener('click', function () { if (!ME.img) return; S.assets.unshift('Edited image ' + ME.img.width + '×' + ME.img.height + ' (' + now() + ')'); save(); meRenderProjects(); gotoView('creator'); });
+    $('meVidFile').addEventListener('change', function () { var f = $('meVidFile').files[0]; if (!f) return; $('meVideo').src = URL.createObjectURL(f); ME.trimIn = null; ME.trimOut = null; $('meVidStatus').textContent = 'Loaded “' + f.name + '” locally. Use the controls to set trim points.'; });
+    $('meSetIn').addEventListener('click', function () { ME.trimIn = $('meVideo').currentTime || 0; $('meVidStatus').textContent = 'Trim start set at ' + ME.trimIn.toFixed(1) + 's.'; });
+    $('meSetOut').addEventListener('click', function () { ME.trimOut = $('meVideo').currentTime || 0; $('meVidStatus').textContent = 'Trim end set at ' + ME.trimOut.toFixed(1) + 's.'; });
+    $('mePlayTrim').addEventListener('click', function () { var v = $('meVideo'); if (ME.trimIn === null) { $('meVidStatus').textContent = 'Set a trim start first.'; return; } v.currentTime = ME.trimIn; v.play(); var chk = setInterval(function () { if (ME.trimOut !== null && v.currentTime >= ME.trimOut) { v.pause(); clearInterval(chk); } if (v.paused && v.currentTime === 0) clearInterval(chk); }, 200); });
+    $('meAudFile').addEventListener('change', function () { var f = $('meAudFile').files[0]; if (!f) return; $('meAudStatus').textContent = 'Decoding “' + f.name + '”…'; try { ME.audioCtx = ME.audioCtx || new (window.AudioContext || window.webkitAudioContext)(); f.arrayBuffer().then(function (buf) { return ME.audioCtx.decodeAudioData(buf); }).then(function (dec) { ME.audioBuf = dec; var cv = $('meWave'), ctx = cv.getContext('2d'); var data = dec.getChannelData(0); ctx.fillStyle = '#02070d'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.fillStyle = '#22d3ee'; var step = Math.ceil(data.length / cv.width); for (var x = 0; x < cv.width; x++) { var min = 1, max = -1; for (var i = 0; i < step; i++) { var v = data[x * step + i] || 0; if (v < min) min = v; if (v > max) max = v; } ctx.fillRect(x, (1 + min) * 55, 1, Math.max(1, (max - min) * 55)); } $('meAudStatus').textContent = 'Waveform drawn from the real audio · ' + dec.duration.toFixed(1) + 's · ' + dec.numberOfChannels + ' channel(s).'; }).catch(function (e) { $('meAudStatus').textContent = 'Could not decode that audio file: ' + e.message; }); } catch (e) { $('meAudStatus').textContent = 'Web Audio is not available in this browser.'; } });
+    $('mePlayAud').addEventListener('click', function () { if (!ME.audioCtx || !ME.audioBuf) { $('meAudStatus').textContent = 'Load an audio file first.'; return; } if (ME.audioSrc) { try { ME.audioSrc.stop(); } catch (e) { } ME.audioSrc = null; return; } if (ME.audioCtx.state === 'suspended') ME.audioCtx.resume(); ME.audioSrc = ME.audioCtx.createBufferSource(); ME.audioSrc.buffer = ME.audioBuf; ME.audioSrc.connect(ME.audioCtx.destination); ME.audioSrc.onended = function () { ME.audioSrc = null; }; ME.audioSrc.start(); });
+    $('meAnimPlay').addEventListener('click', function () { var box = $('meAnimBox'); var dur = +$('meAnimDur').value * 1000; box.animate([{ left: '4px', transform: 'rotate(0deg)' }, { left: '45%', transform: 'rotate(180deg) scale(1.25)' }, { left: 'calc(100% - 40px)', transform: 'rotate(360deg)' }], { duration: dur, easing: 'ease-in-out', fill: 'forwards' }); });
+    $('meAnimCss').addEventListener('click', function () { var d = $('meAnimDur').value; $('meAnimOut').textContent = '@keyframes x20move {\n  0% { left: 4px; transform: rotate(0deg); }\n  50% { left: 45%; transform: rotate(180deg) scale(1.25); }\n  100% { left: calc(100% - 40px); transform: rotate(360deg); }\n}\n.box { animation: x20move ' + d + 's ease-in-out forwards; }'; download('x20-animation.css', $('meAnimOut').textContent, 'text/css'); });
+    $('meSaveProj').addEventListener('click', function () { var n = $('meProjName').value.trim(); if (!n) { $('meImgStatus').textContent = 'Give the project a name first.'; return; } S.mediaProjects.unshift({ name: n, at: now() }); save(); meRenderProjects(); });
+    meRenderProjects(); document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.nav-btn[data-view="mediaeng"]')) setTimeout(meRenderProjects, 60); }); }
+
+  /* ================= 8 · KNOWLEDGE CONSTRUCTOR ================= */
+  function knStatus() { var el = $('knStatus'); if (!el) return; var c = S.course; el.textContent = c ? 'Course “' + c.title + '” · ' + c.sections.length + ' section(s) · ' + c.sections.reduce(function (a, s) { return a + s.lessons.length; }, 0) + ' lesson(s) · ' + c.quiz.length + ' quiz question(s). Version ' + c.version + '.' : 'No course yet.'; knOutline(); knPreview(); }
+  function knOutline() { var el = $('knOutline'); if (!el) return; var c = S.course; if (!c) { el.innerHTML = '<p class="exp-help">Your course structure appears here.</p>'; return; } el.innerHTML = ''; c.sections.forEach(function (s) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(s.title) + '</b><br>' + s.lessons.map(function (l) { return '<span class="exp-tag">' + esc(l.title) + '</span>'; }).join(' ') + '</span>'; el.appendChild(d); }); if (c.quiz.length) { var q = document.createElement('div'); q.className = 'exp-item'; q.innerHTML = '<span><b>Quiz</b> <span class="exp-tag">' + c.quiz.length + ' question(s)</span></span>'; el.appendChild(q); } }
+  function knPreview() { var el = $('knPreview'); if (!el) return; var c = S.course; if (!c) { el.textContent = 'Create a course to preview it here. Quiz answers are checked instantly.'; $('knProgress').textContent = 'Progress: 0 of 0 lessons marked complete.'; return; } var h = '<b style="color:#e8f6ff">' + esc(c.title) + '</b>\n'; var total = 0, done = 0; c.sections.forEach(function (s, si) { h += '\n— ' + esc(s.title) + ' —\n'; s.lessons.forEach(function (l, li) { total++; var k = si + ':' + li; if (S.docProgress[k]) done++; h += (S.docProgress[k] ? '✓ ' : '· ') + esc(l.title) + '\n'; }); }); c.quiz.forEach(function (q, qi) { h += '\nQ' + (qi + 1) + ': ' + esc(q.q) + '\n  A) ' + esc(q.a) + '   B) ' + esc(q.w) + '\n'; }); el.innerHTML = h.replace(/\n/g, '<br>'); if (c.quiz.length) { var row = document.createElement('div'); row.className = 'exp-row'; c.quiz.forEach(function (q, qi) { var b1 = document.createElement('button'); b1.className = 'exp-btn'; b1.type = 'button'; b1.textContent = 'Q' + (qi + 1) + ' answer A'; b1.addEventListener('click', function () { $('knProgress').textContent = 'Q' + (qi + 1) + ': A is correct ✓ — “' + q.a + '” is the right answer.'; }); var b2 = document.createElement('button'); b2.className = 'exp-btn'; b2.type = 'button'; b2.textContent = 'Q' + (qi + 1) + ' answer B'; b2.addEventListener('click', function () { $('knProgress').textContent = 'Q' + (qi + 1) + ': B is not correct — the answer is “' + q.a + '”.'; }); row.appendChild(b1); row.appendChild(b2); }); el.appendChild(row); }
+    var doneBtn = document.createElement('button'); doneBtn.className = 'exp-btn'; doneBtn.type = 'button'; doneBtn.textContent = 'Mark next lesson complete'; doneBtn.addEventListener('click', function () { outer: for (var si = 0; si < c.sections.length; si++) { for (var li = 0; li < c.sections[si].lessons.length; li++) { var k = si + ':' + li; if (!S.docProgress[k]) { S.docProgress[k] = true; break outer; } } } save(); knPreview(); }); el.appendChild(doneBtn);
+    var doneCount = Object.keys(S.docProgress).filter(function (k) { return S.docProgress[k]; }).length; $('knProgress').textContent = 'Progress: ' + Math.min(doneCount, total) + ' of ' + total + ' lessons marked complete.'; }
+  if ($('knCreate')) { $('knCreate').addEventListener('click', function () { var t = $('knTitle').value.trim(); if (!t) { $('knStatus').textContent = 'Error: a course title is required.'; return; } S.course = { title: t, sections: [{ title: $('knSection').value.trim() || 'Section 1', lessons: [] }], quiz: [], version: 1 }; S.docProgress = {}; save(); knStatus(); });
+    $('knAddSection').addEventListener('click', function () { if (!S.course) { $('knStatus').textContent = 'Create the course first.'; return; } S.course.sections.push({ title: $('knSection').value.trim() || 'Section ' + (S.course.sections.length + 1), lessons: [] }); S.course.version++; save(); knStatus(); });
+    $('knAddLesson').addEventListener('click', function () { if (!S.course) { $('knStatus').textContent = 'Create the course first.'; return; } var t = $('knLesson').value.trim(); if (!t) { $('knStatus').textContent = 'Error: lesson title required.'; return; } S.course.sections[S.course.sections.length - 1].lessons.push({ title: t, body: $('knLessonBody').value }); S.course.version++; save(); knStatus(); });
+    $('knAddQuiz').addEventListener('click', function () { if (!S.course) { $('knStatus').textContent = 'Create the course first.'; return; } if (!$('knQ').value.trim() || !$('knQA').value.trim()) { $('knStatus').textContent = 'Error: question and correct answer required.'; return; } S.course.quiz.push({ q: $('knQ').value.trim(), a: $('knQA').value.trim(), w: $('knQW').value.trim() || 'None of the above' }); S.course.version++; save(); knStatus(); });
+    $('knExport').addEventListener('click', function () { if (!S.course) return; download('course.json', JSON.stringify(S.course, null, 2), 'application/json'); });
+    $('knRefreshPreview').addEventListener('click', knPreview);
+    $('knGenDoc').addEventListener('click', function () { var type = $('knDocType').value, topic = $('knDocTopic').value.trim() || 'Your Product'; $('knDocOut').value = '# ' + topic + ' — ' + type + '\n\n## Overview\nWhat ' + topic + ' is, who it is for, and what it does.\n\n## Getting started\n1. Install / open ' + topic + '.\n2. Complete the first-run setup.\n3. Follow the quick-start.\n\n## Main workflows\n- Workflow A: step-by-step (edit this).\n- Workflow B: step-by-step (edit this).\n\n## Troubleshooting\n| Problem | Likely cause | Fix |\n|---|---|---|\n| Won\'t start | Missing dependency | Reinstall and retry |\n\n## Support\nWhere to get help, and what information to include.\n\n_Draft generated by X20 Knowledge Constructor — source references and manual edits are yours to keep._'; });
+    $('knDocExport').addEventListener('click', function () { if ($('knDocOut').value) download('documentation.md', $('knDocOut').value, 'text/markdown'); });
+    knStatus(); }
+
+  /* ================= 9 · APP UNIVERSE ================= */
+  function auRender() { var el = $('auList'); if (!el) return; el.innerHTML = S.apps.length ? '' : '<p class="exp-help">Apps you create or receive from Creator Factory appear here.</p>'; S.apps.forEach(function (a) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(a.name) + '</b> · v' + esc(a.ver) + '<br><span class="exp-tag">' + esc(a.desc || '') + '</span> <span class="exp-tag">perms: ' + esc((a.perms || []).join(', ') || 'none') + '</span> <span class="exp-tag ' + (a.installed ? 'ok' : 'warn') + '">' + (a.installed ? 'Installed' : 'Not installed') + '</span></span>'; var w = document.createElement('span'); w.className = 'exp-row'; var open = document.createElement('button'); open.className = 'exp-btn primary'; open.type = 'button'; open.textContent = 'Open'; open.addEventListener('click', function () { a.installed = true; save(); $('auFrame').srcdoc = '<!DOCTYPE html><html><body style="background:#0b1220;color:#e8f6ff;margin:0;padding:18px">' + a.html + '</body></html>'; $('auLaunchNote').textContent = 'Running “' + a.name + '” v' + a.ver + ' in the sandbox with permissions: ' + ((a.perms || []).join(', ') || 'none') + '.'; auRender(); }); var tog = document.createElement('button'); tog.className = 'exp-btn'; tog.type = 'button'; tog.textContent = a.installed ? 'Uninstall' : 'Install'; tog.addEventListener('click', function () { a.installed = !a.installed; save(); auRender(); }); var del = document.createElement('button'); del.className = 'exp-btn danger'; del.type = 'button'; del.textContent = 'Remove'; del.addEventListener('click', function () { S.apps = S.apps.filter(function (x) { return x.id !== a.id; }); save(); auRender(); }); w.appendChild(open); w.appendChild(tog); w.appendChild(del); d.appendChild(w); el.appendChild(d); }); var st = $('auStatus'); if (st) st.textContent = 'Registry: ' + S.apps.length + ' app(s) · ' + S.apps.filter(function (a) { return a.installed; }).length + ' installed.'; var sz = $('auStorage'); if (sz) { try { sz.textContent = 'App Universe records use about ' + Math.round(JSON.stringify(S.apps).length / 102.4) / 10 + ' KB of this browser’s X20 storage.'; } catch (e) { sz.textContent = '—'; } } }
+  if ($('auCreate')) { $('auCreate').addEventListener('click', function () { var n = $('auName').value.trim(); if (!n) { $('auStatus').textContent = 'Error: app name required.'; return; } var perms = qsa('.au-perm').filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); if (!perms.length) perms = ['display']; S.apps.unshift({ id: uid('app'), name: n, desc: $('auDesc').value.trim(), html: $('auHtml').value, perms: perms, ver: $('auVer').value.trim() || '1.0.0', installed: true }); save(); auRender(); });
+    $('auCloseApp').addEventListener('click', function () { $('auFrame').srcdoc = ''; $('auLaunchNote').textContent = 'App closed. Open another from the registry.'; });
+    auRender(); }
+
+  /* ================= 10 · RESOURCE EXCHANGE ================= */
+  var RXCAT = [ { n: 'Compute — 2 vCPU / 4 GB (indicative)', p: 0.05, u: '/hour' }, { n: 'Compute — 8 vCPU / 32 GB (indicative)', p: 0.34, u: '/hour' }, { n: 'GPU — 1× 24 GB class (indicative)', p: 0.89, u: '/hour' }, { n: 'Object storage — 1 TB (indicative)', p: 23, u: '/month' }, { n: 'Rendering node — 16 vCPU (indicative)', p: 0.62, u: '/hour' }, { n: 'Bandwidth — 1 TB egress (indicative)', p: 45, u: '/TB' } ];
+  var RXSEL = null;
+  function rxEstimate() { var el = $('rxEstimate'); if (!el) return; if (!RXSEL) { el.textContent = 'Estimate: pick a resource from the catalog.'; return; } var hrs = +$('rxHours').value || 1; var cost = RXSEL.u === '/hour' ? RXSEL.p * hrs : RXSEL.p; el.textContent = 'Estimate: ' + RXSEL.n + ' × ' + (RXSEL.u === '/hour' ? hrs + ' hour(s)' : '1 unit') + ' ≈ $' + cost.toFixed(2) + ' (indicative catalog estimate, not a live provider quote). Budget: $' + (+$('rxBudget').value || 0) + '.'; }
+  function rxRender() { var cat = $('rxCatalog'); if (!cat) return; cat.innerHTML = ''; RXCAT.forEach(function (r) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(r.n) + '</b><br><span class="exp-tag">$' + r.p + ' ' + esc(r.u) + ' · indicative</span> <span class="exp-tag ok">Catalog listed</span></span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Select'; b.addEventListener('click', function () { RXSEL = r; $('rxName').value = r.n; rxEstimate(); }); d.appendChild(b); cat.appendChild(d); }); var el = $('rxList'); el.innerHTML = S.allocations.length ? '' : '<p class="exp-help">No allocations yet.</p>'; var used = 0; S.allocations.forEach(function (a) { used += a.cost; var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(a.name) + '</b> · $' + a.cost.toFixed(2) + '<br><span class="exp-tag">For: ' + esc(a.project) + '</span> <span class="exp-tag">' + esc(a.at) + '</span></span>'; var rel = document.createElement('button'); rel.className = 'exp-btn danger'; rel.type = 'button'; rel.textContent = 'Release'; rel.addEventListener('click', function () { S.allocations = S.allocations.filter(function (x) { return x.id !== a.id; }); save(); rxRender(); }); d.appendChild(rel); el.appendChild(d); }); $('rxUsage').textContent = 'Budget used: $' + used.toFixed(2) + ' of $' + (+($('rxBudget') ? $('rxBudget').value : 50) || 50) + ' recorded in X20. No provider has charged anything from this page.'; }
+  if ($('rxAllocate')) { ['rxHours', 'rxBudget'].forEach(function (id) { $(id).addEventListener('input', function () { rxEstimate(); rxRender(); }); }); $('rxAllocate').addEventListener('click', function () { if (!RXSEL) { $('rxEstimate').textContent = 'Error: select a resource from the catalog first.'; return; } if (!$('rxConfirm').checked) { $('rxEstimate').textContent = 'Error: explicit confirmation is required — tick the confirmation box. Nothing has been allocated or charged.'; return; } var hrs = +$('rxHours').value || 1; var cost = RXSEL.u === '/hour' ? RXSEL.p * hrs : RXSEL.p; var used = S.allocations.reduce(function (a, x) { return a + x.cost; }, 0); if (used + cost > (+$('rxBudget').value || 0)) { $('rxEstimate').textContent = 'Error: this would exceed your budget limit — raise the budget or release a resource. Nothing allocated.'; return; } S.allocations.unshift({ id: uid('rx'), name: RXSEL.n, cost: Math.round(cost * 100) / 100, project: $('rxProject').value, at: now() }); save(); $('rxConfirm').checked = false; rxRender(); $('rxEstimate').textContent = 'Allocation recorded in X20 for ' + $('rxProject').value + '. Connect the provider in Universal Bridge to provision it live.'; }); rxRender(); rxEstimate(); }
+
+  /* ================= 11 · HOLOGRAPHIC DESK ================= */
+  var HDN = 0;
+  function hdWin(title, bodyHTML, x, y) { var desk = $('hdDesk'); if (!desk) return null; var w = document.createElement('div'); w.className = 'exp-win'; w.style.left = (x || 14 + (HDN % 5) * 26) + 'px'; w.style.top = (y || 14 + (HDN % 4) * 30) + 'px'; HDN++; var h = document.createElement('header'); h.innerHTML = '<span>' + esc(title) + '</span>'; var xBtn = document.createElement('button'); xBtn.className = 'exp-btn danger'; xBtn.type = 'button'; xBtn.textContent = '✕'; xBtn.style.padding = '1px 7px'; xBtn.addEventListener('click', function () { w.remove(); hdStatus(); }); h.appendChild(xBtn); var b = document.createElement('div'); b.className = 'wb'; b.innerHTML = bodyHTML; w.appendChild(h); w.appendChild(b); desk.appendChild(w); hdDrag(w, h); hdStatus(); return w; }
+  function hdDrag(w, handle) { handle.addEventListener('pointerdown', function (e) { if (e.target.tagName === 'BUTTON') return; var dx = e.clientX - w.offsetLeft, dy = e.clientY - w.offsetTop; function mv(ev) { var desk = $('hdDesk'); w.style.left = Math.max(0, Math.min(desk.clientWidth - 60, ev.clientX - dx)) + 'px'; w.style.top = Math.max(0, Math.min(desk.clientHeight - 30, ev.clientY - dy)) + 'px'; } function up() { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', up); } document.addEventListener('pointermove', mv); document.addEventListener('pointerup', up); }); }
+  function hdStatus() { var n = qsa('.exp-win', $('hdDesk')).length; var el = $('hdStatus'); if (el) el.textContent = n ? n + ' panel(s) on the desk — drag by title bars, resize note areas from the corner.' : 'Desk empty — add a panel or load a template.'; }
+  function hdSerialize() { return qsa('.exp-win', $('hdDesk')).map(function (w) { var ta = w.querySelector('textarea'); return { title: w.querySelector('header span').textContent, text: ta ? ta.value : w.querySelector('.wb').textContent, x: parseInt(w.style.left, 10) || 10, y: parseInt(w.style.top, 10) || 10 }; }); }
+  function hdRenderSaved() { var el = $('hdSaved'); if (!el) return; el.innerHTML = S.desks.length ? '<label class="exp-lbl">Saved desks</label>' : ''; S.desks.forEach(function (d) { var it = document.createElement('div'); it.className = 'exp-item'; it.innerHTML = '<span><b>' + esc(d.name) + '</b> <span class="exp-tag">' + d.panels.length + ' panels · ' + esc(d.at) + '</span></span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Restore'; b.addEventListener('click', function () { $('hdDesk').innerHTML = ''; HDN = 0; d.panels.forEach(function (p) { hdWin(p.title, '<textarea>' + esc(p.text) + '</textarea>', p.x, p.y); }); }); it.appendChild(b); el.appendChild(it); }); }
+  if ($('hdAddNote')) { $('hdAddNote').addEventListener('click', function () { hdWin('Note', '<textarea placeholder="Type here…"></textarea>'); });
+    $('hdAddBoard').addEventListener('click', function () { hdWin('Project board', 'To do · Doing · Done<br>Drag cards between projects in their own sections — this board is your spatial overview.'); });
+    $('hdAddTasks').addEventListener('click', function () { hdWin('Task list', '<textarea>☐ First task&#10;☐ Second task</textarea>'); });
+    $('hdTemplate').addEventListener('change', function () { var t = $('hdTemplate').value; if (!t) return; $('hdDesk').innerHTML = ''; HDN = 0; var layouts = { dev: [['Terminal notes', 16, 16], ['Code board', 300, 30], ['Task list', 60, 220]], design: [['Mood board', 20, 20], ['Asset notes', 330, 60], ['Note', 120, 240]], research: [['Sources', 16, 16], ['Findings', 320, 24], ['Note', 160, 230]], media: [['Timeline notes', 16, 16], ['Asset board', 330, 40], ['Export checklist', 90, 230]] }; (layouts[t] || []).forEach(function (L) { hdWin(L[0], '<textarea></textarea>', L[1], L[2]); }); $('hdTemplate').value = ''; });
+    $('hdSave').addEventListener('click', function () { var panels = hdSerialize(); if (!panels.length) { hdStatus(); return; } S.desks.unshift({ id: uid('desk'), name: 'Desk ' + (S.desks.length + 1), panels: panels, at: now() }); save(); hdRenderSaved(); });
+    $('hdClear').addEventListener('click', function () { $('hdDesk').innerHTML = ''; HDN = 0; hdStatus(); });
+    $('hdOpenCreator').addEventListener('click', function () { gotoView('creator'); }); $('hdOpenMedia').addEventListener('click', function () { gotoView('mediaeng'); }); $('hdOpenKnowledge').addEventListener('click', function () { gotoView('knowledge'); });
+    hdRenderSaved(); hdStatus(); }
+
+  /* ================= 12 · UNIVERSAL SEARCH ================= */
+  function usIndex() { var idx = []; qsa('.nav-btn[data-view]').forEach(function (b) { var v = b.getAttribute('data-view'); if (['creator', 'bridge', 'reality', 'alchemy', 'language', 'commerce', 'mediaeng', 'knowledge', 'appuniverse', 'resourcex', 'holodesk', 'usearch', 'pfactory', 'collab', 'identity'].indexOf(v) < 0) idx.push({ t: 'Module', name: b.textContent.trim(), view: v }); });
+    try { if (window.X20Plugins && Array.isArray(window.X20Plugins)) window.X20Plugins.forEach(function (p) { idx.push({ t: 'Plugin', name: p.name || p.id, view: 'plugins' }); }); } catch (e) { }
+    qsa('[data-view-panel="plugins"] .plug-card h3, #plugGrid h3').forEach(function (h) { idx.push({ t: 'Plugin', name: h.textContent.trim(), view: 'plugins' }); });
+    S.creator.forEach(function (p) { idx.push({ t: 'Project', name: p.prompt.slice(0, 50), view: 'creator' }); });
+    S.products.forEach(function (p) { idx.push({ t: 'Product', name: p.name, view: 'commerce' }); });
+    if (S.course) idx.push({ t: 'Course', name: S.course.title, view: 'knowledge' });
+    S.apps.forEach(function (a) { idx.push({ t: 'App', name: a.name, view: 'appuniverse' }); });
+    S.datasets.forEach(function (d) { idx.push({ t: 'Dataset', name: d.name, view: 'alchemy' }); });
+    S.desks.forEach(function (d) { idx.push({ t: 'Desk', name: d.name, view: 'holodesk' }); });
+    S.bridge.forEach(function (c) { idx.push({ t: 'Connection', name: c.name, view: 'bridge' }); });
+    S.scenes.forEach(function (s2) { idx.push({ t: 'Project', name: s2.name, view: 'reality' }); });
+    S.mediaProjects.forEach(function (m) { idx.push({ t: 'Project', name: m.name, view: 'mediaeng' }); });
+    Object.keys(S.pfConfigs).forEach(function (k) { idx.push({ t: 'Project', name: k, view: 'pfactory' }); });
+    return idx; }
+  function usFuzzy(q, name) { q = q.toLowerCase(); name = name.toLowerCase(); if (name.indexOf(q) >= 0) return true; var qi = 0; for (var i = 0; i < name.length && qi < q.length; i++) { if (name[i] === q[qi]) qi++; } return qi >= Math.max(2, q.length - 1); }
+  function usRun() { var q = $('usQuery').value.trim(); var typeF = $('usType').value; var res = $('usResults'); if (!q) { $('usStatus').textContent = 'Enter a search term first.'; return; } var idx = usIndex(); var hits = idx.filter(function (it) { return (!typeF || it.t === typeF) && usFuzzy(q, it.name + ' ' + it.t + ' ' + it.view); }).slice(0, 40); S.searchHistory.unshift({ q: q, at: now(), hits: hits.length }); if (S.searchHistory.length > 15) S.searchHistory.length = 15; save(); usSavedRender(); $('usStatus').textContent = hits.length + ' result(s) for “' + q + '” across ' + idx.length + ' indexed items (your data on this device only).'; res.innerHTML = ''; var lastHits = []; hits.forEach(function (it) { lastHits.push(it); var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(it.name) + '</b> <span class="exp-tag">' + esc(it.t) + '</span></span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Open'; b.addEventListener('click', function () { gotoView(it.view); }); d.appendChild(b); res.appendChild(d); }); res._hits = lastHits; if (!hits.length) res.innerHTML = '<p class="exp-help">No matches — try a shorter or different term.</p>'; }
+  function usSavedRender() { var el = $('usSaved'); if (!el) return; el.innerHTML = ''; S.searches.forEach(function (s2) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>Saved:</b> ' + esc(s2) + '</span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Run'; b.addEventListener('click', function () { $('usQuery').value = s2; usRun(); }); d.appendChild(b); el.appendChild(d); }); S.searchHistory.slice(0, 5).forEach(function (h) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span>' + esc(h.q) + ' <span class="exp-tag">' + h.hits + ' hits · ' + esc(h.at) + '</span></span>'; el.appendChild(d); }); if (!el.children.length) el.innerHTML = '<p class="exp-help">No saved searches yet.</p>'; }
+  if ($('usGo')) { $('usGo').addEventListener('click', usRun); $('usQuery').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); usRun(); } });
+    $('usSaveSearch').addEventListener('click', function () { var q = $('usQuery').value.trim(); if (!q) return; if (S.searches.indexOf(q) < 0) S.searches.unshift(q); save(); usSavedRender(); });
+    $('usExport').addEventListener('click', function () { var hits = ($('usResults')._hits || []); download('search-results.json', JSON.stringify(hits, null, 2), 'application/json'); });
+    usSavedRender(); }
+
+  /* ================= 13 · PERSONAL FACTORY ================= */
+  function pfBuild() { var name = $('pfName').value.trim() || 'Untitled Product'; var tpl = $('pfTemplate').value, style = $('pfStyle').value, color = $('pfColor').value, tag = $('pfTagline').value.trim(); var comps = qsa('.pf-comp').filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+    var themes = { dark: 'body{font-family:system-ui;background:#0b1220;color:#e8f6ff}', light: 'body{font-family:system-ui;background:#f7f5f0;color:#1c2733}', warm: 'body{font-family:Georgia,serif;background:#fdf6ec;color:#43302b}' };
+    var secs = comps.map(function (c) { if (c === 'Hero') return '<section class="card"><h2>' + esc(tag || 'Welcome') + '</h2><p>' + esc(name) + ' — built from the ' + esc(tpl) + ' template.</p><button>Get started</button></section>'; if (c === 'Pricing') return '<section class="card"><h2>Pricing</h2><p>Starter — ₦10,000 · Pro — ₦25,000 · Team — ₦60,000</p></section>'; if (c === 'Gallery') return '<section class="card"><h2>Gallery</h2><p>Add your photos here.</p></section>'; if (c === 'Booking form') return '<section class="card"><h2>Book now</h2><label>Name<input></label><label>Date<input type="date"></label><button>Request booking</button></section>'; if (c === 'Testimonials') return '<section class="card"><h2>What customers say</h2><p>“Excellent service, every time.”</p></section>'; return '<section class="card"><h2>FAQ</h2><p><b>How do I start?</b> Use the button above.</p></section>'; }).join('');
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(name) + '</title><style>' + themes[style] + 'header{padding:26px 20px;background:' + color + ';color:#fff}main{max-width:880px;margin:auto;padding:20px}.card{background:rgba(127,160,200,.12);border-radius:10px;padding:16px;margin:12px 0}button{background:' + color + ';color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer}input{padding:8px;margin:5px;border-radius:6px}footer{text-align:center;padding:16px;opacity:.7}</style></head><body><header><h1>' + esc(name) + '</h1><p>' + esc(tag) + '</p></header><main>' + secs + '</main><footer>Generated by X20 Personal Factory · template: ' + esc(tpl) + ' · platform: ' + esc($('pfPlatform').value) + '</footer></body></html>'; }
+  function pfRenderConfigs() { var el = $('pfConfigs'); if (!el) return; var names = Object.keys(S.pfConfigs); el.innerHTML = names.length ? '' : '<p class="exp-help">No saved configurations yet.</p>'; names.forEach(function (n) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(n) + '</b> <span class="exp-tag">' + esc(S.pfConfigs[n].template) + ' · ' + esc(S.pfConfigs[n].style) + '</span></span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Load'; b.addEventListener('click', function () { var c = S.pfConfigs[n]; $('pfName').value = n; $('pfTemplate').value = c.template; $('pfStyle').value = c.style; $('pfColor').value = c.color; $('pfTagline').value = c.tagline; qsa('.pf-comp').forEach(function (cb) { cb.checked = c.comps.indexOf(cb.value) >= 0; }); }); d.appendChild(b); el.appendChild(d); }); }
+  if ($('pfGenerate')) { $('pfGenerate').addEventListener('click', function () { S.pfVersion++; save(); $('pfCode').value = pfBuild(); $('pfFrame').srcdoc = $('pfCode').value; $('pfVersion').textContent = 'Version: ' + S.pfVersion + ' · generated ' + now(); $('pfStatus').textContent = 'Product generated — preview it, edit the source, export it, or save the configuration to reuse.'; });
+    $('pfPreviewBtn').addEventListener('click', function () { $('pfFrame').srcdoc = $('pfCode').value; });
+    $('pfExport').addEventListener('click', function () { if ($('pfCode').value) download('personal-factory-product.html', $('pfCode').value, 'text/html'); });
+    $('pfSaveConfig').addEventListener('click', function () { var n = $('pfName').value.trim(); if (!n) { $('pfStatus').textContent = 'Error: name the product before saving its configuration.'; return; } S.pfConfigs[n] = { template: $('pfTemplate').value, style: $('pfStyle').value, color: $('pfColor').value, tagline: $('pfTagline').value, comps: qsa('.pf-comp').filter(function (c) { return c.checked; }).map(function (c) { return c.value; }) }; save(); pfRenderConfigs(); $('pfStatus').textContent = 'Configuration “' + n + '” saved — reuse it any time.'; });
+    $('pfToCreator').addEventListener('click', function () { if (!$('pfCode').value) return; $('cfCode').value = $('pfCode').value; $('cfFrame').srcdoc = $('pfCode').value; gotoView('creator'); });
+    $('pfVersion').textContent = 'Version: ' + (S.pfVersion || '—'); pfRenderConfigs(); }
+
+  /* ================= 14 · LIVE COLLABORATION ================= */
+  function cbAct(msg) { if (!S.collab) return; S.collab.activity.unshift(now() + ' — ' + msg); if (S.collab.activity.length > 40) S.collab.activity.length = 40; save(); cbRender(); }
+  function cbRender() { var ws = S.collab; var pres = $('cbPresence'); if (!pres) return; if (!ws) { pres.innerHTML = '<p class="exp-help">Create the workspace to appear online.</p>'; $('cbActivity').textContent = 'No activity yet.'; return; }
+    pres.innerHTML = ''; var me = document.createElement('div'); me.className = 'exp-item'; me.innerHTML = '<span><b>' + esc(ws.me) + '</b> <span class="exp-tag ok">● Online — editing now</span></span>'; pres.appendChild(me); ws.invites.filter(function (i) { return i.status === 'pending'; }).forEach(function (i) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span>' + esc(i.who) + ' <span class="exp-tag warn">Invitation pending · ' + esc(i.role) + '</span></span>'; pres.appendChild(d); });
+    var inv = $('cbInvites'); inv.innerHTML = ''; ws.invites.forEach(function (i) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span>' + esc(i.who) + ' — ' + esc(i.role) + ' <span class="exp-tag">' + esc(i.status) + '</span></span>'; inv.appendChild(d); });
+    var cm = $('cbComments'); cm.innerHTML = ''; ws.comments.forEach(function (c) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(c.by) + ':</b> ' + esc(c.text) + '<br><span class="exp-tag">' + esc(c.at) + '</span></span>'; cm.appendChild(d); });
+    $('cbActivity').textContent = ws.activity.join('\n') || 'No activity yet.'; $('cbDocState').textContent = 'Version ' + ws.docVersion + (ws.doc ? ' · saved' : ' · empty'); if (document.activeElement !== $('cbDoc')) $('cbDoc').value = ws.doc || ''; }
+  if ($('cbCreate')) { $('cbCreate').addEventListener('click', function () { if (!S.collab) S.collab = { name: $('cbName').value.trim() || 'Team Workspace', me: $('cbMe').value.trim() || 'You (Owner)', invites: [], comments: [], activity: [], doc: '', docVersion: 0 }; else { S.collab.name = $('cbName').value.trim() || S.collab.name; S.collab.me = $('cbMe').value.trim() || S.collab.me; } save(); cbAct(S.collab.me + ' opened workspace “' + S.collab.name + '” as Owner.'); cbRender(); });
+    $('cbSendInvite').addEventListener('click', function () { if (!S.collab) { $('cbActivity').textContent = 'Create the workspace first.'; return; } var who = $('cbInvite').value.trim(); if (!who) return; S.collab.invites.unshift({ who: who, role: $('cbRole').value, status: 'pending' }); save(); cbAct('Invitation created for ' + who + ' (' + $('cbRole').value + ') — pending until they sign in and accept.'); });
+    $('cbCopyInvite').addEventListener('click', function () { if (!S.collab) return; var txt = 'You are invited to the X20 collaboration workspace “' + S.collab.name + '” as ' + ($('cbRole').value) + '. Sign in to X20 to accept. (Invited by ' + S.collab.me + '.)'; if (navigator.clipboard) navigator.clipboard.writeText(txt); cbAct('Invitation text copied for sharing.'); });
+    $('cbSaveDoc').addEventListener('click', function () { if (!S.collab) return; S.collab.doc = $('cbDoc').value; S.collab.docVersion++; save(); cbAct(S.collab.me + ' saved document version ' + S.collab.docVersion + '.'); });
+    $('cbAddComment').addEventListener('click', function () { if (!S.collab) return; var t = $('cbComment').value.trim(); if (!t) return; S.collab.comments.unshift({ by: S.collab.me, text: t, at: now() }); $('cbComment').value = ''; save(); cbAct(S.collab.me + ' commented.'); });
+    cbRender(); }
+
+  /* ================= 15 · DIGITAL IDENTITY STUDIO ================= */
+  function idAct(msg) { S.idActivity.unshift(now() + ' — ' + msg); if (S.idActivity.length > 30) S.idActivity.length = 30; save(); idRenderActivity(); }
+  function idRenderActivity() { var el = $('idActivity'); if (el) el.textContent = S.idActivity.join('\n') || 'No activity yet.'; }
+  function idRenderCreds() { var el = $('idCreds'); if (!el) return; el.innerHTML = S.creds.length ? '' : '<p class="exp-help">Vault is empty.</p>'; var today = new Date(); S.creds.forEach(function (c) { var expTag = '<span class="exp-tag">No expiry</span>'; if (c.exp) { var days = Math.round((new Date(c.exp) - today) / 86400000); expTag = days < 0 ? '<span class="exp-tag bad">Expired ' + esc(c.exp) + '</span>' : days <= 30 ? '<span class="exp-tag warn">Expires ' + esc(c.exp) + ' (' + days + 'd)</span>' : '<span class="exp-tag ok">Expires ' + esc(c.exp) + '</span>'; } var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(c.label) + '</b> · ' + esc(c.type) + '<br><span class="exp-tag">Issuer: ' + esc(c.issuer) + '</span> ' + expTag + (c.revoked ? ' <span class="exp-tag bad">REVOKED</span>' : '') + '</span>'; if (!c.revoked) { var r = document.createElement('button'); r.className = 'exp-btn danger'; r.type = 'button'; r.textContent = 'Revoke'; r.addEventListener('click', function () { c.revoked = true; save(); idRenderCreds(); idAct('Credential revoked: ' + c.label + '.'); }); d.appendChild(r); } el.appendChild(d); }); }
+  if ($('idSaveProfile')) { if (S.profile) { $('idName').value = S.profile.name || ''; $('idUser').value = S.profile.user || ''; $('idBio').value = S.profile.bio || ''; $('idProfileOut').textContent = 'Profile: ' + (S.profile.name || '') + ' (@' + (S.profile.user || '') + ')\n' + (S.profile.bio || ''); }
+    var caps = []; caps.push('WebAuthn / passkeys: ' + (window.PublicKeyCredential ? 'available in this browser' : 'NOT available in this browser — passkeys cannot be set up here')); caps.push('WebCrypto: ' + (window.crypto && window.crypto.subtle ? 'available (SHA-256 fingerprints work)' : 'not available')); caps.push('Clipboard sharing: ' + (navigator.clipboard ? 'available' : 'not available')); $('idCaps').textContent = caps.join('\n');
+    $('idSaveProfile').addEventListener('click', function () { S.profile = { name: $('idName').value.trim(), user: $('idUser').value.trim(), bio: $('idBio').value.trim() }; save(); $('idProfileOut').textContent = 'Profile saved: ' + S.profile.name + ' (@' + S.profile.user + ')'; idAct('Profile updated.'); });
+    $('idFingerprint').addEventListener('click', function () { var data = JSON.stringify(S.profile || {}); if (!(window.crypto && window.crypto.subtle)) { $('idProfileOut').textContent = 'WebCrypto is unavailable here — fingerprint not computed.'; return; } crypto.subtle.digest('SHA-256', new TextEncoder().encode(data)).then(function (buf) { var hex = Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); $('idProfileOut').textContent = 'Profile fingerprint (SHA-256 of the saved profile fields):\n' + hex; idAct('Profile fingerprint computed.'); }); });
+    $('idAddCred').addEventListener('click', function () { if (!$('idConsent').checked) { $('idShareOut').textContent = 'Consent required: tick the consent box to record this credential reference. Nothing was stored.'; return; } var label = $('idCredLabel').value.trim(); if (!label) { $('idShareOut').textContent = 'Error: a credential label is required.'; return; } S.creds.unshift({ id: uid('cred'), label: label, type: $('idCredType').value, issuer: $('idCredIssuer').value.trim() || 'Self-recorded', exp: $('idCredExp').value || '', revoked: false }); save(); idRenderCreds(); idAct('Credential added to vault: ' + label + '.'); $('idConsent').checked = false; });
+    $('idShareCard').addEventListener('click', function () { if (!S.profile) { $('idShareOut').textContent = 'Save a profile first.'; return; } var card = S.profile.name + ' (@' + S.profile.user + ') — ' + (S.profile.bio || '') + ' · X20 Digital Identity Studio profile card. Verification status: not verified — this card makes no verification claim.'; if (navigator.clipboard) navigator.clipboard.writeText(card); $('idShareOut').textContent = 'Profile card copied:\n' + card; idAct('Profile card shared by explicit copy action.'); });
+    $('idExportVault').addEventListener('click', function () { download('identity-vault.json', JSON.stringify({ exported: new Date().toISOString(), profile: S.profile, credentials: S.creds, note: 'Labels, issuers and expiries only — no secrets are stored by X20 Identity Studio.' }, null, 2), 'application/json'); idAct('Vault record exported.'); });
+    idRenderCreds(); idRenderActivity(); }
+})();
+</script>
+
 </body>
 </html>
