@@ -947,23 +947,27 @@ label.exp-lbl{font-size:12.5px;color:#a5f3fc;font-weight:600;display:block}
 input[type=range].exp-range{width:100%}
 @media (max-width:720px){.exp-frame{height:280px}.exp-desk{height:380px}}
 </style>
-<style id="x20-v33-style">
-/* ===== X20 v33: menu fixed in place — sidebar and overview scroll separately =====
-   The page itself never scrolls. The sidebar panel stays fixed beside the
-   content: its brand and note stay put while the menu list scrolls inside
-   its own area (.side-scroll) with its own scrollbar. The overview/main
-   pane scrolls independently in its own area. Neither region moves the
-   other, and there is no double page scroll. Applies to the whole menu,
-   including the DIGITAL CREATION & OPERATIONS category and all 15 new
-   sections' entries, which live in .side-scroll. */
-html,body{height:100%}
-body{overflow:hidden}
-#app{height:100vh;height:100dvh}
-.wrap{height:100%;display:flex;flex-direction:column}
-.topbar{flex:none}
-.statusbar{flex:none}
-.layout{flex:1 1 auto;min-height:0;align-items:stretch}
-.sidebar{position:relative;top:auto;height:100%;max-height:100%;overflow:hidden}
+<style id="x20-v34-style">
+/* ===== X20 v34: pre-v33 look restored — full-height menu and overview,
+   scrolling separately, simply =====
+   No fixed-height shell and no viewport lock: the page keeps its original
+   layout (centered .wrap, two-column grid, sticky sidebar — same sizes and
+   spacing as before v33) and its natural full height, so the overview
+   scrolls with the window scrollbar that runs the full height of the
+   screen, exactly as before. The one addition: the sidebar panel is a
+   full-screen-height sticky panel (100dvh less its original 12px sticky
+   offset top and bottom) whose brand and note stay pinned while the menu
+   list (.side-scroll) scrolls inside it with its own scrollbar running
+   the full height of the panel. Scrolling the overview never moves the
+   menu (sticky), and scrolling the menu never moves the overview
+   (overscroll-behavior: contain). Applies to the whole menu, including
+   the DIGITAL CREATION & OPERATIONS category and all 15 sections. */
+html,body{height:auto}
+body{overflow:visible}
+#app{height:auto}
+.wrap{height:auto;display:block}
+.layout{align-items:start}
+.sidebar{position:sticky;top:12px;height:calc(100vh - 24px);height:calc(100dvh - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:hidden}
 .side-brand{flex:none}
 .side-note{flex:none}
 .side-scroll{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.45) transparent}
@@ -971,27 +975,25 @@ body{overflow:hidden}
 .side-scroll::-webkit-scrollbar-track{background:rgba(0,229,255,.05);border-radius:99px}
 .side-scroll::-webkit-scrollbar-thumb{background:rgba(0,229,255,.35);border-radius:99px}
 .side-scroll::-webkit-scrollbar-thumb:hover{background:rgba(0,229,255,.6)}
-.layout>main{height:100%;min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:3px 3px 8px;scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.45) rgba(0,10,18,.4)}
-.layout>main::-webkit-scrollbar{width:10px}
-.layout>main::-webkit-scrollbar-track{background:rgba(0,10,18,.4)}
-.layout>main::-webkit-scrollbar-thumb{background:rgba(0,229,255,.35);border-radius:99px}
-.layout>main::-webkit-scrollbar-thumb:hover{background:rgba(0,229,255,.6)}
+.layout>main{height:auto;min-height:0;min-width:0;overflow:visible;padding:0}
 body.x20-lay-compact .side-scroll{gap:2px}
-/* Phone: menu becomes a fixed band on top with its own internal scroll;
-   the content pane below it scrolls on its own. Still no page scroll. */
+/* Phone: exactly the pre-v33 single column — the menu sits at the top at
+   its full natural height (no shortened band, nothing capped), buttons
+   wrap two per row as before, and the overview flows below it at full
+   height. Nothing is cut short and nothing overlaps. */
 @media (max-width:860px){
-  .layout{display:flex;flex-direction:column}
-  .sidebar{flex:none;height:auto;max-height:46dvh;flex-direction:column;flex-wrap:nowrap;overflow:hidden}
-  .side-scroll{flex-direction:row;flex-wrap:wrap;overflow-y:auto;overflow-x:hidden;padding-right:0}
+  .layout{display:grid;grid-template-columns:1fr}
+  .sidebar{position:static;top:auto;height:auto;max-height:none;overflow:visible;flex-direction:row;flex-wrap:wrap}
+  .side-scroll{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;overflow:visible;padding-right:0}
   .side-scroll .exp-cat{flex:1 1 100%}
-  .layout>main{flex:1 1 auto;height:auto}
+  .layout>main{height:auto;overflow:visible}
 }
-/* Print: hand the full page height back so nothing is clipped. */
+/* Print: everything at natural height so nothing is clipped. */
 @media print{
   body{overflow:visible}
   #app,.wrap{height:auto}
   .layout{display:block}
-  .sidebar{height:auto;max-height:none;overflow:visible}
+  .sidebar{position:static;height:auto;max-height:none;overflow:visible}
   .side-scroll{overflow:visible}
   .layout>main{height:auto;overflow:visible}
 }
