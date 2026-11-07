@@ -1077,7 +1077,7 @@ body.x20-locked.x20-booting #loader{display:flex !important}
 .cf-stage iframe{border:0;display:block;background:#fff;transform-origin:top left}
 .cf-view-label{font-size:12.5px;color:var(--ink-2);letter-spacing:.04em;margin-top:6px}
 /* ===== v38: inactivity warning — big digital-clock countdown pop-up
-   (15-minute auto logout, warning at 14 minutes). Purely local styling:
+   (10-minute auto logout, warning at 5 minutes). Purely local styling:
    no network, no fonts, no external asset is needed for it to appear. ===== */
 #x20IdleWarn{position:fixed;inset:0;z-index:10000;background:radial-gradient(720px 480px at 50% 42%,rgba(0,229,255,.10),transparent 65%),rgba(0,4,8,.85);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px}
 #x20IdleWarn[hidden]{display:none !important}
@@ -3383,7 +3383,7 @@ Thank you</textarea>
                       <button class="btn" type="button" id="wsResetLock">Reset login lockout</button>
                       <button class="btn" type="button" id="wsLogout2">Logout now</button>
                     </div>
-                    <p class="gate-fine" style="margin-top:10px">Auto logout: X20 signs you out after 15 minutes with no activity at all. Any click, typing, scrolling or terminal use resets the timer, and a warning appears one minute before logout.</p>
+                    <p class="gate-fine" style="margin-top:10px">Auto logout: X20 signs you out after 10 minutes with no activity at all. Any click, typing, scrolling or terminal use resets the timer, and a warning appears after 5 minutes of inactivity, five minutes before logout.</p>
                     <h3 class="panel-title" style="font-size:14.5px;margin-top:20px">Add to device</h3>
                     <p class="gate-fine" id="wsInstallNote" style="margin:0 0 10px">Install X20 as an app on this desktop or phone. Your browser makes the offer itself — in its address bar or menu (“Install X20” / “Add to Home screen”). X20 never shows its own install pop-up.</p>
                     <div class="controls-row"><button class="btn" type="button" id="wsInstallBtn">Add to device</button></div>
@@ -14849,14 +14849,14 @@ function deriveAddressSet(mnemonic, count) {
   <div class="x20-idle-box">
     <div class="x20-idle-kicker">Session timeout warning</div>
     <h3 id="x20IdleTitle">Still there?</h3>
-    <p class="x20-idle-sub" id="x20IdleDesc">You have been inactive for 14 minutes. X20 will log you out automatically when this countdown reaches zero.</p>
+    <p class="x20-idle-sub" id="x20IdleDesc">You have been inactive for 5 minutes. X20 will log you out automatically when this countdown reaches zero.</p>
     <div class="x20-idle-clockwrap" aria-hidden="true">
       <div class="x20-idle-ring"></div>
-      <div class="x20-idle-clock"><span id="x20IdleMin">01</span><span class="x20-idle-colon">:</span><span id="x20IdleSec">00</span></div>
+      <div class="x20-idle-clock"><span id="x20IdleMin">05</span><span class="x20-idle-colon">:</span><span id="x20IdleSec">00</span></div>
       <div class="x20-idle-clock-label">Minutes : Seconds</div>
     </div>
     <div class="x20-idle-bar" aria-hidden="true"><span id="x20IdleBarFill"></span></div>
-    <p class="x20-idle-secs">Logging out in <b id="x20IdleCount">60</b> seconds</p>
+    <p class="x20-idle-secs">Logging out in <b id="x20IdleCount">300</b> seconds</p>
     <button class="btn btn-cyan x20-idle-stay" type="button" id="x20IdleStay">Stay logged in</button>
     <p class="x20-idle-hint">Any click, key press, scroll or terminal use also resets the timer instantly.</p>
     <p class="x20-idle-test" id="x20IdleTest" hidden>TEST MODE — shortened timers for verification</p>
@@ -14869,8 +14869,8 @@ function deriveAddressSet(mnemonic, count) {
 (function () {
   'use strict';
   var SESS_KEY = 'x20-session-v1';
-  var IDLE_LIMIT = 15 * 60 * 1000;   /* 15 minutes of no activity at all */
-  var IDLE_WARN = 14 * 60 * 1000;    /* warning one minute before */
+  var IDLE_LIMIT = 10 * 60 * 1000;   /* 10 minutes of no activity at all */
+  var IDLE_WARN = 5 * 60 * 1000;     /* warning after 5 minutes, countdown runs 5 minutes */
 
   function readSession() {
     try { var v = sessionStorage.getItem(SESS_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; }
@@ -14900,12 +14900,12 @@ function deriveAddressSet(mnemonic, count) {
     }
   }, 25000);
 
-  /* ---------- Part 3 (v38 fix): 15-minute inactivity auto-logout ----------
+  /* ---------- Part 3 (v38 fix, v41 timing): 10-minute inactivity auto-logout ----------
      Root cause of the v36 failure: the activity listener sat on document
      with capture:true and counted EVERY scroll event — including the
      app's OWN programmatic scrolling (the terminal sets scrollTop on
      every output line; live panels auto-scroll the same way). Those
-     internal scrolls reset the idle clock forever, so the 14-minute
+     internal scrolls reset the idle clock forever, so the 5-minute
      warning could never fire. It also counted untrusted synthetic
      clicks the app fires itself. v38 fixes:
        1. Only TRUSTED user events count as activity (isTrusted check) —
@@ -14913,7 +14913,7 @@ function deriveAddressSet(mnemonic, count) {
        2. A scroll only counts when it is the top-level page scrolling;
           inner-panel scrolls (terminal, feeds) are ignored.
        3. No missed trigger: precise setTimeout deadlines for the warn
-          moment (14:00) and the logout moment (15:00) back the 1-second
+          moment (5:00) and the logout moment (10:00) back the 1-second
           ticker, all computed from timestamps, and visibilitychange
           re-checks instantly when a throttled background tab returns.
        4. The timer is 100% local — Date.now() and timers only. No
@@ -15041,7 +15041,7 @@ function deriveAddressSet(mnemonic, count) {
   schedule();
   setInterval(tick, 1000);
   /* ---------- verification hooks (used to prove the timer without
-     waiting 14 minutes; harmless in normal use) ---------- */
+     waiting 5 minutes; harmless in normal use) ---------- */
   window.__x20Idle = {
     status: function () {
       ensureWarnEl();
