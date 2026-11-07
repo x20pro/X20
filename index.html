@@ -1062,13 +1062,38 @@ body.x20-locked.x20-booting #loader{display:flex !important}
 .cf-stage{position:relative;width:100%;overflow:hidden;background:#0b1620;border:1px solid rgba(148,197,255,.25);border-radius:8px}
 .cf-stage iframe{border:0;display:block;background:#fff;transform-origin:top left}
 .cf-view-label{font-size:12.5px;color:var(--ink-2);letter-spacing:.04em;margin-top:6px}
-/* ===== v36: inactivity warning (15-minute auto logout) ===== */
-#x20IdleWarn{position:fixed;inset:0;z-index:400;background:rgba(1,8,14,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+/* ===== v38: inactivity warning — big digital-clock countdown pop-up
+   (15-minute auto logout, warning at 14 minutes). Purely local styling:
+   no network, no fonts, no external asset is needed for it to appear. ===== */
+#x20IdleWarn{position:fixed;inset:0;z-index:10000;background:radial-gradient(720px 480px at 50% 42%,rgba(0,229,255,.10),transparent 65%),rgba(0,4,8,.85);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px}
 #x20IdleWarn[hidden]{display:none !important}
-.x20-idle-box{width:min(430px,100%);border:1px solid var(--line);border-radius:10px;background:var(--panel-2);padding:22px;text-align:center;box-shadow:0 0 34px rgba(0,229,255,.22)}
-.x20-idle-box h3{margin:0 0 8px;font-family:var(--disp);color:var(--cyan);font-size:17px;letter-spacing:.05em}
-.x20-idle-box p{margin:0 0 16px;color:var(--ink-2)}
-.x20-idle-box p b{color:var(--ink)}
+.x20-idle-box{width:min(560px,100%);border:1px solid var(--cyan);border-radius:14px;background:linear-gradient(180deg,#0a1a26,var(--panel-2) 55%,#020a12);padding:30px 28px 24px;text-align:center;box-shadow:0 0 0 1px rgba(0,229,255,.15),0 0 54px rgba(0,229,255,.35),0 30px 80px rgba(0,0,0,.7);position:relative;overflow:hidden}
+.x20-idle-box::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+.x20-idle-pop{animation:x20IdlePop .55s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes x20IdlePop{0%{opacity:0;transform:scale(.8) translateY(26px)}100%{opacity:1;transform:scale(1) translateY(0)}}
+.x20-idle-kicker{font-family:var(--disp);font-size:11px;letter-spacing:.34em;color:#c7d7e0;text-transform:uppercase}
+.x20-idle-box h3{margin:10px 0 6px;font-family:var(--disp);color:#fff;font-size:26px;letter-spacing:.06em}
+.x20-idle-sub{margin:0 auto;color:var(--ink-2);font-size:14.5px;line-height:1.55;max-width:44ch}
+.x20-idle-clockwrap{position:relative;margin:20px auto 6px;width:fit-content;max-width:100%;padding:18px 30px 12px}
+.x20-idle-ring{position:absolute;inset:0;border:1px solid rgba(0,229,255,.35);border-radius:12px;animation:x20IdleRing 2s ease-in-out infinite}
+@keyframes x20IdleRing{0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,.28)}50%{box-shadow:0 0 0 12px rgba(0,229,255,0)}}
+.x20-idle-clock{font-family:var(--mono);font-weight:700;font-size:clamp(76px,19vw,124px);line-height:1;color:var(--cyan);letter-spacing:.03em;text-shadow:0 0 12px rgba(0,229,255,.85),0 0 44px rgba(0,229,255,.5),0 0 90px rgba(0,229,255,.3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.x20-idle-colon{animation:x20IdleBlink 1s steps(1) infinite}
+@keyframes x20IdleBlink{0%,55%{opacity:1}56%,100%{opacity:.25}}
+.x20-idle-clock-label{margin-top:8px;font-family:var(--disp);font-size:11px;letter-spacing:.42em;color:#c7d7e0;text-transform:uppercase}
+.x20-idle-bar{height:8px;border-radius:99px;background:rgba(143,184,201,.18);overflow:hidden;margin:16px 4px 10px}
+.x20-idle-bar span{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#0077ff,var(--cyan));box-shadow:0 0 14px rgba(0,229,255,.7);transition:width 1s linear}
+.x20-idle-secs{margin:0 0 18px;color:var(--ink-2);font-size:15px}
+.x20-idle-secs b{color:#fff;font-family:var(--mono);font-size:17px}
+.x20-idle-stay{width:100%;padding:15px 20px;font-size:17px;font-family:var(--disp);letter-spacing:.08em;animation:x20IdleStayPulse 1.6s ease-in-out infinite}
+@keyframes x20IdleStayPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,229,255,.45)}50%{box-shadow:0 0 0 10px rgba(0,229,255,0)}}
+.x20-idle-hint{margin:12px 0 0;color:var(--ink-2);font-size:12.5px}
+.x20-idle-test{margin:10px 0 0;color:#ffb020;font-family:var(--mono);font-size:12px;letter-spacing:.06em}
+.x20-idle-box.urgent{border-color:#ffb020;box-shadow:0 0 0 1px rgba(255,176,32,.25),0 0 54px rgba(255,176,32,.35),0 30px 80px rgba(0,0,0,.7)}
+.x20-idle-box.urgent .x20-idle-clock{color:#ffb020;text-shadow:0 0 12px rgba(255,176,32,.85),0 0 44px rgba(255,176,32,.5),0 0 90px rgba(255,176,32,.3)}
+.x20-idle-box.urgent .x20-idle-ring{border-color:rgba(255,176,32,.5);animation-duration:.7s}
+.x20-idle-box.urgent .x20-idle-bar span{background:linear-gradient(90deg,#ff7847,#ffb020);box-shadow:0 0 14px rgba(255,176,32,.7)}
+@media (prefers-reduced-motion:reduce){.x20-idle-pop,.x20-idle-ring,.x20-idle-colon,.x20-idle-stay{animation:none}.x20-idle-bar span{transition:none}}
 </style>
 
 </head>
@@ -14313,12 +14338,22 @@ function deriveAddressSet(mnemonic, count) {
 })();
 </script>
 
-<!-- ================= X20 v36 — INACTIVITY WARNING ================= -->
-<div id="x20IdleWarn" role="alertdialog" aria-modal="true" aria-labelledby="x20IdleTitle" hidden>
+<!-- ================= X20 v38 — INACTIVITY WARNING (big digital clock) ================= -->
+<div id="x20IdleWarn" role="alertdialog" aria-modal="true" aria-labelledby="x20IdleTitle" aria-describedby="x20IdleDesc" hidden>
   <div class="x20-idle-box">
+    <div class="x20-idle-kicker">Session timeout warning</div>
     <h3 id="x20IdleTitle">Still there?</h3>
-    <p>You have been inactive for almost 15 minutes. X20 will log you out in <b id="x20IdleCount">60</b> seconds.</p>
-    <button class="btn btn-cyan" type="button" id="x20IdleStay">Stay logged in</button>
+    <p class="x20-idle-sub" id="x20IdleDesc">You have been inactive for 14 minutes. X20 will log you out automatically when this countdown reaches zero.</p>
+    <div class="x20-idle-clockwrap" aria-hidden="true">
+      <div class="x20-idle-ring"></div>
+      <div class="x20-idle-clock"><span id="x20IdleMin">01</span><span class="x20-idle-colon">:</span><span id="x20IdleSec">00</span></div>
+      <div class="x20-idle-clock-label">Minutes : Seconds</div>
+    </div>
+    <div class="x20-idle-bar" aria-hidden="true"><span id="x20IdleBarFill"></span></div>
+    <p class="x20-idle-secs">Logging out in <b id="x20IdleCount">60</b> seconds</p>
+    <button class="btn btn-cyan x20-idle-stay" type="button" id="x20IdleStay">Stay logged in</button>
+    <p class="x20-idle-hint">Any click, key press, scroll or terminal use also resets the timer instantly.</p>
+    <p class="x20-idle-test" id="x20IdleTest" hidden>TEST MODE — shortened timers for verification</p>
   </div>
 </div>
 
@@ -14359,20 +14394,125 @@ function deriveAddressSet(mnemonic, count) {
     }
   }, 25000);
 
-  /* ---------- Part 3: 15-minute inactivity auto-logout ----------
+  /* ---------- Part 3 (v38 fix): 15-minute inactivity auto-logout ----------
+     Root cause of the v36 failure: the activity listener sat on document
+     with capture:true and counted EVERY scroll event — including the
+     app's OWN programmatic scrolling (the terminal sets scrollTop on
+     every output line; live panels auto-scroll the same way). Those
+     internal scrolls reset the idle clock forever, so the 14-minute
+     warning could never fire. It also counted untrusted synthetic
+     clicks the app fires itself. v38 fixes:
+       1. Only TRUSTED user events count as activity (isTrusted check) —
+          app-generated clicks/events can no longer reset the timer.
+       2. A scroll only counts when it is the top-level page scrolling;
+          inner-panel scrolls (terminal, feeds) are ignored.
+       3. No missed trigger: precise setTimeout deadlines for the warn
+          moment (14:00) and the logout moment (15:00) back the 1-second
+          ticker, all computed from timestamps, and visibilitychange
+          re-checks instantly when a throttled background tab returns.
+       4. The timer is 100% local — Date.now() and timers only. No
+          network call, no server check, no navigator.onLine gate: the
+          warning appears online or offline.
      Any real activity — click, typing, scrolling, pointer or touch,
-     terminal use, navigation — resets the timer AND keeps the stored
-     session expiry ahead of the idle limit, so an active user is never
-     logged out mid-work. At 14 minutes a warning shows with a
-     "Stay logged in" button; at 15 minutes X20 logs out to login. */
+     terminal use — resets the timer, dismisses the warning AND keeps
+     the stored session expiry ahead of the idle limit, so an active
+     user is never logged out mid-work. Test hooks: open the app with
+     ?idleTest=1, or call __x20Idle.test() in the console (warning at
+     10s, logout at 20s); __x20Idle.status() reports the live state and
+     __x20Idle.simulateIdle(seconds) jumps the idle clock forward. */
   var lastAct = Date.now();
   var warnEl = document.getElementById('x20IdleWarn');
   var countEl = document.getElementById('x20IdleCount');
+  var minEl = document.getElementById('x20IdleMin');
+  var secEl = document.getElementById('x20IdleSec');
+  var barEl = document.getElementById('x20IdleBarFill');
+  var testEl = document.getElementById('x20IdleTest');
+  var boxEl = warnEl ? warnEl.querySelector('.x20-idle-box') : null;
+  var warnTimer = null, logoutTimer = null;
+  var TEST = false;
+  try { TEST = /[?&]idleTest=1(?:&|$)/.test(location.search || ''); } catch (e) { }
+  function warnAt() { return TEST ? 10 * 1000 : IDLE_WARN; }
+  function limitAt() { return TEST ? 20 * 1000 : IDLE_LIMIT; }
+  function applyTestBadge() { if (testEl) testEl.hidden = !TEST; }
+  function ensureWarnEl() {
+    if (!warnEl) {
+      warnEl = document.getElementById('x20IdleWarn');
+      countEl = document.getElementById('x20IdleCount');
+      minEl = document.getElementById('x20IdleMin');
+      secEl = document.getElementById('x20IdleSec');
+      barEl = document.getElementById('x20IdleBarFill');
+      testEl = document.getElementById('x20IdleTest');
+      boxEl = warnEl ? warnEl.querySelector('.x20-idle-box') : null;
+    }
+    /* Keep the pop-up as the LAST element in <body> so nothing in the
+       app can ever paint over it. */
+    if (warnEl && warnEl.parentNode !== document.body) { try { document.body.appendChild(warnEl); } catch (e) { } }
+    return !!warnEl;
+  }
+  function showWarn() {
+    if (!ensureWarnEl()) return;
+    applyTestBadge();
+    if (warnEl.hidden) {
+      warnEl.hidden = false;
+      if (boxEl) { boxEl.classList.remove('x20-idle-pop'); void boxEl.offsetWidth; boxEl.classList.add('x20-idle-pop'); }
+      var sb = document.getElementById('x20IdleStay');
+      if (sb && sb.focus) { try { sb.focus({ preventScroll: true }); } catch (e) { try { sb.focus(); } catch (e2) { } } }
+    }
+  }
+  function hideWarn() {
+    if (warnEl && !warnEl.hidden) warnEl.hidden = true;
+    if (boxEl) boxEl.classList.remove('urgent');
+  }
+  function clearTimers() {
+    if (warnTimer) { clearTimeout(warnTimer); warnTimer = null; }
+    if (logoutTimer) { clearTimeout(logoutTimer); logoutTimer = null; }
+  }
+  function schedule() {
+    clearTimers();
+    if (!loggedIn()) return;
+    var now = Date.now();
+    warnTimer = setTimeout(tick, Math.max(0, lastAct + warnAt() - now));
+    logoutTimer = setTimeout(tick, Math.max(0, lastAct + limitAt() - now));
+  }
+  function doLogout() {
+    hideWarn();
+    clearTimers();
+    if (typeof window.__x20Lock === 'function') { window.__x20Lock(); return; }
+    var lo = document.getElementById('x20LogoutBtn');
+    if (lo) lo.click();
+  }
+  function tick() {
+    if (!loggedIn()) { lastAct = Date.now(); hideWarn(); clearTimers(); return; }
+    var idle = Date.now() - lastAct;
+    var limit = limitAt(), warn = warnAt();
+    if (idle >= limit) { doLogout(); lastAct = Date.now(); return; }
+    if (idle >= warn) {
+      showWarn();
+      var remainMs = limit - idle;
+      var remain = Math.max(1, Math.ceil(remainMs / 1000));
+      var mm = Math.floor(remain / 60), ss = remain % 60;
+      if (minEl) minEl.textContent = (mm < 10 ? '0' : '') + mm;
+      if (secEl) secEl.textContent = (ss < 10 ? '0' : '') + ss;
+      if (countEl) countEl.textContent = String(remain);
+      if (barEl) barEl.style.width = Math.max(0, Math.min(100, (remainMs / (limit - warn)) * 100)) + '%';
+      if (boxEl) boxEl.classList.toggle('urgent', remain <= 10);
+    } else hideWarn();
+    schedule();
+  }
   var extendBusy = false;
-  function hideWarn() { if (warnEl && !warnEl.hidden) warnEl.hidden = true; }
-  function noteActivity() {
+  function noteActivity(ev) {
+    if (ev) {
+      /* App-generated events (programmatic .click(), dispatched events)
+         are NOT user activity — in v36 they silently reset the timer. */
+      if (ev.isTrusted === false) return;
+      /* Only the top-level page scrolling counts. Inner panels that
+         auto-scroll themselves (terminal output, live feeds) must not
+         reset the idle clock — that was the main v36 failure. */
+      if (ev.type === 'scroll' && ev.target !== document && ev.target !== window) return;
+    }
     lastAct = Date.now();
     hideWarn();
+    schedule();
     if (extendBusy) return;
     extendBusy = true;
     setTimeout(function () { extendBusy = false; }, 20000);
@@ -14384,28 +14524,37 @@ function deriveAddressSet(mnemonic, count) {
       }
     } catch (e) { }
   }
-  ['pointerdown', 'click', 'keydown', 'input', 'wheel', 'scroll', 'touchstart'].forEach(function (ev) {
+  ['pointerdown', 'click', 'keydown', 'input', 'wheel', 'scroll', 'touchstart', 'touchmove'].forEach(function (ev) {
     document.addEventListener(ev, noteActivity, { passive: true, capture: true });
   });
   var stayBtn = document.getElementById('x20IdleStay');
   if (stayBtn) stayBtn.addEventListener('click', function () { noteActivity(); });
-  function doLogout() {
-    hideWarn();
-    if (typeof window.__x20Lock === 'function') { window.__x20Lock(); return; }
-    var lo = document.getElementById('x20LogoutBtn');
-    if (lo) lo.click();
-  }
-  setInterval(function () {
-    if (!loggedIn()) { lastAct = Date.now(); hideWarn(); return; }
-    var idle = Date.now() - lastAct;
-    if (idle >= IDLE_LIMIT) { doLogout(); lastAct = Date.now(); return; }
-    if (idle >= IDLE_WARN) {
-      if (warnEl) {
-        warnEl.hidden = false;
-        if (countEl) countEl.textContent = String(Math.max(1, Math.ceil((IDLE_LIMIT - idle) / 1000)));
-      }
-    } else hideWarn();
-  }, 1000);
+  document.addEventListener('x20-session', function () { lastAct = Date.now(); hideWarn(); schedule(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+  applyTestBadge();
+  schedule();
+  setInterval(tick, 1000);
+  /* ---------- verification hooks (used to prove the timer without
+     waiting 14 minutes; harmless in normal use) ---------- */
+  window.__x20Idle = {
+    status: function () {
+      ensureWarnEl();
+      return {
+        loggedIn: loggedIn(),
+        idleSeconds: Math.round((Date.now() - lastAct) / 1000),
+        warnAtSeconds: warnAt() / 1000,
+        logoutAtSeconds: limitAt() / 1000,
+        warningVisible: !!(warnEl && !warnEl.hidden),
+        countdownSeconds: countEl ? countEl.textContent : null,
+        clock: (minEl ? minEl.textContent : '--') + ':' + (secEl ? secEl.textContent : '--'),
+        testMode: TEST
+      };
+    },
+    test: function (on) { TEST = on !== false; lastAct = Date.now(); hideWarn(); applyTestBadge(); schedule(); tick(); return window.__x20Idle.status(); },
+    simulateIdle: function (seconds) { lastAct = Date.now() - (Number(seconds) || 0) * 1000; tick(); return window.__x20Idle.status(); },
+    reset: function () { noteActivity(); return window.__x20Idle.status(); }
+  };
+  if (TEST) { try { console.info('[X20] Idle test mode ON — warning at 10s, logout at 20s. window.__x20Idle.status() shows the live state.'); } catch (e) { } }
 
   /* ---------- Part 5: PWA — service worker + the browser's OWN install
      prompt. No in-app pop-up, toast or banner: the beforeinstallprompt
