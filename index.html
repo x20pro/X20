@@ -998,6 +998,38 @@ body.x20-lay-compact .side-scroll{gap:2px}
   .layout>main{height:auto;overflow:visible}
 }
 </style>
+<style id="x20-v35-style">
+/* ===== X20 v35: Dark Web Browser + App Universe app window frame ===== */
+.dw-honest{border-color:rgba(248,113,113,.45)}
+.dw-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dw-col{border:1px solid var(--line-soft);border-radius:10px;padding:13px 15px;background:rgba(0,8,15,.45)}
+.dw-col h4{margin:0 0 8px;font-size:14.5px}
+.dw-col.ok h4{color:#4ade80}.dw-col.bad h4{color:#f87171}
+.dw-col ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:13.5px;line-height:1.65}
+.dw-col b{color:var(--ink)}
+.dw-tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.dw-tab{display:inline-flex;align-items:center;gap:8px;max-width:240px;background:rgba(0,10,18,.65);border:1px solid var(--line-soft);border-radius:9px 9px 4px 4px;padding:7px 8px 7px 12px;cursor:pointer;color:var(--ink-2);font-size:13px}
+.dw-tab.on{border-color:var(--cyan);color:#fff;background:rgba(0,229,255,.1)}
+.dw-tab-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:12.5px}
+.dw-tab-x{width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background:#141b21;color:#eaf7ff;font-size:11px;padding:0;line-height:1}
+.dw-tab-x:hover{background:#c62f45;border-color:#ff5d73}
+.dw-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dw-bar .dw-addr{flex:1;min-width:210px;margin:0;font-family:var(--mono)}
+.dw-chips{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+.dw-frame{width:100%;height:480px;border:1px solid rgba(148,197,255,.3);border-radius:10px;background:#fff;margin-top:4px}
+.dw-onion{border:1px solid rgba(250,204,21,.55);background:rgba(250,204,21,.07);border-radius:10px;padding:14px 16px;margin:10px 0;color:var(--ink)}
+.dw-onion h4{margin:0 0 6px;color:#fde68a}
+.dw-onion p{color:var(--ink-2);font-size:14px;line-height:1.6}
+.dw-onion b{color:var(--ink)}
+.au-frame{width:100%;height:460px;border:0;background:#fff;display:block}
+.app-window.is-maximized .au-frame{height:62vh}
+.au-dock{display:flex;align-items:center;gap:10px;margin-top:10px;background:linear-gradient(180deg,#232c33,#070d12);border:1px solid rgba(0,229,255,.5);border-radius:999px;padding:7px 8px 7px 16px;color:var(--ink)}
+.au-dock[hidden]{display:none!important}
+.au-dock .dock-name{font-family:var(--disp);font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:44vw;margin-right:auto}
+@media (max-width:720px){.dw-cols{grid-template-columns:1fr}.dw-frame{height:340px}.au-frame{height:380px}}
+@media (prefers-reduced-motion:reduce){.dw-tab,.au-dock{transition:none}}
+</style>
+
 </head>
   <body class="x20-locked">
     <!-- ================= X20 OS AUTH GATE (only thing visible before login) ================= -->
@@ -1216,6 +1248,7 @@ body.x20-lay-compact .side-scroll{gap:2px}
             <button type="button" class="nav-btn" data-view="saved"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Saved Wallets</button>
             <button type="button" class="nav-btn" data-view="adminusers" id="navAdminUsers" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Admin · Users</button>
             <button type="button" class="nav-btn" data-view="adminactivity" id="navAdminActivity" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Admin · Live Activity</button>
+            <button type="button" class="nav-btn" data-view="darkweb" id="navDarkWeb" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/><path d="M2 12h20"/></svg>Dark Web Browser · Admin</button>
             <button type="button" class="nav-btn" data-view="market"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Market Analysis</button>
             <button type="button" class="nav-btn" data-view="terminal"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-5-6-5M12 19h8"/></svg>Terminal</button>
             <button type="button" class="nav-btn" data-view="x20modules"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>X20 Modules</button>
@@ -2301,10 +2334,79 @@ body.x20-lay-compact .side-scroll{gap:2px}
   </div>
 </section>
 
+<!-- ================= X20 v35 — DARK WEB BROWSER (admin only) ================= -->
+<section data-view-panel="darkweb" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">Dark Web Browser <span class="exp-tag bad">ADMIN ONLY</span></h2><p class="exp-desc">A private, no-trace browsing session inside X20 for the administrator. Tabs live in memory only — nothing about where you browse is written to X20 storage. The only thing this browser ever saves is a bookmark, and only when you click “Save bookmark”.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+
+    <div class="panel dw-honest" style="padding:14px 18px">
+      <h3 style="margin:0 0 10px;color:#fca5a5">Read this first — what is and is not protected</h3>
+      <div class="dw-cols">
+        <div class="dw-col ok">
+          <h4>✓ Protected by this browser</h4>
+          <ul>
+            <li><b>No history</b> — visited addresses are never recorded anywhere.</li>
+            <li><b>No traces in X20</b> — tabs and addresses exist only in this page’s memory and are wiped when you end the session.</li>
+            <li><b>Isolated session</b> — pages run in a sandboxed frame with an opaque origin, cut off from X20 and from your other tabs.</li>
+            <li><b>No referrer</b> — sites are not told which page you came from.</li>
+            <li><b>Cookies</b> — X20 stores none; the isolated sandbox blocks sites from keeping cookies for later sessions in most browsers.</li>
+          </ul>
+        </div>
+        <div class="dw-col bad">
+          <h4>✕ NOT protected — your IP address</h4>
+          <ul>
+            <li><b>A page inside a browser tab cannot hide your IP address.</b> This browser does <b>not</b> hide your IP, and it will never claim to.</li>
+            <li>Sites you open, and your network provider, can still see the IP address of your connection.</li>
+            <li>Real IP hiding needs a Tor or proxy connection <b>outside</b> this page: open X20 itself inside <b>Tor Browser</b>, or connect a VPN first — then this browser’s no-trace session runs on top of that protected connection.</li>
+            <li><b>.onion addresses</b> only resolve inside Tor. Entered here, they are explained — never fetched over the regular internet.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <div class="dw-tabs" id="dwTabs" role="tablist" aria-label="Browser tabs"></div>
+      <div class="dw-bar">
+        <input class="exp-in dw-addr" id="dwAddr" type="text" placeholder="Enter an address — e.g. example.com, a search, or a .onion address" aria-label="Address bar" autocomplete="off" autocapitalize="none" spellcheck="false">
+        <button class="exp-btn primary" type="button" id="dwGo">Go</button>
+        <button class="exp-btn" type="button" id="dwReload">↻ Reload</button>
+        <button class="exp-btn" type="button" id="dwNewTab">＋ New tab</button>
+        <button class="exp-btn" type="button" id="dwBookmark">★ Save bookmark</button>
+        <button class="exp-btn" type="button" id="dwExternal">Open externally</button>
+        <button class="exp-btn danger" type="button" id="dwWipe">End session &amp; wipe</button>
+      </div>
+      <div class="dw-chips">
+        <span class="exp-tag ok">HISTORY: OFF</span>
+        <span class="exp-tag ok">X20 TRACES: NONE</span>
+        <span class="exp-tag ok">REFERRER: NOT SENT</span>
+        <span class="exp-tag ok">SESSION: ISOLATED SANDBOX</span>
+        <span class="exp-tag bad">IP ADDRESS: NOT HIDDEN BY THIS PAGE</span>
+        <span class="exp-tag" id="dwSessInfo">Session: just started</span>
+      </div>
+      <div class="dw-onion" id="dwOnion" hidden>
+        <h4>🧅 That is an .onion address</h4>
+        <p id="dwOnionAddr" style="font-family:var(--mono);word-break:break-all"></p>
+        <p>.onion sites exist only on the Tor network — no regular browser, including this one, can open them, and this browser will not fetch them through a clearnet proxy (that would expose you and defeat the point). To visit it: open <b>Tor Browser</b>, paste the address there, and browse with Tor’s IP protection. You can then open X20 inside Tor Browser and use this no-trace session on top of it.</p>
+        <div class="exp-row"><button class="exp-btn" type="button" id="dwCopyOnion">Copy .onion address</button><button class="exp-btn" type="button" id="dwOnionBack">Back to page</button></div>
+      </div>
+      <iframe class="dw-frame" id="dwFrame" title="Dark Web Browser — isolated private session" sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
+      <div class="exp-out" id="dwStatus">Private session ready. Some sites refuse to be shown inside any frame (their own X-Frame-Options / CSP) — if a page stays blank, that is the site’s choice, not a trace being kept. Use “Open externally” for those (external tabs follow your browser’s normal rules).</div>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <h3 style="margin:0 0 6px">Bookmarks — saved only when you choose</h3>
+      <p style="margin:0 0 10px;color:var(--ink-2)">Bookmarks are the single exception to “nothing is saved”: an address lands here <b>only</b> when you press “★ Save bookmark”, and you can delete it any time. They are stored in this browser only, for the admin account’s convenience — never synced, never logged as history.</p>
+      <div class="exp-list" id="dwMarks"><p class="exp-help">No bookmarks saved.</p></div>
+      <details class="exp-help"><summary>Help — Dark Web Browser</summary><p>Tabs: each tab remembers only its current address, in memory. Close a tab with its ✕. “End session &amp; wipe” destroys every tab and address instantly. Signing out of X20 also wipes the session. Nothing from this browser appears in Universal Search, activity, or any other X20 section.</p></details>
+    </div>
+  </div>
+</section>
+
+
 <!-- ================= X20 v32 — DIGITAL CREATION & OPERATIONS ================= -->
 <section data-view-panel="creator" hidden>
   <div class="view-stack">
-    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Creator Factory</h2><p class="exp-desc">Create websites, apps and graphics from a description. Generated code is fully editable, previewed live, and exportable as a complete project file. A project is only production-ready after your own build and validation.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Creator Factory</h2><p class="exp-desc">Design a real website in minutes from any prompt: the engine reads your prompt, matches it to the right trade, photos, prices and sections, and varies the layout every time — so a bakery, a gym and a SaaS app all come out different. Generated code is fully editable, previewed live, and exportable. Projects save to the server (creator_projects) when you are signed in; if the server is unreachable the save is kept in this browser only and labelled LOCAL — never pretend otherwise. A project is only production-ready after your own build and validation.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
     <div class="exp-grid">
       <div class="exp-card"><h3>1 · Describe &amp; generate</h3>
         <label class="exp-lbl">Project type</label>
@@ -2312,13 +2414,16 @@ body.x20-lay-compact .side-scroll{gap:2px}
         <label class="exp-lbl">Describe what to build</label>
         <textarea class="exp-ta" id="cfPrompt" placeholder="e.g. A bakery in Lagos selling cakes and bread, warm colors, menu and contact section">A coffee shop in Abuja with a menu, prices and a contact section</textarea>
         <label class="exp-lbl">Accent color</label><input class="exp-in" id="cfColor" type="color" value="#0e7490" style="height:42px;padding:2px">
+        <label class="exp-lbl">Design style</label><select class="exp-sel" id="cfStyle"><option value="modern">Modern — clean light, rounded</option><option value="bold">Bold dark — big type, strong contrast</option><option value="elegant">Elegant — serif, refined</option><option value="tech">Dark tech — neon on near-black</option><option value="fresh">Fresh — light, green, airy</option><option value="warm">Warm — serif, earthy tones</option></select>
         <div class="exp-row"><button class="exp-btn primary" type="button" id="cfGen">Generate project</button><button class="exp-btn" type="button" id="cfSave">Save project</button></div>
         <div class="exp-out" id="cfStatus">No project generated yet.</div>
-        <label class="exp-lbl" style="margin-top:8px">Saved projects (this browser)</label><div class="exp-list" id="cfProjects"></div>
+        <label class="exp-lbl" style="margin-top:8px">Saved projects</label><div class="exp-list" id="cfProjects"></div><div class="exp-out" id="cfSaveNote" style="margin-top:8px">Saves try the X20 server first (creator_projects, your account only). If the server cannot be reached, the project is stored in this browser only and badged LOCAL ONLY.</div>
       </div>
       <div class="exp-card"><h3>2 · Code editor</h3>
         <label class="exp-lbl">index.html — edit freely, preview updates from this code</label>
         <textarea class="exp-ta tall" id="cfCode" spellcheck="false"></textarea>
+        <label class="exp-lbl">App permissions when sent to App Universe (apps get only these)</label>
+        <div class="exp-row"><label><input type="checkbox" class="cf-perm" value="display" checked> Display</label><label><input type="checkbox" class="cf-perm" value="storage"> Own storage</label><label><input type="checkbox" class="cf-perm" value="network"> Network</label></div>
         <div class="exp-row"><button class="exp-btn" type="button" id="cfPreviewBtn">Update preview</button><button class="exp-btn" type="button" id="cfExport">Export project (.html)</button><button class="exp-btn" type="button" id="cfSendApp">Send to App Universe</button><button class="exp-btn" type="button" id="cfSendLoc">Send to Language Engine</button></div>
         <div class="exp-out" id="cfBuild">Build &amp; test: run a preview to validate the markup.</div>
       </div>
@@ -2560,9 +2665,11 @@ Thank you</textarea>
         <div class="exp-out" id="auStatus">Registry empty.</div>
       </div>
       <div class="exp-card"><h3>Registry &amp; installed apps</h3><div class="exp-list" id="auList"><p class="exp-help">Apps you create or receive from Creator Factory appear here.</p></div>
+        <label class="exp-lbl" style="margin-top:10px">Private marketplace — installed apps, listed for you only</label><div class="exp-list" id="auMarket"><p class="exp-help">Installed apps are listed here.</p></div>
         <label class="exp-lbl" style="margin-top:8px">Storage used by App Universe (this browser)</label><div class="exp-out" id="auStorage">—</div></div>
-      <div class="exp-card"><h3>App launcher</h3><div class="exp-out" id="auLaunchNote">Open an app from the registry to run it here, sandboxed.</div>
-        <iframe class="exp-frame" id="auFrame" title="App Universe sandbox" sandbox="allow-scripts"></iframe>
+      <div class="exp-card"><h3>App launcher — real app window</h3><div class="exp-out" id="auLaunchNote">Launch an app from the registry or the marketplace listing — it opens here in the same real app window the plugins use (title bar, minimize / maximize / close, toolbar, status bar), sandboxed to its declared permissions.</div>
+        <div id="auStage" style="margin-top:12px"></div>
+        <iframe id="auFrame" title="App Universe sandbox (legacy)" sandbox="allow-scripts" hidden></iframe>
         <div class="exp-row"><button class="exp-btn" type="button" id="auCloseApp">Close running app</button></div>
         <details class="exp-help"><summary>Help — App Universe</summary><p>Create → the app is packaged with its version and permissions → Open launches it in the sandbox → Remove deletes it and its record. Creator Factory projects sent here arrive as registry apps automatically.</p></details>
       </div>
@@ -3948,7 +4055,7 @@ function deriveAddressSet(mnemonic, count) {
         var info = window.__x20SessionInfo;
         if (info && info.role !== 'admin') {
           var perms = info.permissions || {};
-          var denied = name === 'adminusers' || name === 'adminactivity';
+          var denied = name === 'adminusers' || name === 'adminactivity' || name === 'darkweb';
           var vk = VIEW_PERM[name];
           if (!denied && vk && perms[vk] === false) denied = true;
           if (!denied && name === 'advanced' && !ALL_FEATURES.some(function (f) { return f.key.indexOf('adv-') === 0 && perms[f.key] !== false; })) denied = true;
@@ -5973,19 +6080,21 @@ function deriveAddressSet(mnemonic, count) {
       window.__x20RecordActivity = recordActivity;
       function applyPermissions() {
         var info = window.__x20SessionInfo;
-        var navU = $('#navAdminUsers'), navA = $('#navAdminActivity');
+        var navU = $('#navAdminUsers'), navA = $('#navAdminActivity'), navD = $('#navDarkWeb');
         if (!info) {
           if (navU) { navU.hidden = true; navU.style.display = 'none'; }
           if (navA) { navA.hidden = true; navA.style.display = 'none'; }
+          if (navD) { navD.hidden = true; navD.style.display = 'none'; }
           return;
         }
         var isAdmin = info.role === 'admin';
         var perms = info.permissions || {};
         if (navU) { navU.hidden = !isAdmin; navU.style.display = isAdmin ? '' : 'none'; }
         if (navA) { navA.hidden = !isAdmin; navA.style.display = isAdmin ? '' : 'none'; }
+        if (navD) { navD.hidden = !isAdmin; navD.style.display = isAdmin ? '' : 'none'; }
         $$('.nav-btn[data-view]').forEach(function (btn) {
           var v = btn.getAttribute('data-view');
-          if (v === 'adminusers' || v === 'adminactivity') return;
+          if (v === 'adminusers' || v === 'adminactivity' || v === 'darkweb') return;
           if (isAdmin) { btn.style.display = ''; return; }
           if (v === 'advanced') {
             btn.style.display = ALL_FEATURES.some(function (f) { return f.key.indexOf('adv-') === 0 && perms[f.key] !== false; }) ? '' : 'none';
@@ -13067,27 +13176,274 @@ function deriveAddressSet(mnemonic, count) {
   window.X20V32 = { store: S, save: save, goto: gotoView };
   qsa('[data-exp-goto]').forEach(function (b) { b.addEventListener('click', function () { gotoView(b.getAttribute('data-exp-goto')); }); });
 
-  /* ================= 1 · CREATOR FACTORY ================= */
-  function cfTemplate(type, prompt, color) {
-    var title = esc(prompt.split(/[.,\n]/)[0].slice(0, 60) || 'My Project');
-    var head = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + title + '</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1220;color:#e8f6ff}header{background:' + color + ';padding:28px 20px}nav a{color:#fff;margin-right:14px;text-decoration:none}main{padding:24px 20px;max-width:900px;margin:auto}.card{background:#111c30;border-radius:10px;padding:16px;margin:12px 0}button{background:' + color + ';color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer}input,textarea{width:100%;padding:9px;margin:6px 0;border-radius:6px;border:1px solid #355}footer{padding:18px;text-align:center;color:#8aa}</style>';
-    if (type === 'logo') return '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320"><rect width="480" height="320" fill="#0b1220"/><circle cx="240" cy="130" r="70" fill="' + color + '"/><text x="240" y="145" font-family="sans-serif" font-size="44" fill="#fff" text-anchor="middle" font-weight="700">' + esc(title.slice(0, 2).toUpperCase()) + '</text><text x="240" y="250" font-family="sans-serif" font-size="26" fill="#e8f6ff" text-anchor="middle">' + title + '</text></svg>';
-    if (type === 'multi') return '<!DOCTYPE html><html><head>' + head + '</head><body><header><h1>' + title + '</h1><nav><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav></header><main><section id="home" class="card"><h2>Home</h2><p>' + esc(prompt) + '</p></section><section id="about" class="card"><h2>About</h2><p>Tell your story here.</p></section><section id="services" class="card"><h2>Services</h2><p>List what you offer.</p></section><section id="contact" class="card"><h2>Contact</h2><p>Add your phone, email and address.</p></section></main><footer>Generated with X20 Creator Factory</footer></body></html>';
-    if (type === 'app') return '<!DOCTYPE html><html><head>' + head + '</head><body><header><h1>' + title + ' — App</h1><nav><a href="#dash">Dashboard</a><a href="#login">Sign in</a></nav></header><main><section id="dash" class="card"><h2>Dashboard</h2><p>' + esc(prompt) + '</p><p>Frontend structure: navigation, cards and actions are ready to wire to your API.</p></section><section id="login" class="card"><h2>Sign in (interface)</h2><label>Email<input type="email" placeholder="you@example.com"></label><label>Password<input type="password" placeholder="••••••••"></label><button type="button">Sign in</button><p style="color:#8aa">Connect this form to your authentication API — no credentials are stored in this file.</p></section><section class="card"><h2>Database schema (starter)</h2><pre>users(id, email, password_hash, created_at)\nitems(id, owner_id → users.id, title, created_at)</pre></section></main><footer>Generated with X20 Creator Factory</footer></body></html>';
-    if (type === 'form') return '<!DOCTYPE html><html><head>' + head + '</head><body><header><h1>' + title + '</h1></header><main><form class="card" onsubmit="document.getElementById(\'done\').textContent=\'Submitted: \'+new FormData(this).get(\'name\');return false;"><h2>' + esc(prompt) + '</h2><label>Full name<input name="name" required></label><label>Email<input type="email" required></label><label>Message<textarea rows="4"></textarea></label><button>Submit</button><p id="done" style="color:#7ee787"></p></form></main><footer>Interactive prototype — X20 Creator Factory</footer></body></html>';
-    return '<!DOCTYPE html><html><head>' + head + '</head><body><header><h1>' + title + '</h1><nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header><main><section class="card"><h2>Welcome</h2><p>' + esc(prompt) + '</p><button type="button">Get started</button></section><section id="menu" class="card"><h2>Highlights</h2><p>Add your products, prices and photos here — everything is editable.</p></section><section id="contact" class="card"><h2>Contact</h2><p>Add your phone, email and address.</p></section></main><footer>Generated with X20 Creator Factory</footer></body></html>';
+  /* ================= 1 · CREATOR FACTORY (v35 — prompt-driven design engine) =================
+     Generation is driven by the prompt itself: the engine reads the
+     business type, name and city out of the text, picks a matching
+     palette, real photos, menu / services / products with prices,
+     features and testimonials for that trade, then varies the layout,
+     section order and hero style from a hash of the prompt — so two
+     different prompts produce visibly different websites. Projects save
+     to the server table creator_projects (Supabase, Publishable key,
+     owner-only RLS) when signed in; when the server cannot be reached
+     the project is kept in this browser only and labelled LOCAL — a
+     local save is never presented as a server save. */
+  function cfHash(s) { var h = 2166136261; s = String(s || ''); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function cfPick(arr, seed) { return arr[Math.abs(seed) % arr.length]; }
+  function cfClient() {
+    try {
+      var env = (window.__ENV && typeof window.__ENV === 'object') ? window.__ENV : {};
+      var url = env.VITE_SUPABASE_URL || env.SUPABASE_URL || window.VITE_SUPABASE_URL || window.SUPABASE_URL || '';
+      var key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || window.VITE_SUPABASE_PUBLISHABLE_KEY || '';
+      if (!url || !key) { var st = null; try { st = JSON.parse(localStorage.getItem('x20-supabase-config-v1') || 'null'); } catch (e) { } if (st) { url = url || st.url || ''; key = key || st.key || ''; } }
+      if (!url) url = 'https://kdsngkjyzirbzqcsudgt.supabase.co';
+      url = String(url).trim().replace(/\/$/, ''); key = String(key || '').trim();
+      if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !key) return null;
+      if (!(window.supabase && window.supabase.createClient)) return null;
+      if (!cfClient._c) cfClient._c = window.supabase.createClient(url, key);
+      return cfClient._c;
+    } catch (e) { return null; }
+  }
+  function cfSessionUser(c) { return c.auth.getSession().then(function (r) { return (r && r.data && r.data.session) ? r.data.session.user : null; }).catch(function () { return null; }); }
+  function cfServerSave(rec) {
+    var c = cfClient(); if (!c) return Promise.resolve(false);
+    return cfSessionUser(c).then(function (u) {
+      if (!u) return false;
+      return c.from('creator_projects').insert({ user_id: u.id, type: rec.type, prompt: rec.prompt, source: rec.code }).then(function (res) { return !res.error; }, function () { return false; });
+    }).catch(function () { return false; });
+  }
+  var cfServerTried = false;
+  function cfLoadServer() {
+    if (cfServerTried) return; cfServerTried = true;
+    var c = cfClient(); if (!c) return;
+    cfSessionUser(c).then(function (u) {
+      if (!u) return;
+      return c.from('creator_projects').select('id,type,prompt,source,created_at').order('created_at', { ascending: false }).limit(20).then(function (res) {
+        if (!res || res.error || !res.data) return;
+        var have = {}; S.creator.forEach(function (p) { if (p.serverId) have[p.serverId] = 1; });
+        var added = 0;
+        res.data.forEach(function (row) { if (have[row.id]) return; S.creator.push({ id: 'srv-' + row.id, serverId: row.id, type: row.type, prompt: row.prompt, code: row.source, at: new Date(row.created_at).toLocaleString(), where: 'server' }); added++; });
+        if (added) { save(); cfRenderProjects(); var n = $('cfSaveNote'); if (n) n.textContent = 'Loaded ' + added + ' project(s) saved earlier on the server (creator_projects). New saves try the server first.'; }
+      });
+    }).catch(function () { });
+  }
+  var CF_CATS = {
+    bakery: { label: 'Bakery', img: ['bakery', 'bread', 'cake', 'pastry'], accent: '#b45309', items: [['Sourdough loaf', 2500, 'Slow-fermented, baked fresh every morning'], ['Butter croissant', 1800, 'Flaky, golden, laminated over two days'], ['Chocolate celebration cake', 15000, 'Three layers, Belgian chocolate ganache'], ['Meat pie', 1200, 'Peppered beef in a crisp shortcrust'], ['Cinnamon roll', 1500, 'Brown-butter glaze, toasted pecans'], ['Banana bread', 3500, 'Moist, nutty, perfect with coffee'], ['Glazed donut box (6)', 2400, 'Assorted glazes, made at dawn'], ['Fruit tart', 4200, 'Vanilla custard and seasonal fruit']], feats: [['Baked at dawn', 'Every loaf and pastry leaves the oven the same morning it is sold.'], ['Custom cakes', 'Wedding and celebration cakes designed with you, ready in 72 hours.'], ['Wholesale supply', 'Daily bread and pastry delivery for cafés, hotels and offices.'], ['No preservatives', 'Flour, butter, eggs and time — nothing you cannot pronounce.']] },
+    coffee: { label: 'Coffee shop', img: ['coffee', 'latte', 'cafe', 'espresso'], accent: '#92400e', items: [['Espresso', 1200, 'Double shot, single-origin beans'], ['Cappuccino', 2000, 'Velvet micro-foam, cocoa dusting'], ['Caffè latte', 2200, 'Smooth and milky, your choice of beans'], ['Cold brew', 2500, 'Steeped 18 hours, served over ice'], ['Mocha', 2400, 'Espresso, dark chocolate, steamed milk'], ['Iced americano', 1800, 'Bold and clean over ice'], ['Matcha latte', 2600, 'Ceremonial-grade matcha, whisked to order'], ['Affogato', 2800, 'Vanilla gelato drowned in espresso']], feats: [['Freshly roasted', 'Beans roasted in-house every week for peak flavour.'], ['Brew bar', 'Pour-over, Aeropress and siphon alongside classic espresso.'], ['Work-friendly', 'Fast Wi-Fi, plenty of sockets and quiet corners.'], ['Beans to take home', 'Every blend on the bar, bagged for your kitchen.']] },
+    restaurant: { label: 'Restaurant', img: ['restaurant', 'food', 'pizza', 'burger'], accent: '#be123c', items: [['Signature grill platter', 8500, 'Chicken, beef and prawns off the charcoal grill'], ['Wood-fired pizza', 6500, 'San Marzano tomato, fior di latte, basil'], ['Smoky jollof rice', 3800, 'Party-style, with plantain and chicken'], ['Classic burger', 4500, 'Smashed patty, cheddar, house sauce, brioche'], ['Peppered snail', 5200, 'Slow-cooked, fiery pepper sauce'], ['Seafood pasta', 7200, 'Prawns, calamari, garlic butter'], ['Garden salad bowl', 3200, 'Greens, avocado, citrus dressing'], ['Chocolate lava cake', 3000, 'Warm centre, vanilla ice cream']], feats: [['Charcoal grill', 'Real fire, real smoke — the way it should taste.'], ['Private dining', 'A quiet room for families, teams and celebrations.'], ['Fast lunch service', 'In and out in 30 minutes on weekdays.'], ['Delivery', 'Hot and on time, across the neighbourhood.']] },
+    fitness: { label: 'Fitness studio', img: ['gym', 'fitness', 'workout', 'yoga'], accent: '#16a34a', items: [['Day pass', 3000, 'Full gym floor and one class'], ['Monthly membership', 15000, 'Unlimited gym + classes'], ['Quarterly membership', 38000, 'Save 16% — includes a PT session'], ['Annual membership', 120000, 'Best value, guest passes included'], ['Personal training (per session)', 8000, 'One-to-one coaching and programming'], ['Yoga & mobility pack (8 classes)', 16000, 'Morning and evening sessions'], ['Nutrition plan', 20000, 'Meal plan built around your goals'], ['Student membership', 9000, 'Monthly, valid student ID']], feats: [['Coach-led classes', 'Strength, HIIT, spin and yoga, seven days a week.'], ['Modern equipment', 'Racks, rigs, sleds and a full cardio line.'], ['Progress tracking', 'Assessments every 6 weeks to prove it is working.'], ['Recovery zone', 'Stretching, foam rolling and mobility area.']] },
+    salon: { label: 'Salon & beauty', img: ['salon', 'beauty', 'hair', 'spa'], accent: '#c026d3', items: [['Silk press', 12000, 'Wash, treatment, blow-out and press'], ['Braids (medium)', 18000, 'Knotless, any length, edges laid'], ['Full glam makeup', 15000, 'For events, shoots and weddings'], ['Gel manicure', 6000, 'Cuticle care, shaping, gel polish'], ['Spa pedicure', 8000, 'Soak, scrub, massage and polish'], ['Facial treatment', 14000, 'Deep cleanse, extraction and glow mask'], ['Hair colour', 22000, 'Consultation, colour and gloss finish'], ['Bridal package', 85000, 'Hair, makeup and trial session']], feats: [['Book in minutes', 'Pick your stylist and time — no waiting around.'], ['Premium products', 'Salon-grade care for every hair type.'], ['Bridal specialist', 'Trials, parties and on-location glam.'], ['Clean & calm', 'Sterilised tools, fresh linen, quiet space.']] },
+    estate: { label: 'Real estate', img: ['house', 'interior', 'building', 'apartment'], accent: '#0369a1', items: [['4-bed detached duplex', 185000000, 'Boys quarters, fitted kitchen, 24/7 estate security'], ['3-bed luxury apartment', 95000000, 'Ocean view, gym and pool access'], ['2-bed serviced flat', 45000000, 'Fully furnished, power and cleaning included'], ['5-bed smart home', 260000000, 'Automation throughout, cinema room'], ['Terrace duplex (4-bed)', 120000000, 'Family lounge upstairs, ample parking'], ['Studio apartment', 28000000, 'Ideal first buy or rental yield'], ['Penthouse suite', 340000000, 'Private terrace, panoramic skyline views'], ['Commercial space (per sqm)', 850000, 'High-street frontage, heavy foot traffic']], feats: [['Verified listings', 'Every property inspected and title-checked.'], ['Mortgage guidance', 'Partners who pre-approve in days, not months.'], ['Private viewings', 'Book a tour at a time that suits you.'], ['Legal handled', 'Deed, survey and registration done properly.']] },
+    shop: { label: 'Shop', img: ['fashion', 'clothing', 'shoes', 'shopping'], accent: '#7c3aed', items: [['Essential tee', 9500, 'Heavyweight cotton, perfect cut'], ['Denim jacket', 28000, 'Washed indigo, brass hardware'], ['Running shoes', 45000, 'Featherlight knit, responsive sole'], ['Leather tote', 38000, 'Full-grain, fits a 14-inch laptop'], ['Linen shirt', 16000, 'Breathable weave, relaxed fit'], ['Ankara two-piece', 24000, 'Bold print, tailored finish'], ['Minimal watch', 52000, 'Sapphire glass, steel case'], ['Canvas sneakers', 22000, 'Everyday comfort, gum sole']], feats: [['Free delivery in the city', 'On orders over the listed threshold.'], ['Easy returns', 'Changed your mind? 14 days, no fuss.'], ['Quality checked', 'Every piece inspected before dispatch.'], ['Secure checkout', 'Pay by card, transfer or on delivery.']] },
+    hotel: { label: 'Hotel & travel', img: ['hotel', 'resort', 'travel', 'beach'], accent: '#0d9488', items: [['Deluxe king room (per night)', 65000, 'Breakfast included, skyline view'], ['Executive suite (per night)', 120000, 'Lounge access, late checkout'], ['Weekend escape package', 150000, 'Two nights, spa session for two'], ['Airport transfer', 18000, 'Meet-and-greet, any flight time'], ['City tour (per person)', 25000, 'Half-day, guide and lunch included'], ['Poolside cabana (per day)', 30000, 'Towels, fruit platter and service'], ['Conference room (per day)', 90000, 'Seats 40, screens and catering options'], ['Honeymoon package', 320000, 'Three nights, private dinner, photos']], feats: [['Best-rate promise', 'Book direct and save on every stay.'], ['24/7 concierge', 'Real humans, any hour, any request.'], ['Spa & pool', 'Rooftop pool and a full treatment menu.'], ['Flexible cancellation', 'Plans change — cancel free up to 48 hours.']] },
+    health: { label: 'Clinic', img: ['clinic', 'doctor', 'health', 'dental'], accent: '#0284c7', items: [['General consultation', 10000, 'Full assessment with a licensed doctor'], ['Dental check & clean', 25000, 'Examination, scaling and polish'], ['Full health screening', 45000, 'Bloods, vitals, ECG and review'], ['Eye test & glasses fitting', 15000, 'Vision test and frame consultation'], ['Physiotherapy session', 12000, 'Assessment and treatment plan'], ['Vaccination (per dose)', 8000, 'Certified cold-chain vaccines'], ['Antenatal package', 60000, 'Scans, labs and scheduled visits'], ['Telehealth follow-up', 5000, 'Video review with your doctor']], feats: [['Licensed specialists', 'Verified credentials, ongoing training.'], ['Same-day results', 'Most labs reported within hours.'], ['Insurance accepted', 'All major HMOs and private plans.'], ['Book online', 'Pick a time — reminders by SMS.']] },
+    school: { label: 'Academy', img: ['school', 'books', 'students', 'classroom'], accent: '#d97706', items: [['Beginner course', 30000, 'Foundations, projects and certificate'], ['Professional diploma', 120000, 'Six months, mentor-led, portfolio review'], ['Weekend bootcamp', 45000, 'Intensive, hands-on, small cohort'], ['Private tutoring (per month)', 60000, 'One-to-one, tailored pace'], ['Exam preparation', 35000, 'Mocks, marking and feedback'], ['Kids holiday camp', 40000, 'Two weeks of making and learning'], ['Corporate training (per team)', 250000, 'On-site or online, custom curriculum'], ['Online self-paced track', 20000, 'Lifetime access, graded projects']], feats: [['Project-based', 'You graduate with work you can show.'], ['Expert mentors', 'Practitioners, not just teachers.'], ['Small classes', 'Never more than 20 per cohort.'], ['Career support', 'CV reviews and employer introductions.']] },
+    photo: { label: 'Photography studio', img: ['photography', 'camera', 'portrait', 'studio'], accent: '#334155', items: [['Portrait session', 40000, 'One hour, 15 edited photos'], ['Wedding coverage', 350000, 'Two photographers, full day, album'], ['Product shoot (per item)', 8000, 'Clean, consistent, e-commerce ready'], ['Event coverage (per hour)', 30000, 'Edited gallery within 72 hours'], ['Family session', 55000, 'Studio or outdoor, prints included'], ['Brand shoot', 120000, 'Half-day, creative direction included'], ['Passport & ID photos', 5000, 'Ready in 15 minutes'], ['Photo book', 45000, '40 pages, lay-flat, archival paper']], feats: [['Edited in 72 hours', 'Colour-graded, retouched, delivered online.'], ['Studio or location', 'Our space, or we come to you.'], ['Print shop', 'Frames, canvases and albums that last.'], ['Backup guarantee', 'Every shoot archived twice, forever.']] },
+    tech: { label: 'Tech product', img: ['technology', 'computer', 'office', 'software'], accent: '#0891b2', items: [['Starter plan (per month)', 9000, 'For individuals getting going'], ['Pro plan (per month)', 24000, 'For growing teams and power users'], ['Business plan (per month)', 59000, 'Advanced controls and priority support'], ['Enterprise (custom)', 0, 'SSO, audit logs and a dedicated manager'], ['Onboarding package', 75000, 'Setup, migration and team training'], ['API add-on (per month)', 12000, 'Higher limits and webhooks'], ['Extra workspace (per month)', 6000, 'Separate billing and permissions'], ['Annual Pro (save 20%)', 230000, 'Pro for a full year, paid once']], feats: [['Set up in minutes', 'Import your data and invite the team today.'], ['Bank-grade security', 'Encryption in transit and at rest, always.'], ['Integrations', 'Connects to the tools you already use.'], ['Human support', 'Real answers in under an hour, weekdays.']] },
+    general: { label: 'Business', img: ['business', 'office', 'team', 'city'], accent: '#0e7490', items: [['Starter package', 15000, 'Everything you need to begin'], ['Standard package', 35000, 'Our most popular choice'], ['Premium package', 65000, 'Full service, priority handling'], ['Consultation', 10000, 'One hour with a specialist'], ['Monthly retainer', 90000, 'Ongoing support and reporting'], ['Express service', 20000, 'Done within 48 hours'], ['Team package', 120000, 'For groups of up to ten'], ['Gift voucher', 25000, 'For someone who deserves it']], feats: [['Trusted locally', 'Hundreds of happy customers and counting.'], ['Clear pricing', 'Quoted up front — no surprises later.'], ['Fast turnaround', 'Most work completed within days.'], ['Personal service', 'You always talk to a real person.']] }
+  };
+  function cfDetectCat(p) {
+    var s = ' ' + p.toLowerCase() + ' ';
+    if (/bakery|bread|cake|pastry|bake/.test(s)) return 'bakery';
+    if (/coffee|cafe|café|espresso/.test(s)) return 'coffee';
+    if (/restaurant|food|kitchen|grill|pizza|burger|diner|eatery/.test(s)) return 'restaurant';
+    if (/gym|fitness|workout|yoga|training studio/.test(s)) return 'fitness';
+    if (/salon|beauty|hair|spa|barber|nails|makeup/.test(s)) return 'salon';
+    if (/real estate|property|properties|homes|apartment|duplex|rent/.test(s)) return 'estate';
+    if (/shop|store|boutique|fashion|clothing|shoes|sneaker/.test(s)) return 'shop';
+    if (/hotel|travel|resort|tour|flight|vacation/.test(s)) return 'hotel';
+    if (/clinic|health|dental|doctor|hospital|pharmacy|medical/.test(s)) return 'health';
+    if (/school|course|academy|learn|tutor|training/.test(s)) return 'school';
+    if (/photo|photograph|studio|videograph/.test(s)) return 'photo';
+    if (/app|software|saas|tech|platform|ai |digital agency|agency/.test(s)) return 'tech';
+    return 'general';
+  }
+  var CF_STYLES = {
+    modern: { name: 'Modern', font: "'Sora',system-ui,sans-serif", bg: '#ffffff', soft: '#f4f7fa', ink: '#12212e', sub: '#5b7183', radius: '16px' },
+    bold: { name: 'Bold dark', font: "'Archivo',system-ui,sans-serif", bg: '#0c0f14', soft: '#161b22', ink: '#f2f6fa', sub: '#9db0c0', radius: '10px' },
+    elegant: { name: 'Elegant', font: "'Fraunces',Georgia,serif", bg: '#fdfbf7', soft: '#f3ede2', ink: '#2b2118', sub: '#7d6c58', radius: '6px' },
+    tech: { name: 'Dark tech', font: "'Space Grotesk',system-ui,sans-serif", bg: '#070b12', soft: '#0e1622', ink: '#e8f6ff', sub: '#8fb4cc', radius: '14px' },
+    fresh: { name: 'Fresh', font: "'Outfit',system-ui,sans-serif", bg: '#f7fbf5', soft: '#e9f4e2', ink: '#1d2b1a', sub: '#5f7359', radius: '18px' },
+    warm: { name: 'Warm', font: "'Lora',Georgia,serif", bg: '#fff9f2', soft: '#fdeeda', ink: '#3a2415', sub: '#8a6a52', radius: '12px' }
+  };
+  function cfBiz(prompt) {
+    var clause = (prompt.split(/[.\n]/)[0] || 'My Business').trim();
+    var city = ''; var m = clause.match(/\bin\s+([A-Z][a-zA-Z]+(?:\s[A-Z][a-zA-Z]+)?)\s*$/);
+    if (m) { city = m[1]; clause = clause.slice(0, m.index).trim(); }
+    var name = clause.replace(/^(a|an|the)\s+/i, '').replace(/\s+with\s+.+$/i, '').replace(/\s+selling\s+.+$/i, '').replace(/\s+that\s+.+$/i, '').trim();
+    if (name.length > 44) name = name.slice(0, 44).trim();
+    name = name.charAt(0).toUpperCase() + name.slice(1);
+    return { name: name || 'My Business', city: city };
+  }
+  function cfMoney(n, cur) { return cur + Number(n || 0).toLocaleString('en-US'); }
+  function cfImg(cat, slot, seed, w, h) {
+    var kw = CF_CATS[cat].img[(slot + seed) % CF_CATS[cat].img.length];
+    var fb = 'https://picsum.photos/seed/x20' + (seed + slot * 7) + '/' + w + '/' + h;
+    return 'https://loremflickr.com/' + w + '/' + h + '/' + encodeURIComponent(kw) + '?lock=' + (seed + slot * 13) + '" onerror="this.onerror=null;this.src=\'' + fb + '\'';
+  }
+  function cfCss(st, ac, ac2) {
+    return '*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:' + st.font + ';background:' + st.bg + ';color:' + st.ink + ';line-height:1.6}' +
+    'img{display:block;width:100%;height:100%;object-fit:cover}a{text-decoration:none;color:inherit}' +
+    '.wrap{max-width:1120px;margin:0 auto;padding:0 20px}' +
+    'header.site{position:sticky;top:0;z-index:20;background:' + st.bg + 'ee;backdrop-filter:blur(10px);border-bottom:1px solid ' + st.soft + '}' +
+    '.nav{display:flex;align-items:center;gap:26px;padding:15px 0}.logo{font-weight:800;font-size:21px;letter-spacing:-.02em}.logo b{color:' + ac + '}' +
+    '.nav nav{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}.nav nav a{font-size:14.5px;font-weight:600;opacity:.85}.nav nav a:hover{color:' + ac + ';opacity:1}' +
+    '.cta{background:' + ac + ';color:#fff!important;padding:10px 20px;border-radius:' + st.radius + ';font-weight:700}' +
+    '.btn{display:inline-block;background:' + ac + ';color:#fff;padding:14px 30px;border-radius:' + st.radius + ';font-weight:700;font-size:16px;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px ' + ac + '55}' +
+    '.btn.ghost{background:transparent;color:' + st.ink + ';border:2px solid ' + ac + '}' +
+    'h1{font-size:clamp(36px,5.6vw,62px);line-height:1.05;letter-spacing:-.02em}h2{font-size:clamp(27px,3.6vw,38px);letter-spacing:-.01em;margin-bottom:10px}h3{font-size:18px}' +
+    '.kick{color:' + ac + ';font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;margin-bottom:12px}' +
+    '.sub{color:' + st.sub + ';font-size:18px;max-width:560px}' +
+    'section{padding:74px 0}.soft{background:' + st.soft + '}' +
+    '.hero{padding:64px 0 78px}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}' +
+    '.hero-img{border-radius:' + st.radius + ';overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 60px rgba(0,0,0,.22);animation:kenburns 18s ease-in-out infinite alternate}' +
+    '.hero-full{position:relative;border-radius:' + st.radius + ';overflow:hidden;min-height:480px;display:flex;align-items:flex-end}.hero-full img{position:absolute;inset:0}.hero-full .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(0,0,0,.78))}.hero-full .inner{position:relative;padding:40px;color:#fff}.hero-full .sub{color:#e6eef5}' +
+    '.hero-center{text-align:center}.hero-center .sub{margin:0 auto}.hero-center .hero-img{max-width:820px;margin:38px auto 0;aspect-ratio:16/8}' +
+    '.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:30px}.stat b{font-size:27px;display:block;color:' + ac + '}.stat span{color:' + st.sub + ';font-size:13.5px}' +
+    '.grid{display:grid;gap:20px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}' +
+    '.card{background:' + st.bg + ';border:1px solid ' + st.soft + ';border-radius:' + st.radius + ';padding:24px;transition:transform .3s,box-shadow .3s}.card:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(10,20,30,.13)}' +
+    '.soft .card{background:' + st.bg + '}' +
+    '.ic{width:46px;height:46px;border-radius:12px;background:' + ac + '1f;color:' + ac + ';display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:13px}' +
+    '.item{display:flex;flex-direction:column;background:' + st.bg + ';border:1px solid ' + st.soft + ';border-radius:' + st.radius + ';overflow:hidden;transition:transform .3s,box-shadow .3s}.item:hover{transform:translateY(-6px);box-shadow:0 18px 38px rgba(10,20,30,.14)}' +
+    '.item .ph{aspect-ratio:16/10;overflow:hidden}.item .ph img{transition:transform .6s}.item:hover .ph img{transform:scale(1.07)}' +
+    '.item .bd{padding:18px}.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.price{color:' + ac + ';font-weight:800;white-space:nowrap}.item p{color:' + st.sub + ';font-size:14.5px;margin-top:5px}' +
+    '.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gal div{border-radius:' + st.radius + ';overflow:hidden;aspect-ratio:4/3}.gal img{transition:transform .6s}.gal div:hover img{transform:scale(1.08)}' +
+    '.tst{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.tst .card p{font-size:16.5px}.who{display:flex;gap:11px;align-items:center;margin-top:15px}.ava{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,' + ac + ',' + ac2 + ');color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}.who small{color:' + st.sub + ';display:block}' +
+    '.band{background:linear-gradient(120deg,' + ac + ',' + ac2 + ');color:#fff;border-radius:' + st.radius + ';padding:44px;text-align:center}.band .btn{background:#fff;color:' + ac + '}' +
+    'footer{padding:44px 0;border-top:1px solid ' + st.soft + ';color:' + st.sub + ';font-size:14.5px}' +
+    '.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}.rv.on{opacity:1;transform:none}' +
+    '@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.07)}}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}' +
+    '.floaty{animation:floaty 5s ease-in-out infinite}' +
+    'input,select,textarea{width:100%;padding:12px 13px;border:1.5px solid ' + st.soft + ';border-radius:10px;font:inherit;background:' + st.bg + ';color:' + st.ink + ';margin:5px 0 13px}label{font-weight:600;font-size:14px}' +
+    '@media(max-width:860px){.hero-grid,.g3,.g4,.g2,.tst{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}.nav nav{display:none}h1{font-size:36px}section{padding:52px 0}}' +
+    '@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero-img{animation:none}}';
+  }
+  var CF_REVEAL = '<script>var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}})},{threshold:.12});document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});<\/script>';
+  function cfSite(type, prompt, color, styleKey) {
+    var seed = cfHash(prompt + '|' + type);
+    var catKey = cfDetectCat(prompt);
+    var cat = CF_CATS[catKey];
+    var st = CF_STYLES[styleKey] || CF_STYLES.modern;
+    var biz = cfBiz(prompt);
+    var ac = (color && color.toLowerCase() !== '#0e7490') ? color : cat.accent;
+    var ac2 = cfPick(['#f59e0b', '#06b6d4', '#84cc16', '#ec4899', '#6366f1', '#f43f5e'], seed >> 3);
+    if (ac2 === ac) ac2 = '#f59e0b';
+    var cur = /naira|lagos|abuja|nigeria|₦/i.test(prompt) ? '₦' : '$';
+    var cityLine = biz.city ? ' in ' + biz.city : '';
+    var items = cat.items.slice(seed % 3).concat(cat.items.slice(0, seed % 3));
+    var icons = ['◆', '●', '▲', '✦', '⬢', '✚', '❖', '⬣'];
+    var head = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(biz.name) + ' — ' + esc(cat.label) + esc(cityLine) + '</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=' + st.font.split(',')[0].replace(/'/g, '').replace(/ /g, '+') + ':wght@400;600;800&display=swap" rel="stylesheet"><style>' + cfCss(st, ac, ac2) + '</style>';
+    var logo = esc(biz.name.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase());
+    var navLinks = '<a href="#home">Home</a><a href="#about">About</a><a href="#offer">Menu &amp; prices</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>';
+    var header = '<header class="site"><div class="wrap nav"><span class="logo">' + logo + ' <b>' + esc(biz.name) + '</b></span><nav>' + navLinks + '<a class="cta" href="#contact">Book now</a></nav></div></header>';
+    var heroStyle = seed % 3;
+    var heroCopy = '<p class="kick">' + esc(cat.label) + esc(cityLine) + '</p><h1>' + esc(biz.name) + ' — ' + cfPick(['done properly, every single day.', 'where quality meets care.', 'made fresh, served with pride.', 'the name locals trust.'], seed >> 5) + '</h1><p class="sub" style="margin:16px 0 24px">' + esc(prompt.charAt(0).toUpperCase() + prompt.slice(1, 190)) + '</p><a class="btn" href="#offer">See menu &amp; prices</a> <a class="btn ghost" href="#contact">Get in touch</a><div class="stats"><div class="stat"><b>' + (4 + seed % 5) + '.' + (seed % 9) + '★</b><span>Customer rating</span></div><div class="stat"><b>' + (200 + seed % 900) + '+</b><span>Happy customers</span></div><div class="stat"><b>' + (3 + seed % 12) + ' yrs</b><span>Serving' + esc(cityLine) + '</span></div></div>';
+    var hero;
+    if (heroStyle === 1) hero = '<section class="hero" id="home"><div class="wrap"><div class="hero-full rv"><img src="' + cfImg(catKey, 0, seed, 1600, 1000) + '" alt="' + esc(cat.label) + '"><div class="veil"></div><div class="inner">' + heroCopy + '</div></div></div></section>';
+    else if (heroStyle === 2) hero = '<section class="hero" id="home"><div class="wrap hero-center"><div class="rv">' + heroCopy + '</div><div class="hero-img rv"><img src="' + cfImg(catKey, 0, seed, 1600, 900) + '" alt="' + esc(cat.label) + '"></div></div></section>';
+    else hero = '<section class="hero" id="home"><div class="wrap hero-grid"><div class="rv">' + heroCopy + '</div><div class="hero-img rv floaty"><img src="' + cfImg(catKey, 0, seed, 1200, 900) + '" alt="' + esc(cat.label) + '"></div></div></section>';
+    var feats = '<section class="soft"><div class="wrap"><p class="kick rv">Why ' + esc(biz.name) + '</p><h2 class="rv">' + cfPick(['What makes us different', 'The ' + biz.name + ' standard', 'Built around you', 'Quality you can taste — and trust'], seed >> 7) + '</h2><div class="grid g4" style="margin-top:26px">' + cat.feats.map(function (f, i) { return '<div class="card rv"><div class="ic">' + icons[(i + seed) % icons.length] + '</div><h3>' + esc(f[0]) + '</h3><p style="color:' + st.sub + ';font-size:14.5px;margin-top:5px">' + esc(f[1]) + '</p></div>'; }).join('') + '</div></div></section>';
+    var offer = '<section id="offer"><div class="wrap"><p class="kick rv">' + (catKey === 'fitness' || catKey === 'tech' || catKey === 'school' ? 'Plans &amp; pricing' : 'Menu &amp; prices') + '</p><h2 class="rv">' + cfPick(['Customer favourites', 'What we offer', 'Made to order', 'Pick your favourite'], seed >> 9) + '</h2><div class="grid g4" style="margin-top:26px">' + items.slice(0, 8).map(function (it, i) { return '<article class="item rv"><div class="ph"><img src="' + cfImg(catKey, i + 1, seed, 800, 520) + '" alt="' + esc(it[0]) + '" loading="lazy"></div><div class="bd"><div class="row"><h3>' + esc(it[0]) + '</h3><span class="price">' + (it[1] ? cfMoney(it[1], cur) : 'Custom') + '</span></div><p>' + esc(it[2]) + '</p></div></article>'; }).join('') + '</div></div></section>';
+    var gallery = '<section class="soft" id="gallery"><div class="wrap"><p class="kick rv">Gallery</p><h2 class="rv">A look inside</h2><div class="gal" style="margin-top:24px">' + [0, 1, 2, 3, 4, 5].map(function (i) { return '<div class="rv"><img src="' + cfImg(catKey, i + 3, seed, 800, 620) + '" alt="' + esc(cat.label) + ' photo ' + (i + 1) + '" loading="lazy"></div>'; }).join('') + '</div></div></section>';
+    var names = ['Adaeze O.', 'Tunde B.', 'Sarah M.', 'Ibrahim K.', 'Grace N.', 'Daniel E.', 'Fatima S.', 'Peter A.'];
+    var quotes = ['Genuinely the best ' + cat.label.toLowerCase() + ' experience I have had' + cityLine + '. I keep coming back.', 'Quality is consistent every single time. You can tell they care about the details.', 'Booked once for an event and now I recommend them to everyone I know.'];
+    var tst = '<section><div class="wrap"><p class="kick rv">Reviews</p><h2 class="rv">What customers say</h2><div class="tst" style="margin-top:24px">' + quotes.map(function (q, i) { var nm = names[(seed + i * 3) % names.length]; return '<div class="card rv"><p>“' + esc(q) + '”</p><div class="who"><span class="ava">' + esc(nm.charAt(0)) + '</span><span><b>' + esc(nm) + '</b><small>Verified customer</small></span></div></div>'; }).join('') + '</div></div></section>';
+    var about = '<section id="about"><div class="wrap hero-grid"><div class="hero-img rv"><img src="' + cfImg(catKey, 5, seed, 1200, 900) + '" alt="Inside ' + esc(biz.name) + '" loading="lazy"></div><div class="rv"><p class="kick">Our story</p><h2>' + esc(biz.name) + esc(cityLine) + '</h2><p class="sub" style="margin-top:8px">' + esc(prompt.slice(0, 260)) + '</p><p style="color:' + st.sub + ';margin-top:12px">From day one the idea was simple: do the work properly, treat people well, and never cut corners. That is still how every order, booking and visit is handled today.</p></div></div></section>';
+    var contact = '<section class="soft" id="contact"><div class="wrap"><div class="band rv"><h2>Ready when you are</h2><p style="margin:8px 0 20px;opacity:.92">Visit us' + esc(cityLine) + ', call ahead, or send a message — we reply fast.</p><a class="btn" href="#book">Book / order now</a></div><div class="grid g2" style="margin-top:22px"><div class="card rv" id="book"><h3>Send a message</h3><form onsubmit="this.querySelector(\'.ok\').textContent=\'Thanks — your message was received. We will reply shortly.\';this.reset();return false;"><label>Your name<input required placeholder=\"Full name\"></label><label>Phone or email<input required placeholder=\"080… / you@email.com\"></label><label>Message<textarea rows=\"3\" placeholder=\"What do you need?\"></textarea></label><button class="btn\" type=\"submit\">Send message</button><p class=\"ok\" style=\"color:' + ac + ';font-weight:700;margin-top:8px\"></p></form></div><div class="card rv"><h3>Visit us</h3><p style="color:' + st.sub + '">' + esc(biz.name) + '<br>' + (biz.city ? biz.city : 'Your city') + '<br>Open Mon–Sat · 8:00–21:00<br>Sunday · 12:00–20:00</p><p style="margin-top:12px"><b>Call:</b> +234 800 000 0000<br><b>Email:</b> hello@' + esc(biz.name.toLowerCase().replace(/[^a-z0-9]+/g, '')) + '.com</p></div></div></div></section>';
+    var footer = '<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap"><span>© ' + new Date().getFullYear() + ' ' + esc(biz.name) + ' — ' + esc(cat.label) + esc(cityLine) + '</span><span>Generated with X20 Creator Factory</span></div></footer>';
+    var blocks = [feats, offer, gallery, tst];
+    var rot = seed % blocks.length; blocks = blocks.slice(rot).concat(blocks.slice(0, rot));
+    return { head: head, header: header, hero: hero, about: about, blocks: blocks, contact: contact, footer: footer, biz: biz, cat: cat, catKey: catKey, ac: ac, ac2: ac2, st: st, seed: seed, cur: cur, items: items };
+  }
+  function cfTemplate(type, prompt, color, styleKey) {
+    var P = cfSite(type, prompt, color, styleKey || (($('cfStyle') || {}).value || 'modern'));
+    if (type === 'logo') {
+      var seed = P.seed, nm = P.biz.name, init = nm.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase();
+      var marks = { '0': '<circle cx="320" cy="245" r="92" fill="url(#g1)"/>', '1': '<rect x="228" y="153" width="184" height="184" rx="46" fill="url(#g1)"/>', '2': '<path d="M320 143 L412 337 L228 337 Z" fill="url(#g1)"/>', '3': '<path d="M320 141 L424 245 L320 349 L216 245 Z" fill="url(#g1)"/>' };
+      var mark = marks[String(seed % 4)];
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + P.ac + '"/><stop offset="1" stop-color="' + P.ac2 + '"/></linearGradient></defs>' +
+        '<rect width="1200" height="780" fill="#0b1220"/><text x="60" y="64" font-family="sans-serif" font-size="24" fill="#8fb4cc" letter-spacing="3">LOGO &amp; BRAND SHEET — GENERATED FROM YOUR PROMPT</text>' +
+        '<rect x="60" y="90" width="520" height="380" rx="18" fill="#ffffff"/>' + mark + '<text x="320" y="268" font-family="sans-serif" font-size="58" font-weight="800" fill="#ffffff" text-anchor="middle">' + esc(init) + '</text><text x="320" y="425" font-family="sans-serif" font-size="40" font-weight="700" fill="#12212e" text-anchor="middle">' + esc(nm) + '</text>' +
+        '<rect x="620" y="90" width="520" height="380" rx="18" fill="#101c2c"/><circle cx="760" cy="250" r="70" fill="url(#g1)"/><text x="760" y="272" font-family="sans-serif" font-size="46" font-weight="800" fill="#ffffff" text-anchor="middle">' + esc(init) + '</text><text x="880" y="238" font-family="sans-serif" font-size="38" font-weight="700" fill="#e8f6ff">' + esc(nm) + '</text><text x="880" y="282" font-family="sans-serif" font-size="20" fill="#8fb4cc">' + esc(P.cat.label) + (P.biz.city ? ' · ' + esc(P.biz.city) : '') + '</text>' +
+        '<text x="60" y="540" font-family="sans-serif" font-size="22" fill="#8fb4cc" letter-spacing="2">BRAND COLOURS</text>' +
+        '<rect x="60" y="560" width="150" height="90" rx="12" fill="' + P.ac + '"/><text x="60" y="680" font-family="monospace" font-size="18" fill="#e8f6ff">' + P.ac + '</text>' +
+        '<rect x="250" y="560" width="150" height="90" rx="12" fill="' + P.ac2 + '"/><text x="250" y="680" font-family="monospace" font-size="18" fill="#e8f6ff">' + P.ac2 + '</text>' +
+        '<rect x="440" y="560" width="150" height="90" rx="12" fill="#12212e"/><text x="440" y="680" font-family="monospace" font-size="18" fill="#e8f6ff">#12212e</text>' +
+        '<rect x="630" y="560" width="150" height="90" rx="12" fill="#e8f6ff"/><text x="630" y="680" font-family="monospace" font-size="18" fill="#e8f6ff">#e8f6ff</text>' +
+        '<text x="60" y="740" font-family="sans-serif" font-size="19" fill="#5b7183">Prompt: ' + esc(prompt.slice(0, 84)) + ' · Export this file as .svg, or open it and screenshot any panel for PNG use.</text></svg>';
+    }
+    if (type === 'multi') {
+      var pages = [['home', 'Home'], ['about', 'About'], ['offer', P.catKey === 'fitness' || P.catKey === 'tech' ? 'Plans' : 'Menu'], ['gallery', 'Gallery'], ['contact', 'Contact']];
+      var nav = pages.map(function (pg, i) { return '<a href="#' + pg[0] + '" data-page-link="' + pg[0] + '"' + (i === 0 ? ' style="color:' + P.ac + '"' : '') + '>' + pg[1] + '</a>'; }).join('');
+      var hdr = '<header class="site"><div class="wrap nav"><span class="logo">' + esc(P.biz.name.split(' ').map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase()) + ' <b>' + esc(P.biz.name) + '</b></span><nav>' + nav + '<a class="cta" href="#contact" data-page-link="contact">Book now</a></nav></div></header>';
+      var pageWrap = function (id, inner) { return '<main class="page" data-page="' + id + '"' + (id === 'home' ? '' : ' hidden') + '>' + inner + '</main>'; };
+      var homeMain = P.hero.replace('id="home"', '') + P.blocks[0];
+      var aboutMain = P.about.replace('id="about"', '') + P.blocks[3];
+      var offerMain = P.blocks.filter(function (b) { return b.indexOf('id="offer"') >= 0 || b.indexOf("id='offer'") >= 0; })[0] || P.blocks[1];
+      offerMain = offerMain.replace('id="offer"', '');
+      var galMain = P.blocks.filter(function (b) { return b.indexOf('id="gallery"') >= 0; })[0] || P.blocks[2];
+      galMain = galMain.replace('id="gallery"', '');
+      var contactMain = P.contact.replace('id="contact"', '');
+      var router = '<script>function showPage(id){document.querySelectorAll("[data-page]").forEach(function(p){p.hidden=p.getAttribute("data-page")!==id});document.querySelectorAll("[data-page-link]").forEach(function(a){a.style.color=a.getAttribute("data-page-link")===id?"' + P.ac + '":""});window.scrollTo({top:0,behavior:"smooth"})}document.querySelectorAll("[data-page-link]").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();showPage(a.getAttribute("data-page-link"));location.hash=a.getAttribute("data-page-link")})});if(location.hash){showPage(location.hash.slice(1))}<\/script>';
+      return '<!DOCTYPE html><html><head>' + P.head + '</head><body>' + hdr + pageWrap('home', homeMain) + pageWrap('about', aboutMain) + pageWrap('offer', offerMain) + pageWrap('gallery', galMain) + pageWrap('contact', contactMain) + P.footer + CF_REVEAL + router + '</body></html>';
+    }
+    if (type === 'app') {
+      var rows = P.items.slice(0, 6).map(function (it, i) { return '<tr><td>' + esc(it[0]) + '</td><td>' + (it[1] ? cfMoney(it[1], P.cur) : 'Custom') + '</td><td><span class="pill">' + cfPick(['Active', 'Active', 'Pending', 'Completed'], P.seed + i) + '</span></td></tr>'; }).join('');
+      var bars = [62, 84, 45, 91, 73, 58, 97].map(function (v, i) { return '<div style="flex:1;background:linear-gradient(180deg,' + P.ac + ',' + P.ac2 + ');height:' + v + '%;border-radius:6px 6px 0 0" title="' + v + '%"></div>'; }).join('');
+      var appCss = 'body{font-family:' + P.st.font + ';background:#0a0f16;color:#e8f6ff;margin:0}.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}.side{background:#0d141d;padding:20px 14px;border-right:1px solid #1c2a3a}.side button{display:block;width:100%;text-align:left;background:none;border:0;color:#c9dcea;padding:11px 13px;border-radius:9px;font:inherit;font-weight:600;cursor:pointer;margin:2px 0}.side button.on,.side button:hover{background:' + P.ac + ';color:#fff}.main{padding:26px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:#101925;border:1px solid #1c2a3a;border-radius:14px;padding:18px}.card b{font-size:25px;display:block;color:#fff}.card span{color:#8fb4cc;font-size:13px}table{width:100%;border-collapse:collapse;margin-top:10px}td,th{padding:10px;border-bottom:1px solid #1c2a3a;text-align:left}.pill{background:' + P.ac + '33;color:#7ee2fc;padding:2px 10px;border-radius:99px;font-size:12px}input{width:100%;padding:11px;border-radius:9px;border:1px solid #2a3c52;background:#0d141d;color:#fff;margin:5px 0 12px;font:inherit}label{font-size:13.5px;font-weight:600}.btn{background:' + P.ac + ';color:#fff;border:0;padding:12px 22px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer}@media(max-width:800px){.shell{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}}';
+      var views = {
+        dash: '<h2 style="margin-bottom:14px">Dashboard</h2><div class="cards"><div class="card"><b>' + (120 + P.seed % 800) + '</b><span>Total customers</span></div><div class="card"><b>' + cfMoney(40000 + (P.seed % 90) * 5000, P.cur) + '</b><span>Revenue this month</span></div><div class="card"><b>' + (12 + P.seed % 40) + '</b><span>Open orders</span></div><div class="card"><b>' + (92 + P.seed % 7) + '%</b><span>Satisfaction</span></div></div><div class="card" style="margin-top:16px"><h3>Weekly activity</h3><div style="display:flex;gap:8px;align-items:flex-end;height:130px;margin-top:12px">' + bars + '</div></div>',
+        items: '<h2 style="margin-bottom:6px">' + (P.catKey === 'fitness' || P.catKey === 'tech' ? 'Plans' : 'Items') + '</h2><p style="color:#8fb4cc">Live catalogue — edit these rows in the code to connect your real API.</p><table><tr><th>Name</th><th>Price</th><th>Status</th></tr>' + rows + '</table>',
+        data: '<h2 style="margin-bottom:10px">Database schema (starter)</h2><div class="card"><pre style="white-space:pre-wrap;font-size:13.5px">users(id, email, password_hash, created_at)\nitems(id, owner_id → users.id, title, price, status, created_at)\norders(id, user_id → users.id, item_id → items.id, total, created_at)</pre></div><div class="card" style="margin-top:14px"><h3>API integration points</h3><p style="color:#8fb4cc">GET /api/items · POST /api/orders · POST /api/auth/login — point the fetch calls in this file at your backend.</p></div>',
+        settings: '<h2 style="margin-bottom:10px">Settings</h2><div class="card"><label>Business name<input value="' + esc(P.biz.name) + '"></label><label>Notification email<input value="hello@example.com"></label><button class="btn" onclick="document.getElementById(\'sv\').textContent=\'Settings saved (demo — wire to your API).\';">Save settings</button><p id="sv" style="color:#4ade80;margin-top:8px"></p></div>'
+      };
+      var login = '<div class="card" style="max-width:420px;margin:40px auto"><h2>Sign in</h2><p style="color:#8fb4cc;margin:6px 0 12px">Interface only — connect to your authentication API. No credentials are stored in this file.</p><label>Email<input type="email" placeholder="you@example.com"></label><label>Password<input type="password" placeholder="••••••••"></label><button class="btn" style="width:100%" onclick="showView(\'dash\')">Sign in</button></div>';
+      var appJs = '<script>function showView(v){document.querySelectorAll("[data-view]").forEach(function(s){s.hidden=s.getAttribute("data-view")!==v});document.querySelectorAll(".side button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===v)})}document.querySelectorAll(".side button").forEach(function(b){b.addEventListener("click",function(){showView(b.getAttribute("data-go"))})});<\/script>';
+      return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(P.biz.name) + ' — App</title><style>' + appCss + '</style></head><body><div class="shell"><aside class="side"><div style="font-weight:800;font-size:19px;padding:4px 8px 14px">' + esc(P.biz.name) + '</div><button data-go="dash" class="on">▦ Dashboard</button><button data-go="items">☰ ' + (P.catKey === 'fitness' || P.catKey === 'tech' ? 'Plans' : 'Items') + '</button><button data-go="data">⛁ Data &amp; API</button><button data-go="settings">⚙ Settings</button><button data-go="login">⎆ Sign in</button></aside><main class="main"><section data-view="dash">' + views.dash + '</section><section data-view="items" hidden>' + views.items + '</section><section data-view="data" hidden>' + views.data + '</section><section data-view="settings" hidden>' + views.settings + '</section><section data-view="login" hidden>' + login + '</section></main></div>' + appJs + '</body></html>';
+    }
+    if (type === 'form') {
+      var isBooking = /book|appointment|salon|spa|hotel|tour|reservation/.test(prompt.toLowerCase()) || P.catKey === 'salon' || P.catKey === 'hotel';
+      var svcOpts = P.items.slice(0, 6).map(function (it) { return '<option>' + esc(it[0]) + (it[1] ? ' — ' + cfMoney(it[1], P.cur) : '') + '</option>'; }).join('');
+      var step1 = isBooking ? '<label>Choose a service<select id="f1" required>' + svcOpts + '</select></label><label>Preferred date<input id="f2" type="date" required></label><label>Preferred time<input id="f3" type="time" required></label>' : '<label>What do you need?<select id="f1" required>' + svcOpts + '</select></label><label>Your budget<input id="f2" placeholder="e.g. ' + cfMoney(50000, P.cur) + '"></label><label>When do you need it?<input id="f3" type="date"></label>';
+      var formCss = 'body{font-family:' + P.st.font + ';background:' + P.st.soft + ';color:' + P.st.ink + ';margin:0;padding:26px 16px}.box{max-width:560px;margin:0 auto;background:' + P.st.bg + ';border-radius:' + P.st.radius + ';padding:30px;box-shadow:0 24px 50px rgba(10,20,30,.15)}input,select,textarea{width:100%;padding:12px;border:1.5px solid ' + P.st.soft + ';border-radius:10px;font:inherit;margin:5px 0 13px;background:' + P.st.bg + ';color:' + P.st.ink + '}label{font-weight:600;font-size:14px}.btn{background:' + P.ac + ';color:#fff;border:0;padding:13px 26px;border-radius:' + P.st.radius + ';font:inherit;font-weight:700;cursor:pointer}.btn.ghost{background:transparent;color:' + P.st.ink + ';border:2px solid ' + P.ac + '}.bar{height:9px;background:' + P.st.soft + ';border-radius:99px;overflow:hidden;margin:14px 0 22px}.bar i{display:block;height:100%;background:linear-gradient(90deg,' + P.ac + ',' + P.ac2 + ');transition:width .45s ease}.step{display:none}.step.on{display:block;animation:fin .45s ease}@keyframes fin{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}.ok{background:#dcfce7;color:#166534;padding:14px;border-radius:10px;font-weight:600}';
+      var formJs = '<script>var cur=1;function go(n){if(n>cur){var s=document.querySelector(".step.on");var bad=s.querySelectorAll("[required]");for(var i=0;i<bad.length;i++){if(!bad[i].value){bad[i].reportValidity();return}}}cur=n;document.querySelectorAll(".step").forEach(function(s){s.classList.toggle("on",+s.getAttribute("data-step")===n)});document.querySelector(".bar i").style.width=(n/3*100)+"%";if(n===3){var v=function(id){var e=document.getElementById(id);return e?e.value:""};document.getElementById("rev").innerHTML="<b>" + "' + (isBooking ? 'Booking' : 'Request') + ' summary</b><br>Service: "+v("f1")+"<br>"+" ' + (isBooking ? 'When: "+v("f2")+" at "+v("f3")' : 'Budget: "+v("f2")') + '"+"<br>Name: "+v("n1")+"<br>Contact: "+v("n2")+"<br>Notes: "+(v("n3")||"—")}}function done(){document.querySelectorAll(".step").forEach(function(s){s.classList.remove("on")});document.getElementById("fin").style.display="block";document.querySelector(".bar i").style.width="100%"}<\/script>';
+      return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(P.biz.name) + ' — ' + (isBooking ? 'Booking form' : 'Request form') + '</title><style>' + formCss + '</style></head><body><div class="box"><p style="color:' + P.ac + ';font-weight:800;letter-spacing:.12em;font-size:12px">' + esc(P.biz.name.toUpperCase()) + '</p><h1 style="font-size:29px;margin:6px 0 2px">' + (isBooking ? 'Book an appointment' : 'Request a quote') + '</h1><p style="color:' + P.st.sub + '">' + esc(P.cat.label) + (P.biz.city ? ' · ' + esc(P.biz.city) : '') + ' — three quick steps.</p><div class="bar"><i style="width:33%"></i></div>' +
+        '<form onsubmit="return false"><div class="step on" data-step="1"><h3 style="margin-bottom:10px">Step 1 · ' + (isBooking ? 'Service &amp; time' : 'What you need') + '</h3>' + step1 + '<button class="btn" type="button" onclick="go(2)">Continue →</button></div>' +
+        '<div class="step" data-step="2"><h3 style="margin-bottom:10px">Step 2 · Your details</h3><label>Full name<input id="n1" required placeholder="Your name"></label><label>Phone or email<input id="n2" required placeholder="080… / you@email.com"></label><label>Anything we should know?<textarea id="n3" rows="3"></textarea></label><button class="btn ghost" type="button" onclick="go(1)">← Back</button> <button class="btn" type="button" onclick="go(3)">Review →</button></div>' +
+        '<div class="step" data-step="3"><h3 style="margin-bottom:10px">Step 3 · Review &amp; confirm</h3><p id="rev" style="background:' + P.st.soft + ';padding:14px;border-radius:10px;line-height:1.9"></p><button class="btn ghost" type="button" onclick="go(2)">← Back</button> <button class="btn" type="button" onclick="done()">Confirm ' + (isBooking ? 'booking' : 'request') + '</button></div>' +
+        '<div id="fin" style="display:none"><p class="ok">✓ Received — thank you. ' + esc(P.biz.name) + ' will confirm shortly using the contact you gave. (Interactive prototype: connect the confirm button to your API to store submissions.)</p></div></form></div>' + formJs + '</body></html>';
+    }
+    return '<!DOCTYPE html><html><head>' + P.head + '</head><body>' + P.header + P.hero + P.about + P.blocks.join('') + P.contact + P.footer + CF_REVEAL + '</body></html>';
   }
   function cfValidate() { var code = $('cfCode').value; var ok = /<html|<svg/.test(code); var tags = (code.match(/</g) || []).length; $('cfBuild').textContent = 'Build & test: ' + (ok ? 'markup recognised (' + tags + ' tags, ' + code.length + ' chars). Preview renders the exact code in the editor. Validate in your own pipeline before calling it production-ready.' : 'no HTML/SVG markup found yet — generate a project first.'); return ok; }
   if ($('cfGen')) {
-    $('cfGen').addEventListener('click', function () { var t = $('cfType').value, pr = $('cfPrompt').value.trim(); if (!pr) { $('cfStatus').textContent = 'Error: describe what to build first.'; return; } var code = cfTemplate(t, pr, $('cfColor').value); $('cfCode').value = code; $('cfFrame').srcdoc = code; $('cfStatus').textContent = 'Generated ' + t + ' project at ' + now() + ' (' + code.length + ' chars). Edit the code, then Update preview.'; cfValidate(); });
+    $('cfGen').addEventListener('click', function () { var t = $('cfType').value, pr = $('cfPrompt').value.trim(); if (!pr) { $('cfStatus').textContent = 'Error: describe what to build first.'; return; } var code = cfTemplate(t, pr, $('cfColor').value, $('cfStyle') ? $('cfStyle').value : 'modern'); $('cfCode').value = code; $('cfFrame').srcdoc = code; var cat = CF_CATS[cfDetectCat(pr)]; $('cfStatus').textContent = 'Generated a ' + t + ' website for a ' + cat.label.toLowerCase() + ' from your prompt at ' + now() + ' (' + code.length + ' chars) — real photos, prices and sections matched to the prompt. Change the prompt and generate again to see a different design. Edit the code, then Update preview.'; cfValidate(); });
     $('cfPreviewBtn').addEventListener('click', function () { $('cfFrame').srcdoc = $('cfCode').value; cfValidate(); });
     qsa('[data-cf-width]').forEach(function (b) { b.addEventListener('click', function () { $('cfFrame').className = 'exp-frame ' + b.getAttribute('data-cf-width'); }); });
     $('cfExport').addEventListener('click', function () { if (!cfValidate()) return; var isSvg = $('cfCode').value.trim().indexOf('<svg') === 0; download(isSvg ? 'creator-logo.svg' : 'creator-project.html', $('cfCode').value, isSvg ? 'image/svg+xml' : 'text/html'); });
-    $('cfSave').addEventListener('click', function () { if (!$('cfCode').value) { $('cfStatus').textContent = 'Nothing to save — generate first.'; return; } S.creator.unshift({ id: uid('cf'), type: $('cfType').value, prompt: $('cfPrompt').value, code: $('cfCode').value, at: now() }); if (S.creator.length > 20) S.creator.length = 20; save(); cfRenderProjects(); $('cfStatus').textContent = 'Project saved (' + S.creator.length + ' total).'; });
-    $('cfSendApp').addEventListener('click', function () { if (!$('cfCode').value) return; S.apps.unshift({ id: uid('app'), name: ($('cfPrompt').value.split(/[.,\n]/)[0].slice(0, 40) || 'Creator App'), desc: 'Sent from Creator Factory', html: $('cfCode').value, perms: ['display'], ver: '1.0.0', installed: true }); save(); auRender(); gotoView('appuniverse'); });
+    $('cfSave').addEventListener('click', function () {
+      var code = $('cfCode').value; if (!code) { $('cfStatus').textContent = 'Nothing to save — generate first.'; return; }
+      var rec = { id: uid('cf'), type: $('cfType').value, prompt: $('cfPrompt').value, code: code, at: now(), where: 'local' };
+      $('cfStatus').textContent = 'Saving — trying the X20 server (creator_projects) first…';
+      cfServerSave(rec).then(function (ok) {
+        rec.where = ok ? 'server' : 'local';
+        S.creator.unshift(rec); if (S.creator.length > 30) S.creator.length = 30; save(); cfRenderProjects();
+        $('cfStatus').textContent = ok ? 'Saved to the SERVER (creator_projects, your account only) at ' + rec.at + '.' : 'Server unavailable (signed out, offline, or table unreachable) — saved in THIS BROWSER ONLY at ' + rec.at + '. This is a local save, not a server save.';
+      });
+    });
+    $('cfSendApp').addEventListener('click', function () {
+      if (!$('cfCode').value) { $('cfStatus').textContent = 'Generate a project first, then send it to App Universe.'; return; }
+      var perms = qsa('.cf-perm').filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); if (!perms.length) perms = ['display'];
+      var nm = (cfBiz($('cfPrompt').value).name || 'Creator App').slice(0, 48);
+      var ex = null; S.apps.forEach(function (a) { if (a.name === nm && a.source === 'creator') ex = a; });
+      if (ex) { ex.html = $('cfCode').value; ex.perms = perms; ex.ver = auBumpVer(ex.ver); ex.installed = true; ex.updatedAt = now(); save(); auRender(); gotoView('appuniverse'); auLaunch(ex); return; }
+      var app = { id: uid('app'), name: nm, desc: 'Created in Creator Factory from: ' + $('cfPrompt').value.slice(0, 90), html: $('cfCode').value, perms: perms, ver: '1.0.0', installed: true, source: 'creator', updatedAt: now() };
+      S.apps.unshift(app); save(); auRender(); gotoView('appuniverse'); auLaunch(app);
+    });
     $('cfSendLoc').addEventListener('click', function () { if (!$('cfCode').value) return; $('lgExtractIn').value = $('cfCode').value; gotoView('language'); });
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.nav-btn[data-view="creator"]')) setTimeout(cfLoadServer, 250); });
+    setTimeout(cfLoadServer, 1500);
   }
-  function cfRenderProjects() { var el = $('cfProjects'); if (!el) return; el.innerHTML = S.creator.length ? '' : '<p class="exp-help">No saved projects yet.</p>'; S.creator.forEach(function (p) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(p.type) + '</b> · ' + esc(p.prompt.slice(0, 42)) + '<br><span class="exp-tag">' + esc(p.at) + '</span></span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Load'; b.addEventListener('click', function () { $('cfCode').value = p.code; $('cfPrompt').value = p.prompt; $('cfFrame').srcdoc = p.code; cfValidate(); }); d.appendChild(b); el.appendChild(d); }); }
+  function cfRenderProjects() { var el = $('cfProjects'); if (!el) return; el.innerHTML = S.creator.length ? '' : '<p class="exp-help">No saved projects yet.</p>'; S.creator.forEach(function (p) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(p.type) + '</b> · ' + esc(p.prompt.slice(0, 42)) + '<br><span class="exp-tag">' + esc(p.at) + '</span> <span class="exp-tag ' + (p.where === 'server' ? 'ok' : 'warn') + '">' + (p.where === 'server' ? 'SERVER' : 'LOCAL ONLY') + '</span></span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Load'; b.addEventListener('click', function () { $('cfCode').value = p.code; $('cfPrompt').value = p.prompt; $('cfFrame').srcdoc = p.code; cfValidate(); }); d.appendChild(b); el.appendChild(d); }); }
   cfRenderProjects();
 
   /* ================= 2 · UNIVERSAL BRIDGE ================= */
@@ -13205,11 +13561,127 @@ function deriveAddressSet(mnemonic, count) {
     $('knDocExport').addEventListener('click', function () { if ($('knDocOut').value) download('documentation.md', $('knDocOut').value, 'text/markdown'); });
     knStatus(); }
 
-  /* ================= 9 · APP UNIVERSE ================= */
-  function auRender() { var el = $('auList'); if (!el) return; el.innerHTML = S.apps.length ? '' : '<p class="exp-help">Apps you create or receive from Creator Factory appear here.</p>'; S.apps.forEach(function (a) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span><b>' + esc(a.name) + '</b> · v' + esc(a.ver) + '<br><span class="exp-tag">' + esc(a.desc || '') + '</span> <span class="exp-tag">perms: ' + esc((a.perms || []).join(', ') || 'none') + '</span> <span class="exp-tag ' + (a.installed ? 'ok' : 'warn') + '">' + (a.installed ? 'Installed' : 'Not installed') + '</span></span>'; var w = document.createElement('span'); w.className = 'exp-row'; var open = document.createElement('button'); open.className = 'exp-btn primary'; open.type = 'button'; open.textContent = 'Open'; open.addEventListener('click', function () { a.installed = true; save(); $('auFrame').srcdoc = '<!DOCTYPE html><html><body style="background:#0b1220;color:#e8f6ff;margin:0;padding:18px">' + a.html + '</body></html>'; $('auLaunchNote').textContent = 'Running “' + a.name + '” v' + a.ver + ' in the sandbox with permissions: ' + ((a.perms || []).join(', ') || 'none') + '.'; auRender(); }); var tog = document.createElement('button'); tog.className = 'exp-btn'; tog.type = 'button'; tog.textContent = a.installed ? 'Uninstall' : 'Install'; tog.addEventListener('click', function () { a.installed = !a.installed; save(); auRender(); }); var del = document.createElement('button'); del.className = 'exp-btn danger'; del.type = 'button'; del.textContent = 'Remove'; del.addEventListener('click', function () { S.apps = S.apps.filter(function (x) { return x.id !== a.id; }); save(); auRender(); }); w.appendChild(open); w.appendChild(tog); w.appendChild(del); d.appendChild(w); el.appendChild(d); }); var st = $('auStatus'); if (st) st.textContent = 'Registry: ' + S.apps.length + ' app(s) · ' + S.apps.filter(function (a) { return a.installed; }).length + ' installed.'; var sz = $('auStorage'); if (sz) { try { sz.textContent = 'App Universe records use about ' + Math.round(JSON.stringify(S.apps).length / 102.4) / 10 + ' KB of this browser’s X20 storage.'; } catch (e) { sz.textContent = '—'; } } }
-  if ($('auCreate')) { $('auCreate').addEventListener('click', function () { var n = $('auName').value.trim(); if (!n) { $('auStatus').textContent = 'Error: app name required.'; return; } var perms = qsa('.au-perm').filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); if (!perms.length) perms = ['display']; S.apps.unshift({ id: uid('app'), name: n, desc: $('auDesc').value.trim(), html: $('auHtml').value, perms: perms, ver: $('auVer').value.trim() || '1.0.0', installed: true }); save(); auRender(); });
-    $('auCloseApp').addEventListener('click', function () { $('auFrame').srcdoc = ''; $('auLaunchNote').textContent = 'App closed. Open another from the registry.'; });
-    auRender(); }
+  /* ================= 9 · APP UNIVERSE (v35 — real app windows, enforced permissions) =================
+     Apps launch in the SAME real-app window the 100 plugins use
+     (.app-window: title bar, Minimize / Maximize / Close, toolbar,
+     status bar). Enforcement is real, not decorative: the app runs in
+     an iframe WITHOUT allow-same-origin, so it has an opaque origin and
+     cannot read X20 pages, storage or data; X20 passes nothing into the
+     frame. If the app was not granted the "network" permission, a
+     Content-Security-Policy is injected into its document that blocks
+     all network loads (default-src 'none'; only inline code, inline
+     styles and data: images run). "storage" grants the app its own
+     in-frame storage only — it can never reach X20's keys. */
+  function auBumpVer(v) { var p = String(v || '1.0.0').split('.'); while (p.length < 3) p.push('0'); p[2] = String((parseInt(p[2], 10) || 0) + 1); return p.join('.'); }
+  function auKB(a) { try { return Math.round(JSON.stringify(a).length / 102.4) / 10; } catch (e) { return 0; } }
+  function auHue(name) { var h = 2166136261; name = String(name || 'app'); for (var i = 0; i < name.length; i++) { h ^= name.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) % 360; }
+  function auIcon(a) { var hu = auHue(a.name); var ini = String(a.name || 'A').trim().split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase() || 'A'; return '<span class="plug-ico" style="--ic1:hsl(' + hu + ',85%,58%);--ic2:hsl(' + ((hu + 45) % 360) + ',85%,40%)" role="img" aria-label="' + esc(a.name) + ' icon">' + esc(ini) + '</span>'; }
+  function auDocFor(a) {
+    var doc = String(a.html || '');
+    var net = (a.perms || []).indexOf('network') >= 0;
+    var csp = net ? '' : '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; font-src data:">';
+    if (/<html[\s>]/i.test(doc)) {
+      if (/<head[^>]*>/i.test(doc)) doc = doc.replace(/<head[^>]*>/i, function (m) { return m + csp; });
+      else doc = doc.replace(/<html[^>]*>/i, function (m) { return m + '<head>' + csp + '</head>'; });
+      return doc;
+    }
+    return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' + csp + '</head><body style="background:#0b1220;color:#e8f6ff;margin:0;padding:18px;font-family:system-ui,sans-serif">' + doc + '</body></html>';
+  }
+  var AUWIN = { appId: null, minimized: false, maximized: false };
+  function auLaunch(a) {
+    if (!a) return;
+    a.installed = true; save();
+    AUWIN.appId = a.id; AUWIN.minimized = false; AUWIN.maximized = false;
+    var stage = $('auStage'); if (!stage) return;
+    var perms = (a.perms || []).join(', ') || 'none';
+    var netOff = (a.perms || []).indexOf('network') < 0;
+    stage.innerHTML =
+      '<div class="app-window" role="dialog" aria-label="' + esc(a.name) + ' app window">' +
+        '<div class="app-titlebar">' +
+          '<button class="win-back" type="button" data-au="back" aria-label="Back to App Universe">← <span>App Universe</span></button>' +
+          auIcon(a) +
+          '<div class="app-win-title"><h3>' + esc(a.name) + '</h3><p>v' + esc(a.ver) + ' · ' + (a.source === 'creator' ? 'Creator Factory' : 'App Universe') + ' · private app</p></div>' +
+          '<div class="win-controls">' +
+            '<button class="win-btn" type="button" data-au="min" title="Minimize" aria-label="Minimize window">—</button>' +
+            '<button class="win-btn" type="button" data-au="max" title="Maximize" aria-label="Maximize window">▢</button>' +
+            '<button class="win-btn win-close" type="button" data-au="close" title="Close" aria-label="Close window">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="app-toolbar">' +
+          '<button class="btn btn-small" type="button" data-au="back2">← Back</button>' +
+          '<button class="btn btn-small btn-cyan" type="button" data-au="refresh">↻ Reload app</button>' +
+          '<span class="plug-badge">PERMS: ' + esc(perms.toUpperCase()) + '</span>' +
+          '<span class="plug-badge">' + (netOff ? 'NETWORK BLOCKED BY CSP' : 'NETWORK ALLOWED') + '</span>' +
+          '<span class="tb-label">Sandboxed — no access to X20 data outside these permissions</span>' +
+          '<span class="tb-spacer"></span><span class="tb-live"><i></i>RUNNING</span>' +
+        '</div>' +
+        '<div class="app-content" style="padding:0"><iframe class="au-frame" title="' + esc(a.name) + ' — sandboxed app" sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer"></iframe></div>' +
+        '<div class="app-statusbar"><span class="st-dot" aria-hidden="true"></span><span class="st-main">Running — ' + esc(a.name) + ' v' + esc(a.ver) + '</span><span>·</span><span>Permissions: ' + esc(perms) + '</span><span>·</span><span>App size ' + auKB(a) + ' KB</span><span class="st-right">' + new Date().toLocaleTimeString() + '</span></div>' +
+      '</div>' +
+      '<div class="au-dock" hidden><span class="dock-name">' + esc(a.name) + ' — minimized</span><button class="exp-btn primary" type="button" data-au="restore">Restore</button><button class="exp-btn danger" type="button" data-au="close2">Close</button></div>';
+    var frame = stage.querySelector('.au-frame');
+    frame.srcdoc = auDocFor(a);
+    var note = $('auLaunchNote'); if (note) note.textContent = 'Running “' + a.name + '” v' + a.ver + ' in the real app window — sandboxed with permissions: ' + perms + (netOff ? '. Network is blocked by CSP because the app was not granted the network permission.' : '.');
+    function q(sel) { return stage.querySelector(sel); }
+    function close() { AUWIN.appId = null; stage.innerHTML = ''; var n = $('auLaunchNote'); if (n) n.textContent = 'App closed. Launch another from the registry or the marketplace listing.'; auRender(); }
+    q('[data-au="close"]').addEventListener('click', close);
+    q('[data-au="close2"]').addEventListener('click', close);
+    q('[data-au="back"]').addEventListener('click', close);
+    q('[data-au="back2"]').addEventListener('click', close);
+    q('[data-au="refresh"]').addEventListener('click', function () { frame.srcdoc = auDocFor(a); var s = stage.querySelector('.st-main'); if (s) s.textContent = 'Reloaded — ' + a.name + ' v' + a.ver; });
+    q('[data-au="min"]').addEventListener('click', function () { var w = stage.querySelector('.app-window'); if (w) w.style.display = 'none'; var d = stage.querySelector('.au-dock'); if (d) d.hidden = false; AUWIN.minimized = true; });
+    q('[data-au="restore"]').addEventListener('click', function () { var w = stage.querySelector('.app-window'); if (w) w.style.display = ''; var d = stage.querySelector('.au-dock'); if (d) d.hidden = true; AUWIN.minimized = false; });
+    q('[data-au="max"]').addEventListener('click', function () { var w = stage.querySelector('.app-window'); if (!w) return; AUWIN.maximized = !AUWIN.maximized; w.classList.toggle('is-maximized', AUWIN.maximized); this.textContent = AUWIN.maximized ? '❐' : '▢'; });
+    stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    auRenderListOnly();
+  }
+  function auRenderListOnly() { auRender(true); }
+  function auRender(skipStage) {
+    var el = $('auList'); if (!el) return;
+    el.innerHTML = S.apps.length ? '' : '<p class="exp-help">Apps you create or receive from Creator Factory appear here.</p>';
+    S.apps.forEach(function (a) {
+      var d = document.createElement('div'); d.className = 'exp-item';
+      d.innerHTML = '<span style="display:flex;gap:10px;align-items:center">' + auIcon(a) + '<span><b>' + esc(a.name) + '</b> · v' + esc(a.ver) + ' <span class="exp-tag">' + (a.source === 'creator' ? 'Creator Factory' : 'App Universe') + '</span><br><span class="exp-tag">' + esc(a.desc || '') + '</span> <span class="exp-tag">perms: ' + esc((a.perms || []).join(', ') || 'none') + '</span> <span class="exp-tag">' + auKB(a) + ' KB</span> <span class="exp-tag ' + (a.installed ? 'ok' : 'warn') + '">' + (a.installed ? 'Installed' : 'Not installed') + '</span>' + (a.updatedAt ? ' <span class="exp-tag">updated ' + esc(a.updatedAt) + '</span>' : '') + '</span></span>';
+      var w = document.createElement('span'); w.className = 'exp-row';
+      var open = document.createElement('button'); open.className = 'exp-btn primary'; open.type = 'button'; open.textContent = '▶ Launch';
+      open.addEventListener('click', function () { auLaunch(a); });
+      var tog = document.createElement('button'); tog.className = 'exp-btn'; tog.type = 'button'; tog.textContent = a.installed ? 'Uninstall' : 'Install';
+      tog.addEventListener('click', function () { a.installed = !a.installed; if (!a.installed && AUWIN.appId === a.id) { var stg = $('auStage'); if (stg) stg.innerHTML = ''; AUWIN.appId = null; } save(); auRender(); });
+      var upd = document.createElement('button'); upd.className = 'exp-btn'; upd.type = 'button'; upd.textContent = 'Update';
+      upd.title = 'Publish a new version (bumps the patch version and keeps the app installed)';
+      upd.addEventListener('click', function () { a.ver = auBumpVer(a.ver); a.updatedAt = now(); save(); auRender(); var st = $('auStatus'); if (st) st.textContent = '“' + a.name + '” is now v' + a.ver + ' — the new version is recorded in the registry and the marketplace listing.'; });
+      var del = document.createElement('button'); del.className = 'exp-btn danger'; del.type = 'button'; del.textContent = 'Remove';
+      del.addEventListener('click', function () { if (AUWIN.appId === a.id) { var stg = $('auStage'); if (stg) stg.innerHTML = ''; AUWIN.appId = null; } S.apps = S.apps.filter(function (x) { return x.id !== a.id; }); save(); auRender(); });
+      w.appendChild(open); w.appendChild(tog); w.appendChild(upd); w.appendChild(del); d.appendChild(w); el.appendChild(d);
+    });
+    var mk = $('auMarket');
+    if (mk) {
+      var listed = S.apps.filter(function (a) { return a.installed; });
+      mk.innerHTML = listed.length ? '' : '<p class="exp-help">No apps listed yet — install an app and it appears in your private marketplace.</p>';
+      listed.forEach(function (a) {
+        var d = document.createElement('div'); d.className = 'exp-item';
+        d.innerHTML = '<span style="display:flex;gap:10px;align-items:center">' + auIcon(a) + '<span><b>' + esc(a.name) + '</b> · v' + esc(a.ver) + '<br><span class="exp-tag ok">LISTED · PRIVATE</span> <span class="exp-tag">' + esc((a.perms || []).join(', ') || 'no') + ' perms</span> <span class="exp-tag">' + auKB(a) + ' KB</span></span></span>';
+        var b = document.createElement('button'); b.className = 'exp-btn primary'; b.type = 'button'; b.textContent = '▶ Launch';
+        b.addEventListener('click', function () { auLaunch(a); });
+        d.appendChild(b); mk.appendChild(d);
+      });
+    }
+    var st = $('auStatus'); if (st) st.textContent = 'Registry: ' + S.apps.length + ' app(s) · ' + S.apps.filter(function (a) { return a.installed; }).length + ' installed · ' + S.apps.filter(function (a) { return a.installed; }).length + ' listed in your private marketplace.';
+    var sz = $('auStorage'); if (sz) { try { sz.textContent = 'App Universe storage: ' + Math.round(JSON.stringify(S.apps).length / 102.4) / 10 + ' KB total across ' + S.apps.length + ' app(s) in this browser’s X20 storage. Each app’s own size is shown on its registry card.'; } catch (e) { sz.textContent = '—'; } }
+  }
+  if ($('auCreate')) {
+    $('auCreate').addEventListener('click', function () {
+      var n = $('auName').value.trim(); if (!n) { $('auStatus').textContent = 'Error: app name required.'; return; }
+      var perms = qsa('.au-perm').filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); if (!perms.length) perms = ['display'];
+      var ex = null; S.apps.forEach(function (a) { if (a.name.toLowerCase() === n.toLowerCase()) ex = a; });
+      if (ex) { ex.desc = $('auDesc').value.trim(); ex.html = $('auHtml').value; ex.perms = perms; ex.ver = auBumpVer(ex.ver); ex.installed = true; ex.updatedAt = now(); save(); auRender(); $('auStatus').textContent = '“' + n + '” already existed — updated in place to v' + ex.ver + ' with the new page and permissions.'; return; }
+      S.apps.unshift({ id: uid('app'), name: n, desc: $('auDesc').value.trim(), html: $('auHtml').value, perms: perms, ver: $('auVer').value.trim() || '1.0.0', installed: true, source: 'universe', updatedAt: now() });
+      save(); auRender(); $('auStatus').textContent = '“' + n + '” created, installed and listed in your private marketplace. Launch it from the registry.';
+    });
+    var cab = $('auCloseApp'); if (cab) cab.addEventListener('click', function () { var stg = $('auStage'); if (stg) stg.innerHTML = ''; AUWIN.appId = null; var f = $('auFrame'); if (f) f.srcdoc = ''; var n2 = $('auLaunchNote'); if (n2) n2.textContent = 'App closed. Launch another from the registry.'; });
+    auRender();
+  }
+  window.X20AppUniverse = { list: function () { return S.apps; }, launch: auLaunch, render: auRender, bump: auBumpVer };
 
   /* ================= 10 · RESOURCE EXCHANGE ================= */
   var RXCAT = [ { n: 'Compute — 2 vCPU / 4 GB (indicative)', p: 0.05, u: '/hour' }, { n: 'Compute — 8 vCPU / 32 GB (indicative)', p: 0.34, u: '/hour' }, { n: 'GPU — 1× 24 GB class (indicative)', p: 0.89, u: '/hour' }, { n: 'Object storage — 1 TB (indicative)', p: 23, u: '/month' }, { n: 'Rendering node — 16 vCPU (indicative)', p: 0.62, u: '/hour' }, { n: 'Bandwidth — 1 TB egress (indicative)', p: 45, u: '/TB' } ];
@@ -13296,6 +13768,140 @@ function deriveAddressSet(mnemonic, count) {
     $('idShareCard').addEventListener('click', function () { if (!S.profile) { $('idShareOut').textContent = 'Save a profile first.'; return; } var card = S.profile.name + ' (@' + S.profile.user + ') — ' + (S.profile.bio || '') + ' · X20 Digital Identity Studio profile card. Verification status: not verified — this card makes no verification claim.'; if (navigator.clipboard) navigator.clipboard.writeText(card); $('idShareOut').textContent = 'Profile card copied:\n' + card; idAct('Profile card shared by explicit copy action.'); });
     $('idExportVault').addEventListener('click', function () { download('identity-vault.json', JSON.stringify({ exported: new Date().toISOString(), profile: S.profile, credentials: S.creds, note: 'Labels, issuers and expiries only — no secrets are stored by X20 Identity Studio.' }, null, 2), 'application/json'); idAct('Vault record exported.'); });
     idRenderCreds(); idRenderActivity(); }
+})();
+</script>
+
+<script>
+/* ================= X20 v35 — DARK WEB BROWSER (admin only) =================
+   Privacy model, honestly: this browser keeps NO local traces — tab
+   addresses live only in this script's memory, are never written to
+   localStorage / cookies / X20 state, and are wiped on "End session",
+   on sign-out, and whenever a non-admin session is detected. Pages run
+   in an iframe WITHOUT allow-same-origin (opaque origin, isolated from
+   X20) and with referrerpolicy="no-referrer". Bookmarks are the only
+   persisted data, and only on the admin's explicit Save click.
+   It does NOT hide the user's IP and says so in its own UI: IP hiding
+   requires Tor/VPN outside the page. .onion addresses are never fetched
+   over the clearnet — they get an explainer and a copy button. */
+(function () {
+  'use strict';
+  var frame = document.getElementById('dwFrame');
+  if (!frame) return;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var BM_KEY = 'x20-v35-dw-bookmarks';
+  var startedAt = new Date();
+  var tabs = [], active = -1;
+  var START_HTML = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{background:#05080d;color:#cfe6f5;font-family:system-ui,sans-serif;margin:0;padding:34px;line-height:1.65}h1{font-size:22px;color:#fff}.ok{color:#4ade80}.bad{color:#f87171}li{margin:5px 0}.card{max-width:640px;margin:0 auto;background:#0a1119;border:1px solid #1d2f42;border-radius:12px;padding:26px}</style></head><body><div class="card"><h1>🧅 Private session — no traces kept here</h1><p>Type an address above to browse. This tab:</p><ul><li class="ok">✓ saves no history and leaves no traces in X20</li><li class="ok">✓ runs isolated, with no referrer sent</li><li class="bad">✕ does NOT hide your IP address — only Tor Browser or a VPN outside this page can do that</li><li>.onion addresses are explained, never fetched over the regular internet</li></ul></div></body></html>';
+  function isAdmin() { var i = window.__x20SessionInfo; return !!i && i.role === 'admin'; }
+  function hostOf(u) { try { return new URL(u).hostname || u; } catch (e) { return u; } }
+  function renderTabs() {
+    var el = $('dwTabs'); if (!el) return;
+    el.innerHTML = '';
+    tabs.forEach(function (t, i) {
+      var d = document.createElement('div');
+      d.className = 'dw-tab' + (i === active ? ' on' : '');
+      d.innerHTML = '<span class="dw-tab-name">' + esc(t.url ? hostOf(t.url) : 'New tab') + '</span>';
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'dw-tab-x'; x.textContent = '✕'; x.setAttribute('aria-label', 'Close tab');
+      x.addEventListener('click', function (ev) { ev.stopPropagation(); closeTab(i); });
+      d.appendChild(x);
+      d.addEventListener('click', function () { activate(i); });
+      el.appendChild(d);
+    });
+    var info = $('dwSessInfo');
+    if (info) info.textContent = 'Session: started ' + startedAt.toLocaleTimeString() + ' · ' + tabs.length + ' tab(s) · memory only';
+  }
+  function showStart() { frame.removeAttribute('src'); frame.srcdoc = START_HTML; }
+  function load(i) {
+    var t = tabs[i]; if (!t) return;
+    $('dwOnion').hidden = true;
+    if (!t.url) { showStart(); return; }
+    if (/\.onion($|\/|:)/i.test(t.url)) {
+      frame.removeAttribute('srcdoc'); frame.src = 'about:blank';
+      $('dwOnionAddr').textContent = t.url;
+      $('dwOnion').hidden = false;
+      $('dwStatus').textContent = '.onion address held — not fetched. .onion sites only open inside Tor Browser; see the panel above the page.';
+      return;
+    }
+    frame.removeAttribute('srcdoc');
+    frame.src = t.url;
+    $('dwStatus').textContent = 'Loaded in the isolated session (no referrer sent, nothing recorded): ' + t.url + ' — if the page stays blank, the site refuses framing; use “Open externally”. Your IP is visible to the site — this page does not hide it.';
+  }
+  function activate(i) { if (i < 0 || i >= tabs.length) return; active = i; $('dwAddr').value = tabs[i].url || ''; renderTabs(); load(i); }
+  function newTab(url) { tabs.push({ url: url || '' }); if (tabs.length > 12) tabs.shift(); activate(tabs.length - 1); }
+  function closeTab(i) { tabs.splice(i, 1); if (!tabs.length) { active = -1; newTab(''); return; } if (active >= tabs.length) active = tabs.length - 1; activate(active); }
+  function normalize(raw) {
+    raw = String(raw || '').trim(); if (!raw) return '';
+    if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) return raw;
+    if (/\.onion/i.test(raw)) return 'http://' + raw.replace(/^\/+/, '');
+    if (!/\s/.test(raw) && raw.indexOf('.') > 0) return 'https://' + raw;
+    return 'https://duckduckgo.com/?q=' + encodeURIComponent(raw);
+  }
+  function go() {
+    var u = normalize($('dwAddr').value);
+    if (!u) { $('dwStatus').textContent = 'Type an address first.'; return; }
+    if (active < 0) newTab('');
+    tabs[active].url = u; $('dwAddr').value = u; renderTabs(); load(active);
+  }
+  function wipe(msg) {
+    tabs = []; active = -1;
+    try { frame.removeAttribute('src'); frame.srcdoc = ''; } catch (e) { }
+    var o = $('dwOnion'); if (o) o.hidden = true;
+    var a = $('dwAddr'); if (a) a.value = '';
+    startedAt = new Date();
+    newTab('');
+    if (msg) $('dwStatus').textContent = msg;
+  }
+  function getMarks() { try { return JSON.parse(localStorage.getItem(BM_KEY) || '[]'); } catch (e) { return []; } }
+  function setMarks(m) { try { localStorage.setItem(BM_KEY, JSON.stringify(m)); } catch (e) { } }
+  function renderMarks() {
+    var el = $('dwMarks'); if (!el) return;
+    var marks = getMarks();
+    el.innerHTML = marks.length ? '' : '<p class="exp-help">No bookmarks saved.</p>';
+    marks.forEach(function (m) {
+      var d = document.createElement('div'); d.className = 'exp-item';
+      d.innerHTML = '<span><b>' + esc(m.name) + '</b><br><span class="exp-tag">' + esc(m.url) + '</span></span>';
+      var w = document.createElement('span'); w.className = 'exp-row';
+      var o = document.createElement('button'); o.className = 'exp-btn primary'; o.type = 'button'; o.textContent = 'Open';
+      o.addEventListener('click', function () { newTab(m.url); });
+      var del = document.createElement('button'); del.className = 'exp-btn danger'; del.type = 'button'; del.textContent = 'Delete';
+      del.addEventListener('click', function () { setMarks(getMarks().filter(function (x) { return x.url !== m.url; })); renderMarks(); });
+      w.appendChild(o); w.appendChild(del); d.appendChild(w); el.appendChild(d);
+    });
+  }
+  function gate() {
+    var nav = $('navDarkWeb');
+    var admin = isAdmin();
+    if (nav) { nav.hidden = !admin; nav.style.display = admin ? '' : 'none'; }
+    if (!admin) {
+      tabs = []; active = -1;
+      try { frame.removeAttribute('src'); frame.srcdoc = ''; } catch (e) { }
+      var panel = document.querySelector('[data-view-panel="darkweb"]');
+      if (panel && !panel.hidden) { var b = document.querySelector('.nav-btn[data-view="discovery"]'); if (b) b.click(); }
+    } else if (!tabs.length) { newTab(''); }
+  }
+  $('dwGo').addEventListener('click', go);
+  $('dwAddr').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+  $('dwReload').addEventListener('click', function () { if (active >= 0) load(active); });
+  $('dwNewTab').addEventListener('click', function () { newTab(''); $('dwAddr').focus(); });
+  $('dwWipe').addEventListener('click', function () { wipe('Session ended and wiped — every tab and address is gone from memory. Nothing was saved anywhere. Bookmarks you explicitly saved are kept (delete them below if you want them gone too).'); });
+  $('dwExternal').addEventListener('click', function () { var u = active >= 0 ? tabs[active].url : ''; if (!u || /\.onion/i.test(u)) { $('dwStatus').textContent = 'Nothing openable externally in this tab (empty or .onion — .onion needs Tor Browser).'; return; } window.open(u, '_blank', 'noopener,noreferrer'); });
+  $('dwBookmark').addEventListener('click', function () {
+    var u = active >= 0 ? tabs[active].url : '';
+    if (!u) { $('dwStatus').textContent = 'Open a page first — there is no address to bookmark in this tab.'; return; }
+    var marks = getMarks();
+    if (marks.some(function (m) { return m.url === u; })) { $('dwStatus').textContent = 'That address is already bookmarked.'; return; }
+    marks.unshift({ name: hostOf(u), url: u });
+    setMarks(marks); renderMarks();
+    $('dwStatus').textContent = 'Bookmark saved — this is the ONLY thing this browser stores, because you clicked Save. Delete it any time below.';
+  });
+  $('dwCopyOnion').addEventListener('click', function () { var u = $('dwOnionAddr').textContent; if (navigator.clipboard) navigator.clipboard.writeText(u); $('dwStatus').textContent = '.onion address copied — paste it into Tor Browser to visit it with real IP protection.'; });
+  $('dwOnionBack').addEventListener('click', function () { $('dwOnion').hidden = true; showStart(); });
+  var logout = $('x20LogoutBtn');
+  if (logout) logout.addEventListener('click', function () { tabs = []; active = -1; try { frame.removeAttribute('src'); frame.srcdoc = ''; } catch (e) { } });
+  document.addEventListener('x20-session', gate);
+  renderMarks();
+  gate();
 })();
 </script>
 
