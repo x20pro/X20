@@ -3537,7 +3537,7 @@ Thank you</textarea>
       <div class="exp-head">
         <div>
           <h3 class="panel-title" style="font-size:15.5px;margin:0">Your bots &amp; agents</h3>
-          <p style="margin:6px 0 0;color:var(--ink-2)">Created agents live in this tab. Nothing is saved to your server account until you press an agent's <b style="color:var(--ink)">Save</b> button — unsaved agents are never saved anywhere.</p>
+          <p style="margin:6px 0 0;color:var(--ink-2)">Your agents <b style="color:var(--ink)">save automatically</b> — to this device instantly and to your server account the moment you create or change one — and they are <b style="color:var(--ink)">loaded back automatically every time you sign in</b>, on any device. The <b style="color:var(--ink)">Save</b> button on each agent also saves on demand and always tells you the result; if a server save ever fails, the reason is shown and the agent stays safe on this device until the save retries and lands.</p>
         </div>
       </div>
       <div class="ba-cards" id="baList"><p style="color:var(--ink-2);margin:4px 0 0">No bots or agents yet — create your first one above.</p></div>
@@ -12619,8 +12619,12 @@ function deriveAddressSet(mnemonic, count) {
   }, true);
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<!-- v46 perf: QRCode + jsQR are only used inside user-triggered
+     handlers (both call sites guard on window.QRCode / window.jsQR),
+     so they are deferred — they no longer block parsing of everything
+     below them on first load, and are ready long before first use. -->
+<script defer src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 /* ================= X20 v26 — REALTIME SETTINGS ENGINE + PLUGIN MARKETPLACE =================
    Settings: every control applies instantly (CSS variables / classes on
@@ -15664,10 +15668,10 @@ function deriveAddressSet(mnemonic, count) {
       try { reg = navigator.serviceWorker.register('x20-sw.js'); } catch (e) { reg = null; }
       if (reg && typeof reg.catch === 'function') {
         reg.catch(function () {
-          try { navigator.serviceWorker.register('data:application/javascript;base64,LyogWDIwIHNlcnZpY2Ugd29ya2VyIOKAlCBvZmZsaW5lIHNoZWxsIGNhY2hpbmcuCiAgIExpdmVzIHVuZGVyIGFzc2V0cy8sIHNvIGl0IGNhY2hlcyB0aGUgYXBwIHNoZWxsIGZpbGVzIGl0IGNhbiByZWFjaAogICAodGhlIHBhZ2UsIG1hbmlmZXN0LCBpY29ucyBhbmQgaW1hZ2VzKSBhbmQgc2VydmVzIHRoZW0gY2FjaGUtZmlyc3QKICAgZm9yIHJlcGVhdCBvcGVucy4gQVBJIC8gZXhwbG9yZXIgLyBwcmljZSB0cmFmZmljIGlzIG5ldmVyIGNhY2hlZCDigJQKICAgbGl2ZSBkYXRhIGFsd2F5cyBjb21lcyBmcm9tIHRoZSBuZXR3b3JrLiAqLwondXNlIHN0cmljdCc7CnZhciBDQUNIRSA9ICd4MjAtc2hlbGwtdjM2JzsKdmFyIFNIRUxMID0gWwogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9pY29uLTUxMi5wbmcnLAogICcuL2xvZ28taWNvbi5qcGcnLAogICcuL2xvZ28uanBnJywKICAnLi94MjAtY2hhcmFjdGVyLmpwZycKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChTSEVMTC5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvbmUgbWlzc2luZyBmaWxlIG11c3Qgbm90IGZhaWwgdGhlIGluc3RhbGwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsgLyogbGl2ZSBkYXRhOiBuZXR3b3JrIG9ubHkgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIGlmIChoaXQpIHJldHVybiBoaXQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rICYmIChyZXEubW9kZSA9PT0gJ25hdmlnYXRlJyB8fCAvXC4oPzpodG1sfHdlYm1hbmlmZXN0fHBuZ3xqcGU/Z3xqcykkL2kudGVzdCh1cmwucGF0aG5hbWUpKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK').catch(function () { }); } catch (e) { }
+          try { navigator.serviceWorker.register('data:application/javascript;base64,LyogWDIwIHNlcnZpY2Ugd29ya2VyIOKAlCBvZmZsaW5lIHNoZWxsIGNhY2hpbmcuCiAgIExpdmVzIHVuZGVyIGFzc2V0cy8sIHNvIGl0IGNhY2hlcyB0aGUgYXBwIHNoZWxsIGZpbGVzIGl0IGNhbiByZWFjaAogICAodGhlIHBhZ2UsIG1hbmlmZXN0LCBpY29ucyBhbmQgaW1hZ2VzKSBhbmQgc2VydmVzIHRoZW0gY2FjaGUtZmlyc3QKICAgZm9yIHJlcGVhdCBvcGVucy4gQVBJIC8gZXhwbG9yZXIgLyBwcmljZSB0cmFmZmljIGlzIG5ldmVyIGNhY2hlZCDigJQKICAgbGl2ZSBkYXRhIGFsd2F5cyBjb21lcyBmcm9tIHRoZSBuZXR3b3JrLiAqLwondXNlIHN0cmljdCc7CnZhciBDQUNIRSA9ICd4MjAtc2hlbGwtdjQ2JzsKdmFyIFNIRUxMID0gWwogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9pY29uLTUxMi5wbmcnLAogICcuL2xvZ28taWNvbi5qcGcnLAogICcuL2xvZ28uanBnJywKICAnLi94MjAtY2hhcmFjdGVyLmpwZycKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChTSEVMTC5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvbmUgbWlzc2luZyBmaWxlIG11c3Qgbm90IGZhaWwgdGhlIGluc3RhbGwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsgLyogbGl2ZSBkYXRhOiBuZXR3b3JrIG9ubHkgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIGlmIChoaXQpIHJldHVybiBoaXQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rICYmIChyZXEubW9kZSA9PT0gJ25hdmlnYXRlJyB8fCAvXC4oPzpodG1sfHdlYm1hbmlmZXN0fHBuZ3xqcGU/Z3xqcykkL2kudGVzdCh1cmwucGF0aG5hbWUpKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK').catch(function () { }); } catch (e) { }
         });
       } else if (!reg) {
-        try { navigator.serviceWorker.register('data:application/javascript;base64,LyogWDIwIHNlcnZpY2Ugd29ya2VyIOKAlCBvZmZsaW5lIHNoZWxsIGNhY2hpbmcuCiAgIExpdmVzIHVuZGVyIGFzc2V0cy8sIHNvIGl0IGNhY2hlcyB0aGUgYXBwIHNoZWxsIGZpbGVzIGl0IGNhbiByZWFjaAogICAodGhlIHBhZ2UsIG1hbmlmZXN0LCBpY29ucyBhbmQgaW1hZ2VzKSBhbmQgc2VydmVzIHRoZW0gY2FjaGUtZmlyc3QKICAgZm9yIHJlcGVhdCBvcGVucy4gQVBJIC8gZXhwbG9yZXIgLyBwcmljZSB0cmFmZmljIGlzIG5ldmVyIGNhY2hlZCDigJQKICAgbGl2ZSBkYXRhIGFsd2F5cyBjb21lcyBmcm9tIHRoZSBuZXR3b3JrLiAqLwondXNlIHN0cmljdCc7CnZhciBDQUNIRSA9ICd4MjAtc2hlbGwtdjM2JzsKdmFyIFNIRUxMID0gWwogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9pY29uLTUxMi5wbmcnLAogICcuL2xvZ28taWNvbi5qcGcnLAogICcuL2xvZ28uanBnJywKICAnLi94MjAtY2hhcmFjdGVyLmpwZycKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChTSEVMTC5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvbmUgbWlzc2luZyBmaWxlIG11c3Qgbm90IGZhaWwgdGhlIGluc3RhbGwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsgLyogbGl2ZSBkYXRhOiBuZXR3b3JrIG9ubHkgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIGlmIChoaXQpIHJldHVybiBoaXQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rICYmIChyZXEubW9kZSA9PT0gJ25hdmlnYXRlJyB8fCAvXC4oPzpodG1sfHdlYm1hbmlmZXN0fHBuZ3xqcGU/Z3xqcykkL2kudGVzdCh1cmwucGF0aG5hbWUpKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK').catch(function () { }); } catch (e) { }
+        try { navigator.serviceWorker.register('data:application/javascript;base64,LyogWDIwIHNlcnZpY2Ugd29ya2VyIOKAlCBvZmZsaW5lIHNoZWxsIGNhY2hpbmcuCiAgIExpdmVzIHVuZGVyIGFzc2V0cy8sIHNvIGl0IGNhY2hlcyB0aGUgYXBwIHNoZWxsIGZpbGVzIGl0IGNhbiByZWFjaAogICAodGhlIHBhZ2UsIG1hbmlmZXN0LCBpY29ucyBhbmQgaW1hZ2VzKSBhbmQgc2VydmVzIHRoZW0gY2FjaGUtZmlyc3QKICAgZm9yIHJlcGVhdCBvcGVucy4gQVBJIC8gZXhwbG9yZXIgLyBwcmljZSB0cmFmZmljIGlzIG5ldmVyIGNhY2hlZCDigJQKICAgbGl2ZSBkYXRhIGFsd2F5cyBjb21lcyBmcm9tIHRoZSBuZXR3b3JrLiAqLwondXNlIHN0cmljdCc7CnZhciBDQUNIRSA9ICd4MjAtc2hlbGwtdjQ2JzsKdmFyIFNIRUxMID0gWwogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9pY29uLTUxMi5wbmcnLAogICcuL2xvZ28taWNvbi5qcGcnLAogICcuL2xvZ28uanBnJywKICAnLi94MjAtY2hhcmFjdGVyLmpwZycKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChTSEVMTC5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvbmUgbWlzc2luZyBmaWxlIG11c3Qgbm90IGZhaWwgdGhlIGluc3RhbGwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsgLyogbGl2ZSBkYXRhOiBuZXR3b3JrIG9ubHkgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIGlmIChoaXQpIHJldHVybiBoaXQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rICYmIChyZXEubW9kZSA9PT0gJ25hdmlnYXRlJyB8fCAvXC4oPzpodG1sfHdlYm1hbmlmZXN0fHBuZ3xqcGU/Z3xqcykkL2kudGVzdCh1cmwucGF0aG5hbWUpKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK').catch(function () { }); } catch (e) { }
       }
     });
   }
@@ -17527,12 +17531,20 @@ function deriveAddressSet(mnemonic, count) {
 </script>
 
 <script>
-/* ================= X20 v43 — Bot & Agent Studio =================
+/* ================= X20 v46 — Bot & Agent Studio =================
    Create bots/agents of any type by prompt, task them in realtime inside
    this tab, talk to them by voice (Web Speech API) with talking/listening
    animations, and wake them by name with continuous wake-word listening.
-   Agents live in this tab's memory only — a server copy is written ONLY
-   when the owner presses an agent's Save button (x20_agents table). */
+   v46 PERSISTENCE: agents are saved AUTOMATICALLY — to this device
+   instantly and to the owner's Supabase account (x20_agents table) the
+   moment they are created or changed — and loaded back automatically
+   on every login/boot, with name, type, prompt, avatar, permissions,
+   voice + wake-word settings and conversation memory restored. The
+   Save button still works on demand and always reports its real
+   outcome. If a server save fails, the reason is shown, the device
+   copy is kept, and the save retries — an agent is never silently
+   lost. (Pre-v46 agents were memory-only unless Save was pressed,
+   and the old Save path could die silently — that is fixed below.) */
 (function () {
   'use strict';
   function $(id) { return document.getElementById(id); }
@@ -17581,6 +17593,253 @@ function deriveAddressSet(mnemonic, count) {
   };
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
 
+  /* ================= v46 — AGENT PERSISTENCE (auto-save + auto-load) ==
+     Two layers, so a created agent can never silently disappear:
+     1) DEVICE COPY — every create / edit / delete / conversation-memory
+        change is written to localStorage immediately (debounced), so
+        the agent survives logout, refresh and a dead network.
+     2) ACCOUNT COPY — the same state is upserted to the owner's
+        x20_agents row in Supabase automatically (debounced, with
+        backoff retries and a retry on reconnect / next sign-in), and
+        loaded back on boot/login and merged with the device copy.
+     The live table has no columns for voice / wake / memory, so those
+     ride inside the permissions jsonb under a reserved "_x20" key —
+     the permission toggles themselves stay plain booleans alongside
+     it, exactly as before. */
+  var BA_LS_KEY = 'x20-agents-local-v1';
+  var baClientCache = null, baUidCache = null, baLoadedFor = null, baOwnerUid = null;
+  var baLocalTimer = null, baSaveTimers = {}, baRetryTimers = {}, baLoadTries = 0;
+  var baMeta = { voiceName: '', rate: 1, pitch: 1, voiceTouched: false, wakeOn: false, selId: null };
+  function syncLabel(a) {
+    if (a.syncState === 'saved') return '<span style="color:var(--green)">saved to your account ✓</span>';
+    if (a.syncState === 'saving') return '<span style="color:var(--amber,#ffc857)">saving to your account…</span>';
+    if (a.syncState === 'error') return '<span style="color:var(--red,#ff5d73)">on this device — server save failed, will retry (or press Save)</span>';
+    return '<span style="color:var(--amber,#ffc857)">on this device — syncing to your account…</span>';
+  }
+  /* Coalesced list rendering (v46 perf): bursts of status updates
+     during realtime tasks collapse into at most one rebuild per
+     animation frame, with a trailing render guaranteed. */
+  var baRenderQueued = false;
+  function renderListSoon() {
+    if (baRenderQueued) return;
+    baRenderQueued = true;
+    var run = function () { baRenderQueued = false; renderList(); };
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { setTimeout(run, 30); });
+    else setTimeout(run, 40);
+  }
+  function captureMeta() {
+    var vsel = $('baVoiceSel');
+    if (vsel && vsel.value !== '' && BA.synth) { var vs = BA.synth.getVoices() || []; var v = vs[parseInt(vsel.value, 10)]; if (v) baMeta.voiceName = v.name; }
+    var rEl = $('baRate'), pEl = $('baPitch');
+    if (rEl) baMeta.rate = parseFloat(rEl.value) || 1;
+    if (pEl) baMeta.pitch = parseFloat(pEl.value) || 1;
+    baMeta.voiceTouched = !!BA.voiceTouched;
+    baMeta.wakeOn = !!BA.wakeOn;
+    baMeta.selId = BA.selId;
+    return baMeta;
+  }
+  function serializeAgent(a) {
+    var m = null;
+    try { m = memOf(a); } catch (e) { }
+    return {
+      id: a.id, serverId: a.serverId || null, name: a.name, kind: a.kind, type: a.type,
+      prompt: a.prompt, icon: a.icon, color: a.color, perms: Object.assign({}, a.perms),
+      activity: a.activity || '', savedAt: a.savedAt || null, createdAt: a.createdAt || null,
+      updatedAt: a.updatedAt || 0, syncState: a.syncState === 'saving' ? 'pending' : (a.syncState || 'pending'),
+      chat: (a.chat || []).slice(-60).map(function (x) { return { who: x.who, text: String(x.text || '').slice(0, 900), at: x.at || 0 }; }),
+      tasks: (a.tasks || []).slice(0, 12),
+      mem: m ? { facts: m.facts || {}, topics: (m.topics || []).slice(-12), mood: m.mood || null, jokesUsed: m.jokesUsed || [], lastIntent: m.lastIntent || '', lastTopic: m.lastTopic || '', lastReply: String(m.lastReply || '').slice(0, 900), turns: (m.turns || []).slice(-24) } : null
+    };
+  }
+  function persistLocal() {
+    clearTimeout(baLocalTimer);
+    baLocalTimer = setTimeout(function () {
+      try {
+        captureMeta();
+        var payload = { owner: baOwnerUid || (window.__x20SessionInfo && window.__x20SessionInfo.userId) || null, at: Date.now(), meta: baMeta, agents: BA.agents.map(serializeAgent) };
+        localStorage.setItem(BA_LS_KEY, JSON.stringify(payload));
+      } catch (e) { }
+    }, 250);
+  }
+  function hydrateAgent(s, existing) {
+    var a = existing || { id: s.id || ('ag' + Date.now().toString(36) + (++BA.seq)), status: 'idle', task: null, chat: [], tasks: [] };
+    a.serverId = s.serverId || a.serverId || null;
+    a.name = s.name || a.name || 'Agent'; a.kind = s.kind || a.kind || 'agent'; a.type = s.type || a.type || 'assistant';
+    a.prompt = s.prompt != null ? s.prompt : (a.prompt || ''); a.icon = s.icon || a.icon || 'bot'; a.color = s.color || a.color || '#00e5ff';
+    a.perms = Object.assign(allPerms(), s.perms || {});
+    a.activity = s.activity || a.activity || 'Restored — ready.';
+    a.savedAt = s.savedAt || a.savedAt || null; a.createdAt = s.createdAt || a.createdAt || Date.now();
+    a.updatedAt = s.updatedAt || a.updatedAt || 0;
+    a.syncState = a.serverId ? (s.syncState === 'pending' || s.syncState === 'error' ? s.syncState : 'saved') : (s.syncState || 'pending');
+    a.status = 'idle'; a.task = null;
+    a.chat = Array.isArray(s.chat) ? s.chat : (a.chat || []);
+    a.tasks = Array.isArray(s.tasks) ? s.tasks : (a.tasks || []);
+    if (s.mem) a.mem = { turns: s.mem.turns || [], facts: s.mem.facts || {}, topics: s.mem.topics || [], lastIntent: s.mem.lastIntent || '', lastTopic: s.mem.lastTopic || '', jokesUsed: s.mem.jokesUsed || [], mood: s.mem.mood || null, pendingClarify: null, pendingLearn: null, lastReply: s.mem.lastReply || '' };
+    return a;
+  }
+  function applyMeta(meta) {
+    if (!meta) return;
+    baMeta = Object.assign({}, baMeta, meta);
+    BA.voiceTouched = !!baMeta.voiceTouched;
+    var rEl = $('baRate'), pEl = $('baPitch');
+    if (rEl && baMeta.rate) { rEl.value = String(baMeta.rate); var lv = $('baRateVal'); if (lv) lv.textContent = Number(baMeta.rate).toFixed(2) + '×'; }
+    if (pEl && baMeta.pitch) { pEl.value = String(baMeta.pitch); var pv = $('baPitchVal'); if (pv) pv.textContent = Number(baMeta.pitch).toFixed(2); }
+    applyVoiceChoice();
+    if (baMeta.selId && byId(baMeta.selId)) BA.selId = baMeta.selId;
+    if (baMeta.wakeOn && SR && BA.agents.length && !BA.wakeOn) {
+      BA.wakeOn = true; prewarmSpeech();
+      try { startWake(); } catch (e) { }
+      updateWakeStatus();
+    }
+  }
+  function applyVoiceChoice() {
+    var sel = $('baVoiceSel'); if (!sel || !BA.synth || !baMeta.voiceName) return;
+    var vs = BA.synth.getVoices() || [];
+    for (var i = 0; i < vs.length; i++) if (vs[i].name === baMeta.voiceName) { sel.value = String(i); BA.voiceTouched = true; return; }
+  }
+  function restoreLocalAgents() {
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(BA_LS_KEY) || 'null'); } catch (e) { }
+    if (!raw || !Array.isArray(raw.agents) || !raw.agents.length) { if (raw && raw.meta) baMeta = Object.assign({}, baMeta, raw.meta); return; }
+    var uid = (window.__x20SessionInfo && window.__x20SessionInfo.userId) || null;
+    if (raw.owner && uid && raw.owner !== uid) return; /* another account's device copy — never shown */
+    baOwnerUid = raw.owner || uid;
+    raw.agents.forEach(function (s) { BA.agents.push(hydrateAgent(s, null)); });
+    if (BA.agents.length) BA.selId = (raw.meta && raw.meta.selId && byId(raw.meta.selId)) ? raw.meta.selId : BA.agents[0].id;
+    if (raw.meta) baMeta = Object.assign({}, baMeta, raw.meta);
+  }
+  function baClient() {
+    if (baClientCache) return baClientCache;
+    var cfg = baSupaConfig();
+    if (!cfg || !window.supabase || !window.supabase.createClient) return null;
+    try { baClientCache = window.supabase.createClient(cfg.url, cfg.key); } catch (e) { return null; }
+    return baClientCache;
+  }
+  function baCurrentUser() {
+    var info = window.__x20SessionInfo;
+    if (info && info.userId && info.mode === 'supabase') { baUidCache = info.userId; baOwnerUid = info.userId; return Promise.resolve(info.userId); }
+    if (baUidCache) return Promise.resolve(baUidCache);
+    var client = baClient(); if (!client) return Promise.resolve(null);
+    return client.auth.getSession().then(function (sess) {
+      var user = sess && sess.data && sess.data.session ? sess.data.session.user : null;
+      if (user) { baUidCache = user.id; baOwnerUid = user.id; }
+      return user ? user.id : null;
+    }, function () { return null; });
+  }
+  function agentPayload(a, uid) {
+    var s = serializeAgent(a);
+    var perms = Object.assign({}, a.perms);
+    perms._x20 = { v: 1, localId: a.id, chat: s.chat, tasks: s.tasks, mem: s.mem, activity: s.activity, createdAt: s.createdAt, updatedAt: a.updatedAt || Date.now(), meta: captureMeta() };
+    return { user_id: uid, name: a.name, kind: a.kind, agent_type: a.type, prompt: a.prompt || '', icon: a.icon, color: a.color, permissions: perms };
+  }
+  /* One awaited, fully error-reported save. The pre-v46 Save chained
+     .catch() onto a PostgREST query builder and created a brand-new
+     client per press — when that chain threw, the rejection was
+     unhandled and the button appeared to do absolutely nothing. */
+  function serverSaveAgent(a) {
+    var client = baClient();
+    if (!client) return Promise.resolve({ ok: false, reason: 'no-config', message: 'no Supabase connection is configured in this build' });
+    return baCurrentUser().then(function (uid) {
+      if (!uid) return { ok: false, reason: 'no-session', message: 'no signed-in server session was found — sign in with your server account, then save again' };
+      var payload = agentPayload(a, uid);
+      var q = a.serverId
+        ? client.from('x20_agents').update(payload).eq('id', a.serverId).eq('user_id', uid).select()
+        : client.from('x20_agents').insert(payload).select();
+      return q.then(function (res) {
+        if (res && !res.error && res.data && res.data.length) {
+          a.serverId = res.data[0].id; a.savedAt = new Date().toISOString(); a.syncState = 'saved';
+          persistLocal(); renderListSoon();
+          return { ok: true };
+        }
+        /* A REAL server error is reported as-is — never masked by a
+           retry-insert (that would duplicate the agent's row). */
+        if (res && res.error) return { ok: false, reason: 'server', message: res.error.message || res.error.details || 'unknown server error' };
+        /* No error but no row either: the stored serverId is stale
+           (row deleted on another device) — fall back to ONE insert. */
+        if (a.serverId) { a.serverId = null; return serverSaveAgent(a); }
+        return { ok: false, reason: 'server', message: 'the server returned no saved row' };
+      }, function (e) { return { ok: false, reason: 'network', message: (e && e.message) || 'network error' }; });
+    }, function (e) { return { ok: false, reason: 'network', message: (e && e.message) || 'network error' }; });
+  }
+  function scheduleRetry(a) {
+    if (baRetryTimers[a.id]) return;
+    var delays = [4000, 15000, 45000];
+    var attempt = 0;
+    var step = function () {
+      baRetryTimers[a.id] = null;
+      if (!byId(a.id) || a.syncState === 'saved') return;
+      serverSaveAgent(a).then(function (r) {
+        if (!r.ok && attempt < delays.length) { attempt++; baRetryTimers[a.id] = setTimeout(step, delays[attempt - 1]); }
+      });
+    };
+    baRetryTimers[a.id] = setTimeout(step, delays[0]);
+  }
+  function autoSaveAgent(a) {
+    a.updatedAt = Date.now();
+    if (a.syncState !== 'saved') a.syncState = 'pending';
+    persistLocal(); renderListSoon();
+    clearTimeout(baSaveTimers[a.id]);
+    baSaveTimers[a.id] = setTimeout(function () {
+      if (!byId(a.id)) return;
+      a.syncState = 'saving'; renderListSoon();
+      serverSaveAgent(a).then(function (r) {
+        if (!r.ok) { a.syncState = 'error'; renderListSoon(); persistLocal(); scheduleRetry(a); }
+      });
+    }, 700);
+  }
+  /* Conversation-memory changes sync too — locally at once, to the
+     account on a slower debounce so chatting never spams the server. */
+  function queueAgentSync(a) {
+    persistLocal();
+    clearTimeout(baSaveTimers['mem:' + a.id]);
+    baSaveTimers['mem:' + a.id] = setTimeout(function () { if (byId(a.id) && a.syncState !== 'saving') autoSaveAgent(a); }, 5000);
+  }
+  function serverDeleteAgent(a) {
+    if (!a.serverId) return;
+    var client = baClient(); if (!client) return;
+    baCurrentUser().then(function (uid) {
+      if (!uid) return;
+      client.from('x20_agents').delete().eq('id', a.serverId).eq('user_id', uid).then(function () { }, function () { });
+    });
+  }
+  function loadAgentsFromServer() {
+    var client = baClient(); if (!client) return Promise.resolve(false);
+    return baCurrentUser().then(function (uid) {
+      if (!uid) return false;
+      if (baLoadedFor === uid) return true;
+      return client.from('x20_agents').select('*').eq('user_id', uid).order('created_at', { ascending: true }).then(function (res) {
+        if (!res || res.error || !res.data) return false;
+        baLoadedFor = uid; baOwnerUid = uid;
+        var serverMeta = null;
+        res.data.forEach(function (row) {
+          var perms = Object.assign({}, row.permissions || {});
+          var extra = perms._x20 || {}; delete perms._x20;
+          if (extra.meta) serverMeta = extra.meta;
+          var local = null;
+          for (var i = 0; i < BA.agents.length; i++) if (BA.agents[i].serverId === row.id || (extra.localId && BA.agents[i].id === extra.localId)) { local = BA.agents[i]; break; }
+          var s = { id: extra.localId || ('ag' + row.id.slice(0, 8)), serverId: row.id, name: row.name, kind: row.kind, type: row.agent_type, prompt: row.prompt, icon: row.icon, color: row.color, perms: perms, activity: extra.activity || 'Restored from your account — ready.', savedAt: row.created_at, createdAt: extra.createdAt || Date.parse(row.created_at) || Date.now(), updatedAt: extra.updatedAt || 0, chat: extra.chat || [], tasks: extra.tasks || [], mem: extra.mem || null, syncState: 'saved' };
+          if (local) {
+            if ((local.updatedAt || 0) > (s.updatedAt || 0) && local.syncState !== 'saved') { local.serverId = row.id; autoSaveAgent(local); }
+            else hydrateAgent(s, local);
+          } else BA.agents.push(hydrateAgent(s, null));
+        });
+        /* device-only agents (created offline / before sign-in) join the account now */
+        BA.agents.forEach(function (a) { if (!a.serverId) autoSaveAgent(a); });
+        if (!BA.selId && BA.agents.length) BA.selId = BA.agents[0].id;
+        if (serverMeta && !localStorage.getItem(BA_LS_KEY)) applyMeta(serverMeta);
+        else applyMeta(baMeta);
+        renderList(); syncConsole(); persistLocal();
+        try { updateAgentOrb(); } catch (e) { }
+        return true;
+      }, function () { return false; });
+    }, function () { return false; });
+  }
+  function baBootSync() {
+    loadAgentsFromServer().then(function (ok) {
+      if (!ok && baLoadTries < 10) { baLoadTries++; setTimeout(baBootSync, 1500); }
+    });
+  }
+
   function byId(id) { for (var i = 0; i < BA.agents.length; i++) if (BA.agents[i].id === id) return BA.agents[i]; return null; }
   function selected() { return BA.selId ? byId(BA.selId) : null; }
   function avaHtml(a) {
@@ -17602,7 +17861,7 @@ function deriveAddressSet(mnemonic, count) {
         return '<div class="ba-card' + (a.id === BA.selId ? ' sel' : '') + '">' +
           '<div class="ba-card-head">' + avaHtml(a) +
           '<div style="flex:1 1 200px;min-width:0"><span class="ba-name">' + esc(a.name) + '</span> ' + badgeHtml(a) +
-          '<div class="ba-meta">' + esc(a.type) + ' ' + esc(a.kind) + ' · wake word: “Hey ' + esc(a.name) + '”' + (a.savedAt ? ' · <span style="color:var(--green)">saved to your account</span>' : ' · not saved') + '</div>' +
+          '<div class="ba-meta">' + esc(a.type) + ' ' + esc(a.kind) + ' · wake word: “Hey ' + esc(a.name) + '” · ' + syncLabel(a) + '</div>' +
           '<div class="ba-meta" style="margin-top:3px">' + esc(a.prompt || '(no prompt)') + '</div>' +
           '<div class="ba-meta" style="margin-top:3px">Can use: ' + esc(permLabels(a)) + '</div></div></div>' +
           '<div class="ba-activity">▸ ' + esc(a.activity || 'Ready.') + '</div>' +
@@ -17642,10 +17901,13 @@ function deriveAddressSet(mnemonic, count) {
   }
   function setStatus(a, st, activity) {
     a.status = st; if (activity) a.activity = activity;
-    renderList(); syncConsole();
+    /* v46 perf: status changes stream in constantly while tasks run —
+       the card list re-render is coalesced (see renderListSoon below)
+       instead of rebuilding every card's HTML on every single tick. */
+    renderListSoon(); syncConsole();
     try { updateAgentOrb(); } catch (e) { }
   }
-  function addMsg(a, who, text) { a.chat.push({ who: who, text: text, at: Date.now() }); if (a.id === BA.selId) renderChat(a); }
+  function addMsg(a, who, text) { a.chat.push({ who: who, text: text, at: Date.now() }); if (a.chat.length > 120) a.chat = a.chat.slice(-120); if (a.id === BA.selId) renderChat(a); try { queueAgentSync(a); } catch (e) { } }
 
   /* ---------------- speech out (talking) ----------------
      v44 — clear, human-sounding voices, Siri-style. Devices ship very
@@ -18259,7 +18521,7 @@ function deriveAddressSet(mnemonic, count) {
       if (m.facts.workingOn) bits.push('you\u2019re working on ' + m.facts.workingOn);
       if (m.topics && m.topics.length) bits.push('we\u2019ve talked about ' + m.topics.join(', '));
       else if (m.lastTopic) bits.push('we\u2019ve been looking at ' + m.lastTopic);
-      if (bits.length) return Promise.resolve('Of course \u2014 here\u2019s what I remember from our conversation so far: ' + bits.join('; ') + '. All of it lives just in this conversation, in this tab \u2014 nothing is stored anywhere else.');
+      if (bits.length) return Promise.resolve('Of course \u2014 here\u2019s what I remember from our conversation so far: ' + bits.join('; ') + '. I keep it with me — it is saved with me to your account, so I still remember it next time you sign in.');
       var yourTurns = m.turns.filter(function (x) { return x.who === 'you'; });
       var lastYours = yourTurns.length > 1 ? yourTurns[yourTurns.length - 2] : null;
       return Promise.resolve(lastYours ? 'Here\u2019s our recap so far: we\u2019ve just started talking, and most recently you said: \u201C' + lastYours.text + '\u201D. Tell me things like your name or what you\u2019re working on and I\u2019ll keep track as we talk.' : 'Honestly, we\u2019re still fresh \u2014 tell me things like your name or what you\u2019re working on, and I\u2019ll keep track as we talk.');
@@ -18591,14 +18853,15 @@ function deriveAddressSet(mnemonic, count) {
     if (BA.editId) {
       var a = byId(BA.editId); if (!a) return;
       a.name = name; a.type = type; a.kind = kind; a.prompt = prompt; a.icon = BA.formIcon; a.color = BA.formColor; a.perms = Object.assign({}, BA.formPerms);
-      a.savedAt = null;
-      setStatus(a, a.status, 'Updated — name, type, prompt and permissions saved in this tab.');
-      $('baCreateStatus').innerHTML = '<b>' + esc(name) + ' updated.</b> Press its Save button to store the update in your server account.';
+      setStatus(a, a.status, 'Updated — saving to your account automatically…');
+      autoSaveAgent(a);
+      $('baCreateStatus').innerHTML = '<b>' + esc(name) + ' updated</b> — and saved automatically to your account (watch for “saved to your account ✓” on its card). It will be here next time you sign in.';
       resetForm(); selectAgent(a.id); return;
     }
-    var agent = { id: 'ag' + Date.now().toString(36) + (++BA.seq), name: name, kind: kind, type: type, prompt: prompt, icon: BA.formIcon, color: BA.formColor, perms: Object.assign({}, BA.formPerms), status: 'idle', activity: 'Created — ready for tasks and voice.', chat: [], tasks: [], task: null, savedAt: null, createdAt: Date.now() };
+    var agent = { id: 'ag' + Date.now().toString(36) + (++BA.seq), name: name, kind: kind, type: type, prompt: prompt, icon: BA.formIcon, color: BA.formColor, perms: Object.assign({}, BA.formPerms), status: 'idle', activity: 'Created — ready for tasks and voice.', chat: [], tasks: [], task: null, savedAt: null, createdAt: Date.now(), serverId: null, syncState: 'pending', updatedAt: Date.now() };
     BA.agents.push(agent);
-    $('baCreateStatus').innerHTML = '<b>' + esc(name) + ' created</b> — a ' + esc(type) + ' ' + esc(kind) + '. Say “Hey ' + esc(name) + '” with wake listening on, talk to it in its console, or give it a task. It is <b>not</b> saved to your account until you press its Save button.';
+    autoSaveAgent(agent);
+    $('baCreateStatus').innerHTML = '<b>' + esc(name) + ' created</b> — a ' + esc(type) + ' ' + esc(kind) + ', <b>saved automatically</b> to this device and your account. Say “Hey ' + esc(name) + '” with wake listening on, talk to it in its console, or give it a task — it will still be here after you log out and back in.';
     resetForm(); renderList(); selectAgent(agent.id);
     addMsg(agent, 'agent', 'Hey! I\u2019m ' + name + ', your new ' + type + ' ' + kind + '. ' + (prompt ? 'You told me: “' + prompt + '” — got it, that\u2019s my job. ' : '') + 'Talk to me here, press Talk and just speak naturally, or call “Hey ' + name + '” from anywhere in X20 with wake listening on — I\u2019ll answer right away. Give me a task below and I\u2019ll work it in realtime with a live log.');
     speak(agent, 'Hey! I\u2019m ' + name + ', your ' + type + ' ' + kind + '. I\u2019m ready when you are — just talk to me.');
@@ -18612,9 +18875,12 @@ function deriveAddressSet(mnemonic, count) {
   }
   function deleteAgent(a) {
     stopTask(a); try { if (BA.synth) BA.synth.cancel(); } catch (e) { }
+    clearTimeout(baSaveTimers[a.id]); clearTimeout(baRetryTimers[a.id]);
+    serverDeleteAgent(a);
     BA.agents = BA.agents.filter(function (x) { return x.id !== a.id; });
     if (BA.selId === a.id) BA.selId = BA.agents.length ? BA.agents[0].id : null;
-    renderList(); syncConsole(); toastMsg(a.name + ' deleted from this tab');
+    persistLocal();
+    renderList(); syncConsole(); toastMsg(a.name + ' deleted — from this device and your account');
   }
   function selectAgent(id) { BA.selId = id; renderList(); syncConsole(); }
 
@@ -18635,24 +18901,56 @@ function deriveAddressSet(mnemonic, count) {
       return { url: url, key: key };
     } catch (e) { return null; }
   }
-  async function saveAgent(a) {
-    var cfg = baSupaConfig();
-    if (!cfg || !window.supabase || !window.supabase.createClient) { setStatus(a, a.status, 'Server save unavailable here — no Supabase connection is configured in this build, so ' + a.name + ' was NOT saved on the server. It stays in this tab only.'); toastMsg('Save unavailable — not saved'); return; }
-    var client;
-    try { client = window.supabase.createClient(cfg.url, cfg.key); } catch (e) { setStatus(a, a.status, 'Server save failed — could not start the Supabase client. ' + a.name + ' was NOT saved.'); return; }
-    var sess = await client.auth.getSession().catch(function () { return null; });
-    var user = sess && sess.data && sess.data.session ? sess.data.session.user : null;
-    if (!user) { setStatus(a, a.status, 'Server save needs a signed-in session — none was found, so ' + a.name + ' was NOT saved on the server.'); return; }
-    var res = await client.from('x20_agents').insert({ user_id: user.id, name: a.name, kind: a.kind, agent_type: a.type, prompt: a.prompt, icon: a.icon, color: a.color, permissions: a.perms }).select().catch(function (e) { return { error: e }; });
-    if (res && !res.error && res.data && res.data.length) { a.savedAt = new Date().toISOString(); setStatus(a, a.status, 'Saved to your server account at ' + new Date(a.savedAt).toLocaleString() + '.'); toastMsg(a.name + ' saved to your account'); }
-    else setStatus(a, a.status, 'Server save did not complete — the x20_agents table may not exist yet. Run data:application/octet-stream;base64,LS0gWDIwIHY0MyDigJQgQm90ICYgQWdlbnQgU3R1ZGlvIHNhdmVkIGFnZW50cyB0YWJsZSAoYWRkaXRpdmUgb25seTsgc2FmZSB0byBydW4gb24gdGhlIGxpdmUgcHJvamVjdCkKLS0gUnVuIGluIHRoZSBTdXBhYmFzZSBTUUwgZWRpdG9yIHRvIG1vdmUgQm90ICYgQWdlbnQgU3R1ZGlvIFNhdmUgc2VydmVyLXNpZGUgd2l0aCBSTFMuCi0tIFVudGlsIHRoaXMgcnVucywgYWdlbnRzIGFyZSBuZXZlciBzYXZlZCBvbiB0aGUgc2VydmVyIOKAlCB0aGUgU2F2ZSBidXR0b24KLS0gcmVwb3J0cyB0aGF0IGhvbmVzdGx5IGluIHRoZSBzZWN0aW9uLgotLSBBIHJvdyBpcyBvbmx5IGV2ZXIgY3JlYXRlZCB3aGVuIHRoZSBvd25lciBwcmVzc2VzIFNhdmUgb24gYW4gYWdlbnQ7Ci0tIHVuc2F2ZWQgYWdlbnRzIGFyZSBub3Qgd3JpdHRlbiBhbnl3aGVyZS4KCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy54MjBfYWdlbnRzICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCB1dWlkIG5vdCBudWxsIHJlZmVyZW5jZXMgYXV0aC51c2VycyhpZCkgb24gZGVsZXRlIGNhc2NhZGUsCiAgbmFtZSB0ZXh0IG5vdCBudWxsLAogIGtpbmQgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdhZ2VudCcsCiAgYWdlbnRfdHlwZSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ2Fzc2lzdGFudCcsCiAgcHJvbXB0IHRleHQgbm90IG51bGwgZGVmYXVsdCAnJywKICBpY29uIHRleHQgbm90IG51bGwgZGVmYXVsdCAnYm90JywKICBjb2xvciB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJyMwMGU1ZmYnLAogIHBlcm1pc3Npb25zIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgphbHRlciB0YWJsZSBwdWJsaWMueDIwX2FnZW50cyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzIHgyMF9hZ2VudHNfb3duZXIgb24gcHVibGljLngyMF9hZ2VudHM7CmNyZWF0ZSBwb2xpY3kgeDIwX2FnZW50c19vd25lciBvbiBwdWJsaWMueDIwX2FnZW50cwogIGZvciBhbGwgdXNpbmcgKHVzZXJfaWQgPSBhdXRoLnVpZCgpKSB3aXRoIGNoZWNrICh1c2VyX2lkID0gYXV0aC51aWQoKSk7Cg== once in Supabase → SQL Editor, then press Save again. Nothing was saved on the server.');
+  /* Save button — v46 rewrite. The pre-v46 version chained .catch()
+     onto a PostgREST query builder through a throwaway client; when
+     that chain threw, the rejection was never handled and the press
+     visibly did NOTHING — no save, no message. This version gives
+     feedback in the same tick (button + status line), runs the one
+     awaited save path above, and ALWAYS lands on a visible outcome:
+     a confirmation with the time on success, or the honest reason on
+     failure — with the device copy kept and a retry scheduled. */
+  function saveAgent(a, btn) {
+    if (!a) return;
+    persistLocal();
+    var oldTxt = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+    a.syncState = 'saving';
+    setStatus(a, a.status, 'Saving ' + a.name + ' to your account…');
+    serverSaveAgent(a).then(function (r) {
+      if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = r.ok ? 'Saved ✓' : oldTxt; if (r.ok) setTimeout(function () { if (document.body.contains(btn)) btn.textContent = oldTxt; }, 2200); }
+      if (r.ok) {
+        setStatus(a, a.status, 'Saved to your server account at ' + new Date(a.savedAt).toLocaleString() + ' — ' + a.name + ' will be here every time you sign in.');
+        toastMsg(a.name + ' saved to your account ✓');
+      } else {
+        a.syncState = 'error'; persistLocal(); scheduleRetry(a);
+        var why = r.reason === 'no-config' ? 'no Supabase connection is configured in this build'
+          : r.reason === 'no-session' ? 'you are not signed in with a server account right now'
+          : r.reason === 'network' ? 'the network request failed (' + r.message + ')'
+          : 'the server refused the save (' + r.message + ')';
+        setStatus(a, a.status, 'Server save FAILED — ' + why + '. ' + a.name + ' is safe on this device and the save will keep retrying; it has NOT been lost.');
+        toastMsg('Save failed — ' + a.name + ' kept on this device, retrying');
+        renderListSoon();
+      }
+    });
   }
 
   /* ---------------- init / wiring ---------------- */
   function init() {
     if (!$('baList')) return;
+    /* v46: the device copy restores FIRST, synchronously, so the
+       owner's agents are on screen the instant the Studio exists —
+       then the account copy loads in the background and merges. */
+    restoreLocalAgents();
     renderPermPicker(); renderIconPicker(); renderList(); syncConsole(); populateVoices();
-    if (BA.synth && BA.synth.onvoiceschanged !== undefined) BA.synth.onvoiceschanged = populateVoices;
+    applyMeta(baMeta);
+    baBootSync();
+    document.addEventListener('x20-session', function (ev) {
+      var d = ev && ev.detail;
+      if (d && d.userId) { if (d.userId !== baUidCache) { baUidCache = null; baLoadedFor = null; } baLoadTries = 0; baBootSync(); }
+      else if (!d) { baLoadedFor = null; baUidCache = null; }
+    });
+    window.addEventListener('online', function () { BA.agents.forEach(function (a) { if (a.syncState === 'error' || a.syncState === 'pending') autoSaveAgent(a); }); });
+    if (BA.synth && BA.synth.onvoiceschanged !== undefined) BA.synth.onvoiceschanged = function () { populateVoices(); applyVoiceChoice(); };
     var sup = $('baVoiceSupport');
     if (sup) {
       if (!SR && !BA.synth) sup.innerHTML = '<b>Voice unavailable:</b> this browser supports neither speech recognition nor speech synthesis, so agents can only be used by text here. Chrome or Edge gives full voice — listening, talking, and wake words.';
@@ -18700,7 +18998,7 @@ function deriveAddressSet(mnemonic, count) {
       else if (act === 'talk') { selectAgent(a.id); listenOnce(a); }
       else if (act === 'task') { selectAgent(a.id); var ti = $('baTaskInput'); if (ti) { ti.focus(); ti.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
       else if (act === 'edit') editAgent(a);
-      else if (act === 'save') saveAgent(a);
+      else if (act === 'save') saveAgent(a, b);
       else if (act === 'del') deleteAgent(a);
     });
     $('baSend').addEventListener('click', function () { var a = selected(); if (!a) return; var v = $('baChatInput').value; $('baChatInput').value = ''; respond(a, v, false); });
@@ -18728,6 +19026,12 @@ function deriveAddressSet(mnemonic, count) {
     var rEl = $('baRate'), pEl = $('baPitch');
     if (rEl) rEl.addEventListener('input', function () { var l = $('baRateVal'); if (l) l.textContent = Number(rEl.value).toFixed(2) + '×'; });
     if (pEl) pEl.addEventListener('input', function () { var l = $('baPitchVal'); if (l) l.textContent = Number(pEl.value).toFixed(2); });
+    /* v46: voice + wake settings are part of the saved state — any
+       change is captured, kept on the device and synced to the
+       account with the agents, so they come back on every sign-in. */
+    if (vsel) vsel.addEventListener('change', function () { captureMeta(); persistLocal(); var a = selected() || BA.agents[0]; if (a) queueAgentSync(a); });
+    if (rEl) rEl.addEventListener('change', function () { captureMeta(); persistLocal(); });
+    if (pEl) pEl.addEventListener('change', function () { captureMeta(); persistLocal(); });
     $('baWakeToggle').addEventListener('click', function () {
       if (!SR) return;
       BA.wakeOn = !BA.wakeOn;
@@ -18745,10 +19049,11 @@ function deriveAddressSet(mnemonic, count) {
         startWake(); updateWakeStatus(); var a0 = selected() || BA.agents[0]; if (a0) showPill(a0, 'Wake listening is ON — say “Hey ' + a0.name + '” from any section of X20 and I\u2019ll answer right there.', false); }
       else { suspendWake(); BA.wakeRec = null; BA.wakeAlive = false; updateWakeStatus(); }
     });
-    $('baWakeAgent').addEventListener('change', function () { if (this.value) selectAgent(this.value); });
+    $('baWakeToggle').addEventListener('click', function () { setTimeout(function () { captureMeta(); persistLocal(); var a = selected() || BA.agents[0]; if (a) queueAgentSync(a); }, 80); });
+    $('baWakeAgent').addEventListener('change', function () { if (this.value) { selectAgent(this.value); captureMeta(); persistLocal(); } });
     var rt = document.querySelector('[data-view-panel="bots"] [data-ba-goto="terminal"]');
     if (rt) rt.addEventListener('click', function () { var b = document.querySelector('.nav-btn[data-view="terminal"]'); if (b) b.click(); });
-    if (window.console) console.info('[X20 Bot & Agent Studio v43] ready — speech recognition: ' + !!SR + ', speech synthesis: ' + !!BA.synth);
+    if (window.console) console.info('[X20 Bot & Agent Studio v46] ready — auto-save/auto-load persistence on, speech recognition: ' + !!SR + ', speech synthesis: ' + !!BA.synth);
   }
   window.X20Bots = {
     open: function () { var b = document.querySelector('.nav-btn[data-view="bots"]'); if (b) b.click(); },
