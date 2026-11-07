@@ -17,7 +17,10 @@
     <script>window.__ENV = window.__ENV || {};</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://kdsngkjyzirbzqcsudgt.supabase.co" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
     <style>
       :root {
         color-scheme: dark;
@@ -2532,7 +2535,7 @@ body.x20-locked.x20-booting #loader{display:flex !important}
         <h4>🧅 That is an .onion address</h4>
         <p id="dwOnionAddr" style="font-family:var(--mono);word-break:break-all"></p>
         <p>.onion sites exist only on the Tor network — no regular browser, including this one, can open them, and this browser will not fetch them through a clearnet proxy (that would expose you and defeat the point). To visit it: open <b>Tor Browser</b>, paste the address there, and browse with Tor’s IP protection. You can then open X20 inside Tor Browser and use this no-trace session on top of it.</p>
-        <div class="exp-row"><button class="exp-btn" type="button" id="dwCopyOnion">Copy .onion address</button><button class="exp-btn" type="button" id="dwOnionBack">Back to page</button></div>
+        <div class="exp-row"><button class="exp-btn" type="button" id="dwCopyOnion">Select .onion address</button><button class="exp-btn" type="button" id="dwOnionBack">Back to page</button></div>
       </div>
       <div class="dw-check" id="dwCheck" role="status" hidden>
         <span class="dw-check-txt" id="dwCheckText">Is the page visible in the frame below?</span>
@@ -5976,7 +5979,7 @@ function deriveAddressSet(mnemonic, count) {
         if (mktAutoTimer) return;
         mktAutoTimer = setInterval(function () {
           var p = document.querySelector('[data-view-panel="market"]');
-          if (!p || p.hidden) return;
+          if (!p || p.hidden || document.hidden) return;
           loadMarket();
           if (++mktTick % 4 === 0) loadPrediction(predCoin);
         }, 30000);
@@ -6928,7 +6931,7 @@ function deriveAddressSet(mnemonic, count) {
         try {
           var info = window.__x20SessionInfo;
           if (!info || info.mode !== 'supabase') return;
-          saveSupaUser().then(function (su) {
+          saveSupaUserFast().then(function (su) {
             if (!su.client || !su.user) return;
             su.client.from('x20_user_activity').insert({
               user_id: su.user.id, username: info.username || '',
@@ -7464,7 +7467,7 @@ function deriveAddressSet(mnemonic, count) {
         });
       }
       refreshTip();
-      setInterval(refreshTip, 45000);
+      setInterval(function () { if (!document.hidden) refreshTip(); }, 45000);
       var app = $('#app'), loader = $('#loader');
       app.hidden = false;
       /* v36: while the auth gate is still verifying the session (body keeps
@@ -7482,8 +7485,8 @@ function deriveAddressSet(mnemonic, count) {
         setTimeout(function () {
           window.__setLoad(100, 3);
           $('#loaderWait').textContent = document.body.classList.contains('x20-booting') ? 'Verifying session…' : 'System ready';
-          hideLoaderWhenVerified(350);
-        }, 420);
+          hideLoaderWhenVerified(60);
+        }, 150);
       } else {
         window.__setLoad(100, 3);
         $('#loaderWait').textContent = 'Crypto modules failed to load — check connection, then reload.';
@@ -10801,16 +10804,16 @@ function deriveAddressSet(mnemonic, count) {
       function withTimeout(p, ms) {
         return Promise.race([Promise.resolve(p), new Promise(function (resolve) { setTimeout(function () { resolve(null); }, ms); })]);
       }
-      function rpcEmailOnce(client, uname) {
+      function rpcEmailOnce(client, uname, ms) {
         if (!client) return Promise.resolve(null);
         var call;
         try { call = client.rpc('x20_email_for_username', { p_username: uname }); } catch (e) { return Promise.resolve(null); }
-        return withTimeout(call, 8000).then(function (res) {
+        return withTimeout(call, ms || 8000).then(function (res) {
           if (res && !res.error && res.data && isEmailLike(String(res.data))) return String(res.data).trim().toLowerCase();
           return null;
         }, function () { return null; });
       }
-      function restEmailOnce(uname) {
+      function restEmailOnce(uname, ms) {
         if (!supaCfg || !supaCfg.url || !supaCfg.key || typeof fetch !== 'function') return Promise.resolve(null);
         var base = String(supaCfg.url).replace(/\/+$/, '');
         var call = fetch(base + '/rest/v1/rpc/x20_email_for_username', {
@@ -10833,52 +10836,82 @@ function deriveAddressSet(mnemonic, count) {
           }
           return em && isEmailLike(String(em)) ? String(em).trim().toLowerCase() : null;
         });
-        return withTimeout(call, 8000).then(function (em) { return em || null; }, function () { return null; });
+        return withTimeout(call, ms || 8000).then(function (em) { return em || null; }, function () { return null; });
       }
-      /* Resolution order is deliberate and definitive: the DIRECT REST RPC
-         goes FIRST — it is a session-less anonymous request with the
-         Publishable key, exactly the request verified working against
-         the server, and it cannot be poisoned by any stored/expired
-         session token on this device (the failure mode that broke
-         username login while email login worked). The dedicated
-         session-less lookup client is second, the shared session client
-         last. The whole sequence runs for up to two rounds with a short
-         pause, trying the typed username, its whitespace-normalised form
-         and its lowercase form (the server function itself matches
-         case-insensitively on the trimmed value). The browser's recorded
-         mapping remains only as a final offline fallback. */
+      /* v45 — FAST username resolution. The pre-v45 version ran up to
+         five lookups SEQUENTIALLY (each allowed 8s), waited 600ms, then
+         ran the whole sequence AGAIN — a username login could wait over
+         a minute before sign-in was even attempted, which is the
+         "login takes a lifetime" the owner reported. Now:
+           1. An email typed directly is used as-is (unchanged).
+           2. This browser's recorded username -> email mapping answers
+              instantly. That mapping is written only from server-verified
+              data (setup on this device, and the server profile fetched
+              after every successful sign-in), so on the owner's own
+              device — the normal case — no lookup runs at all. It is a
+              fast path, never the authority: if sign-in with the mapped
+              email fails, the login runs the server lookup and retries
+              once with the server's answer before showing an error.
+           3. Otherwise the server lookups run IN PARALLEL and the first
+              hit wins: the direct REST RPC (session-less anonymous
+              request with the Publishable key — the exact request
+              verified working against the server, immune to a stale
+              stored session token) and the dedicated session-less
+              lookup client race on the typed and lowercase forms, each
+              time-boxed to 4.5s; the shared session client is one final
+              3s attempt. Typical case: one round-trip. Worst case ~8s.
+         A server hit is saved to the local mapping, so the next login
+         on this device takes path 2 and is instant. No address is ever
+         invented — a miss still ends in the generic auth error. */
+      function firstEmailHit(fns) {
+        return new Promise(function (resolve) {
+          if (!fns.length) { resolve(null); return; }
+          var left = fns.length, done = false;
+          fns.forEach(function (fn) {
+            Promise.resolve().then(fn).then(function (v) {
+              if (done) return;
+              if (v) { done = true; resolve(v); return; }
+              if (--left === 0) resolve(null);
+            }, function () { if (!done && --left === 0) resolve(null); });
+          });
+        });
+      }
       function resolveLoginEmail(input) {
         var raw = String(input || '').trim();
         if (isEmailLike(raw)) return Promise.resolve(raw.toLowerCase());
         var v = normalizeUsername(raw);
         var lower = v.toLowerCase();
         var local = localEmailForUsername(v) || localEmailForUsername(raw);
+        if (local) return Promise.resolve(local);
+        return serverResolveLoginEmail(v, lower);
+      }
+      /* The parallel server lookup on its own (no local mapping). */
+      function serverResolveLoginEmail(v, lower) {
         var lookup = getLoginLookupClient();
-        function attempts() {
-          return [
-            function () { return restEmailOnce(v); },
-            function () { return rpcEmailOnce(lookup, v); },
-            function () { return restEmailOnce(lower); },
-            function () { return rpcEmailOnce(lookup, lower); },
-            function () { return rpcEmailOnce(supaClient, v); }
-          ];
-        }
-        function runRound() {
-          var chain = Promise.resolve(null);
-          attempts().forEach(function (attempt) {
-            chain = chain.then(function (found) { return found || attempt(); });
-          });
-          return chain;
-        }
-        return runRound().then(function (em) {
+        return firstEmailHit([
+          function () { return restEmailOnce(v, 4500); },
+          function () { return rpcEmailOnce(lookup, v, 4500); },
+          function () { return restEmailOnce(lower, 4500); },
+          function () { return rpcEmailOnce(lookup, lower, 4500); }
+        ]).then(function (em) {
           if (em) return em;
-          /* One full retry round after a short pause — a single transient
-             network/CORS hiccup must not fail a valid username login. */
-          return new Promise(function (res) { setTimeout(res, 600); }).then(runRound);
+          return rpcEmailOnce(supaClient, v, 3000);
         }).then(function (em) {
           if (em) { saveUsernameEmail(v, em); return em; }
-          return local;
-        }, function () { return local; });
+          return null;
+        }, function () { return null; });
+      }
+      /* Server-only resolution that deliberately SKIPS the local mapping:
+         used when a sign-in attempt with the locally mapped email has
+         failed, so a stale mapping (email changed on the server, account
+         recreated) can never lock the owner out — the server's current
+         answer wins, the login retries with it, and the successful
+         sign-in refreshes the mapping from the server profile. */
+      function resolveLoginEmailFresh(input) {
+        var raw = String(input || '').trim();
+        if (isEmailLike(raw)) return Promise.resolve(raw.toLowerCase());
+        var v = normalizeUsername(raw);
+        return serverResolveLoginEmail(v, v.toLowerCase());
       }
       /* Insert an x20_profiles row carrying the account's real email. If
          the email column is not available yet, retry without it and
@@ -10968,11 +11001,24 @@ function deriveAddressSet(mnemonic, count) {
          function not installed yet, unexpected reply — lands on 'unknown',
          which locks setup and shows login: X20 would rather block a
          first setup than ever risk a second admin. */
+      /* v45: the last server-verified admin state from THIS session, so
+         a reload can paint the right form instantly. It only chooses
+         what is painted first — the fresh server check below still runs
+         on every load, still has the final say when it lands, and setup
+         submit always forces its own fresh check, so a stale cache can
+         never create or hide an admin. */
+      function cachedAdminState() {
+        try {
+          var c = JSON.parse(sessionStorage.getItem('x20-admin-state-v1') || 'null');
+          if (c && (c.state === 'exists' || c.state === 'none') && (Date.now() - (c.at || 0)) < 10 * 60 * 1000) return c.state;
+        } catch (e) { }
+        return null;
+      }
       function checkServerAdmin(force) {
         if (!supaClient) { serverAdminState = 'unconfigured'; return Promise.resolve(serverAdminState); }
         if (serverCheckPromise && !force) return serverCheckPromise;
         serverAdminState = 'pending';
-        var timedOut = new Promise(function (resolve) { setTimeout(function () { resolve({ __timeout: true }); }, 9000); });
+        var timedOut = new Promise(function (resolve) { setTimeout(function () { resolve({ __timeout: true }); }, 4500); });
         var call;
         try { call = Promise.resolve(supaClient.rpc('x20_admin_exists')); } catch (e) { call = Promise.reject(e); }
         serverCheckPromise = Promise.race([call, timedOut]).then(function (res) {
@@ -10980,6 +11026,7 @@ function deriveAddressSet(mnemonic, count) {
           else serverAdminState = 'unknown';
         }, function () { serverAdminState = 'unknown'; }).then(function () {
           serverCheckPromise = null;
+          if (serverAdminState === 'exists' || serverAdminState === 'none') { try { sessionStorage.setItem('x20-admin-state-v1', JSON.stringify({ state: serverAdminState, at: Date.now() })); } catch (e) { } }
           if (document.body.classList.contains('x20-locked')) showView(decideGateView());
           return serverAdminState;
         });
@@ -11102,6 +11149,9 @@ function deriveAddressSet(mnemonic, count) {
 
       /* ---------- clock ---------- */
       function tickClock() {
+        /* v45: the gate clock only matters while the gate is on screen —
+           skip the per-second DOM writes once the app is unlocked. */
+        if (gate && gate.hidden) return;
         var d = $('gateDate'), t = $('gateTime'); if (!d || !t) return;
         var now = new Date(), loc = ls.lang || 'en-US';
         var dateStr;
@@ -11314,9 +11364,14 @@ function deriveAddressSet(mnemonic, count) {
           btn.disabled = false; lbl.textContent = 'LOGIN';
           $('loginPass').value = '';
           recordActivity('login', 'login', {});
+          /* v45: unlock FIRST — the dashboard must never wait on the
+             per-user settings download (two extra server round-trips
+             that used to hold the login on VERIFYING…). Settings still
+             load and apply, in the background, exactly as before. */
+          unlock();
           if (meta && meta.mode === 'supabase' && meta.supaUserId) {
-            pullUserSettings(meta.supaUserId).then(function () { unlock(); }, function () { unlock(); });
-          } else unlock();
+            pullUserSettings(meta.supaUserId).then(function () { }, function () { });
+          }
           if (window.X20Sound && window.X20Sound.taskComplete) window.X20Sound.taskComplete('login-ok-' + Date.now());
         }
         var admin = lsGet(ADMIN_KEY, null);
@@ -11326,12 +11381,32 @@ function deriveAddressSet(mnemonic, count) {
         if (supaClient) {
           /* Supabase Auth signs in with an EMAIL, but the user may type
              their USERNAME: resolve it to the account's real email first
-             (server lookup, then this device's recorded mapping). An email
+             (v45: this device's recorded mapping instantly, otherwise the
+             parallel server lookup — see resolveLoginEmail). An email
              typed directly is used as-is. No address is ever invented. */
           resolveLoginEmail(user).then(function (loginEmail) {
             if (!loginEmail) { fail(); return; }
+            attemptSignIn(loginEmail, false);
+          });
+          /* One sign-in attempt, with the stale-mapping escape hatch:
+             a failed attempt whose email came from this device's
+             recorded mapping (a username was typed, not an email) runs
+             the parallel server lookup once and retries with the
+             server's answer if it differs — only then is the generic
+             error shown. A wrong password still fails immediately,
+             because the server lookup returns the same email. */
+          function attemptSignIn(loginEmail, isRetry) {
           supaClient.auth.signInWithPassword({ email: loginEmail, password: p }).then(function (res) {
-            if (res.error || !res.data || !res.data.session || !res.data.user) { fail(); return; }
+            if (res.error || !res.data || !res.data.session || !res.data.user) {
+              if (!isRetry && !isEmailLike(user)) {
+                resolveLoginEmailFresh(user).then(function (fresh) {
+                  if (fresh && fresh.toLowerCase() !== String(loginEmail).toLowerCase()) { attemptSignIn(fresh, true); return; }
+                  fail();
+                }, fail);
+                return;
+              }
+              fail(); return;
+            }
             var uid = res.data.user.id;
             var authEmail = (res.data.user.email || loginEmail || '').toLowerCase();
             function recMatches(rec) {
@@ -11343,7 +11418,7 @@ function deriveAddressSet(mnemonic, count) {
             }
             /* Role comes from the server profile — a valid Auth login alone
                is NOT enough: no profile, or a disabled profile, is denied. */
-            supaClient.from('x20_profiles').select('*').eq('user_id', uid).then(function (pr) {
+            supaClient.from('x20_profiles').select('user_id, username, email, role, is_enabled, permissions').eq('user_id', uid).limit(1).then(function (pr) {
               var prof = pr && pr.data && pr.data.length ? pr.data[0] : null;
               var adminRec = lsGet(ADMIN_KEY, null);
               var pendRec = lsGet(PENDING_KEY, null);
@@ -11392,7 +11467,7 @@ function deriveAddressSet(mnemonic, count) {
               fail();
             });
           }, fail);
-          });
+          }
           return;
         }
         /* No server configured on this deployment: the ONLY login that can
@@ -11525,8 +11600,11 @@ function deriveAddressSet(mnemonic, count) {
         /* A live session unlocks as before; the server admin state is still
            refreshed in the background so a later logout lands correctly. */
         if (supaClient) { checkServerAdmin(); refreshSupaAdmin(); }
-        if (bootSess.mode === 'supabase' && bootSess.supaUserId) pullUserSettings(bootSess.supaUserId).then(function () { unlock(); }, function () { unlock(); });
-        else unlock();
+        /* v45: a valid stored session unlocks immediately; the
+           per-user settings pull continues in the background and
+           applies when it lands, instead of holding the boot on it. */
+        unlock();
+        if (bootSess.mode === 'supabase' && bootSess.supaUserId) pullUserSettings(bootSess.supaUserId).then(function () { }, function () { });
       }
       else {
         document.body.classList.add('x20-locked'); if (gate) gate.hidden = false;
@@ -11542,9 +11620,21 @@ function deriveAddressSet(mnemonic, count) {
           serverAdminState = 'unconfigured';
           showView(localAdmin() && localAdmin().mode !== 'supabase' ? 'login' : 'setup');
         } else {
-          /* SERVER FIRST: neither form is shown until the server answers
-             whether an admin exists. A local record plays no part here. */
-          showView('checking');
+          /* SERVER FIRST, fast first paint (v45): the server check runs
+             on every load exactly as before, and its fresh result
+             re-decides the view the moment it lands (setup submit also
+             re-verifies with a forced fresh check), so the server stays
+             the only authority for setup vs login. What changed is only
+             what is PAINTED while that check travels: the last verified
+             answer cached this session, or this device's recorded
+             Supabase admin (a record written only by real server
+             sign-up / sign-in events), paints the matching form
+             immediately instead of a bare "checking" screen. With
+             neither signal, "checking" shows exactly as before. */
+          var cachedAdmin = cachedAdminState();
+          if (cachedAdmin) serverAdminState = cachedAdmin;
+          else if (localAdmin() && localAdmin().mode === 'supabase') serverAdminState = 'exists';
+          showView(decideGateView());
           checkServerAdmin();
           refreshSupaAdmin();
         }
@@ -11569,7 +11659,7 @@ function deriveAddressSet(mnemonic, count) {
             s.role = prof.role; s.permissions = newPerms; ssSet(SESS_KEY, s); publishSessionInfo();
           }
         }, function () { profCheckBusy = false; });
-      }, 15000);
+      }, 60000);
       window.addEventListener('pageshow', function () { if (!validSession() && !document.body.classList.contains('x20-locked')) lock(); });
       document.addEventListener('visibilitychange', function () { if (!document.hidden && !validSession() && !document.body.classList.contains('x20-locked')) lock(); });
     })();
@@ -13520,7 +13610,16 @@ function deriveAddressSet(mnemonic, count) {
   var ta = $('plugTestAll'); if (ta) { if (!isAdmin()) ta.hidden = true; ta.addEventListener('click', testAllPlugins); }
   var wp = $('wsPlugOpen'); if (wp) wp.addEventListener('click', function () { openPlugins(); var info = $('wsPlugInfo'); if (info) info.textContent = PLUGINS.length + ' plugins are available in the Plugin Marketplace. Admin state: ' + Object.keys(mstate()).length + ' installed.'; });
   setTimeout(pullSettings, 2500);
-  setInterval(function () { renderPlugins(); }, 30000);
+  /* v45: the periodic marketplace refresh only rebuilds the 100-card
+     grid while the Marketplace is actually on screen and the tab is
+     visible — doing it every 30s in a hidden panel was pure waste.
+     Search, category changes and opening the Marketplace still
+     re-render immediately, exactly as before. */
+  setInterval(function () {
+    if (document.hidden) return;
+    var panel = document.querySelector('[data-view-panel="plugins"]');
+    if (panel && !panel.hidden) renderPlugins();
+  }, 30000);
 })();
 </script>
 <script>
@@ -13960,6 +14059,11 @@ function deriveAddressSet(mnemonic, count) {
 
   async function pollSaved() {
     if (busy || isLocked()) return;
+    /* v45: no wallet polling while the tab is in the background — the
+       admin-set interval resumes it when the tab is visible again, and
+       returning to the tab polls at once (visibilitychange hook in the
+       wiring below). While X20 is in use, polling is unchanged. */
+    if (document.hidden) return;
     var rows = savedRows();
     if (!rows.length) {
       if (window.X20 && window.X20.loadSavedWallets) { try { await window.X20.loadSavedWallets(true); } catch (e) { } rows = savedRows(); }
@@ -14041,6 +14145,7 @@ function deriveAddressSet(mnemonic, count) {
   var sl = $('savedList');
   if (sl && window.MutationObserver) new MutationObserver(function () { setTimeout(decorateSavedCards, 60); }).observe(sl, { childList: true });
 
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && started && !busy) pollSaved(); });
   applyPoll(pollMs, false);
   pullPollSetting();
   setTimeout(pollSaved, 3500);
@@ -15310,7 +15415,7 @@ function deriveAddressSet(mnemonic, count) {
     setMarks(marks); renderMarks();
     setStatus('Bookmark saved — this is the ONLY thing this browser stores, because you clicked Save. Delete it any time below.');
   });
-  $('dwCopyOnion').addEventListener('click', function () { var u = $('dwOnionAddr').textContent; if (navigator.clipboard) navigator.clipboard.writeText(u); setStatus('.onion address copied — paste it into Tor Browser to visit it with real IP protection.'); });
+  $('dwCopyOnion').addEventListener('click', function () { var el = $('dwOnionAddr'); if (!el) return; try { var r = document.createRange(); r.selectNodeContents(el); var sel = window.getSelection(); if (sel) { sel.removeAllRanges(); sel.addRange(r); } } catch (e) { } setStatus('.onion address selected — copy it (Ctrl+C / Cmd+C, or long-press) and paste it into Tor Browser to visit it with real IP protection.'); });
   $('dwOnionBack').addEventListener('click', function () { $('dwOnion').hidden = true; var t = cur(); if (t) { t.url = ''; } showStart(); setStrip('home', ''); });
   var logout = $('x20LogoutBtn');
   if (logout) logout.addEventListener('click', function () { stopTimers(); pending = null; hideOverlays(); tabs = []; active = -1; try { frame.removeAttribute('src'); frame.srcdoc = ''; } catch (e) { } });
@@ -15378,7 +15483,7 @@ function deriveAddressSet(mnemonic, count) {
       loader.classList.add('done');
       setTimeout(function () { loader.style.display = 'none'; }, 700);
     }
-  }, 25000);
+  }, 12000);
 
   /* ---------- Part 3 (v38 fix, v41 timing): 10-minute inactivity auto-logout ----------
      Root cause of the v36 failure: the activity listener sat on document
@@ -17463,7 +17568,7 @@ function deriveAddressSet(mnemonic, count) {
   var BA = {
     agents: [], selId: null, editId: null, seq: 0,
     formIcon: 'bot', formColor: '#00e5ff', formPerms: allPerms(),
-    wakeOn: false, wakeRec: null, wakeBusy: false, talkRec: null, synth: ('speechSynthesis' in window) ? window.speechSynthesis : null,
+    wakeOn: false, wakeRec: null, wakeBusy: false, wakeAlive: false, wakeRecSince: 0, wakeStartFails: 0, talkRec: null, synth: ('speechSynthesis' in window) ? window.speechSynthesis : null,
     /* v44 voice: the owner's pick from the voice list (once he picks,
        auto-selection never overrides it), plus speed / pitch from the
        Voice panel sliders. */
@@ -17794,8 +17899,9 @@ function deriveAddressSet(mnemonic, count) {
        speaking (or inside the echo guard window) — it defers and
        retries until the gate is open. */
     if (micBusy()) { setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 400); return; }
-    var rec = new SR(); BA.wakeRec = rec;
+    var rec = new SR(); BA.wakeRec = rec; BA.wakeRecSince = Date.now(); BA.wakeAlive = false;
     rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onstart = function () { BA.wakeAlive = true; BA.wakeStartFails = 0; try { updateAgentOrb(); } catch (e) { } };
     rec.onresult = function (ev) {
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         var txt = (ev.results[i][0].transcript || '').trim();
@@ -17811,7 +17917,7 @@ function deriveAddressSet(mnemonic, count) {
       }
     };
     rec.onerror = function (ev) {
-      BA.wakeRec = null;
+      BA.wakeRec = null; BA.wakeAlive = false;
       if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
         BA.wakeOn = false;
         updateWakeStatus('<b>Wake listening stopped — microphone access was denied.</b> Allow the microphone for this site, then turn wake listening on again.');
@@ -17819,8 +17925,17 @@ function deriveAddressSet(mnemonic, count) {
       }
       if (BA.wakeOn) setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 900);
     };
-    rec.onend = function () { BA.wakeRec = null; if (BA.wakeOn && !BA.wakeBusy) setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 250); BA.wakeBusy = false; };
-    try { rec.start(); } catch (e) { BA.wakeRec = null; }
+    rec.onend = function () { BA.wakeRec = null; BA.wakeAlive = false; if (BA.wakeOn && !BA.wakeBusy) setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 250); BA.wakeBusy = false; };
+    try { rec.start(); } catch (e) {
+      /* v45: a synchronous start() failure (a previous recognizer still
+         stopping, mic contention) used to kill wake listening SILENTLY
+         — wakeRec cleared, nothing retried, the panel kept saying ON
+         with no microphone behind it and "Hey <name>" never answered.
+         It now retries with a growing backoff, and the wake watchdog
+         in init() keeps reviving the listener while wake is on. */
+      BA.wakeRec = null; BA.wakeAlive = false;
+      if (BA.wakeOn) { BA.wakeStartFails = (BA.wakeStartFails || 0) + 1; var dly = Math.min(4000, 500 + BA.wakeStartFails * 450); setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, dly); }
+    }
   }
   function matchWake(txt) {
     var low = ' ' + txt.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
@@ -17866,9 +17981,10 @@ function deriveAddressSet(mnemonic, count) {
     }
     return p;
   }
-  /* v44 — ACTIVE AGENT ORB (see CSS above). One glowing icon, fixed
-     on the left side of the screen, visible in every X20 section
-     while wake listening is ON and an agent exists. It reflects the
+  /* v44/v45 — ACTIVE AGENT ORB (see CSS above). One glowing icon,
+     fixed on the left side of the screen, visible in every X20
+     section whenever an agent is active (v45: wake on or off — the
+     label shows the true listening state). It reflects the
      active agent in realtime: pulsing rings while it listens for its
      name, mouth bars animating while it speaks, the agent's name and
      live state in the label. Tapping the orb starts listening right
@@ -17897,19 +18013,25 @@ function deriveAddressSet(mnemonic, count) {
   function updateAgentOrb() {
     var o = orbEl(); if (!o) return;
     var a = activeAgent();
-    var show = !!(BA.wakeOn && a);
-    var key = show ? (a.id + '|' + a.status + '|' + a.name) : 'off';
+    /* v45: the orb shows whenever an agent is ACTIVE — wake on or off.
+       Gating it on wakeOn hid it in exactly the failure the owner
+       reported live (wake silently dead/off → no orb anywhere, no
+       visible way to reach the agent). The label and pulse tell the
+       truth about listening instead: live mic state when wake is on,
+       "tap to talk" when it is off. */
+    var show = !!a;
+    var key = show ? (a.id + '|' + a.status + '|' + a.name + '|' + (BA.wakeOn ? (BA.wakeAlive ? 'live' : 'starting') : 'off')) : 'off';
     if (key === orbLastKey && o.hidden === !show) return;
     orbLastKey = key;
     o.hidden = !show;
     if (!show) return;
-    o.className = 'ba-orb' + (a.status === 'talking' ? ' talking' : a.status === 'listening' ? ' listening' : '');
+    o.className = 'ba-orb' + (a.status === 'talking' ? ' talking' : (a.status === 'listening' || (BA.wakeOn && BA.wakeAlive)) ? ' listening' : '');
     var disc = o.querySelector('.ba-orb-disc');
     if (disc) { disc.style.background = a.color; disc.style.setProperty('--orb-glow', a.color); }
     var ico = o.querySelector('.ba-orb-ico'); if (ico) ico.innerHTML = ICONS[a.icon] || ICONS.bot;
     var nm = o.querySelector('.ba-orb-name'); if (nm) nm.textContent = a.name;
     var st = o.querySelector('.ba-orb-state');
-    if (st) st.textContent = a.status === 'talking' ? 'speaking…' : a.status === 'listening' ? 'listening — speak now' : a.status === 'working' ? 'working…' : 'listening for “Hey ' + a.name + '”';
+    if (st) st.textContent = a.status === 'talking' ? 'speaking…' : a.status === 'listening' ? 'listening — speak now' : a.status === 'working' ? 'working…' : BA.wakeOn ? (BA.wakeAlive ? 'listening for “Hey ' + a.name + '”' : 'wake mic starting…') : 'tap to talk — or turn wake listening on';
     o.title = a.name + ' is active — tap to talk now, or say “Hey ' + a.name + '” anywhere in X20';
   }
   var pillTimer = null;
@@ -18543,6 +18665,28 @@ function deriveAddressSet(mnemonic, count) {
        (status changes already call updateAgentOrb via setStatus;
        this light heartbeat covers wake toggles and agent switches). */
     setInterval(function () { try { updateAgentOrb(); } catch (e) { } }, 900);
+    /* v45 WAKE WATCHDOG — the fix for "panel says ON but it never
+       listens". Browsers kill continuous recognitions silently
+       (speech-service hiccups, mic contention, a start() that threw,
+       an onend that never arrives), and the old code had deaths it
+       never recovered from: wakeOn stayed true, the status kept
+       claiming ON, and "Hey <name>" was never heard. Every 2 seconds
+       this proves a live recognizer exists while wake is on — and
+       restarts it if not. A recognizer that exists on paper but
+       never went live within 6s (and nobody is speaking) is treated
+       as dead, force-cleared, and restarted. Speaking / Talk
+       listening / the echo guard are never interrupted. */
+    setInterval(function () {
+      try {
+        if (!BA.wakeOn || !BA.agents.length || BA.talkRec) return;
+        if (BA.wakeRec) {
+          if (!BA.wakeAlive && !micBusy() && Date.now() - (BA.wakeRecSince || 0) > 6000) { try { BA.wakeRec.stop(); } catch (e) { } BA.wakeRec = null; BA.wakeBusy = false; }
+          else return;
+        }
+        if (micBusy()) return;
+        startWake();
+      } catch (e) { }
+    }, 2000);
     $('baPerms').addEventListener('click', function (e) { var b = e.target.closest('[data-perm]'); if (!b) return; var k = b.getAttribute('data-perm'); BA.formPerms[k] = !BA.formPerms[k]; b.setAttribute('aria-pressed', BA.formPerms[k] ? 'true' : 'false'); });
     $('baIcons').addEventListener('click', function (e) { var b = e.target.closest('[data-icon]'); if (!b) return; BA.formIcon = b.getAttribute('data-icon'); renderIconPicker(); });
     $('baColors').addEventListener('click', function (e) { var b = e.target.closest('[data-color]'); if (!b) return; BA.formColor = b.getAttribute('data-color'); renderIconPicker(); });
@@ -18587,8 +18731,19 @@ function deriveAddressSet(mnemonic, count) {
     $('baWakeToggle').addEventListener('click', function () {
       if (!SR) return;
       BA.wakeOn = !BA.wakeOn;
-      if (BA.wakeOn) { if (!BA.agents.length) { BA.wakeOn = false; updateWakeStatus('Create an agent first — wake listening answers when you call <b>its name</b>.'); return; } prewarmSpeech(); populateVoices(); startWake(); updateWakeStatus(); var a0 = selected() || BA.agents[0]; if (a0) showPill(a0, 'Wake listening is ON — say “Hey ' + a0.name + '” from any section of X20 and I\u2019ll answer right there.', false); }
-      else { suspendWake(); BA.wakeRec = null; updateWakeStatus(); }
+      if (BA.wakeOn) { if (!BA.agents.length) { BA.wakeOn = false; updateWakeStatus('Create an agent first — wake listening answers when you call <b>its name</b>.'); return; } prewarmSpeech(); populateVoices();
+        /* v45: request the microphone EXPLICITLY on this tap, so the
+           browser's permission prompt happens here, in the open — a
+           denial used to surface only inside the recognizer, leaving
+           the panel at "ON" while nothing could hear. The stream is
+           released at once; the recognizer opens its own. */
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) { stream.getTracks().forEach(function (tr) { tr.stop(); }); }, function () {
+            if (BA.wakeOn) { BA.wakeOn = false; BA.wakeAlive = false; suspendWake(); BA.wakeRec = null; updateWakeStatus('<b>Wake listening could not start — microphone access was denied.</b> Allow the microphone for this site in your browser, then turn wake listening on again.'); try { updateAgentOrb(); } catch (e) { } }
+          });
+        }
+        startWake(); updateWakeStatus(); var a0 = selected() || BA.agents[0]; if (a0) showPill(a0, 'Wake listening is ON — say “Hey ' + a0.name + '” from any section of X20 and I\u2019ll answer right there.', false); }
+      else { suspendWake(); BA.wakeRec = null; BA.wakeAlive = false; updateWakeStatus(); }
     });
     $('baWakeAgent').addEventListener('change', function () { if (this.value) selectAgent(this.value); });
     var rt = document.querySelector('[data-view-panel="bots"] [data-ba-goto="terminal"]');
