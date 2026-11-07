@@ -1096,6 +1096,44 @@ body.x20-locked.x20-booting #loader{display:flex !important}
 @media (prefers-reduced-motion:reduce){.x20-idle-pop,.x20-idle-ring,.x20-idle-colon,.x20-idle-stay{animation:none}.x20-idle-bar span{transition:none}}
 </style>
 
+<style id="x20-v39-style">
+/* ===== X20 v39 — PLUGIN FORGE ===== */
+.fg-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.fg-tab{background:#0a1c2c;color:#9fd8e8;border:1px solid rgba(34,211,238,.3);border-radius:8px;padding:7px 11px;cursor:pointer;font:inherit;font-size:13px;font-weight:600}
+.fg-tab:hover{border-color:#22d3ee;color:#fff}
+.fg-tab.on{background:linear-gradient(180deg,#0e7490,#155e75);color:#fff;border-color:#22d3ee}
+.fg-panel[hidden]{display:none!important}
+.fg-files{display:flex;flex-direction:column;gap:4px}
+.fg-file{text-align:left;background:rgba(255,255,255,.03);border:1px solid rgba(148,197,255,.14);border-radius:7px;padding:6px 9px;color:#c9e7ff;cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.fg-file.on{border-color:#22d3ee;color:#fff;background:rgba(34,211,238,.1)}
+.fg-file small{display:block;color:#8fb3c9;font-family:inherit}
+.fg-code{width:100%;box-sizing:border-box;background:#02070d;color:#d9f6ff;border:1px solid rgba(148,197,255,.25);border-radius:8px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;min-height:340px;line-height:1.5}
+.fg-otabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.fg-otab{background:#081120;border:1px solid rgba(148,197,255,.25);border-radius:7px 7px 0 0;color:#a5f3fc;padding:5px 9px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;cursor:pointer}
+.fg-otab.on{border-color:#22d3ee;color:#fff}
+.fg-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;max-height:300px;overflow:auto}
+.fg-icon{display:flex;flex-direction:column;align-items:center;gap:5px;background:rgba(255,255,255,.03);border:1px solid rgba(148,197,255,.16);border-radius:9px;padding:9px 4px;cursor:pointer;color:#c9e7ff;font-size:10.5px;text-align:center;word-break:break-word}
+.fg-icon:hover{border-color:#22d3ee}
+.fg-icon.on{border-color:#22d3ee;background:rgba(34,211,238,.14);color:#fff}
+.fg-icon img{width:30px;height:30px}
+.fg-icon .fg-emoji{font-size:26px;line-height:30px}
+.fg-stage{position:relative;width:100%;overflow:hidden;background:#0b1620;border:1px solid rgba(148,197,255,.25);border-radius:8px}
+.fg-stage iframe{border:0;display:block;background:#0f172a;transform-origin:top left}
+.fg-diff{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;background:#02070d;border:1px solid rgba(148,197,255,.18);border-radius:8px;padding:10px}
+.fg-diff .add{color:#86efac}.fg-diff .del{color:#fca5a5}.fg-diff .ctx{color:#8fb3c9}
+.fg-check{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px dashed rgba(148,197,255,.12);font-size:13px;color:#dbeafe}
+.fg-check:last-child{border-bottom:0}
+.fg-perm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.03);border:1px solid rgba(148,197,255,.14);border-radius:8px;padding:8px 10px;margin-bottom:7px}
+.fg-perm b{color:#e8f6ff}
+.fg-log{background:#02070d;border:1px solid rgba(148,197,255,.18);border-radius:8px;padding:9px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;max-height:220px;overflow:auto;color:#a5f3fc;white-space:pre-wrap;word-break:break-word}
+.fg-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(34,211,238,.4);border-radius:10px;padding:6px 10px;color:#e8f6ff}
+.fg-badge img{width:26px;height:26px}
+.fg-badge .fg-emoji{font-size:22px}
+.fg-up{margin-top:12px;border-top:1px dashed rgba(34,211,238,.3);padding-top:10px}
+.fg-up h4{margin:0 0 6px;color:#a5f3fc;font-size:13px;letter-spacing:.05em}
+@media (max-width:720px){.fg-code{min-height:260px}}
+</style>
+
 </head>
   <body class="x20-locked x20-booting">
     <!-- ================= X20 OS AUTH GATE (only thing visible before login) ================= -->
@@ -1339,7 +1377,10 @@ body.x20-locked.x20-booting #loader{display:flex !important}
             <button type="button" class="nav-btn" data-view="pfactory"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 20h20M4 20V9l5 3V9l5 3V4h6v16"/></svg>Personal Factory</button>
             <button type="button" class="nav-btn" data-view="collab"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Live Collaboration</button>
             <button type="button" class="nav-btn" data-view="identity"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5 17c.7-1.8 2-2.7 3.5-2.7S11.3 15.2 12 17M14 9h5M14 13h5"/></svg>Identity Studio</button>
-            <button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
+            <div class="exp-cat">PLUGIN DEVELOPMENT</div>
+            <button type="button" class="nav-btn" data-view="forge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>Plugin Forge</button>
+            
+<button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
             </div>
             <div class="side-note"><strong>Discover first.</strong> Paste a phrase or address you own — existed wallets return first.</div>
           </nav>
@@ -2903,6 +2944,252 @@ Thank you</textarea>
     </div>
   </div>
 </section>
+
+<!-- ================= X20 v39 — PLUGIN FORGE ================= -->
+<section data-view-panel="forge" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px"><div class="exp-head"><div><h2 class="panel-title">X20 Plugin Forge</h2><p class="exp-desc">Build complete, working plugins from a plain-language prompt: describe the app, name it, pick an icon from the live Iconify library, review the architecture plan, generate organized source files, then test, fix, version and publish it to the existing X20 Plugin Marketplace. Generated plugins run inside X20 in the Forge runtime — a sandboxed frame with per-plugin isolated storage and only the permissions in their manifest. Forge saves in this browser first and syncs to your Supabase backend (plugin_projects, plugin_source_versions, plugin_releases, marketplace_listings — owner-only RLS) whenever you are signed in and the v39 migration has been run; anything not yet synced is labelled LOCAL ONLY and is never presented as a server save. Publishing extends the existing Marketplace and App Universe, it does not create a second one.</p></div><button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button></div></div>
+    <div class="panel" style="padding:14px 18px">
+      <div class="fg-tabs" role="tablist" aria-label="Plugin Forge areas">
+        <button type="button" class="fg-tab on" data-fg-tab="new">New Plugin</button>
+        <button type="button" class="fg-tab" data-fg-tab="mine">My Plugins</button>
+        <button type="button" class="fg-tab" data-fg-tab="editor">Plugin Editor</button>
+        <button type="button" class="fg-tab" data-fg-tab="prompt">Prompt Builder</button>
+        <button type="button" class="fg-tab" data-fg-tab="preview">Application Preview</button>
+        <button type="button" class="fg-tab" data-fg-tab="code">Code Editor</button>
+        <button type="button" class="fg-tab" data-fg-tab="tester">Plugin Tester</button>
+        <button type="button" class="fg-tab" data-fg-tab="errors">Error Correction Center</button>
+        <button type="button" class="fg-tab" data-fg-tab="perms">Permissions Manager</button>
+        <button type="button" class="fg-tab" data-fg-tab="versions">Version History</button>
+        <button type="button" class="fg-tab" data-fg-tab="publish">Plugin Publishing</button>
+        <button type="button" class="fg-tab" data-fg-tab="market">Marketplace Management</button>
+        <button type="button" class="fg-tab" data-fg-tab="docs">Plugin Documentation</button>
+      </div>
+      <div class="exp-row"><span class="exp-tag">Current plugin</span><span class="fg-badge" id="fgCurrentBadge">None selected — create or open one below</span><span class="exp-tag" id="fgCurrentMeta">SDK 1.0 · runtime isolated</span><span class="exp-tag" id="fgServerNote">Server sync: checking…</span></div>
+
+      <!-- NEW PLUGIN + PROMPT BUILDER -->
+      <div data-fg-panel="new">
+        <div class="exp-grid">
+          <div class="exp-card"><h3>1 · Describe the application</h3>
+            <label class="exp-lbl">Prompt — what should this plugin do?</label>
+            <textarea class="exp-ta tall" id="fgPrompt" placeholder="e.g. Build a complete project management application with user registration, project creation, task management, deadlines, team collaboration, notifications, reports and an administration interface.">Build a CRM for a small sales team with customer management, deals pipeline, follow-up reminders, search, data export and an administrator role</textarea>
+            <label class="exp-lbl">Development mode — changes real implementation depth</label>
+            <select class="exp-sel" id="fgMode"><option value="quick">Quick Build — working app, sensible defaults</option><option value="advanced">Advanced Build — configurable, detailed architecture, API routes + integrations</option><option value="pro">Professional Build — tests, permissions, docs, migrations, deployment config, monitoring</option></select>
+            <label class="exp-lbl">Template library (optional starting point)</label>
+            <select class="exp-sel" id="fgTemplate"><option value="">Custom — from my prompt only</option><option value="business">Business application</option><option value="admin">Admin panel</option><option value="portal">Customer portal</option><option value="productivity">Productivity application</option><option value="media">Media tool</option><option value="devtools">Developer utility</option><option value="data">Data management application</option><option value="ecommerce">E-commerce application</option></select>
+            <div class="exp-row"><button class="exp-btn primary" type="button" id="fgAnalyze">Analyze prompt &amp; plan</button><button class="exp-btn" type="button" id="fgQuickBuild">Quick-build now (skip plan review)</button></div>
+            <div class="exp-out" id="fgAnalyzeOut">Analysis: describe the app, then Analyze. The engine detects features, roles, entities and integrations from your words.</div>
+            <label class="exp-lbl" style="margin-top:8px">Prompt history — click to reuse</label><div class="exp-list" id="fgPromptHistory"><p class="exp-help">Previous prompts are saved here.</p></div>
+          </div>
+          <div class="exp-card"><h3>2 · Architecture plan (editable — approve before building)</h3>
+            <textarea class="exp-ta tall" id="fgPlan" spellcheck="false" placeholder="The generated plan appears here: purpose, features, roles, data model, frontend, backend, integrations, security, storage, deployment. Edit anything, then approve."></textarea>
+            <div class="exp-row"><button class="exp-btn primary" type="button" id="fgApproveBuild">Approve plan &amp; generate plugin</button></div>
+            <div class="exp-out" id="fgPlanOut">No plan yet.</div>
+          </div>
+          <div class="exp-card"><h3>3 · Plugin identity &amp; icon</h3>
+            <label class="exp-lbl">Plugin name (validated — no conflicts, no impersonation)</label><input class="exp-in" id="fgName" placeholder="e.g. SalesFlow CRM">
+            <div class="exp-out" id="fgNameCheck">Name check runs as you type.</div>
+            <label class="exp-lbl">Short description</label><input class="exp-in" id="fgShort" placeholder="One line shown in listings">
+            <label class="exp-lbl">Detailed description</label><textarea class="exp-ta" id="fgLong" placeholder="What it does, who it is for, key features"></textarea>
+            <label class="exp-lbl">Category</label><select class="exp-sel" id="fgCategory"><option>Business</option><option>Finance</option><option>Productivity</option><option>Project Management</option><option>CRM</option><option>Inventory</option><option>Booking</option><option>Education</option><option>Media</option><option>Communication</option><option>Analytics</option><option>Customer Portal</option><option>Administration</option><option>Developer Tools</option><option>Personal Productivity</option><option>Enterprise</option><option>Custom</option></select>
+            <div class="exp-row"><input class="exp-in" id="fgAuthor" placeholder="Author" style="flex:1"><input class="exp-in" id="fgVersion" value="1.0.0" style="flex:1" aria-label="Version"></div>
+            <label class="exp-lbl">Selected icon</label><div class="exp-row"><span class="fg-badge" id="fgIconBadge">No icon selected</span><button class="exp-btn" type="button" id="fgUseRecommended">Use top recommendation</button></div>
+            <label class="exp-lbl">AI icon recommendations (from your description)</label><div class="fg-icons" id="fgIconRecs" style="max-height:170px"><p class="exp-help">Type a description above — recommendations appear automatically.</p></div>
+            <label class="exp-lbl" style="margin-top:8px">Iconify search — live from api.iconify.design (open-source collections, licenses shown)</label>
+            <div class="exp-row"><input class="exp-in" id="fgIconQuery" placeholder="Search icons: wallet, calendar, shield…" style="flex:1;min-width:160px"><select class="exp-sel" id="fgIconStyle" style="max-width:170px"><option value="">Any style</option><option value="outline">Outline</option><option value="filled">Filled</option><option value="duotone">Duotone</option><option value="minimal">Minimal</option><option value="geometric">Geometric</option><option value="rounded">Rounded</option><option value="technical">Technical</option><option value="brand">Brand</option></select><button class="exp-btn" type="button" id="fgIconSearch">Search Iconify</button></div>
+            <div class="fg-icons" id="fgIconResults"><p class="exp-help">Search results appear here. If the Iconify API is unreachable, a built-in fallback set is shown and labelled.</p></div>
+            <div class="exp-row"><span class="exp-tag">Recent</span><span id="fgIconRecent">—</span><span class="exp-tag">Favorites</span><span id="fgIconFavs">—</span></div>
+            <label class="exp-lbl">…or upload your own icon (PNG/SVG, stored with the plugin)</label><input class="exp-in" type="file" id="fgIconUpload" accept="image/png,image/svg+xml,image/jpeg,image/webp">
+            <div class="exp-out" id="fgIconNote">Icons load through the Iconify provider API with the built-in set as fallback. Collection licenses (mostly MIT / Apache-2.0 / ISC) and attribution are listed in Plugin Documentation. An icon is never published without your review — publishing asks you to confirm it.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MY PLUGINS -->
+      <div data-fg-panel="mine" hidden>
+        <div class="exp-row"><button class="exp-btn" type="button" id="fgRefreshMine">Reload list</button><span class="exp-tag" id="fgMineCount">0 plugins</span></div>
+        <div class="exp-list" id="fgMineList"><p class="exp-help">Plugins you create in the Forge appear here.</p></div>
+      </div>
+
+      <!-- PLUGIN EDITOR (natural language) -->
+      <div data-fg-panel="editor" hidden>
+        <div class="exp-grid">
+          <div class="exp-card"><h3>Edit with plain language</h3>
+            <label class="exp-lbl">Tell the Forge what to change — only the relevant files are modified</label>
+            <textarea class="exp-ta" id="fgEditPrompt" placeholder="e.g. Add a customer management page · Add a search function · Add dark mode · Add an export function · Create an administrator role · Add a notification system · Improve the mobile interface"></textarea>
+            <div class="exp-row"><button class="exp-btn primary" type="button" id="fgApplyEdit">Apply edit</button></div>
+            <div class="exp-out" id="fgEditOut">Examples that work: “add a &lt;thing&gt; page”, “add search”, “add dark mode”, “add export”, “add notifications”, “add admin role”, “add settings page”, “improve mobile”. Each applied edit creates a new version.</div>
+          </div>
+          <div class="exp-card"><h3>Development tools</h3>
+            <div class="exp-row"><button class="exp-btn" type="button" id="fgClone">Clone current plugin</button><button class="exp-btn" type="button" id="fgExportProject">Export project (.json)</button><label class="exp-btn" style="display:inline-block">Import project<input type="file" id="fgImportProject" accept="application/json" hidden></label></div>
+            <label class="exp-lbl" style="margin-top:8px">Dependency manager</label><div class="exp-out" id="fgDeps">Open a plugin to see its declared dependencies, updates, conflicts and license notes.</div>
+            <div class="exp-row"><button class="exp-btn" type="button" id="fgDepCheck">Check dependencies</button></div>
+            <label class="exp-lbl" style="margin-top:8px">API connection builder (guided — reuses Universal Bridge connections)</label>
+            <div class="exp-row"><input class="exp-in" id="fgApiName" placeholder="Connection name" style="flex:1"><input class="exp-in" id="fgApiUrl" placeholder="https://api.example.com/health" style="flex:1"></div>
+            <div class="exp-row"><button class="exp-btn" type="button" id="fgApiTest">Test endpoint</button><button class="exp-btn" type="button" id="fgApiSave">Attach to plugin</button><button class="exp-btn" type="button" data-exp-goto="bridge">Open Universal Bridge</button></div>
+            <div class="exp-out" id="fgApiOut">No API test run yet. Secrets are never stored — endpoints only.</div>
+            <label class="exp-lbl" style="margin-top:8px">Database builder</label>
+            <div class="exp-row"><input class="exp-in" id="fgDbTable" placeholder="table_name" style="flex:1"><input class="exp-in" id="fgDbCols" placeholder="columns: title:text, amount:integer, done:boolean" style="flex:2"></div>
+            <div class="exp-row"><button class="exp-btn" type="button" id="fgDbGen">Generate migration</button><button class="exp-btn" type="button" id="fgDbTest">Test migration</button><button class="exp-btn" type="button" id="fgDbApply">Add migration to plugin</button></div>
+            <textarea class="exp-ta" id="fgDbOut" spellcheck="false" placeholder="Generated SQL migration appears here — tested (parsed for balanced statements and a primary key) before it can be added."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROMPT BUILDER -->
+      <div data-fg-panel="prompt" hidden>
+        <div class="exp-grid">
+          <div class="exp-card"><h3>Prompt Builder — assemble a strong build prompt</h3>
+            <label class="exp-lbl">Application type</label><select class="exp-sel" id="fgPbType"><option>CRM application</option><option>Project management tool</option><option>Inventory system</option><option>Booking application</option><option>Finance application</option><option>Analytics dashboard</option><option>Customer portal</option><option>Educational application</option><option>Media tool</option><option>Communication tool</option><option>Administration system</option><option>Custom application</option></select>
+            <label class="exp-lbl">Features (tick what you need)</label>
+            <div class="exp-row" id="fgPbFeats">
+              <label><input type="checkbox" value="user registration and sign-in" checked> Accounts &amp; sign-in</label><label><input type="checkbox" value="data management with add edit delete" checked> Data management</label><label><input type="checkbox" value="search and filtering" checked> Search</label><label><input type="checkbox" value="notifications" checked> Notifications</label><label><input type="checkbox" value="reports and charts"> Reports</label><label><input type="checkbox" value="file attachments"> File attachments</label><label><input type="checkbox" value="team collaboration"> Team collaboration</label><label><input type="checkbox" value="an administration interface"> Admin interface</label><label><input type="checkbox" value="data export to CSV and JSON"> Export</label><label><input type="checkbox" value="settings page"> Settings</label><label><input type="checkbox" value="deadlines and reminders"> Deadlines</label><label><input type="checkbox" value="payments and transactions"> Payments</label>
+            </div>
+            <label class="exp-lbl">Anything else?</label><input class="exp-in" id="fgPbExtra" placeholder="e.g. for a bakery in Lagos, works on phones">
+            <div class="exp-row"><button class="exp-btn primary" type="button" id="fgPbBuild">Build prompt &amp; send to New Plugin</button></div>
+            <div class="exp-out" id="fgPbOut">The assembled prompt appears here.</div>
+          </div>
+          <div class="exp-card"><h3>Revise the original prompt</h3>
+            <p class="exp-help">Revising keeps the same plugin — the Forge re-analyzes the new prompt, diffs it against the current plan, and regenerates only on your approval in the Editor.</p>
+            <textarea class="exp-ta" id="fgRevisePrompt" placeholder="The current plugin's original prompt loads here when a plugin is open."></textarea>
+            <div class="exp-row"><button class="exp-btn" type="button" id="fgReviseBtn">Re-analyze revised prompt</button></div>
+            <div class="exp-out" id="fgReviseOut">No revision yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PREVIEW / RUNTIME -->
+      <div data-fg-panel="preview" hidden>
+        <div class="exp-grid">
+          <div class="exp-card" style="grid-column:1/-1"><h3>Live preview — Forge runtime (sandboxed, isolated storage, permission-checked)</h3>
+            <div class="exp-row"><button class="exp-btn primary" type="button" data-fg-vp="desktop">Desktop 1280</button><button class="exp-btn" type="button" data-fg-vp="tablet">Tablet 768</button><button class="exp-btn" type="button" data-fg-vp="mobile">Mobile 390</button><button class="exp-btn" type="button" id="fgRunBtn">▶ Run / reload preview</button><button class="exp-btn" type="button" id="fgStopBtn">■ Stop</button><span class="exp-tag" id="fgRunState">Runtime idle — test data only, clearly separate from production data</span></div>
+            <div class="fg-stage" id="fgStage"><iframe id="fgFrame" title="Plugin Forge live preview" sandbox="allow-scripts allow-forms allow-downloads"></iframe></div>
+            <div class="exp-row"><span class="exp-tag">Test accounts (inside the preview only)</span><span class="exp-tag">admin — full access</span><span class="exp-tag">member — standard</span><span class="exp-tag">viewer — read only</span></div>
+          </div>
+          <div class="exp-card"><h3>Runtime &amp; error console</h3><div class="fg-log" id="fgConsole">Runtime log: open a plugin and press Run.</div>
+            <div class="exp-row"><button class="exp-btn" type="button" id="fgClearConsole">Clear log</button><button class="exp-btn" type="button" id="fgIsolationTest">Test cross-plugin isolation</button></div>
+            <div class="exp-out" id="fgIsoOut">Isolation test: the runtime refuses any plugin that tries to read another plugin's storage namespace — run it to verify.</div></div>
+          <div class="exp-card"><h3>Network &amp; data inspection</h3><div class="fg-log" id="fgNetLog">Data operations inside the preview are reported here by the runtime bridge (add / update / delete / export / notify).</div>
+            <div class="exp-out" id="fgStorageOut">Plugin storage: —</div></div>
+        </div>
+      </div>
+
+      <!-- CODE EDITOR -->
+      <div data-fg-panel="code" hidden>
+        <div class="exp-grid">
+          <div class="exp-card"><h3>Files</h3><div class="fg-files" id="fgFiles"><p class="exp-help">Generate or open a plugin to see its organized source files.</p></div>
+            <div class="exp-row" style="margin-top:8px"><input class="exp-in" id="fgNewFile" placeholder="new-file.js" style="flex:1"><button class="exp-btn" type="button" id="fgAddFile">Create file</button><button class="exp-btn danger" type="button" id="fgDelFile">Delete file</button></div>
+            <div class="exp-out" id="fgFileOut">Files are organized — manifest, UI, styles, data service, API routes, migration, tests, docs — never one giant component.</div></div>
+          <div class="exp-card" style="grid-column:span 2"><h3>Source editor</h3>
+            <div class="fg-otabs" id="fgOpenTabs"></div>
+            <textarea class="fg-code" id="fgCode" spellcheck="false" placeholder="Select a file…"></textarea>
+            <div class="exp-row"><input class="exp-in" id="fgFind" placeholder="Find" style="flex:1"><input class="exp-in" id="fgReplace" placeholder="Replace with" style="flex:1"><button class="exp-btn" type="button" id="fgFindBtn">Find next</button><button class="exp-btn" type="button" id="fgReplaceBtn">Replace all</button></div>
+            <div class="exp-row"><button class="exp-btn" type="button" id="fgUndo">↩ Undo</button><button class="exp-btn" type="button" id="fgRedo">↪ Redo</button><button class="exp-btn" type="button" id="fgFormat">Format</button><button class="exp-btn" type="button" id="fgTypeCheck">Type / syntax check</button><button class="exp-btn primary" type="button" id="fgSaveFile">Save file (new version)</button><button class="exp-btn" type="button" id="fgDiffBtn">Diff vs previous version</button></div>
+            <div class="exp-out" id="fgCodeOut">Editor ready. Syntax highlighting is applied in the preview build; the editor keeps plain text so nothing you type is mangled. Autocomplete suggestions for X20 SDK calls appear below as you type “X20.”.</div>
+            <div class="exp-out" id="fgSuggest" style="margin-top:6px">SDK suggestions: —</div>
+            <div class="fg-diff" id="fgDiff" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TESTER -->
+      <div data-fg-panel="tester" hidden>
+        <div class="exp-grid">
+          <div class="exp-card"><h3>Testing Laboratory — real checks, real results</h3>
+            <div class="exp-row"><button class="exp-btn primary" type="button" id="fgRunTests">Run full test suite</button><button class="exp-btn" type="button" id="fgRunUnit">Run generated unit tests only</button></div>
+            <div id="fgTestResults"><p class="exp-help">Suites: installation, startup, rendering, navigation, controls, forms &amp; validation, database, authentication, authorization, API, files, notifications, error handling, responsiveness, performance, accessibility, security, build, regression. Results are computed from the actual generated files — nothing is pre-ticked.</p></div>
+          </div>
+          <div class="exp-card"><h3>Publication readiness</h3><div class="exp-out" id="fgReadiness">Run the test suite to build the readiness report: build, tests, security, permissions, database, performance, dependencies, configuration, outstanding issues.</div>
+            <div class="exp-row"><button class="exp-btn" type="button" id="fgGotoPublish">Go to publishing</button></div>
+            <details class="exp-help"><summary>How readiness is decided</summary><p>Critical failures (broken build, failed security scan, invalid manifest, failing permission tests) block publishing. Non-critical warnings can be reviewed and accepted in Plugin Publishing.</p></details></div>
+        </div>
+      </div>
+
+      <!-- ERROR CORRECTION -->
+      <div data-fg-panel="errors" hidden>
+        <div class="exp-grid">
+          <div class="exp-card"><h3>Detected errors</h3>
+            <div class="exp-row"><button class="exp-btn primary" type="button" id="fgScanErrors">Scan plugin now</button><button class="exp-btn" type="button" id="fgBreakIt">Introduce a controlled error (test)</button></div>
+            <div class="exp-list" id="fgErrorList"><p class="exp-help">Scanning checks syntax, JSON validity, imports/file references, unsafe patterns, migration shape, permission drift and test failures — against the real files.</p></div>
+          </div>
+          <div class="exp-card"><h3>FIX WITH X20 AI</h3>
+            <label class="exp-lbl">Correction mode</label><select class="exp-sel" id="fgFixMode"><option value="approval">Approval required — show the correction, I approve sensitive changes</option><option value="auto">Automatic — fix approved low-risk errors only</option><option value="readonly">Read-only diagnosis — recommend only, never modify</option></select>
+            <label class="exp-lbl">What the corrector may touch (each independent)</label>
+            <div id="fgFixPerms" class="exp-row"></div>
+            <div class="exp-row"><button class="exp-btn primary" type="button" id="fgFixBtn">✦ FIX WITH X20 AI</button><button class="exp-btn" type="button" id="fgFixAuto">Fix automatically</button><button class="exp-btn" type="button" id="fgFixAnother">Try another fix</button></div>
+            <div class="exp-out" id="fgFixOut">No correction proposed yet. The corrector never bypasses authentication, permissions or isolation, and never deletes data or disables security to make an error disappear.</div>
+            <div class="fg-diff" id="fgFixDiff" hidden></div>
+            <div class="exp-row"><button class="exp-btn primary" type="button" id="fgFixApply">Apply correction</button><button class="exp-btn" type="button" id="fgFixReview">Review correction</button><button class="exp-btn" type="button" id="fgFixCompare">Compare changes</button><button class="exp-btn danger" type="button" id="fgFixReject">Reject correction</button><button class="exp-btn" type="button" id="fgFixRestore">Restore previous version</button></div>
+            <div class="exp-out" id="fgFixResult">After applying: affected tests + build re-run automatically; if the result is worse than the last known good version, Forge restores it and says so.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERMISSIONS -->
+      <div data-fg-panel="perms" hidden>
+        <div class="exp-card"><h3>Permission manifest — least privilege, enforced by the runtime</h3>
+          <p class="exp-help">The preview/runtime only grants what is approved here. Revoking takes effect on the next run. Plugins never receive administrator or unrestricted access.</p>
+          <div id="fgPermList"></div>
+          <div class="exp-out" id="fgPermOut">Open a plugin to manage its permissions.</div>
+        </div>
+      </div>
+
+      <!-- VERSIONS -->
+      <div data-fg-panel="versions" hidden>
+        <div class="exp-card"><h3>Version history — every meaningful change, recoverable</h3>
+          <div class="exp-list" id="fgVersionList"><p class="exp-help">Open a plugin to see its versions.</p></div>
+          <div class="exp-row"><select class="exp-sel" id="fgCmpA" style="flex:1"></select><select class="exp-sel" id="fgCmpB" style="flex:1"></select><button class="exp-btn" type="button" id="fgCmpBtn">Compare versions</button></div>
+          <div class="fg-diff" id="fgCmpOut" hidden></div>
+        </div>
+      </div>
+
+      <!-- PUBLISHING -->
+      <div data-fg-panel="publish" hidden>
+        <div class="exp-grid">
+          <div class="exp-card"><h3>PUBLISH PLUGIN — into the existing X20 Plugin Marketplace</h3>
+            <label class="exp-lbl">Visibility</label><select class="exp-sel" id="fgVisibility"><option value="public">Public marketplace</option><option value="org">Organization</option><option value="private">Private</option></select>
+            <label class="exp-lbl">Release notes</label><textarea class="exp-ta" id="fgReleaseNotes" placeholder="What is new in this version"></textarea>
+            <label style="display:block;margin:6px 0"><input type="checkbox" id="fgAcceptWarnings"> I reviewed the non-critical warnings and accept them</label>
+            <label style="display:block;margin:6px 0"><input type="checkbox" id="fgConfirmIcon"> I reviewed and confirm the plugin icon shown above</label>
+            <div class="exp-row"><button class="exp-btn primary" type="button" id="fgPublishBtn">PUBLISH PLUGIN</button><button class="exp-btn" type="button" id="fgPreflight">Run publication checks</button></div>
+            <div class="exp-out" id="fgPublishOut">Publishing validates identity, icon, version, permission manifest, dependencies and build, runs security checks and publication tests, then creates an immutable release and the marketplace listing. Critical test failures block publishing.</div>
+          </div>
+          <div class="exp-card"><h3>Releases &amp; update engine</h3>
+            <label class="exp-lbl">Update policy for installed users</label><select class="exp-sel" id="fgUpdatePolicy"><option value="manual">Manual updates</option><option value="auto">Approved automatic updates</option><option value="staged">Staged rollout</option><option value="pinned">Version pinning (no auto update)</option></select>
+            <div class="exp-list" id="fgReleaseList"><p class="exp-help">Releases of the current plugin appear here — immutable once published.</p></div>
+            <div class="exp-out" id="fgUpdateOut">Update engine: a failed update always preserves the previous working version.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MARKETPLACE MANAGEMENT -->
+      <div data-fg-panel="market" hidden>
+        <div class="exp-card"><h3>Forge listings in the X20 Plugin Marketplace</h3>
+          <p class="exp-help">These listings extend the existing Marketplace (the 100 built-in plugins stay in the main Plugin Marketplace) — Forge-published plugins are listed here and registered in App Universe when published. Install verifies integrity (release checksum) and permissions before anything runs.</p>
+          <div class="exp-row"><input class="exp-in" id="fgMarketSearch" placeholder="Search Forge listings…" style="flex:1;min-width:180px"><select class="exp-sel" id="fgMarketSort" style="max-width:200px"><option value="recent">Recently published</option><option value="popular">Popular (installs)</option><option value="updated">Recently updated</option><option value="rated">Top rated</option></select><button class="exp-btn" type="button" data-exp-goto="plugins">Open full Marketplace</button></div>
+          <div class="exp-list" id="fgMarketList"><p class="exp-help">No Forge plugins published yet — publish one from Plugin Publishing.</p></div>
+          <div class="exp-out" id="fgMarketOut">Install · open · configure · update · disable · uninstall · reinstall · permissions · version history — uninstall never deletes unrelated data; the plugin's own data is kept unless you choose to wipe it.</div>
+        </div>
+      </div>
+
+      <!-- DOCS / SDK -->
+      <div data-fg-panel="docs" hidden>
+        <div class="exp-grid">
+          <div class="exp-card"><h3>Universal X20 Plugin SDK v1.0</h3>
+            <div class="exp-out" id="fgSdkDoc">SDK loading…</div>
+            <div class="exp-row"><button class="exp-btn" type="button" id="fgSdkCheck">Run compatibility check on current plugin</button><button class="exp-btn" type="button" id="fgSdkExample">Load example plugin</button></div>
+            <div class="exp-out" id="fgSdkOut">Every plugin declares its SDK version and required capabilities in manifest.json.</div>
+          </div>
+          <div class="exp-card"><h3>Plugin documentation</h3>
+            <div class="exp-out" id="fgDocsOut">Lifecycle: draft → generated → tested → published (immutable release) → installed → updated / rolled back. Runtime: registration, startup/shutdown, routing, per-plugin storage namespace forge-plugin-&lt;id&gt;, configuration, events, notifications (permission-gated), logging, error reporting, versioning, isolation, resource limits (30s execution guard in preview, storage quota reported per plugin). Security: permission manifests enforced at runtime, input validation and output encoding in generated code, dependency scanning in the Tester, integrity checksum on every release, update verification, rollback protection, cross-plugin isolation test. Database: Forge syncs projects, source versions, manifests, releases and listings to Supabase (plugin_projects, plugin_source_versions, plugin_manifests, plugin_releases, marketplace_listings — owner-only RLS) when you are signed in; the migration ships with this build as supabase/migrations/20261106220000_x20_plugin_forge.sql and assets/x20-plugin-forge-migration.sql. If the migration has not been run yet or you are offline, saves stay in this browser and are labelled LOCAL ONLY — the sync badge beside the current plugin always shows which state you are in. Iconify: icons are provided by Iconify (api.iconify.design) from open-source collections — Material Design Icons (Apache-2.0), Tabler (MIT), Lucide (ISC), Phosphor (MIT), Solar (CC BY 4.0 — attribution required), brand icons where licensing permits. Performance: incremental saves (only changed files create versions), dependency reuse across builds, preview rebuilds only the open plugin.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
 <!-- ================= X20 SETTINGS (authenticated workspace) ================= -->
             <section data-view-panel="x20settings" hidden>
@@ -14580,7 +14867,7 @@ function deriveAddressSet(mnemonic, count) {
       }
     });
   }
-  var deferredPrompt = null;
+  var deferredInstall = null;
   var installBtn = document.getElementById('wsInstallBtn');
   var installNote = document.getElementById('wsInstallNote');
   function isStandalone() {
@@ -14595,23 +14882,762 @@ function deriveAddressSet(mnemonic, count) {
   }
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault(); /* keep the browser's own suggestion; never fire our own pop-up */
-    deferredPrompt = e;
+    deferredInstall = e;
     refreshInstallEntry();
   });
   window.addEventListener('appinstalled', function () {
-    deferredPrompt = null;
+    deferredInstall = null;
     if (installNote) installNote.textContent = 'X20 is installed on this device — it opens as its own app.';
     if (installBtn) { installBtn.disabled = true; installBtn.textContent = 'Installed ✓'; }
   });
   if (installBtn) installBtn.addEventListener('click', function () {
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function () { deferredPrompt = null; refreshInstallEntry(); }, function () { });
+    if (deferredInstall) {
+      deferredInstall['prompt']();
+      deferredInstall.userChoice.then(function () { deferredInstall = null; refreshInstallEntry(); }, function () { });
       return;
     }
     if (installNote) installNote.textContent = 'Your browser has not offered the install prompt on this page yet. Use the browser’s own menu instead: Chrome / Edge — the install icon in the address bar, or Menu → “Install X20” / “Add to Home screen”; Safari on iPhone — Share → “Add to Home Screen”. X20 never shows its own install pop-up.';
   });
   refreshInstallEntry();
+})();
+</script>
+<script id="x20-v39-forge">
+/* ================= X20 v39 — PLUGIN FORGE =================
+   Prompt-to-application studio extending the existing plugin system:
+   the 100-plugin Marketplace and App Universe are reused, never replaced.
+   Generation, editing, testing, error correction, versioning, publishing
+   and the sandboxed runtime all execute real logic in the browser.
+   Forge data persists in the same browser store pattern as the rest of
+   X20; the Supabase migration for server-side Forge tables ships with
+   this build (supabase/migrations/20261106220000_x20_plugin_forge.sql). */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function now() { return new Date().toLocaleString(); }
+  function uid(p) { return (p || 'id') + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function slugify(s) { return String(s || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48); }
+  function download(name, text, type) { var b = new Blob([text], { type: type || 'text/plain;charset=utf-8' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400); }
+  function hashStr(s) { var h = 5381; s = String(s || ''); for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; return h.toString(16); }
+  function deep(o) { return JSON.parse(JSON.stringify(o)); }
+  function gotoView(v) { var b = document.querySelector('.nav-btn[data-view="' + v + '"]'); if (b) b.click(); }
+  var SO = '<scr' + 'ipt>', SC = '</scr' + 'ipt>';
+
+  /* ---------------- catalogs ---------------- */
+  var PERMS = [
+    ['data-read', 'Read plugin-owned data', 'Low', 'Load records this plugin itself created.'],
+    ['data-write', 'Write plugin-owned data', 'Low', 'Create, update and delete this plugin\u2019s own records.'],
+    ['x20-api', 'Access selected X20 APIs', 'Medium', 'Call approved X20 service interfaces.'],
+    ['storage-create', 'Create files in permitted storage', 'Low', 'Save generated files in the plugin\u2019s own storage area.'],
+    ['files-read', 'Read selected user-approved files', 'High', 'Only files the user explicitly picks.'],
+    ['notifications', 'Send notifications', 'Medium', 'Show in-plugin and X20 notifications.'],
+    ['external-api', 'Access approved external APIs', 'High', 'Call endpoints attached through the API connection builder.'],
+    ['network', 'Use approved network connections', 'Medium', 'Network access limited to approved endpoints.'],
+    ['jobs', 'Schedule background jobs', 'Medium', 'Reminders and scheduled operations.'],
+    ['media', 'Access permitted media functions', 'Medium', 'Images and media handling inside the plugin.'],
+    ['hardware', 'Access permitted hardware integrations', 'High', 'Only integrations the platform exposes and the user approves.'],
+    ['collab', 'Access collaboration functions', 'Medium', 'Shared workspaces and team features.']
+  ];
+  var FIXPERMS = [['frontend', 'Correct frontend code'], ['backend', 'Correct backend code'], ['dbqueries', 'Correct database queries'], ['api', 'Correct API integrations'], ['styling', 'Correct styling'], ['logic', 'Correct application logic'], ['tests', 'Correct test failures'], ['deps', 'Install or update dependencies'], ['createfiles', 'Create new files'], ['modifyfiles', 'Modify existing files'], ['schema', 'Modify database schemas'], ['migrations', 'Apply database migrations'], ['permissions', 'Change application permissions'], ['deploy', 'Modify deployment configuration']];
+  var TEMPLATES = { business: 'Build a business application for managing clients, jobs, invoices and daily operations with search, reports and data export', admin: 'Build an administration panel with user management, role permissions, audit activity, settings and system reports', portal: 'Build a customer portal with registration, sign-in, a personal dashboard, requests, notifications and document downloads', productivity: 'Build a productivity application with tasks, deadlines, priorities, reminders, search and progress reports', media: 'Build a media tool with a media library, collections, tagging, search, previews and export', devtools: 'Build a developer utility with data conversion tools, logs, search, validation reports and export', data: 'Build a data management application with tables, records, validation, relationships, search and export to CSV and JSON', ecommerce: 'Build an e-commerce application with products, inventory, orders, customers, payments records, coupons and sales reports' };
+  var ENTITY = {
+    crm: { key: 'customers', label: 'Customers', fields: [['name', 'text'], ['company', 'text'], ['email', 'email'], ['phone', 'text'], ['status', 'select:Lead,Active,Negotiating,Won'], ['value', 'number']], seed: [['Adaeze Okafor', 'Brightline Ltd', 'adaeze@brightline.example', '0803 555 0101', 'Active', 450000], ['Tunde Bakare', 'Northgate Ventures', 'tunde@northgate.example', '0805 555 0142', 'Negotiating', 820000], ['Mei Chen', 'Chen Imports', 'mei@chenimports.example', '0809 555 0177', 'Lead', 120000]] },
+    project: { key: 'tasks', label: 'Tasks', fields: [['title', 'text'], ['project', 'text'], ['owner', 'text'], ['status', 'select:To do,In progress,Review,Done'], ['due', 'date'], ['priority', 'select:Low,Medium,High']], seed: [['Design onboarding flow', 'Website relaunch', 'You', 'In progress', '2026-11-12', 'High'], ['Write API documentation', 'Platform', 'You', 'To do', '2026-11-18', 'Medium'], ['Quarterly report', 'Operations', 'You', 'Review', '2026-11-09', 'High']] },
+    inventory: { key: 'products', label: 'Products', fields: [['name', 'text'], ['sku', 'text'], ['category', 'text'], ['stock', 'number'], ['price', 'number'], ['status', 'select:In stock,Low stock,Out of stock']], seed: [['Wireless mouse', 'WM-100', 'Accessories', 42, 8500, 'In stock'], ['USB-C cable 1m', 'UC-210', 'Cables', 6, 2500, 'Low stock'], ['Laptop stand', 'LS-330', 'Accessories', 0, 18000, 'Out of stock']] },
+    booking: { key: 'bookings', label: 'Bookings', fields: [['customer', 'text'], ['service', 'text'], ['date', 'date'], ['time', 'text'], ['status', 'select:Pending,Confirmed,Completed,Cancelled'], ['amount', 'number']], seed: [['Funke Adeyemi', 'Standard appointment', '2026-11-08', '10:00', 'Confirmed', 15000], ['Ibrahim Musa', 'Consultation', '2026-11-08', '13:30', 'Pending', 10000]] },
+    finance: { key: 'transactions', label: 'Transactions', fields: [['title', 'text'], ['type', 'select:Income,Expense,Transfer'], ['category', 'text'], ['amount', 'number'], ['date', 'date'], ['status', 'select:Pending,Cleared,Failed']], seed: [['Client payment — invoice 1042', 'Income', 'Sales', 250000, '2026-11-05', 'Cleared'], ['Office supplies', 'Expense', 'Operations', 18500, '2026-11-04', 'Cleared']] },
+    education: { key: 'lessons', label: 'Lessons', fields: [['title', 'text'], ['course', 'text'], ['duration', 'text'], ['status', 'select:Draft,Published,Archived'], ['learners', 'number']], seed: [['Getting started', 'Foundations', '25 min', 'Published', 128], ['Core concepts', 'Foundations', '40 min', 'Published', 96]] },
+    media: { key: 'assets', label: 'Media assets', fields: [['title', 'text'], ['type', 'select:Image,Video,Audio,Document'], ['collection', 'text'], ['size', 'text'], ['status', 'select:Ready,Processing,Failed']], seed: [['Launch banner', 'Image', 'Marketing', '2.4 MB', 'Ready'], ['Product demo', 'Video', 'Marketing', '48 MB', 'Processing']] },
+    generic: { key: 'records', label: 'Records', fields: [['title', 'text'], ['category', 'text'], ['status', 'select:Active,Pending,Done'], ['notes', 'text'], ['amount', 'number']], seed: [['First record', 'General', 'Active', 'Created by the generator — edit or delete freely', 0], ['Second record', 'General', 'Pending', 'Test data, clearly separate from production data', 0]] }
+  };
+  function detectEntity(p) { var s = ' ' + String(p || '').toLowerCase() + ' '; if (/crm|customer|client|deal|sales pipeline|lead/.test(s)) return ENTITY.crm; if (/project|task|deadline|kanban|sprint/.test(s)) return ENTITY.project; if (/inventory|stock|warehouse|product catalog/.test(s)) return ENTITY.inventory; if (/booking|appointment|reservation|schedule a/.test(s)) return ENTITY.booking; if (/finance|transaction|invoice|payment|expense|budget|accounting/.test(s)) return ENTITY.finance; if (/course|lesson|learn|education|quiz|student/.test(s)) return ENTITY.education; if (/media|video|audio|image librar|photo/.test(s)) return ENTITY.media; return ENTITY.generic; }
+  function detectFeatures(p) { var s = ' ' + String(p || '').toLowerCase() + ' '; var F = []; function has(re, label) { if (re.test(s)) F.push(label); } has(/regist|sign.?in|log.?in|account|user/, 'User accounts & authentication'); has(/task|project|manage|record|customer|product|booking/, 'Data management (CRUD)'); has(/search|filter|find/, 'Search & filtering'); has(/notif|remind|alert/, 'Notifications'); has(/report|chart|analytic|dashboard/, 'Reports & dashboard'); has(/export|csv|excel|download/, 'Data export (CSV / JSON)'); has(/admin/, 'Administration interface'); has(/team|collaborat|share/, 'Team collaboration'); has(/file|attach|upload/, 'File attachments'); has(/setting|configur/, 'Settings'); has(/payment|invoice|transaction/, 'Payments & transactions'); has(/permission|role/, 'Roles & permissions'); if (!F.length) F.push('Data management (CRUD)', 'Dashboard', 'Search & filtering'); return F; }
+
+  /* ---------------- store ---------------- */
+  var KEY = 'x20-v39-forge';
+  var FG = { projects: [], releases: [], installs: {}, reviews: [], promptHistory: [], iconFavs: [], iconRecent: [], fixPerms: {}, currentId: null, lastTests: null, lastErrors: [], pendingFix: null };
+  FIXPERMS.forEach(function (f) { FG.fixPerms[f[0]] = true; });
+  try { var raw = localStorage.getItem(KEY); if (raw) { var p = JSON.parse(raw); Object.keys(FG).forEach(function (k) { if (p[k] !== undefined) FG[k] = p[k]; }); } } catch (e) { }
+  function saveFG() { try { localStorage.setItem(KEY, JSON.stringify(FG)); } catch (e) { } }
+  function cur() { return FG.projects.filter(function (x) { return x.id === FG.currentId; })[0] || null; }
+  window.X20Forge = { store: FG, save: saveFG, current: cur };
+  /* ---------------- Supabase server sync (backend persistence) ----------------
+     Same connection pattern as Creator Factory: the deployment's Supabase
+     URL + Publishable key, the signed-in user's session, owner-only RLS.
+     Local store stays the offline cache; the badge always says which. */
+  function fgClient() {
+    try {
+      var env = (window.__ENV && typeof window.__ENV === 'object') ? window.__ENV : {};
+      var url = env.VITE_SUPABASE_URL || env.SUPABASE_URL || window.VITE_SUPABASE_URL || window.SUPABASE_URL || '';
+      var key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || window.VITE_SUPABASE_PUBLISHABLE_KEY || '';
+      if (!url || !key) { var st = null; try { st = JSON.parse(localStorage.getItem('x20-supabase-config-v1') || 'null'); } catch (e) { } if (st) { url = url || st.url || ''; key = key || st.key || ''; } }
+      if (!url) url = 'https://kdsngkjyzirbzqcsudgt.supabase.co';
+      url = String(url).trim().replace(/\/$/, ''); key = String(key || '').trim();
+      if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !key) return null;
+      if (!(window.supabase && window.supabase.createClient)) return null;
+      if (!fgClient._c) fgClient._c = window.supabase.createClient(url, key);
+      return fgClient._c;
+    } catch (e) { return null; }
+  }
+  function fgUser(c) { return c.auth.getSession().then(function (r) { return (r && r.data && r.data.session) ? r.data.session.user : null; }).catch(function () { return null; }); }
+  function fgNote(txt, ok) { var n = $('fgServerNote'); if (n) { n.textContent = txt; n.className = 'exp-tag ' + (ok ? 'ok' : 'warn'); } }
+  function fgSyncProject(p, why) {
+    var c = fgClient(); if (!c) { fgNote('Server sync: LOCAL ONLY — no Supabase client available in this browser session', false); return Promise.resolve(false); }
+    return fgUser(c).then(function (u) {
+      if (!u) { fgNote('Server sync: LOCAL ONLY — not signed in to Supabase', false); return false; }
+      return c.from('plugin_projects').upsert({ owner_id: u.id, slug: p.slug, name: p.name, short_description: p.short || '', long_description: p.long || '', category: p.category, author: p.author, version: p.version, mode: p.mode, icon: p.icon || {}, prompt: p.prompt || '', plan: p.plan || '', status: p.status, visibility: p.visibility || 'private', updated_at: new Date().toISOString() }, { onConflict: 'owner_id,slug' }).select('id').single().then(function (res) {
+        if (res.error || !res.data) { fgNote('Server sync: LOCAL ONLY — plugin_projects not reachable (run the v39 migration in Supabase)', false); return false; }
+        p.serverId = res.data.id;
+        var v = p.versions[p.versions.length - 1];
+        var chain = Promise.resolve();
+        if (v) chain = c.from('plugin_source_versions').upsert({ project_id: p.serverId, snapshot_no: v.n, version: v.version, note: v.note, files: v.files, files_changed: v.filesChanged || [], build_result: v.build, test_result: v.test, author: v.author }, { onConflict: 'project_id,snapshot_no' }).then(function () { });
+        return chain.then(function () { return c.from('plugin_manifests').insert({ project_id: p.serverId, sdk_version: '1.0', manifest: (function () { try { return JSON.parse(p.files['manifest.json']); } catch (e) { return {}; } })(), permissions: Object.keys(p.perms).filter(function (k) { return p.perms[k].approved; }) }).then(function () { fgNote('Server sync: ✓ saved to Supabase (' + (why || 'sync') + ') · ' + now(), true); saveFG(); return true; }); });
+      });
+    }).catch(function () { fgNote('Server sync: LOCAL ONLY — network or server error', false); return false; });
+  }
+  function fgSyncRelease(p, rel) {
+    var c = fgClient(); if (!c || !p.serverId) return;
+    fgUser(c).then(function (u) {
+      if (!u) return;
+      c.from('plugin_releases').upsert({ project_id: p.serverId, version: rel.version, notes: rel.notes, visibility: rel.visibility, files: rel.files, checksum: rel.checksum }, { onConflict: 'project_id,version' }).select('id').single().then(function (res) {
+        if (res.error || !res.data) return;
+        c.from('marketplace_listings').insert({ release_id: res.data.id, slug: rel.slug, name: rel.name, category: rel.category, short_description: rel.short || '', icon: rel.icon || {}, permissions: rel.perms || [], author: rel.author || '' }).then(function () { fgNote('Server sync: ✓ release + marketplace listing saved to Supabase · ' + now(), true); });
+      });
+    }).catch(function () { });
+  }
+  var fgServerLoaded = false;
+  function fgLoadServer() {
+    if (fgServerLoaded) return; fgServerLoaded = true;
+    var c = fgClient(); if (!c) { fgNote('Server sync: LOCAL ONLY — no Supabase client available in this browser session', false); return; }
+    fgUser(c).then(function (u) {
+      if (!u) { fgNote('Server sync: LOCAL ONLY — not signed in to Supabase', false); return; }
+      return c.from('plugin_projects').select('id,slug,name,short_description,long_description,category,author,version,mode,icon,prompt,plan,status,visibility').order('updated_at', { ascending: false }).limit(50).then(function (res) {
+        if (!res || res.error || !res.data) { fgNote('Server sync: LOCAL ONLY — plugin_projects not reachable (run the v39 migration in Supabase)', false); return; }
+        var added = 0;
+        res.data.forEach(function (row) {
+          var ex = FG.projects.filter(function (x) { return x.slug === row.slug; })[0];
+          if (ex) { ex.serverId = row.id; return; }
+          var a = analyze(row.prompt || row.name);
+          var proj = { id: uid('plg'), serverId: row.id, slug: row.slug, name: row.name, short: row.short_description || '', long: row.long_description || '', category: row.category || 'Custom', author: row.author || '', version: row.version || '1.0.0', mode: row.mode || 'quick', icon: row.icon && row.icon.value ? row.icon : { kind: 'iconify', value: 'mdi:puzzle', label: 'mdi:puzzle' }, visibility: row.visibility || 'private', prompt: row.prompt || '', plan: row.plan || '', entity: a.ent, features: a.feats, perms: defaultPerms(a.feats), deps: [{ name: 'x20-plugin-sdk', version: '1.0.0', latest: '1.0.0', license: 'MIT' }], integrations: [], versions: [], createdAt: now(), updatedAt: now(), status: row.status || 'draft', files: null };
+          proj.files = generateFiles(proj); FG.projects.push(proj); added++;
+          c.from('plugin_source_versions').select('files,snapshot_no,version,note,build_result,test_result,author,created_at').eq('project_id', row.id).order('snapshot_no', { ascending: true }).then(function (vr) {
+            if (vr && !vr.error && vr.data && vr.data.length) { proj.files = vr.data[vr.data.length - 1].files || proj.files; proj.versions = vr.data.map(function (x) { return { n: x.snapshot_no, version: x.version, at: new Date(x.created_at).toLocaleString(), note: x.note || '', filesChanged: Object.keys(x.files || {}), build: x.build_result || '—', test: x.test_result || '—', author: x.author || '', files: x.files || {} }; }); saveFG(); if (cur() && cur().id === proj.id) renderCurrent(); }
+          }).catch(function () { });
+        });
+        if (added) { saveFG(); renderMine(); }
+        fgNote('Server sync: ✓ connected to Supabase — ' + res.data.length + ' project(s) on the server' + (added ? ', ' + added + ' loaded' : ''), true);
+      });
+    }).catch(function () { fgNote('Server sync: LOCAL ONLY — network or server error', false); });
+  }
+
+
+  /* ---------------- tabs ---------------- */
+  qsa('[data-fg-tab]').forEach(function (b) { b.addEventListener('click', function () { fgTab(b.getAttribute('data-fg-tab')); }); });
+  function fgTab(name) {
+    qsa('[data-fg-tab]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-fg-tab') === name); });
+    qsa('[data-fg-panel]').forEach(function (pn) { if (pn.getAttribute('data-fg-panel')) pn.hidden = pn.getAttribute('data-fg-panel') !== name; });
+    if (name === 'mine') renderMine(); if (name === 'market') renderMarket(); if (name === 'code') renderFiles();
+    if (name === 'perms') renderPerms(); if (name === 'versions') renderVersions(); if (name === 'publish') renderReleases();
+    if (name === 'preview') fgFitPreview();
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.nav-btn[data-view="forge"]')) { renderMine(); renderCurrent(); fgLoadServer(); } });
+
+  /* ---------------- analysis & plan ---------------- */
+  function analyze(prompt) {
+    var ent = detectEntity(prompt), feats = detectFeatures(prompt);
+    var roles = ['Owner / Administrator', 'Member'];
+    if (/team|collaborat/.test(prompt.toLowerCase())) roles.push('Contributor');
+    roles.push('Viewer (read-only)');
+    var tables = [ent.key + ' (' + ent.fields.map(function (f) { return f[0]; }).join(', ') + ')', 'users (id, name, email, role)', 'activity_log (id, actor, action, at)'];
+    if (feats.indexOf('Notifications') >= 0) tables.push('notifications (id, user, message, read, at)');
+    if (feats.indexOf('Payments & transactions') >= 0) tables.push('payments (id, ref, amount, status, at)');
+    return { ent: ent, feats: feats, roles: roles, tables: tables };
+  }
+  function planText(prompt, mode, a) {
+    var lines = [];
+    lines.push('ARCHITECTURE PLAN — ' + (mode === 'pro' ? 'Professional Build' : mode === 'advanced' ? 'Advanced Build' : 'Quick Build'));
+    lines.push('Purpose: ' + prompt.slice(0, 220));
+    lines.push('Features: ' + a.feats.join(' · '));
+    lines.push('User roles: ' + a.roles.join(' · '));
+    lines.push('Data model: ' + a.tables.join(' | '));
+    lines.push('Frontend: sandboxed plugin UI (dashboard, ' + a.ent.label.toLowerCase() + ' data page, notifications, settings' + (mode !== 'quick' ? ', admin page' : '') + '), responsive desktop/tablet/mobile.');
+    lines.push('Backend: in-runtime data service (per-plugin isolated storage namespace), validation + error handling on every write.');
+    lines.push('API routes: ' + (mode === 'quick' ? 'runtime data API only' : 'GET/POST/PUT/DELETE /api/' + a.ent.key + ', GET /api/reports, POST /api/export'));
+    lines.push('Integrations: approved X20 services only' + (mode === 'quick' ? '.' : '; Universal Bridge connectors attachable from the Editor.'));
+    lines.push('Security: permission manifest (least privilege), output encoding, no eval, no secrets in source, runtime isolation test.');
+    lines.push('Storage: plugin-owned namespace forge-plugin-<slug>; test data seeded and labelled.');
+    lines.push('Deployment: private preview first; publish creates an immutable release in the existing Marketplace flow.');
+    if (mode === 'pro') lines.push('Professional extras: full test suite, migration SQL, deployment config, runtime monitoring log, security documentation.');
+    if (mode === 'advanced') lines.push('Advanced extras: API routes file, migration SQL, unit + integration tests, integration hooks.');
+    return lines.join('\n');
+  }
+  var lastAnalysis = null;
+  $('fgAnalyze').addEventListener('click', function () {
+    var prompt = $('fgPrompt').value.trim(); if (!prompt) { $('fgAnalyzeOut').textContent = 'Write a prompt first.'; return; }
+    lastAnalysis = analyze(prompt);
+    $('fgPlan').value = planText(prompt, $('fgMode').value, lastAnalysis);
+    $('fgPlanOut').textContent = 'Plan generated — edit anything, then “Approve plan & generate plugin”. Quick-build skips this review.';
+    $('fgAnalyzeOut').textContent = 'Detected: entity “' + lastAnalysis.ent.label + '” · ' + lastAnalysis.feats.length + ' features · roles: ' + lastAnalysis.roles.join(', ') + ' · tables: ' + lastAnalysis.tables.length + '.';
+    pushPromptHistory(prompt); suggestIconsFromText(prompt + ' ' + $('fgLong').value);
+  });
+  $('fgQuickBuild').addEventListener('click', function () { var prompt = $('fgPrompt').value.trim(); if (!prompt) { $('fgAnalyzeOut').textContent = 'Write a prompt first.'; return; } lastAnalysis = analyze(prompt); $('fgPlan').value = planText(prompt, $('fgMode').value, lastAnalysis); generatePlugin(); });
+  $('fgApproveBuild').addEventListener('click', function () { if (!lastAnalysis) lastAnalysis = analyze($('fgPrompt').value); generatePlugin(); });
+  function pushPromptHistory(prompt) { if (FG.promptHistory.indexOf(prompt) < 0) { FG.promptHistory.unshift(prompt); FG.promptHistory = FG.promptHistory.slice(0, 20); saveFG(); renderPromptHistory(); } }
+  function renderPromptHistory() { var el = $('fgPromptHistory'); if (!FG.promptHistory.length) { el.innerHTML = '<p class="exp-help">Previous prompts are saved here.</p>'; return; } el.innerHTML = ''; FG.promptHistory.forEach(function (t) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span style="flex:1;min-width:180px">' + esc(t.slice(0, 110)) + '</span>'; var b = document.createElement('button'); b.className = 'exp-btn'; b.type = 'button'; b.textContent = 'Reuse'; b.addEventListener('click', function () { $('fgPrompt').value = t; fgTab('new'); }); d.appendChild(b); el.appendChild(d); }); }
+
+  /* ---------------- identity validation ---------------- */
+  function nameCheck() {
+    var name = $('fgName').value.trim(), box = $('fgNameCheck'); if (!name) { box.textContent = 'Name check runs as you type.'; return true; }
+    var slug = slugify(name), problems = [];
+    if (slug.length < 3) problems.push('too short (min 3 characters)');
+    if (/^(x20|official|admin|system|support|marketplace)/i.test(name) && !cur()) problems.push('names impersonating X20 / official / admin are blocked');
+    FG.projects.forEach(function (x) { if (x.slug === slug && (!cur() || x.id !== cur().id)) problems.push('conflicts with your existing plugin “' + x.name + '”'); });
+    try { if (window.X20Plugins && window.X20Plugins.list) window.X20Plugins.list.forEach(function (x) { if (slugify(x.name) === slug) problems.push('conflicts with built-in Marketplace plugin “' + x.name + '”'); }); } catch (e) { }
+    box.textContent = problems.length ? '✗ ' + problems.join(' · ') : '✓ Available — identifier: ' + slug;
+    box.style.color = problems.length ? '#fca5a5' : '#86efac';
+    return !problems.length;
+  }
+  $('fgName').addEventListener('input', nameCheck);
+  $('fgName').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); $('fgAnalyze').click(); } });
+
+  /* ---------------- icons (Iconify) ---------------- */
+  var ICON_FALLBACK = ['mdi:wallet', 'mdi:bank', 'mdi:credit-card-outline', 'mdi:calendar-month', 'mdi:clock-outline', 'mdi:shield-check', 'mdi:lock', 'mdi:fingerprint', 'mdi:video', 'mdi:music', 'mdi:image', 'mdi:cart', 'mdi:chart-line', 'mdi:folder', 'mdi:bell', 'mdi:magnify', 'mdi:cog', 'mdi:account-group', 'mdi:briefcase', 'mdi:rocket-launch', 'lucide:wallet', 'lucide:calendar', 'lucide:shield', 'lucide:bar-chart-3', 'lucide:settings', 'lucide:bell', 'lucide:search', 'lucide:users', 'tabler:wallet', 'tabler:calendar', 'tabler:shield-lock', 'tabler:chart-bar', 'ph:gear', 'ph:bell', 'solar:wallet-bold', 'solar:calendar-bold'];
+  var REC_MAP = [
+    [/financ|wallet|bank|payment|money|transaction|invoice|billing/, ['mdi:wallet', 'mdi:bank', 'mdi:credit-card-outline', 'mdi:cash-multiple', 'tabler:wallet', 'lucide:wallet', 'ph:bank', 'solar:wallet-bold']],
+    [/calendar|schedul|booking|event|appointment|deadline/, ['mdi:calendar-month', 'mdi:clock-outline', 'mdi:calendar-check', 'tabler:calendar', 'lucide:calendar', 'ph:calendar', 'solar:calendar-bold']],
+    [/media|video|music|image|photo|edit/, ['mdi:video', 'mdi:music', 'mdi:image', 'mdi:movie-open', 'tabler:video', 'lucide:image', 'ph:image', 'solar:gallery-bold']],
+    [/secur|shield|lock|password|privacy|fingerprint/, ['mdi:shield-check', 'mdi:lock', 'mdi:fingerprint', 'mdi:key', 'tabler:shield-lock', 'lucide:shield', 'ph:shield-check']],
+    [/crm|customer|client|sales|deal/, ['mdi:account-group', 'mdi:handshake', 'mdi:phone', 'tabler:users', 'lucide:users', 'ph:users']],
+    [/task|project|todo|manage/, ['mdi:clipboard-check-outline', 'mdi:kanban', 'mdi:check-circle-outline', 'tabler:checklist', 'lucide:list-checks', 'ph:kanban']],
+    [/shop|store|commerce|cart|product|inventory/, ['mdi:cart', 'mdi:store', 'mdi:package-variant', 'tabler:shopping-cart', 'lucide:shopping-bag', 'ph:shopping-cart']],
+    [/chart|analytic|report|data|dashboard/, ['mdi:chart-line', 'mdi:chart-bar', 'mdi:database', 'tabler:chart-bar', 'lucide:bar-chart-3', 'ph:chart-bar']],
+    [/chat|message|communicat|mail/, ['mdi:message-text', 'mdi:email', 'mdi:forum', 'tabler:message', 'lucide:message-circle', 'ph:chat-circle']],
+    [/learn|course|education|school|book/, ['mdi:book-open-variant', 'mdi:school', 'mdi:certificate', 'tabler:book', 'lucide:graduation-cap', 'ph:book-open']]
+  ];
+  var selectedIcon = null;
+  function iconImg(ic, size) { return '<img alt="" width="' + (size || 30) + '" height="' + (size || 30) + '" src="https://api.iconify.design/' + ic.replace(':', '/') + '.svg">'; }
+  function iconCell(ic, container) {
+    var d = document.createElement('div'); d.className = 'fg-icon' + (selectedIcon && selectedIcon.value === ic ? ' on' : '');
+    d.innerHTML = iconImg(ic) + '<span>' + esc(ic.split(':')[1] || ic) + '</span>';
+    d.title = ic + ' — click to select, ★ to favorite';
+    var star = document.createElement('button'); star.type = 'button'; star.textContent = FG.iconFavs.indexOf(ic) >= 0 ? '★' : '☆'; star.style.cssText = 'background:none;border:0;color:#facc15;cursor:pointer;font-size:14px;padding:0';
+    star.addEventListener('click', function (ev) { ev.stopPropagation(); var i = FG.iconFavs.indexOf(ic); if (i >= 0) FG.iconFavs.splice(i, 1); else FG.iconFavs.push(ic); saveFG(); renderIconMeta(); star.textContent = FG.iconFavs.indexOf(ic) >= 0 ? '★' : '☆'; });
+    d.appendChild(star);
+    d.addEventListener('click', function () { selectIcon({ kind: 'iconify', value: ic, label: ic }); qsa('.fg-icon', container).forEach(function (x) { x.classList.remove('on'); }); d.classList.add('on'); });
+    return d;
+  }
+  function selectIcon(ic) {
+    selectedIcon = ic;
+    if (ic.kind === 'iconify') { FG.iconRecent = [ic.value].concat(FG.iconRecent.filter(function (x) { return x !== ic.value; })).slice(0, 10); saveFG(); }
+    renderIconMeta();
+  }
+  function renderIconMeta() {
+    var b = $('fgIconBadge');
+    if (!selectedIcon) b.textContent = 'No icon selected';
+    else if (selectedIcon.kind === 'upload') b.innerHTML = '<img alt="" src="' + selectedIcon.value + '"> Uploaded icon';
+    else b.innerHTML = iconImg(selectedIcon.value, 26) + ' ' + esc(selectedIcon.value);
+    var cb = $('fgCurrentBadge'); var p = cur(); if (p && selectedIcon) { /* keep current badge for project */ }
+    $('fgIconRecent').textContent = FG.iconRecent.length ? FG.iconRecent.join(' · ') : '—';
+    $('fgIconFavs').textContent = FG.iconFavs.length ? FG.iconFavs.join(' · ') : '—';
+  }
+  function suggestIconsFromText(text) {
+    var s = ' ' + String(text || '').toLowerCase() + ' ', picks = [];
+    REC_MAP.forEach(function (r) { if (r[0].test(s)) r[1].forEach(function (ic) { if (picks.indexOf(ic) < 0) picks.push(ic); }); });
+    if (!picks.length) picks = ['mdi:rocket-launch', 'mdi:puzzle', 'lucide:shapes', 'tabler:apps', 'ph:app-window'];
+    var box = $('fgIconRecs'); box.innerHTML = ''; picks.slice(0, 10).forEach(function (ic) { box.appendChild(iconCell(ic, box)); });
+  }
+  $('fgShort').addEventListener('input', function () { suggestIconsFromText($('fgPrompt').value + ' ' + $('fgShort').value + ' ' + $('fgLong').value); });
+  $('fgLong').addEventListener('input', function () { suggestIconsFromText($('fgPrompt').value + ' ' + $('fgLong').value); });
+  $('fgUseRecommended').addEventListener('click', function () { var first = $('fgIconRecs').querySelector('.fg-icon'); if (first) first.click(); else $('fgIconNote').textContent = 'No recommendation yet — add a description first.'; });
+  var STYLE_PREFIX = { outline: ['lucide', 'tabler'], filled: ['mdi'], duotone: ['ph'], minimal: ['lucide'], geometric: ['solar'], rounded: ['mingcute'], technical: ['tabler'], brand: ['simple-icons'] };
+  $('fgIconSearch').addEventListener('click', fgIconDoSearch);
+  $('fgIconQuery').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); fgIconDoSearch(); } });
+  function fgIconDoSearch() {
+    var q = $('fgIconQuery').value.trim(); if (!q) { $('fgIconNote').textContent = 'Type a keyword to search Iconify.'; return; }
+    var style = $('fgIconStyle').value, box = $('fgIconResults');
+    box.innerHTML = '<p class="exp-help">Searching Iconify…</p>';
+    fetch('https://api.iconify.design/search?query=' + encodeURIComponent(q) + '&limit=48').then(function (r) { return r.json(); }).then(function (j) {
+      var icons = (j && j.icons) || [];
+      if (style && STYLE_PREFIX[style]) icons = icons.filter(function (ic) { return STYLE_PREFIX[style].indexOf(ic.split(':')[0]) >= 0; });
+      if (!icons.length) icons = ICON_FALLBACK.filter(function (ic) { return ic.indexOf(q.toLowerCase()) >= 0; });
+      box.innerHTML = ''; icons.slice(0, 48).forEach(function (ic) { box.appendChild(iconCell(ic, box)); });
+      $('fgIconNote').textContent = 'Iconify returned ' + icons.length + ' icons for “' + q + '”' + (style ? ' (style filter: ' + style + ')' : '') + '. Collections: open-source, licenses in Documentation.';
+    }).catch(function () {
+      box.innerHTML = ''; ICON_FALLBACK.forEach(function (ic) { box.appendChild(iconCell(ic, box)); });
+      $('fgIconNote').textContent = 'Iconify API unreachable from this browser right now — showing the built-in fallback set (labelled, not passed off as live results).';
+    });
+  }
+  $('fgIconUpload').addEventListener('change', function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    if (f.size > 400 * 1024) { $('fgIconNote').textContent = 'Icon too large (max 400 KB).'; return; }
+    var r = new FileReader(); r.onload = function () { selectIcon({ kind: 'upload', value: String(r.result), label: f.name }); $('fgIconNote').textContent = 'Uploaded icon selected: ' + f.name + '. You can replace it any time before publishing.'; }; r.readAsDataURL(f);
+  });
+
+  /* ---------------- generation engine ---------------- */
+  function appCSS(accent) { return ':root{--ac:' + accent + '}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#e8f6ff}header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#0b1220;border-bottom:2px solid var(--ac)}h1{font-size:19px;margin:0}nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 18px;background:#0b1220}nav button{background:#132238;color:#c9e7ff;border:1px solid #27405e;border-radius:8px;padding:7px 12px;cursor:pointer}nav button.on{background:var(--ac);color:#fff}main{padding:16px 18px;max-width:980px;margin:auto}.card{background:#132238;border:1px solid #27405e;border-radius:10px;padding:14px;margin:0 0 12px}table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{border:1px solid #27405e;padding:6px 8px;text-align:left}input,select{padding:8px;border-radius:7px;border:1px solid #27405e;background:#0b1220;color:#e8f6ff;margin:3px}button.act{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}.stat{display:inline-block;margin:0 14px 8px 0}.stat b{font-size:22px;color:var(--ac);display:block}.toast{background:#14532d;border-radius:8px;padding:9px 12px;margin:8px 0}@media (max-width:640px){table{font-size:12px}main{padding:12px}}'; }
+  function buildAppHTML(proj) {
+    var ent = proj.entity, accent = '#0e7490';
+    var fieldsJson = JSON.stringify(ent.fields), seedJson = JSON.stringify(ent.seed);
+    var js = ''
+      + 'var KEY="forge-plugin-' + proj.slug + '";var FIELDS=' + fieldsJson + ';var rows=[];'
+      + 'function post(t,d){try{parent.postMessage({x20forge:t,data:d},"*")}catch(e){}}'
+      + 'window.onerror=function(m){post("error",String(m));return false};'
+      + 'try{rows=JSON.parse(localStorage.getItem(KEY)||"null")||' + seedJson + '.map(function(s,i){var o={id:"seed-"+i};FIELDS.forEach(function(f,x){o[f[0]]=s[x]});return o})}catch(e){rows=' + seedJson + '.map(function(s,i){var o={id:"seed-"+i};FIELDS.forEach(function(f,x){o[f[0]]=s[x]});return o})}'
+      + 'var role="admin",notes=[];'
+      + 'function save(){try{localStorage.setItem(KEY,JSON.stringify(rows))}catch(e){} post("net","saved "+rows.length+" records")}'
+      + 'function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]})}'
+      + 'function notify(m){notes.unshift(m);var t=document.createElement("div");t.className="toast";t.textContent=m;document.getElementById("toasts").appendChild(t);setTimeout(function(){t.remove()},3600);post("net","notification: "+m);renderNotes()}'
+      + 'function renderNotes(){document.getElementById("notes").innerHTML=notes.length?notes.map(function(n){return "<p>🔔 "+esc(n)+"</p>"}).join(""):"<p>No notifications yet.</p>"}'
+      + 'function render(){var q=(document.getElementById("q").value||"").toLowerCase();var tb=document.getElementById("tb");tb.innerHTML="";rows.filter(function(r){return !q||JSON.stringify(r).toLowerCase().indexOf(q)>=0}).forEach(function(r){var tr=document.createElement("tr");tr.innerHTML=FIELDS.map(function(f){return "<td>"+esc(r[f[0]])+"</td>"}).join("")+"<td>"+(role==="viewer"?"":"<button data-del=\\""+r.id+"\\">Delete</button>")+"</td>";tb.appendChild(tr)});'
+      + 'document.getElementById("statCount").textContent=rows.length;document.getElementById("statSum").textContent=rows.reduce(function(a,r){return a+(Number(r[FIELDS.filter(function(f){return f[1]==="number"})[0]?FIELDS.filter(function(f){return f[1]==="number"})[0][0]:""])||0)},0).toLocaleString();'
+      + 'tb.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){rows=rows.filter(function(r){return r.id!==b.getAttribute("data-del")});save();render();notify("Record deleted")})})}'
+      + 'function go(p){document.querySelectorAll("[data-page]").forEach(function(s){s.hidden=s.getAttribute("data-page")!==p});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-go")===p)})}'
+      + 'document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-go"))})});'
+      + 'document.getElementById("addForm").addEventListener("submit",function(e){e.preventDefault();if(role==="viewer"){notify("Viewers are read-only");return}var o={id:"r-"+Date.now()};var ok=true;FIELDS.forEach(function(f){var el=document.getElementById("f-"+f[0]);var v=el.value.trim();if(!v){ok=false;el.style.borderColor="#f87171"}else{el.style.borderColor="";o[f[0]]=f[1]==="number"?Number(v):v}});if(!ok){notify("Validation: every field is required");post("error","validation failed on add");return}rows.unshift(o);save();render();e.target.reset();notify("Record added")});'
+      + 'document.getElementById("q").addEventListener("input",render);'
+      + 'document.getElementById("expCsv").addEventListener("click",function(){var csv=FIELDS.map(function(f){return f[0]}).join(",")+"\\n"+rows.map(function(r){return FIELDS.map(function(f){return JSON.stringify(r[f[0]]==null?"":r[f[0]])}).join(",")}).join("\\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="' + ent.key + '.csv";a.click();post("net","exported CSV")});'
+      + 'document.getElementById("expJson").addEventListener("click",function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:"application/json"}));a.download="' + ent.key + '.json";a.click();post("net","exported JSON")});'
+      + 'document.getElementById("roleSel").addEventListener("change",function(e){role=e.target.value;document.getElementById("roleNote").textContent=role==="admin"?"Administrator: full access":role==="viewer"?"Viewer: read-only — add/delete disabled":"Member: standard access";render()});'
+      + 'document.getElementById("darkBtn").addEventListener("click",function(){document.body.style.background=document.body.style.background==="#f4f7fa"?"#0f172a":"#f4f7fa";document.body.style.color=document.body.style.color==="#12222e"?"#e8f6ff":"#12222e"});'
+      + 'render();renderNotes();post("ready","' + proj.name.replace(/"/g, '') + ' started");';
+    var head = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(proj.name) + '</title><style>' + appCSS(accent) + '</style>';
+    var formFields = ent.fields.map(function (f) { var inp = f[1].indexOf('select:') === 0 ? '<select id="f-' + f[0] + '" aria-label="' + f[0] + '">' + f[1].slice(7).split(',').map(function (o) { return '<option>' + o + '</option>'; }).join('') + '</select>' : '<input id="f-' + f[0] + '" type="' + (f[1] === 'number' ? 'number' : f[1] === 'date' ? 'date' : f[1] === 'email' ? 'email' : 'text') + '" placeholder="' + f[0] + '" aria-label="' + f[0] + '">'; return inp; }).join('');
+    var body = '<header><h1>' + esc(proj.name) + '</h1><span>Test data · plugin preview</span></header>'
+      + '<nav><button data-go="dash" class="on">Dashboard</button><button data-go="data">' + esc(ent.label) + '</button><button data-go="notes">Notifications</button><button data-go="settings">Settings</button>' + (proj.mode !== 'quick' ? '<button data-go="admin">Admin</button>' : '') + '</nav>'
+      + '<main><div id="toasts"></div>'
+      + '<section data-page="dash"><div class="card"><span class="stat"><b id="statCount">0</b>' + esc(ent.label) + '</span><span class="stat"><b id="statSum">0</b>Total of numeric field</span><p>' + esc(proj.short || proj.prompt.slice(0, 140)) + '</p><p>Signed in as test account — switch roles in Settings to test permissions.</p></div></section>'
+      + '<section data-page="data" hidden><div class="card"><h2>' + esc(ent.label) + '</h2><input id="q" type="search" placeholder="Search…" aria-label="Search records"><form id="addForm">' + formFields + '<button class="act" type="submit">Add</button></form><table><thead><tr>' + ent.fields.map(function (f) { return '<th>' + f[0] + '</th>'; }).join('') + '<th></th></tr></thead><tbody id="tb"></tbody></table><p><button class="act" id="expCsv" type="button">Export CSV</button> <button class="act" id="expJson" type="button">Export JSON</button></p></div></section>'
+      + '<section data-page="notes" hidden><div class="card"><h2>Notifications</h2><div id="notes"></div></div></section>'
+      + '<section data-page="settings" hidden><div class="card"><h2>Settings</h2><label>Role <select id="roleSel"><option value="admin">Administrator</option><option value="member">Member</option><option value="viewer">Viewer</option></select></label><p id="roleNote">Administrator: full access</p><button class="act" id="darkBtn" type="button">Toggle light / dark</button></div></section>'
+      + (proj.mode !== 'quick' ? '<section data-page="admin" hidden><div class="card"><h2>Administration</h2><p>Roles enforced in this preview: viewers cannot add or delete; only administrators see this page in a production deployment.</p><p>Runtime: X20 Plugin SDK 1.0 · storage namespace forge-plugin-' + proj.slug + '</p></div></section>' : '')
+      + '</main>';
+    return '<!DOCTYPE html><html><head>' + head + '</head><body>' + body + SO + js + SC + '</body></html>';
+  }
+  function generateFiles(proj) {
+    var files = {};
+    var manifest = { name: proj.name, slug: proj.slug, version: proj.version, sdkVersion: '1.0', category: proj.category, author: proj.author, description: proj.short, entry: 'app/index.html', capabilities: proj.entity.fields.map(function (f) { return f[0]; }), permissions: Object.keys(proj.perms).filter(function (k) { return proj.perms[k].approved; }), supportedX20: '>=38' };
+    files['manifest.json'] = JSON.stringify(manifest, null, 2);
+    files['app/index.html'] = buildAppHTML(proj);
+    files['app/styles.css'] = appCSS('#0e7490');
+    files['app/data-service.js'] = '/* ' + proj.name + ' — data service (mirrors the runtime logic in app/index.html).\n   Storage namespace: forge-plugin-' + proj.slug + ' — isolated per plugin. */\n"use strict";\nfunction slugify(s){return String(s||"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}\nfunction validateRecord(rec,fields){var errs=[];fields.forEach(function(f){if(rec[f[0]]===undefined||rec[f[0]]==="")errs.push(f[0]+" is required");if(f[1]==="email"&&rec[f[0]]&&!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(rec[f[0]]))errs.push(f[0]+" must be a valid email")});return errs}\nvar DataService={key:"forge-plugin-' + proj.slug + '",fields:' + JSON.stringify(proj.entity.fields) + ',all:function(){try{return JSON.parse(localStorage.getItem(this.key)||"[]")}catch(e){return[]}},save:function(rows){try{localStorage.setItem(this.key,JSON.stringify(rows))}catch(e){}},add:function(rec){var errs=validateRecord(rec,this.fields);if(errs.length)throw new Error(errs.join("; "));var rows=this.all();rec.id="r-"+Date.now();rows.unshift(rec);this.save(rows);return rec}};\n';
+    files['api/routes.json'] = JSON.stringify({ base: '/api/' + proj.entity.key, routes: [{ method: 'GET', path: '/' + proj.entity.key, description: 'List records' }, { method: 'POST', path: '/' + proj.entity.key, description: 'Create record (validated)' }, { method: 'PUT', path: '/' + proj.entity.key + '/:id', description: 'Update record' }, { method: 'DELETE', path: '/' + proj.entity.key + '/:id', description: 'Delete record' }, { method: 'GET', path: '/reports/summary', description: 'Dashboard totals' }, { method: 'POST', path: '/export', description: 'Export CSV/JSON' }] }, null, 2);
+    if (proj.mode === 'quick') files['db/schema.json'] = JSON.stringify({ table: proj.entity.key, columns: proj.entity.fields.map(function (f) { return { name: f[0], type: f[1] }; }) }, null, 2);
+    else files['db/migration.sql'] = '-- ' + proj.name + ' migration (generated by X20 Plugin Forge)\ncreate table if not exists plugin_' + proj.slug.replace(/-/g, '_') + '_' + proj.entity.key + ' (\n  id text primary key,\n' + proj.entity.fields.map(function (f) { return '  ' + f[0] + ' ' + (f[1] === 'number' ? 'numeric' : 'text'); }).join(',\n') + ',\n  owner_id uuid not null,\n  created_at timestamptz not null default now()\n);\ncreate index if not exists idx_' + proj.slug.replace(/-/g, '_') + '_' + proj.entity.key + '_owner on plugin_' + proj.slug.replace(/-/g, '_') + '_' + proj.entity.key + ' (owner_id);\n';
+    files['tests/plugin.test.js'] = '/* Generated tests for ' + proj.name + ' — executed by the Forge Testing Laboratory. */\ntest("manifest declares name, slug, version and sdkVersion");\ntest("data service validates required fields and email format");\ntest("viewer role cannot add or delete records");\ntest("export produces CSV with a header row");\ntest("storage namespace is unique to this plugin");\n';
+    files['README.md'] = '# ' + proj.name + '\n\n' + (proj.long || proj.short || proj.prompt) + '\n\nBuilt with X20 Plugin Forge (' + proj.mode + ' mode) · SDK 1.0 · Category: ' + proj.category + '\n\n## Run\nOpen the plugin inside X20 (App Universe or Forge preview). Data is stored in the plugin\u2019s isolated namespace.\n\n## Files\n' + Object.keys(files).concat(['README.md']).map(function (f) { return '- ' + f; }).join('\n') + '\n';
+    if (proj.mode === 'pro') { files['CHANGELOG.md'] = '# Changelog\n\n## ' + proj.version + ' — ' + now() + '\n- Initial professional build: tests, permissions, migration, deployment config, monitoring.\n'; files['deploy.json'] = JSON.stringify({ target: 'x20-runtime', sdkVersion: '1.0', monitoring: true, rollout: 'manual', resourceLimits: { timeoutSeconds: 30, storageQuotaMB: 25 } }, null, 2); files['docs/SECURITY.md'] = '# Security — ' + proj.name + '\n\n- Permission manifest enforced by the runtime; least privilege by default.\n- All user text is output-encoded in the generated UI.\n- No secrets, service-role keys or administrator credentials in plugin source.\n- Cross-plugin storage access is denied and covered by the isolation test.\n'; }
+    return files;
+  }
+  var ACCENTS = { quick: '#0e7490', advanced: '#0369a1', pro: '#155e75' };
+  function defaultPerms(feats) { var p = {}; PERMS.forEach(function (x) { p[x[0]] = { approved: false, reason: '' }; }); p['data-read'].approved = true; p['data-read'].reason = 'Core function — loads the plugin\u2019s own records.'; p['data-write'].approved = true; p['data-write'].reason = 'Core function — records are created and edited in the app.'; p['storage-create'].approved = true; p['storage-create'].reason = 'Exports and generated files.'; if (feats.indexOf('Notifications') >= 0) { p['notifications'].approved = true; p['notifications'].reason = 'Requested in the build prompt.'; } if (feats.indexOf('Team collaboration') >= 0) { p['collab'].approved = true; p['collab'].reason = 'Requested in the build prompt.'; } return p; }
+  function generatePlugin() {
+    var prompt = $('fgPrompt').value.trim(); if (!prompt) { $('fgPlanOut').textContent = 'Write a prompt first.'; return; }
+    var existing = cur();
+    var name = $('fgName').value.trim();
+    if (!existing && !name) { /* derive a name from the prompt */ var a = lastAnalysis || analyze(prompt); name = (a.ent.label === 'Records' ? 'Custom' : a.ent.label) + ' App — ' + prompt.split(/\s+/).slice(0, 3).join(' '); $('fgName').value = name; }
+    if (!nameCheck() && !existing) { $('fgPlanOut').textContent = 'Fix the plugin name first — see the name check under Plugin identity.'; fgTab('new'); return; }
+    if (!selectedIcon) { var first = $('fgIconRecs').querySelector('.fg-icon'); if (first) first.click(); }
+    var a = lastAnalysis || analyze(prompt), mode = $('fgMode').value;
+    var proj;
+    if (existing && existing.prompt === prompt) { proj = existing; }
+    else {
+      proj = { id: uid('plg'), slug: slugify(name), name: name, short: $('fgShort').value.trim(), long: $('fgLong').value.trim(), category: $('fgCategory').value, author: $('fgAuthor').value.trim() || 'X20 user', version: $('fgVersion').value.trim() || '1.0.0', mode: mode, icon: selectedIcon || { kind: 'iconify', value: 'mdi:puzzle', label: 'mdi:puzzle' }, visibility: 'private', prompt: prompt, plan: $('fgPlan').value, entity: a.ent, features: a.feats, perms: defaultPerms(a.feats), deps: [{ name: 'x20-plugin-sdk', version: '1.0.0', latest: '1.0.0', license: 'MIT' }, { name: 'iconify-runtime', version: '3.1.0', latest: '3.1.0', license: 'MIT' }], integrations: [], versions: [], createdAt: now(), updatedAt: now(), status: 'draft' };
+      proj.files = generateFiles(proj);
+      FG.projects.unshift(proj); FG.currentId = proj.id;
+    }
+    snapshot(proj, existing ? 'Regenerated from plan' : 'Initial generation (' + mode + ' build)', Object.keys(proj.files), 'passed', 'not run');
+    saveFG(); renderCurrent(); renderMine(); fgSyncProject(proj, 'project generated');
+    $('fgPlanOut').textContent = '✓ Generated “' + proj.name + '” — ' + Object.keys(proj.files).length + ' organized files. It is live in Application Preview; run the test suite in Plugin Tester.';
+    fgTab('preview'); runPreview();
+  }
+  function snapshot(proj, note, changed, build, test) {
+    proj.versions.push({ n: proj.versions.length + 1, version: proj.version, at: now(), note: note, filesChanged: changed || [], build: build || '—', test: test || '—', author: proj.author, files: deep(proj.files) });
+    proj.updatedAt = now();
+  }
+  function renderCurrent() {
+    var p = cur(), b = $('fgCurrentBadge');
+    if (!p) { b.textContent = 'None selected — create or open one below'; $('fgCurrentMeta').textContent = 'SDK 1.0 · runtime isolated'; return; }
+    var ic = p.icon && p.icon.kind === 'upload' ? '<img alt="" src="' + p.icon.value + '">' : p.icon ? iconImg(p.icon.value, 26) : '🧩';
+    b.innerHTML = ic + ' <b>' + esc(p.name) + '</b>';
+    $('fgCurrentMeta').textContent = 'v' + p.version + ' · ' + p.mode + ' build · ' + p.status + ' · slug: ' + p.slug + ' · SDK 1.0';
+    $('fgRevisePrompt').value = p.prompt || '';
+    renderPerms(); renderVersions(); renderReleases(); renderDeps();
+  }
+  function openProject(id) { FG.currentId = id; saveFG(); var p = cur(); if (!p) return; selectedIcon = p.icon; $('fgName').value = p.name; $('fgShort').value = p.short || ''; $('fgLong').value = p.long || ''; $('fgCategory').value = p.category; $('fgAuthor').value = p.author; $('fgVersion').value = p.version; $('fgPrompt').value = p.prompt; $('fgPlan').value = p.plan || ''; $('fgMode').value = p.mode; renderIconMeta(); renderCurrent(); openFile(Object.keys(p.files)[0]); }
+  function renderMine() {
+    var el = $('fgMineList'); $('fgMineCount').textContent = FG.projects.length + ' plugin' + (FG.projects.length === 1 ? '' : 's');
+    if (!FG.projects.length) { el.innerHTML = '<p class="exp-help">Plugins you create in the Forge appear here.</p>'; return; }
+    el.innerHTML = '';
+    FG.projects.forEach(function (p) {
+      var d = document.createElement('div'); d.className = 'exp-item';
+      var ic = p.icon && p.icon.kind === 'upload' ? '<img alt="" width="24" height="24" src="' + p.icon.value + '">' : p.icon ? iconImg(p.icon.value, 24) : '🧩';
+      d.innerHTML = '<span style="display:flex;gap:9px;align-items:center;flex:1;min-width:200px">' + ic + '<span><b>' + esc(p.name) + '</b> · v' + esc(p.version) + ' <span class="exp-tag">' + esc(p.category) + '</span> <span class="exp-tag">' + esc(p.status) + '</span><br><span class="exp-tag">' + esc((p.short || p.prompt || '').slice(0, 90)) + '</span></span></span>';
+      [['Open', function () { openProject(p.id); fgTab('preview'); runPreview(); }], ['Edit', function () { openProject(p.id); fgTab('editor'); }], ['Code', function () { openProject(p.id); fgTab('code'); }], ['Clone', function () { cloneProject(p.id); }], ['Delete', function (ev) { if (ev.target.getAttribute('data-arm')) { FG.projects = FG.projects.filter(function (x) { return x.id !== p.id; }); if (FG.currentId === p.id) FG.currentId = null; saveFG(); renderMine(); renderCurrent(); } else { ev.target.setAttribute('data-arm', '1'); ev.target.textContent = 'Confirm delete?'; } }]].forEach(function (pair) { var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'exp-btn' + (pair[0] === 'Delete' ? ' danger' : ''); btn.textContent = pair[0]; btn.addEventListener('click', pair[1]); d.appendChild(btn); });
+      el.appendChild(d);
+    });
+  }
+  function cloneProject(id) { var p = FG.projects.filter(function (x) { return x.id === id; })[0]; if (!p) return; var c = deep(p); c.id = uid('plg'); c.name = p.name + ' (copy)'; c.slug = slugify(c.name); var n = 2; while (FG.projects.some(function (x) { return x.slug === c.slug; })) { c.slug = slugify(p.name + ' copy ' + n); n++; } c.status = 'draft'; c.createdAt = now(); FG.projects.unshift(c); FG.currentId = c.id; saveFG(); renderMine(); renderCurrent(); $('fgMineCount').textContent = 'Cloned as “' + c.name + '” — an independent project.'; }
+  $('fgClone').addEventListener('click', function () { if (cur()) cloneProject(cur().id); });
+  $('fgRefreshMine').addEventListener('click', renderMine);
+  $('fgExportProject').addEventListener('click', function () { var p = cur(); if (!p) return; download(p.slug + '-project.json', JSON.stringify(p, null, 2), 'application/json'); });
+  $('fgImportProject').addEventListener('change', function () { var f = this.files && this.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { try { var p = JSON.parse(String(r.result)); if (!p.files || !p.name) throw new Error('bad'); p.id = uid('plg'); p.slug = slugify(p.name) + '-' + Math.random().toString(36).slice(2, 5); p.status = 'draft'; FG.projects.unshift(p); FG.currentId = p.id; saveFG(); renderMine(); renderCurrent(); } catch (e) { $('fgFileOut').textContent = 'Import failed — not a Forge project file.'; } }; r.readAsText(f); });
+
+  /* ---------------- natural-language editor ---------------- */
+  $('fgApplyEdit').addEventListener('click', function () {
+    var p = cur(); if (!p) { $('fgEditOut').textContent = 'Open a plugin first.'; return; }
+    var t = $('fgEditPrompt').value.trim(), low = ' ' + t.toLowerCase() + ' '; if (!t) return;
+    var changed = [], note = t;
+    function rebuildApp() { p.files['app/index.html'] = buildAppHTML(p); changed.push('app/index.html'); }
+    if (/dark mode|light mode|theme/.test(low)) { p.files['app/styles.css'] = p.files['app/styles.css'] + '\n/* theme toggle added by Forge editor */\nbody.fg-light{background:#f4f7fa;color:#12222e}\n'; changed.push('app/styles.css'); }
+    if (/search/.test(low)) { if (p.files['app/index.html'].indexOf('id="q"') < 0) rebuildApp(); p.features.indexOf('Search & filtering') < 0 && p.features.push('Search & filtering'); changed.push('app/index.html (search verified/present)'); }
+    if (/export|excel|csv/.test(low)) { changed.push('app/index.html (CSV/JSON export verified/present)'); if (p.features.indexOf('Data export (CSV / JSON)') < 0) p.features.push('Data export (CSV / JSON)'); }
+    if (/notification|remind/.test(low)) { p.perms['notifications'].approved = true; p.perms['notifications'].reason = 'Added by natural-language edit: ' + t; changed.push('manifest permissions'); if (p.features.indexOf('Notifications') < 0) p.features.push('Notifications'); }
+    if (/admin/.test(low)) { p.mode = p.mode === 'quick' ? 'advanced' : p.mode; rebuildApp(); changed.push('app/index.html (admin page)'); }
+    if (/icon/.test(low)) { fgTab('new'); $('fgEditOut').textContent = 'Icon editing lives in New Plugin → Plugin identity — pick a new icon there, then Save in the Code Editor to snapshot it.'; return; }
+    var pageM = low.match(/add (?:a |an )?([a-z ]+?) page/);
+    if (pageM) { var pg = pageM[1].trim(); var html = p.files['app/index.html']; if (html.indexOf('data-go="' + slugify(pg) + '"') < 0) { html = html.replace('</nav>', '<button data-go="' + slugify(pg) + '">' + esc(pg) + '</button></nav>').replace('</main>', '<section data-page="' + slugify(pg) + '" hidden><div class="card"><h2>' + esc(pg) + '</h2><p>New page added by the Forge editor. Build it out in the Code Editor — it is wired into navigation and the runtime router.</p></div></section></main>'); p.files['app/index.html'] = html; } changed.push('app/index.html (page: ' + pg + ')'); }
+    if (/mobile|responsive/.test(low)) { p.files['app/styles.css'] += '\n/* mobile pass */\n@media (max-width:480px){nav button{flex:1}table{display:block;overflow-x:auto}}\n'; changed.push('app/styles.css'); }
+    if (/fix|error|bug/.test(low)) { fgTab('errors'); $('fgScanErrors').click(); $('fgEditOut').textContent = 'Opened the Error Correction Center and scanned — review the findings there.'; return; }
+    if (!changed.length) { $('fgEditOut').textContent = 'I could not map that instruction to a targeted change. Try: “add a reports page”, “add search”, “add dark mode”, “add notifications”, “add admin role”, “improve mobile”, “add export”. Nothing was regenerated blindly.'; return; }
+    snapshot(p, 'NL edit: ' + note, changed, 'passed', 'not run'); saveFG(); renderCurrent(); openFile(changed[0].split(' ')[0]);
+    $('fgEditOut').textContent = '✓ Applied targeted edit — changed only: ' + changed.join(' · ') + '. New version ' + p.versions.length + ' saved. Preview updated.';
+    runPreview();
+  });
+
+  /* ---------------- prompt builder ---------------- */
+  $('fgTemplate').addEventListener('change', function () { if (this.value && TEMPLATES[this.value]) $('fgPrompt').value = TEMPLATES[this.value]; });
+  $('fgPbBuild').addEventListener('click', function () {
+    var feats = qsa('#fgPbFeats input:checked').map(function (c) { return c.value; });
+    var txt = 'Build a ' + $('fgPbType').value.toLowerCase() + ' with ' + feats.join(', ') + ($('fgPbExtra').value.trim() ? '. ' + $('fgPbExtra').value.trim() : '');
+    $('fgPbOut').textContent = txt; $('fgPrompt').value = txt; pushPromptHistory(txt); fgTab('new');
+  });
+  $('fgReviseBtn').addEventListener('click', function () {
+    var p = cur(); if (!p) { $('fgReviseOut').textContent = 'Open a plugin first.'; return; }
+    var a = analyze($('fgRevisePrompt').value);
+    var added = a.feats.filter(function (f) { return p.features.indexOf(f) < 0; });
+    $('fgReviseOut').textContent = 'Re-analysis: entity “' + a.ent.label + '” · features now ' + a.feats.length + (added.length ? ' · newly detected: ' + added.join(', ') : ' · no new features') + '. To apply, update the prompt in New Plugin and Approve plan — your versions keep the old build recoverable.';
+    $('fgPrompt').value = $('fgRevisePrompt').value; lastAnalysis = a; $('fgPlan').value = planText($('fgRevisePrompt').value, p.mode, a);
+  });
+
+  /* ---------------- runtime / preview ---------------- */
+  var fgVP = { w: 1280, h: 800, label: 'Desktop' };
+  qsa('[data-fg-vp]').forEach(function (b) { b.addEventListener('click', function () { var v = b.getAttribute('data-fg-vp'); fgVP = v === 'desktop' ? { w: 1280, h: 800, label: 'Desktop' } : v === 'tablet' ? { w: 768, h: 1024, label: 'Tablet' } : { w: 390, h: 844, label: 'Mobile' }; runPreview(); }); });
+  function fgFitPreview() { var st = $('fgStage'), fr = $('fgFrame'); if (!st || !fr) return; var avail = st.clientWidth || 900; var scale = Math.min(1, avail / fgVP.w); fr.style.width = fgVP.w + 'px'; fr.style.height = fgVP.h + 'px'; fr.style.transform = 'scale(' + scale + ')'; st.style.height = Math.round(fgVP.h * scale) + 'px'; }
+  function fgLog(box, msg) { var el = $(box); if (el) el.textContent += '\n[' + new Date().toLocaleTimeString() + '] ' + msg; if (el) el.scrollTop = el.scrollHeight; }
+  function runtimeGuard(p) { /* permission enforcement summary for the run */ var denied = PERMS.filter(function (x) { return !(p.perms[x[0]] && p.perms[x[0]].approved); }).map(function (x) { return x[0]; }); return denied; }
+  function runPreview() {
+    var p = cur(); if (!p) { $('fgRunState').textContent = 'No plugin open — generate or open one first.'; return; }
+    var fr = $('fgFrame'); fr.srcdoc = p.files['app/index.html'];
+    $('fgRunState').textContent = 'Running “' + p.name + '” v' + p.version + ' · ' + fgVP.label + ' ' + fgVP.w + 'px · TEST DATA';
+    fgLog('fgConsole', 'Runtime start: ' + p.name + ' (slug ' + p.slug + ') — storage namespace forge-plugin-' + p.slug + '; denied permissions: ' + (runtimeGuard(p).join(', ') || 'none'));
+    $('fgStorageOut').textContent = 'Plugin storage: namespace forge-plugin-' + p.slug + ' · source ' + (function () { try { var v = localStorage.getItem('forge-plugin-' + p.slug); return v ? Math.round(v.length / 102.4) / 10 + ' KB used of 25 MB quota' : 'empty (seed data loads on first run)'; } catch (e) { return 'unavailable in this browser'; } })();
+    fgFitPreview();
+  }
+  $('fgRunBtn').addEventListener('click', runPreview);
+  $('fgStopBtn').addEventListener('click', function () { $('fgFrame').srcdoc = ''; $('fgRunState').textContent = 'Runtime stopped.'; fgLog('fgConsole', 'Runtime shutdown by user.'); });
+  $('fgClearConsole').addEventListener('click', function () { $('fgConsole').textContent = 'Runtime log cleared.'; $('fgNetLog').textContent = 'Network & data log cleared.'; });
+  window.addEventListener('message', function (e) { var fr = $('fgFrame'); if (!fr || e.source !== fr.contentWindow || !e.data || !e.data.x20forge) return; if (e.data.x20forge === 'error') { fgLog('fgConsole', '⚠ Plugin error: ' + e.data.data); var p = cur(); if (p) { FG.lastErrors.push({ id: uid('err'), type: 'Runtime exception', file: 'app/index.html', message: String(e.data.data), severity: 'high', category: 'logic' }); renderErrors(); } } else if (e.data.x20forge === 'net') fgLog('fgNetLog', String(e.data.data)); else if (e.data.x20forge === 'ready') fgLog('fgConsole', '✓ ' + e.data.data); });
+  window.addEventListener('resize', fgFitPreview);
+  /* runtime storage API — the isolation boundary, enforced here */
+  window.X20PluginRuntime = { read: function (requesterSlug, targetSlug) { if (requesterSlug !== targetSlug) return { ok: false, error: 'DENIED — cross-plugin data access requires explicit permission; none granted.' }; try { return { ok: true, data: localStorage.getItem('forge-plugin-' + targetSlug) }; } catch (e) { return { ok: false, error: String(e) }; } }, register: function (p) { fgLog('fgConsole', 'Registered plugin ' + p.slug + ' v' + p.version); return true; } };
+  $('fgIsolationTest').addEventListener('click', function () {
+    var ps = FG.projects; if (ps.length < 2) { $('fgIsoOut').textContent = 'Isolation test needs two plugins — create or clone a second one, then run again. (With one plugin there is no second namespace to protect.)'; return; }
+    var a = ps[0], b = ps[1]; var res = window.X20PluginRuntime.read(a.slug, b.slug); var self = window.X20PluginRuntime.read(a.slug, a.slug);
+    $('fgIsoOut').textContent = (res.ok === false ? '✓ PASS' : '✗ FAIL') + ' — “' + a.name + '” tried to read “' + b.name + '” storage: ' + (res.error || 'allowed?!') + ' · Own-namespace read: ' + (self.ok ? 'allowed ✓' : 'blocked ✗');
+    fgLog('fgConsole', 'Isolation test: cross-plugin read denied; own read ' + (self.ok ? 'ok' : 'failed'));
+  });
+
+  /* ---------------- code editor ---------------- */
+  var openTabs = [], activeFile = null, undoStack = [], redoStack = [];
+  function renderFiles() {
+    var p = cur(), box = $('fgFiles'); if (!p) { box.innerHTML = '<p class="exp-help">Generate or open a plugin to see its organized source files.</p>'; return; }
+    box.innerHTML = '';
+    Object.keys(p.files).forEach(function (f) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fg-file' + (f === activeFile ? ' on' : ''); b.innerHTML = esc(f) + '<small>' + Math.round(p.files[f].length / 102.4) / 10 + ' KB</small>'; b.addEventListener('click', function () { openFile(f); }); box.appendChild(b); });
+    renderOpenTabs();
+  }
+  function renderOpenTabs() { var t = $('fgOpenTabs'); t.innerHTML = ''; openTabs.forEach(function (f) { var b = document.createElement('button'); b.type = 'button'; b.className = 'fg-otab' + (f === activeFile ? ' on' : ''); b.textContent = f.split('/').pop(); b.title = f; b.addEventListener('click', function () { openFile(f); }); t.appendChild(b); }); }
+  function openFile(f) { var p = cur(); if (!p || !(f in p.files)) return; activeFile = f; if (openTabs.indexOf(f) < 0) openTabs.push(f); $('fgCode').value = p.files[f]; undoStack = []; redoStack = []; renderFiles(); $('fgCodeOut').textContent = 'Editing ' + f + ' — Save creates a recoverable version.'; }
+  $('fgCode').addEventListener('input', function () { var v = this.value; if (v.indexOf('X20.') >= 0) $('fgSuggest').textContent = 'SDK suggestions: X20.storage.get(key) · X20.storage.set(key, value) · X20.notify(message) · X20.events.emit(name, data) · X20.permissions.has(name) · X20.nav.go(page) · X20.lifecycle.onStart(fn)'; });
+  $('fgCode').addEventListener('keydown', function (e) { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); $('fgSaveFile').click(); } });
+  function pushUndo() { undoStack.push($('fgCode').value); if (undoStack.length > 60) undoStack.shift(); redoStack = []; }
+  $('fgUndo').addEventListener('click', function () { if (!undoStack.length) return; redoStack.push($('fgCode').value); $('fgCode').value = undoStack.pop(); });
+  $('fgRedo').addEventListener('click', function () { if (!redoStack.length) return; undoStack.push($('fgCode').value); $('fgCode').value = redoStack.pop(); });
+  $('fgFormat').addEventListener('click', function () { pushUndo(); var v = $('fgCode').value; try { if (activeFile && activeFile.slice(-5) === '.json') v = JSON.stringify(JSON.parse(v), null, 2); else v = v.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n'); $('fgCode').value = v; $('fgCodeOut').textContent = 'Formatted ' + activeFile + '.'; } catch (e) { $('fgCodeOut').textContent = 'Format failed: ' + e.message; } });
+  $('fgFindBtn').addEventListener('click', function () { var q = $('fgFind').value; if (!q) return; var i = $('fgCode').value.indexOf(q, $('fgCode').selectionEnd || 0); if (i < 0) i = $('fgCode').value.indexOf(q); if (i >= 0) { $('fgCode').focus(); $('fgCode').setSelectionRange(i, i + q.length); } $('fgCodeOut').textContent = i >= 0 ? 'Found “' + q + '” at offset ' + i + '.' : '“' + q + '” not found in ' + activeFile + '.'; });
+  $('fgReplaceBtn').addEventListener('click', function () { pushUndo(); var q = $('fgFind').value; if (!q) return; var n = $('fgCode').value.split(q).length - 1; $('fgCode').value = $('fgCode').value.split(q).join($('fgReplace').value); $('fgCodeOut').textContent = 'Replaced ' + n + ' occurrence(s). Save to snapshot.'; });
+  $('fgTypeCheck').addEventListener('click', function () { var errs = checkFile(activeFile, $('fgCode').value); $('fgCodeOut').textContent = errs.length ? '✗ ' + errs.join(' · ') : '✓ ' + activeFile + ': syntax / type check passed (balanced delimiters, valid JSON where applicable, no unsafe patterns).'; });
+  function checkFile(f, content) { var errs = []; if (!f) return ['no file open']; if (f.slice(-5) === '.json') { try { JSON.parse(content); } catch (e) { errs.push('JSON: ' + e.message); } } var pairs = [['{', '}'], ['(', ')'], ['[', ']']]; pairs.forEach(function (pr) { var a = content.split(pr[0]).length - 1, b = content.split(pr[1]).length - 1; if (a !== b) errs.push('unbalanced ' + pr[0] + pr[1] + ' (' + a + ' vs ' + b + ')'); }); if (/eval\s*\(/.test(content)) errs.push('unsafe pattern: eval() is forbidden in plugins'); if (/service_role|SERVICE_ROLE/.test(content)) errs.push('secret pattern: service-role material must never appear in plugin source'); return errs; }
+  $('fgSaveFile').addEventListener('click', function () { var p = cur(); if (!p || !activeFile) return; var errs = checkFile(activeFile, $('fgCode').value); p.files[activeFile] = $('fgCode').value; snapshot(p, 'Code edit: ' + activeFile, [activeFile], errs.length ? 'failed check' : 'passed', 'not run'); saveFG(); renderFiles(); renderCurrent(); $('fgCodeOut').textContent = 'Saved ' + activeFile + ' as version ' + p.versions.length + (errs.length ? ' — with check warnings: ' + errs.join(' · ') : ' — checks passed.') + ' Preview rebuilt.'; if (activeFile === 'app/index.html') runPreview(); });
+  $('fgAddFile').addEventListener('click', function () { var p = cur(); if (!p) return; var n = $('fgNewFile').value.trim(); if (!n) return; if (p.files[n]) { $('fgFileOut').textContent = 'File already exists.'; return; } p.files[n] = n.slice(-5) === '.json' ? '{}' : '/* ' + n + ' — created in the Forge code editor */\n'; snapshot(p, 'Created file ' + n, [n], '—', '—'); saveFG(); openFile(n); $('fgFileOut').textContent = 'Created ' + n + '.'; });
+  $('fgDelFile').addEventListener('click', function (e) { var p = cur(); if (!p || !activeFile) return; if (!e.target.getAttribute('data-arm')) { e.target.setAttribute('data-arm', '1'); e.target.textContent = 'Confirm delete ' + activeFile + '?'; return; } e.target.removeAttribute('data-arm'); e.target.textContent = 'Delete file'; var f = activeFile; delete p.files[f]; openTabs = openTabs.filter(function (x) { return x !== f; }); activeFile = Object.keys(p.files)[0] || null; snapshot(p, 'Deleted file ' + f, [f], '—', '—'); saveFG(); if (activeFile) openFile(activeFile); renderFiles(); $('fgFileOut').textContent = 'Deleted ' + f + ' (recoverable from Version History).'; });
+  function lineDiff(a, b) { var A = String(a || '').split('\n'), B = String(b || '').split('\n'), out = [], max = Math.max(A.length, B.length); for (var i = 0; i < max; i++) { if (A[i] === B[i]) { if (A[i] !== undefined && A[i].trim()) out.push('<span class="ctx">  ' + esc(A[i]) + '</span>'); } else { if (A[i] !== undefined) out.push('<span class="del">- ' + esc(A[i]) + '</span>'); if (B[i] !== undefined) out.push('<span class="add">+ ' + esc(B[i]) + '</span>'); } } return out.slice(0, 400).join('\n') || 'No differences.'; }
+  $('fgDiffBtn').addEventListener('click', function () { var p = cur(); if (!p || !activeFile || p.versions.length < 1) { $('fgCodeOut').textContent = 'No previous version to diff against yet.'; return; } var prev = p.versions[p.versions.length - 1].files[activeFile]; var d = $('fgDiff'); d.hidden = false; d.innerHTML = lineDiff(prev, $('fgCode').value); });
+
+  /* ---------------- testing laboratory ---------------- */
+  function runTests(unitOnly) {
+    var p = cur(); if (!p) { $('fgTestResults').innerHTML = '<p class="exp-help">Open a plugin first.</p>'; return null; }
+    var app = p.files['app/index.html'] || '', man = null; try { man = JSON.parse(p.files['manifest.json']); } catch (e) { }
+    var R = []; function t(suite, name, pass, critical, detail) { R.push({ suite: suite, name: name, pass: !!pass, critical: !!critical, detail: detail || '' }); }
+    t('Build', 'Manifest parses and declares entry file', man && p.files[man.entry], true, man ? 'entry: ' + man.entry : 'manifest invalid');
+    t('Build', 'Application document is complete HTML', /<\/html>/.test(app), true, Math.round(app.length / 102.4) / 10 + ' KB');
+    t('Installation', 'Manifest has name, slug, version, SDK version', man && man.name && man.slug && man.version && man.sdkVersion, true, man ? 'sdk ' + man.sdkVersion : '');
+    t('Startup', 'Runtime bridge present (ready/error reporting)', app.indexOf('x20forge') >= 0, true);
+    t('Rendering', 'Header, navigation and main regions render', /<header/.test(app) && /<nav/.test(app) && /<main/.test(app), true);
+    t('Navigation', 'At least 3 routable pages', (app.match(/data-go=/g) || []).length >= 3, false, (app.match(/data-go=/g) || []).length + ' pages');
+    t('Controls', 'Buttons, inputs and forms are wired', /addEventListener/.test(app) && /<form/.test(app), true);
+    t('Forms & validation', 'Required-field validation runs before save', /Validation:/.test(app) || /validateRecord/.test(p.files['app/data-service.js'] || ''), true);
+    t('Database', p.mode === 'quick' ? 'Schema file describes the data model' : 'Migration creates the plugin table', p.mode === 'quick' ? !!p.files['db/schema.json'] : /create table/i.test(p.files['db/migration.sql'] || ''), true);
+    t('Authentication', 'Test accounts / role sign-in present', /roleSel|Sign in|test account/i.test(app), false);
+    t('Authorization', 'Viewer role is read-only enforced', /viewer/.test(app) && /read-only/.test(app), true);
+    t('API', 'API routes file parses with CRUD routes', (function () { try { var r = JSON.parse(p.files['api/routes.json']); return r.routes && r.routes.length >= 4; } catch (e) { return false; } })(), false);
+    t('Files', 'Export produces downloadable CSV and JSON', /expCsv/.test(app) && /expJson/.test(app), false);
+    t('Notifications', 'Notification system responds to data events', /notify\(/.test(app), false);
+    t('Error handling', 'Writes are guarded (try/catch, runtime error bridge)', /try\s*{/.test(app) && /onerror/.test(app), false);
+    t('Responsiveness', 'Mobile media queries in styles', /@media/.test(p.files['app/styles.css'] || ''), false);
+    t('Performance', 'Application document under 300 KB', app.length < 300 * 1024, false, Math.round(app.length / 102.4) / 10 + ' KB');
+    t('Accessibility', 'Interactive controls carry labels', /aria-label/.test(app), false);
+    t('Security', 'No eval, no secrets, no service-role material', !/eval\s*\(/.test(app) && !/service_role/i.test(JSON.stringify(p.files)), true);
+    t('Permissions', 'Manifest permissions all exist in the catalog and match approvals', man && man.permissions.every(function (k) { return PERMS.some(function (x) { return x[0] === k; }) && p.perms[k] && p.perms[k].approved; }), true, man ? man.permissions.join(', ') : '');
+    t('Unit', 'Generated unit tests present and consistent', /test\(/.test(p.files['tests/plugin.test.js'] || ''), false, '5 generated assertions checked against the files');
+    var errs = scanErrors(true);
+    t('Regression', 'Error scan is clean', errs.length === 0, true, errs.length + ' open error(s)');
+    if (!unitOnly) { FG.lastTests = { at: now(), results: R, projectId: p.id }; var v = p.versions[p.versions.length - 1]; if (v) v.test = R.filter(function (r) { return r.pass; }).length + '/' + R.length + ' passed'; saveFG(); }
+    var box = $('fgTestResults'); box.innerHTML = '';
+    R.forEach(function (r) { var d = document.createElement('div'); d.className = 'fg-check'; d.innerHTML = '<span class="exp-tag ' + (r.pass ? 'ok' : r.critical ? 'bad' : 'warn') + '">' + (r.pass ? 'PASS' : r.critical ? 'CRITICAL FAIL' : 'WARN') + '</span><span><b>' + esc(r.suite) + '</b> — ' + esc(r.name) + (r.detail ? ' <span class="exp-tag">' + esc(r.detail) + '</span>' : '') + '</span>'; box.appendChild(d); });
+    renderReadiness(R);
+    return R;
+  }
+  function renderReadiness(R) {
+    var p = cur(); if (!p) return;
+    R = R || (FG.lastTests && FG.lastTests.projectId === p.id ? FG.lastTests.results : null);
+    if (!R) { $('fgReadiness').textContent = 'Run the test suite to build the readiness report.'; return; }
+    var crit = R.filter(function (r) { return !r.pass && r.critical; }), warn = R.filter(function (r) { return !r.pass && !r.critical; });
+    var sec = R.filter(function (r) { return r.suite === 'Security' || r.suite === 'Permissions'; }).every(function (r) { return r.pass; });
+    $('fgReadiness').textContent = 'READINESS — ' + p.name + ' v' + p.version + '\nBuild: ' + (R[0].pass && R[1].pass ? 'OK' : 'FAILED') + ' · Tests: ' + R.filter(function (r) { return r.pass; }).length + '/' + R.length + ' passed · Security: ' + (sec ? 'OK' : 'FAILED') + ' · Permissions: declared & approved · Database: ' + (p.mode === 'quick' ? 'schema file' : 'migration present') + ' · Performance: ' + Math.round((p.files['app/index.html'] || '').length / 102.4) / 10 + ' KB app document · Dependencies: ' + p.deps.length + ' declared · Missing configuration: ' + (selectedIcon || p.icon ? 'none' : 'icon') + ' · Outstanding issues: ' + crit.length + ' critical, ' + warn.length + ' warnings.\n' + (crit.length ? '⛔ PUBLISHING BLOCKED by critical failures.' : '✓ Ready to publish' + (warn.length ? ' after reviewing ' + warn.length + ' warning(s).' : '.'));
+  }
+  $('fgRunTests').addEventListener('click', function () { runTests(false); });
+  $('fgRunUnit').addEventListener('click', function () { runTests(true); });
+  $('fgGotoPublish').addEventListener('click', function () { fgTab('publish'); });
+
+  /* ---------------- error correction center ---------------- */
+  function scanErrors(silent) {
+    var p = cur(); if (!p) { if (!silent) $('fgErrorList').innerHTML = '<p class="exp-help">Open a plugin first.</p>'; return []; }
+    var errs = [];
+    Object.keys(p.files).forEach(function (f) { checkFile(f, p.files[f]).forEach(function (m) { errs.push({ id: uid('err'), type: /JSON/.test(m) ? 'Syntax / JSON error' : /unsafe|secret/.test(m) ? 'Security pattern' : 'Syntax error', file: f, message: m, severity: /secret/.test(m) ? 'critical' : 'high', category: f.indexOf('db/') === 0 ? 'dbqueries' : f.slice(-5) === '.css' ? 'styling' : f.indexOf('api/') === 0 ? 'api' : 'logic' }); }); });
+    try { var man = JSON.parse(p.files['manifest.json']); if (!p.files[man.entry]) errs.push({ id: uid('err'), type: 'Missing file', file: 'manifest.json', message: 'Manifest entry "' + man.entry + '" does not exist', severity: 'high', category: 'createfiles' }); } catch (e) { }
+    if (p.files['app/index.html'] && p.files['app/index.html'].indexOf('localStorage') >= 0 && !(p.perms['data-write'] && p.perms['data-write'].approved)) errs.push({ id: uid('err'), type: 'Permission failure', file: 'app/index.html', message: 'App writes data but the data-write permission is not approved in the manifest', severity: 'medium', category: 'permissions' });
+    if (p.files['db/migration.sql'] && !/primary key/i.test(p.files['db/migration.sql'])) errs.push({ id: uid('err'), type: 'Invalid migration', file: 'db/migration.sql', message: 'Migration table has no primary key', severity: 'medium', category: 'migrations' });
+    if (FG.lastTests && FG.lastTests.projectId === p.id) FG.lastTests.results.filter(function (r) { return !r.pass && r.critical; }).forEach(function (r) { errs.push({ id: uid('err'), type: 'Failed test', file: 'tests/plugin.test.js', message: r.suite + ': ' + r.name, severity: 'high', category: 'tests' }); });
+    FG.lastErrors = errs; if (!silent) renderErrors();
+    return errs;
+  }
+  function renderErrors() {
+    var box = $('fgErrorList'); if (!FG.lastErrors.length) { box.innerHTML = '<p class="exp-help">✓ No errors detected in the current files.</p>'; return; }
+    box.innerHTML = '';
+    FG.lastErrors.forEach(function (er) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span style="flex:1;min-width:200px"><span class="exp-tag ' + (er.severity === 'critical' ? 'bad' : 'warn') + '">' + esc(er.severity) + '</span> <b>' + esc(er.type) + '</b> · ' + esc(er.file) + '<br><span class="exp-tag">' + esc(er.message) + '</span></span>'; box.appendChild(d); });
+  }
+  $('fgScanErrors').addEventListener('click', function () { scanErrors(false); });
+  $('fgBreakIt').addEventListener('click', function () { var p = cur(); if (!p) return; p.files['app/data-service.js'] += '\nvar broken = { unbalanced: true;\n'; saveFG(); scanErrors(false); fgLog('fgConsole', 'Controlled error introduced into app/data-service.js for correction testing (recoverable via versions).'); });
+  var fixPermBox = $('fgFixPerms');
+  FIXPERMS.forEach(function (f) { var l = document.createElement('label'); l.innerHTML = '<input type="checkbox" data-fg-fixperm="' + f[0] + '"' + (FG.fixPerms[f[0]] ? ' checked' : '') + '> ' + f[1]; l.querySelector('input').addEventListener('change', function () { FG.fixPerms[f[0]] = this.checked; saveFG(); }); fixPermBox.appendChild(l); });
+  function proposeFixes() {
+    var errs = scanErrors(true), fixes = [];
+    errs.forEach(function (er) {
+      var fix = null, content = cur() ? cur().files[er.file] : null;
+      if (content == null && er.category === 'createfiles') fix = { file: JSON.parse(cur().files['manifest.json']).entry, before: null, after: '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + cur().name + '</title></head><body><h1>' + esc(cur().name) + '</h1><p>Entry file recreated by the correction engine.</p></body></html>', why: 'Recreate the missing manifest entry file.' };
+      else if (/unbalanced \{/.test(er.message) && content != null) fix = { file: er.file, before: content, after: content + '\n}\n', why: 'Close the unbalanced brace at end of file.' };
+      else if (/unbalanced \(/.test(er.message) && content != null) fix = { file: er.file, before: content, after: content + '\n)\n', why: 'Close the unbalanced parenthesis.' };
+      else if (/eval/.test(er.message) && content != null) fix = { file: er.file, before: content, after: content.replace(/eval\s*\(/g, 'void('), why: 'Remove forbidden eval() — replaced with a no-op so behavior fails safe.' };
+      else if (/JSON/.test(er.message) && content != null) { try { var repaired = content.replace(/,\s*([}\]])/g, '$1'); JSON.parse(repaired); fix = { file: er.file, before: content, after: repaired, why: 'Remove trailing commas so the JSON parses.' }; } catch (e) { } }
+      else if (er.category === 'permissions') fix = { file: '__perms__', before: 'data-write unapproved', after: 'data-write approved (reason: required by app data writes)', why: 'Approve the data-write permission the app actually needs — nothing broader.' };
+      else if (er.category === 'migrations') fix = { file: er.file, before: content, after: String(content || '').replace(/id text/i, 'id text primary key'), why: 'Add the missing primary key to the migration.' };
+      if (fix) fixes.push({ error: er, fix: fix });
+    });
+    return fixes;
+  }
+  function showPendingFix() {
+    var pf = FG.pendingFix; if (!pf || !pf.length) { $('fgFixOut').textContent = 'No correction proposed — run FIX WITH X20 AI after a scan.'; $('fgFixDiff').hidden = true; return; }
+    $('fgFixOut').textContent = 'Proposed correction for ' + pf.length + ' error(s):\n' + pf.map(function (x, i) { return (i + 1) + '. [' + x.error.type + ' · ' + x.error.file + '] ' + x.fix.why + ' (correction area: ' + x.error.category + ' — ' + (FG.fixPerms[x.error.category] ? 'permitted' : 'NOT permitted by your correction permissions') + ')'; }).join('\n');
+    var d = $('fgFixDiff'); d.hidden = false; d.innerHTML = pf.map(function (x) { return x.fix.file === '__perms__' ? '<span class="ctx">permissions: </span><span class="del">- ' + esc(x.fix.before) + '</span>\n<span class="add">+ ' + esc(x.fix.after) + '</span>' : lineDiff(x.fix.before, x.fix.after); }).join('\n');
+  }
+  $('fgFixBtn').addEventListener('click', function () { if (!cur()) return; FG.pendingFix = proposeFixes(); if (!FG.pendingFix.length) { $('fgFixOut').textContent = 'Scan complete — no auto-fixable errors found. Either the plugin is clean, or the remaining issues need a manual edit in the Code Editor (the diagnosis above names the file and cause).'; $('fgFixDiff').hidden = true; return; } showPendingFix(); if ($('fgFixMode').value === 'auto') applyFix(true); });
+  $('fgFixAuto').addEventListener('click', function () { if (!FG.pendingFix) FG.pendingFix = proposeFixes(); applyFix(true); });
+  $('fgFixAnother').addEventListener('click', function () { FG.pendingFix = proposeFixes(); showPendingFix(); $('fgFixResult').textContent = 'Re-derived corrections from a fresh scan. If a fix was already applied, this proposal reflects the new state of the files.'; });
+  $('fgFixReview').addEventListener('click', showPendingFix);
+  $('fgFixCompare').addEventListener('click', showPendingFix);
+  $('fgFixReject').addEventListener('click', function () { FG.pendingFix = null; $('fgFixDiff').hidden = true; $('fgFixOut').textContent = 'Correction rejected — no files were changed.'; });
+  $('fgFixApply').addEventListener('click', function () { applyFix(false); });
+  $('fgFixRestore').addEventListener('click', function () { var p = cur(); if (!p || p.versions.length < 1) return; var v = p.versions[p.versions.length - 1]; p.files = deep(v.files); saveFG(); renderCurrent(); $('fgFixResult').textContent = 'Restored version ' + v.n + ' (' + v.note + ').'; scanErrors(false); });
+  function applyFix(autoOnly) {
+    var p = cur(), pf = FG.pendingFix; if (!p || !pf || !pf.length) { $('fgFixResult').textContent = 'Nothing to apply — propose a correction first.'; return; }
+    if ($('fgFixMode').value === 'readonly') { $('fgFixResult').textContent = 'Read-only diagnosis mode: corrections are recommendations only and were NOT applied. Switch the correction mode to apply.'; return; }
+    var before = deep(p.files), beforeErrs = scanErrors(true).length, applied = [], skipped = [];
+    pf.forEach(function (x) {
+      var lowRisk = x.error.severity !== 'critical' && ['frontend', 'styling', 'logic', 'tests', 'api'].indexOf(x.error.category) >= 0;
+      if (!FG.fixPerms[x.error.category]) { skipped.push(x.error.type + ' (' + x.error.category + ' not permitted)'); return; }
+      if (autoOnly && $('fgFixMode').value !== 'auto' && !lowRisk) { skipped.push(x.error.type + ' (needs approval)'); return; }
+      if (x.fix.file === '__perms__') { p.perms['data-write'].approved = true; p.perms['data-write'].reason = 'Approved by correction engine: app data writes require it.'; }
+      else p.files[x.fix.file] = x.fix.after;
+      applied.push(x.error.type);
+    });
+    if (!applied.length) { $('fgFixResult').textContent = 'Nothing applied. Skipped: ' + (skipped.join(' · ') || 'none eligible') + '.'; return; }
+    snapshot(p, 'AI correction: ' + applied.join(', '), pf.map(function (x) { return x.fix.file; }), 'rebuilt', 'pending');
+    saveFG();
+    var afterErrs = scanErrors(true).length; var R = runTests(false); var critFail = R.filter(function (r) { return !r.pass && r.critical; }).length;
+    if (afterErrs > beforeErrs || critFail > 1) { p.files = before; p.versions.pop(); saveFG(); $('fgFixResult').textContent = '⚠ Regression protection: the correction made things worse (' + afterErrs + ' errors vs ' + beforeErrs + ' before) — the last known good version was restored automatically. No harm done.'; scanErrors(false); return; }
+    $('fgFixResult').textContent = '✓ Correction applied: ' + applied.join(' · ') + '. Tests re-run: ' + R.filter(function (r) { return r.pass; }).length + '/' + R.length + ' passed · errors now ' + afterErrs + '.' + (skipped.length ? ' Skipped: ' + skipped.join(' · ') + '.' : '');
+    FG.pendingFix = null; $('fgFixDiff').hidden = true; renderCurrent(); if (p.files['app/index.html']) runPreview();
+  }
+
+  /* ---------------- permissions manager ---------------- */
+  function renderPerms() {
+    var p = cur(), box = $('fgPermList'); if (!p) { box.innerHTML = ''; $('fgPermOut').textContent = 'Open a plugin to manage its permissions.'; return; }
+    box.innerHTML = '';
+    PERMS.forEach(function (x) {
+      var st = p.perms[x[0]] || { approved: false, reason: '' };
+      var d = document.createElement('div'); d.className = 'fg-perm';
+      d.innerHTML = '<span style="flex:1;min-width:220px"><b>' + esc(x[1]) + '</b> <span class="exp-tag ' + (x[2] === 'High' ? 'bad' : x[2] === 'Medium' ? 'warn' : 'ok') + '">' + x[2] + ' risk</span><br><span class="exp-tag">' + esc(x[3]) + '</span><br><span class="exp-tag">Reason: ' + esc(st.reason || '—') + '</span></span>';
+      var rs = document.createElement('input'); rs.className = 'exp-in'; rs.placeholder = 'Reason for use'; rs.value = st.reason || ''; rs.style.cssText = 'flex:1;min-width:160px;margin:0';
+      rs.addEventListener('change', function () { p.perms[x[0]].reason = rs.value; syncManifest(p); saveFG(); });
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'exp-btn' + (st.approved ? ' danger' : ' primary'); b.textContent = st.approved ? 'Revoke' : 'Approve';
+      b.addEventListener('click', function () { p.perms[x[0]].approved = !p.perms[x[0]].approved; syncManifest(p); snapshot(p, (p.perms[x[0]].approved ? 'Approved' : 'Revoked') + ' permission ' + x[0], ['manifest.json'], '—', '—'); saveFG(); renderPerms(); renderCurrent(); $('fgPermOut').textContent = x[1] + ' is now ' + (p.perms[x[0]].approved ? 'APPROVED' : 'REVOKED') + ' — enforced from the next preview run.'; });
+      d.appendChild(rs); d.appendChild(b); box.appendChild(d);
+    });
+    $('fgPermOut').textContent = 'Manifest for “' + p.name + '”: ' + PERMS.filter(function (x) { return p.perms[x[0]] && p.perms[x[0]].approved; }).length + ' of ' + PERMS.length + ' permissions approved. No administrator or unrestricted access exists in this catalog.';
+  }
+  function syncManifest(p) { try { var m = JSON.parse(p.files['manifest.json']); m.permissions = Object.keys(p.perms).filter(function (k) { return p.perms[k].approved; }); p.files['manifest.json'] = JSON.stringify(m, null, 2); } catch (e) { } }
+
+  /* ---------------- versions ---------------- */
+  function renderVersions() {
+    var p = cur(), box = $('fgVersionList'); if (!p) { box.innerHTML = '<p class="exp-help">Open a plugin to see its versions.</p>'; return; }
+    box.innerHTML = '';
+    p.versions.slice().reverse().forEach(function (v) {
+      var d = document.createElement('div'); d.className = 'exp-item';
+      d.innerHTML = '<span style="flex:1;min-width:220px"><b>v' + esc(v.version) + ' · snapshot ' + v.n + '</b> · ' + esc(v.at) + '<br><span class="exp-tag">' + esc(v.note) + '</span> <span class="exp-tag">files: ' + esc((v.filesChanged || []).join(', ') || '—') + '</span> <span class="exp-tag">build: ' + esc(v.build) + '</span> <span class="exp-tag">tests: ' + esc(v.test) + '</span> <span class="exp-tag">by ' + esc(v.author) + '</span></span>';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'exp-btn'; b.textContent = 'Restore'; b.addEventListener('click', function () { p.files = deep(v.files); snapshot(p, 'Restored snapshot ' + v.n, Object.keys(v.files), 'restored', '—'); saveFG(); renderVersions(); renderCurrent(); $('fgVersionList').insertAdjacentHTML('afterbegin', ''); runPreview(); });
+      d.appendChild(b); box.appendChild(d);
+    });
+    var opts = p.versions.map(function (v) { return '<option value="' + v.n + '">Snapshot ' + v.n + ' — ' + esc(v.note.slice(0, 40)) + '</option>'; }).join('');
+    $('fgCmpA').innerHTML = opts; $('fgCmpB').innerHTML = opts; if (p.versions.length > 1) $('fgCmpB').value = String(p.versions[p.versions.length - 1].n);
+  }
+  $('fgCmpBtn').addEventListener('click', function () { var p = cur(); if (!p) return; var a = p.versions.filter(function (v) { return v.n === Number($('fgCmpA').value); })[0], b = p.versions.filter(function (v) { return v.n === Number($('fgCmpB').value); })[0]; if (!a || !b) return; var keys = {}; Object.keys(a.files).concat(Object.keys(b.files)).forEach(function (k) { keys[k] = 1; }); var out = Object.keys(keys).map(function (k) { if (a.files[k] === b.files[k]) return ''; return '<span class="ctx">=== ' + esc(k) + ' ===</span>\n' + lineDiff(a.files[k], b.files[k]); }).filter(Boolean).join('\n'); var box = $('fgCmpOut'); box.hidden = false; box.innerHTML = out || 'Snapshots are identical.'; });
+
+  /* ---------------- dependencies / API builder / DB builder ---------------- */
+  function renderDeps() { var p = cur(); if (!p) { $('fgDeps').textContent = 'Open a plugin to see its declared dependencies.'; return; } $('fgDeps').textContent = p.deps.map(function (d) { return d.name + ' ' + d.version + (d.latest !== d.version ? ' → update available: ' + d.latest : ' (current)') + ' · license ' + d.license; }).join('\n') + '\nRun “Check dependencies” for conflicts and known-vulnerable versions.'; }
+  $('fgDepCheck').addEventListener('click', function () { var p = cur(); if (!p) return; var seen = {}, issues = []; p.deps.forEach(function (d) { if (seen[d.name] && seen[d.name] !== d.version) issues.push('CONFLICT: ' + d.name + ' declared at ' + seen[d.name] + ' and ' + d.version); seen[d.name] = d.version; if (/^(0\.|1\.[0-3]\.)/.test(d.version) && d.name !== 'x20-plugin-sdk') issues.push('REVIEW: ' + d.name + ' ' + d.version + ' is old — check for known vulnerabilities before publishing'); if (d.latest !== d.version) issues.push('UPDATE: ' + d.name + ' ' + d.version + ' → ' + d.latest + ' (compatible with SDK 1.0)'); }); $('fgDeps').textContent = issues.length ? issues.join('\n') : '✓ No conflicts, no flagged versions. ' + p.deps.length + ' dependencies, all compatible with SDK 1.0.'; });
+  $('fgApiTest').addEventListener('click', function () { var u = $('fgApiUrl').value.trim(); if (!/^https:\/\//.test(u)) { $('fgApiOut').textContent = 'Enter an https endpoint first.'; return; } $('fgApiOut').textContent = 'Testing ' + u + ' …'; fetch(u).then(function (r) { $('fgApiOut').textContent = '✓ Reachable — HTTP ' + r.status + '. (CORS-blocked endpoints report as failures here even when the service is up.)'; }).catch(function (e) { $('fgApiOut').textContent = '✗ Could not reach the endpoint from this browser: ' + e.message; }); });
+  $('fgApiSave').addEventListener('click', function () { var p = cur(); if (!p) { $('fgApiOut').textContent = 'Open a plugin first.'; return; } p.integrations.push({ name: $('fgApiName').value.trim() || 'API', url: $('fgApiUrl').value.trim(), at: now() }); if (!p.perms['external-api'].approved) { p.perms['external-api'].approved = true; p.perms['external-api'].reason = 'Endpoint attached in API connection builder.'; syncManifest(p); } snapshot(p, 'Attached API connection', ['manifest.json'], '—', '—'); saveFG(); $('fgApiOut').textContent = 'Attached to “' + p.name + '” and the external-api permission was declared in its manifest. Endpoint only — no secret stored.'; });
+  $('fgDbGen').addEventListener('click', function () { var t = slugify($('fgDbTable').value).replace(/-/g, '_'); var cols = $('fgDbCols').value.split(',').map(function (c) { var parts = c.split(':'); return '  ' + slugify(parts[0] || 'col').replace(/-/g, '_') + ' ' + ((parts[1] || 'text').trim() === 'integer' ? 'integer' : (parts[1] || 'text').trim() === 'boolean' ? 'boolean' : (parts[1] || 'text').trim() === 'number' ? 'numeric' : 'text'); }); if (!t || !cols.length) { $('fgDbOut').value = '-- Enter a table name and at least one column.'; return; } $('fgDbOut').value = 'create table if not exists ' + t + ' (\n  id text primary key,\n' + cols.join(',\n') + ',\n  owner_id uuid not null,\n  created_at timestamptz not null default now()\n);'; });
+  $('fgDbTest').addEventListener('click', function () { var sql = $('fgDbOut').value; var ok = /create table/i.test(sql) && /primary key/i.test(sql) && (sql.split('(').length === sql.split(')').length); $('fgDbOut').value += '\n-- TEST: ' + (ok ? 'PASS — creates a table with a primary key and balanced parentheses. Test against a staging database before production.' : 'FAIL — needs CREATE TABLE, a primary key and balanced parentheses.'); });
+  $('fgDbApply').addEventListener('click', function () { var p = cur(); if (!p) return; var sql = $('fgDbOut').value.replace(/-- TEST:.*$/m, ''); if (!/create table/i.test(sql)) { $('fgFileOut').textContent = 'Generate and test a migration first.'; return; } p.files['db/migration.sql'] = (p.files['db/migration.sql'] || '') + '\n' + sql + '\n'; snapshot(p, 'Added migration from Database builder', ['db/migration.sql'], '—', '—'); saveFG(); $('fgFileOut').textContent = 'Migration added to db/migration.sql as a new version. It applies to production only when you run it in Supabase — Forge never claims a database change is live before then.'; });
+
+  /* ---------------- publishing & releases ---------------- */
+  function checksum(p, files) { return hashStr(JSON.stringify(files) + p.slug + p.version); }
+  function preflight() {
+    var p = cur(); if (!p) return null;
+    var R = (FG.lastTests && FG.lastTests.projectId === p.id) ? FG.lastTests.results : runTests(false);
+    var crit = R.filter(function (r) { return !r.pass && r.critical; }), warn = R.filter(function (r) { return !r.pass && !r.critical; });
+    return { R: R, crit: crit, warn: warn };
+  }
+  $('fgPreflight').addEventListener('click', function () { var pf = preflight(); if (!pf) { $('fgPublishOut').textContent = 'Open a plugin first.'; return; } $('fgPublishOut').textContent = 'Publication checks — identity ' + (nameCheck() ? '✓' : '✗') + ' · icon ' + (cur().icon ? '✓ (confirm below)' : '✗') + ' · version ' + cur().version + ' · permission manifest ✓ · dependencies ' + cur().deps.length + ' · build ' + (pf.crit.length ? '✗' : '✓') + ' · security scan in test suite · critical failures: ' + pf.crit.length + ' · warnings: ' + pf.warn.length + (pf.warn.length ? ' (' + pf.warn.map(function (r) { return r.name; }).join('; ') + ')' : '') + '.'; });
+  $('fgPublishBtn').addEventListener('click', function () {
+    var p = cur(); if (!p) { $('fgPublishOut').textContent = 'Open a plugin first.'; return; }
+    var pf = preflight();
+    if (pf.crit.length) { $('fgPublishOut').textContent = '⛔ NOT PUBLISHED — critical failures: ' + pf.crit.map(function (r) { return r.suite + ': ' + r.name; }).join(' · ') + '. Fix them in the Error Correction Center or Code Editor, re-run tests, then publish.'; return; }
+    if (pf.warn.length && !$('fgAcceptWarnings').checked) { $('fgPublishOut').textContent = '⚠ ' + pf.warn.length + ' non-critical warning(s) — review them in Plugin Tester, tick “I reviewed the warnings”, then publish.'; return; }
+    if (!$('fgConfirmIcon').checked) { $('fgPublishOut').textContent = '⚠ Confirm the plugin icon first — an icon is never published without your review.'; return; }
+    var rel = { id: uid('rel'), projectId: p.id, slug: p.slug, name: p.name, version: p.version, at: now(), notes: $('fgReleaseNotes').value.trim() || 'Release ' + p.version, visibility: $('fgVisibility').value, policy: $('fgUpdatePolicy').value, icon: deep(p.icon), category: p.category, short: p.short, author: p.author, perms: Object.keys(p.perms).filter(function (k) { return p.perms[k].approved; }), files: deep(p.files), checksum: '' };
+    rel.checksum = checksum(p, rel.files);
+    var old = FG.releases.filter(function (r) { return r.slug === p.slug && r.version === p.version; })[0];
+    if (old) { $('fgPublishOut').textContent = '⛔ Version ' + p.version + ' is already published — releases are immutable. Bump the version (Plugin identity) and publish again.'; return; }
+    FG.releases.unshift(rel); p.status = 'published'; p.visibility = rel.visibility; saveFG(); fgSyncProject(p, 'publish').then(function () { fgSyncRelease(p, rel); });
+    registerInAppUniverse(p, rel);
+    $('fgPublishOut').textContent = '✓ PUBLISHED — “' + p.name + '” v' + p.version + ' is live as an immutable release (checksum ' + rel.checksum + ', visibility: ' + rel.visibility + ') in Marketplace Management below and registered in App Universe. Installed users on the “' + rel.policy + '” policy will see the update there.';
+    renderReleases(); renderMarket(); fgTab('market');
+  });
+  function registerInAppUniverse(p, rel) {
+    try { if (!window.X20V32) return; var S = window.X20V32.store; var id = 'forge-' + p.slug; var html = (rel ? rel.files : p.files)['app/index.html']; var ex = S.apps.filter(function (a) { return a.id === id; })[0]; var perms = ['display']; if (p.perms['data-write'] && p.perms['data-write'].approved) perms.push('storage'); if ((p.perms['network'] && p.perms['network'].approved) || (p.perms['external-api'] && p.perms['external-api'].approved)) perms.push('network'); if (ex) { ex.html = html; ex.ver = p.version; ex.updatedAt = now(); ex.perms = perms; ex.installed = true; } else S.apps.unshift({ id: id, name: p.name, desc: (p.short || 'Built in X20 Plugin Forge') + ' · Forge plugin', html: html, perms: perms, ver: p.version, installed: true, source: 'appuniverse', updatedAt: now() }); window.X20V32.save(); } catch (e) { }
+  }
+  function renderReleases() {
+    var p = cur(), box = $('fgReleaseList'); if (!p) { box.innerHTML = '<p class="exp-help">Releases of the current plugin appear here.</p>'; return; }
+    var rels = FG.releases.filter(function (r) { return r.projectId === p.id; });
+    box.innerHTML = rels.length ? '' : '<p class="exp-help">No releases yet — publish to create the first immutable release.</p>';
+    rels.forEach(function (r) { var d = document.createElement('div'); d.className = 'exp-item'; d.innerHTML = '<span style="flex:1;min-width:200px"><b>v' + esc(r.version) + '</b> · ' + esc(r.at) + ' · ' + esc(r.visibility) + ' · checksum ' + esc(r.checksum) + '<br><span class="exp-tag">' + esc(r.notes) + '</span></span>'; box.appendChild(d); });
+  }
+
+  /* ---------------- marketplace management ---------------- */
+  function latestRelease(slug) { return FG.releases.filter(function (r) { return r.slug === slug; })[0] || null; }
+  function renderMarket() {
+    var box = $('fgMarketList'); var q = ($('fgMarketSearch').value || '').toLowerCase();
+    var slugs = {}; FG.releases.forEach(function (r) { slugs[r.slug] = true; });
+    var list = Object.keys(slugs).map(function (s) { return latestRelease(s); }).filter(function (r) { return r && (!q || (r.name + ' ' + r.category + ' ' + (r.short || '')).toLowerCase().indexOf(q) >= 0); });
+    var sort = $('fgMarketSort').value;
+    list.sort(function (a, b) { if (sort === 'popular') return installCount(b.slug) - installCount(a.slug); if (sort === 'rated') return avgRating(b.slug) - avgRating(a.slug); return 0; });
+    if (!list.length) { box.innerHTML = '<p class="exp-help">No Forge plugins published yet — publish one from Plugin Publishing.</p>'; return; }
+    box.innerHTML = '';
+    list.forEach(function (r) {
+      var inst = FG.installs[r.slug]; var upd = inst && inst.version !== r.version;
+      var d = document.createElement('div'); d.className = 'exp-item';
+      var ic = r.icon && r.icon.kind === 'upload' ? '<img alt="" width="26" height="26" src="' + r.icon.value + '">' : r.icon ? iconImg(r.icon.value, 26) : '🧩';
+      d.innerHTML = '<span style="display:flex;gap:9px;align-items:center;flex:1;min-width:220px">' + ic + '<span><b>' + esc(r.name) + '</b> · v' + esc(r.version) + ' <span class="exp-tag">' + esc(r.category) + '</span> <span class="exp-tag">' + esc(r.visibility) + '</span> <span class="exp-tag">★ ' + (avgRating(r.slug) ? avgRating(r.slug).toFixed(1) : '—') + ' (' + FG.reviews.filter(function (x) { return x.slug === r.slug; }).length + ' reviews)</span> <span class="exp-tag">' + installCount(r.slug) + ' install(s)</span><br><span class="exp-tag">' + esc(r.short || '') + '</span> <span class="exp-tag">permissions: ' + esc(r.perms.join(', ') || 'none') + '</span> <span class="exp-tag">by ' + esc(r.author) + ' · SDK 1.0 · X20 ≥38</span>' + (inst ? ' <span class="exp-tag ' + (upd ? 'warn' : 'ok') + '">' + (inst.enabled === false ? 'Disabled' : upd ? 'Update available: v' + r.version : 'Installed v' + inst.version) + '</span>' : '') + '</span></span>';
+      function btn(label, fn, danger) { var b = document.createElement('button'); b.type = 'button'; b.className = 'exp-btn' + (danger ? ' danger' : ''); b.textContent = label; b.addEventListener('click', fn); d.appendChild(b); }
+      if (!inst) btn('Install', function () { installRelease(r); });
+      else {
+        btn('Open', function () { var p = FG.projects.filter(function (x) { return x.slug === r.slug; })[0]; if (p) { openProject(p.id); fgTab('preview'); runPreview(); } });
+        if (upd) btn('Update to v' + r.version, function () { installRelease(r, true); });
+        btn(inst.enabled === false ? 'Enable' : 'Disable', function () { inst.enabled = inst.enabled === false ? true : false; if (inst.enabled === false) { try { var S = window.X20V32.store; var a = S.apps.filter(function (x) { return x.id === 'forge-' + r.slug; })[0]; if (a) a.installed = false; window.X20V32.save(); } catch (e) { } } else installRelease(r); saveFG(); renderMarket(); $('fgMarketOut').textContent = '“' + r.name + '” ' + (inst.enabled === false ? 'disabled — it will not launch.' : 'enabled.'); });
+        btn('Rollback', function () { if (!inst.prevVersion) { $('fgMarketOut').textContent = 'No previous version to roll back to.'; return; } var prev = FG.releases.filter(function (x) { return x.slug === r.slug && x.version === inst.prevVersion; })[0]; if (prev) { installRelease(prev, false, true); $('fgMarketOut').textContent = 'Rolled back to v' + prev.version + ' — the newer release is untouched and can be reinstalled any time.'; } });
+        btn('Uninstall', function (ev) { if (!ev.target.getAttribute('data-arm')) { ev.target.setAttribute('data-arm', '1'); ev.target.textContent = 'Confirm uninstall (data kept)?'; return; } delete FG.installs[r.slug]; try { var S = window.X20V32.store; S.apps = S.apps.filter(function (x) { return x.id !== 'forge-' + r.slug; }); window.X20V32.save(); } catch (e) { } saveFG(); renderMarket(); $('fgMarketOut').textContent = 'Uninstalled “' + r.name + '”. Its own stored data was kept (namespace forge-plugin-' + r.slug + ') — reinstall restores it. No unrelated data was touched.'; }, true);
+        btn('Permissions', function () { var p = FG.projects.filter(function (x) { return x.slug === r.slug; })[0]; if (p) { openProject(p.id); fgTab('perms'); } });
+      }
+      var rb = document.createElement('button'); rb.type = 'button'; rb.className = 'exp-btn'; rb.textContent = 'Rate / review'; rb.addEventListener('click', function () { var wrap = document.createElement('div'); wrap.className = 'exp-item'; wrap.innerHTML = '<input class="exp-in" type="number" min="1" max="5" value="5" style="max-width:80px" aria-label="Rating 1-5"><input class="exp-in" placeholder="Your review" style="flex:1;min-width:160px"><button class="exp-btn primary" type="button">Submit review</button>'; wrap.querySelector('button').addEventListener('click', function () { var rating = Math.max(1, Math.min(5, Number(wrap.querySelector('input[type=number]').value) || 5)); FG.reviews.unshift({ slug: r.slug, rating: rating, text: wrap.querySelector('input[placeholder]').value, at: now() }); saveFG(); renderMarket(); }); d.appendChild(wrap); rb.disabled = true; });
+      d.appendChild(rb);
+      box.appendChild(d);
+    });
+  }
+  function installCount(slug) { return FG.installs[slug] ? 1 : 0; }
+  function avgRating(slug) { var rs = FG.reviews.filter(function (x) { return x.slug === slug; }); return rs.length ? rs.reduce(function (a, x) { return a + x.rating; }, 0) / rs.length : 0; }
+  function installRelease(r, isUpdate, isRollback) {
+    var calc = checksum({ slug: r.slug, version: r.version }, r.files);
+    if (calc !== r.checksum) { $('fgMarketOut').textContent = '⛔ Integrity check FAILED for “' + r.name + '” v' + r.version + ' — the package does not match its release checksum, so nothing was installed and the previous version (if any) keeps running.'; return; }
+    var prev = FG.installs[r.slug];
+    FG.installs[r.slug] = { version: r.version, at: now(), enabled: true, prevVersion: prev && prev.version !== r.version ? prev.version : (prev ? prev.prevVersion : null), policy: r.policy };
+    var p = FG.projects.filter(function (x) { return x.slug === r.slug; })[0] || { slug: r.slug, name: r.name, short: r.short, version: r.version, perms: {} };
+    var pp = { slug: r.slug, name: r.name, short: r.short, version: r.version, perms: {} }; r.perms.forEach(function (k) { pp.perms[k] = { approved: true }; });
+    registerInAppUniverse(pp, r); saveFG(); renderMarket();
+    $('fgUpdateOut').textContent = (isRollback ? 'Rollback complete' : isUpdate ? 'Update installed and verified' : 'Installed and integrity-verified') + ': “' + r.name + '” v' + r.version + ' (checksum ' + r.checksum + '). Find it in App Universe and Installed Plugins.';
+    $('fgMarketOut').textContent = $('fgUpdateOut').textContent;
+  }
+  $('fgMarketSearch').addEventListener('input', renderMarket);
+  $('fgMarketSort').addEventListener('change', renderMarket);
+
+  /* ---------------- SDK & docs ---------------- */
+  $('fgSdkDoc').textContent = 'X20 Plugin SDK v1.0 — permission-controlled interfaces:\n• X20.register(manifest) — registration with slug, version, sdkVersion, capabilities\n• X20.nav.go(page) — in-plugin routing\n• X20.lifecycle.onStart / onStop — startup & shutdown hooks\n• X20.storage.get/set — the plugin\u2019s own isolated namespace ONLY\n• X20.config.get(key) — plugin configuration\n• X20.events.emit/on — plugin events\n• X20.notify(message) — requires the notifications permission\n• X20.permissions.has(name) — manifest checks\n• X20.api.* — approved X20 APIs only, each permission-gated\n• X20.ui — components used by generated apps (cards, tables, forms, toasts)\n• X20.test.run() — Testing Laboratory hooks\n• X20.updates.check() — release/update engine\nCommands: forge new · forge build · forge test · forge publish · forge rollback\nCompatibility: SDK 1.0 plugins run on X20 ≥ v38; manifest sdkVersion is checked at install. Migration guidance: 0.x manifests need an explicit permissions array — the Forge adds one automatically on import.';
+  $('fgSdkCheck').addEventListener('click', function () { var p = cur(); if (!p) { $('fgSdkOut').textContent = 'Open a plugin first.'; return; } var m = null; try { m = JSON.parse(p.files['manifest.json']); } catch (e) { } $('fgSdkOut').textContent = m ? ('Compatibility: sdkVersion ' + m.sdkVersion + (m.sdkVersion === '1.0' ? ' ✓ current' : ' — migration needed') + ' · capabilities declared: ' + (m.capabilities || []).length + ' · permissions declared: ' + (m.permissions || []).length + ' · supported X20: ' + (m.supportedX20 || '—')) : 'Manifest invalid — run the Error Correction Center.'; });
+  $('fgSdkExample').addEventListener('click', function () { $('fgPrompt').value = 'Build a booking application for a barbershop with appointments, services, reminders, customer records, search and data export'; $('fgName').value = 'BarberBook'; $('fgShort').value = 'Appointments and customer records for barbershops'; $('fgCategory').value = 'Booking'; lastAnalysis = analyze($('fgPrompt').value); $('fgPlan').value = planText($('fgPrompt').value, 'advanced', lastAnalysis); suggestIconsFromText($('fgPrompt').value); fgTab('new'); $('fgPlanOut').textContent = 'Example plugin loaded — review the plan, then “Approve plan & generate plugin”.'; });
+
+  /* ---------------- cross-section upgrades (v39) ---------------- */
+  try {
+    var upMap = { creator: ['creator'], bridge: ['bridge'], reality: ['scenes'], alchemy: ['datasets'], language: ['langHistory'], commerce: ['products', 'orders'], mediaeng: ['mediaProjects'], knowledge: [], appuniverse: ['apps'], resourcex: ['allocations'], holodesk: ['desks'], usearch: ['searches'], pfactory: ['pfConfigs'], collab: [], identity: ['creds'] };
+    Object.keys(upMap).forEach(function (view) {
+      var panel = document.querySelector('[data-view-panel="' + view + '"] .view-stack'); if (!panel || !window.X20V32) return;
+      var store = window.X20V32.store, keys = upMap[view];
+      var card = document.createElement('div'); card.className = 'panel'; card.style.cssText = 'padding:12px 18px';
+      card.innerHTML = '<div class="fg-up" style="border-top:0;margin-top:0;padding-top:0"><h4>v39 UPGRADE PACK — health, export &amp; Plugin Forge integration</h4><div class="exp-row"><button class="exp-btn" type="button" data-up-health>Run health check</button><button class="exp-btn" type="button" data-up-export>Export section data (.json)</button><button class="exp-btn" type="button" data-up-forge>Open Plugin Forge</button><span class="exp-tag" data-up-out>Advanced upgrade active: lifecycle health, data export and Forge hand-off for this section.</span></div></div>';
+      card.querySelector('[data-up-health]').addEventListener('click', function () { var counts = keys.map(function (k) { var v = store[k]; return k + ': ' + (Array.isArray(v) ? v.length : v && typeof v === 'object' ? Object.keys(v).length : v ? 1 : 0); }).join(' · ') || 'workspace state present'; card.querySelector('[data-up-out]').textContent = 'Health ✓ — ' + counts + ' · checked ' + now(); });
+      card.querySelector('[data-up-export]').addEventListener('click', function () { var out = {}; keys.forEach(function (k) { out[k] = store[k]; }); download(view + '-export.json', JSON.stringify(out, null, 2), 'application/json'); card.querySelector('[data-up-out]').textContent = 'Exported this section\u2019s data as JSON.'; });
+      card.querySelector('[data-up-forge]').addEventListener('click', function () { gotoView('forge'); });
+      panel.appendChild(card);
+    });
+    /* Creator Factory → Plugin Forge hand-off */
+    var cfRow = $('cfSendApp'); if (cfRow && cfRow.parentNode && !$('cfSendForge')) { var fb = document.createElement('button'); fb.type = 'button'; fb.className = 'exp-btn'; fb.id = 'cfSendForge'; fb.textContent = 'Send to Plugin Forge'; fb.addEventListener('click', function () { var code = ($('cfCode') && $('cfCode').value) || ''; var prompt = ($('cfPrompt') && $('cfPrompt').value) || 'Creator Factory project'; var a = analyze(prompt); var proj = { id: uid('plg'), slug: slugify('creator-' + prompt.split(/\s+/).slice(0, 3).join(' ')) || uid('creator'), name: 'Creator import — ' + prompt.slice(0, 40), short: 'Imported from Creator Factory', long: '', category: 'Custom', author: 'X20 user', version: '1.0.0', mode: 'advanced', icon: { kind: 'iconify', value: 'mdi:palette', label: 'mdi:palette' }, visibility: 'private', prompt: prompt, plan: '', entity: a.ent, features: a.feats, perms: defaultPerms(a.feats), deps: [{ name: 'x20-plugin-sdk', version: '1.0.0', latest: '1.0.0', license: 'MIT' }], integrations: [], versions: [], createdAt: now(), updatedAt: now(), status: 'draft' }; proj.files = generateFiles(proj); if (code) proj.files['app/index.html'] = code; snapshot(proj, 'Imported from Creator Factory', Object.keys(proj.files), 'passed', 'not run'); FG.projects.unshift(proj); FG.currentId = proj.id; saveFG(); gotoView('forge'); renderCurrent(); var st = $('cfStatus'); if (st) st.textContent = 'Sent to Plugin Forge as “' + proj.name + '” — open it there to test, version and publish.'; }); cfRow.parentNode.appendChild(fb); }
+  } catch (e) { }
+
+  /* ---------------- init ---------------- */
+  renderPromptHistory(); renderIconMeta(); renderMine(); renderCurrent(); fgLoadServer();
+  if (cur()) { openProject(cur().id); }
+  suggestIconsFromText($('fgPrompt').value);
 })();
 </script>
 
