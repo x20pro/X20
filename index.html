@@ -3375,10 +3375,35 @@ Thank you</textarea>
 .ba-colors{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .ba-color-btn{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
 .ba-color-btn[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
-.ba-cards{display:flex;flex-direction:column;gap:12px;margin-top:12px}
-.ba-card{border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03)}
+/* v47: bots & agents sit IN A ROW LINE — compact cards side by side,
+   the row itself scrolls sideways when there are many agents. Never a
+   vertical stack of giant full-width cards. */
+.ba-cards{display:flex;flex-direction:row;gap:12px;margin-top:12px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 12px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.ba-cards>.ba-empty{color:var(--ink-2);margin:4px 0 0}
+.ba-card{flex:0 0 292px;width:292px;max-width:84vw;scroll-snap-align:start;border:1px solid var(--line-soft);border-radius:12px;padding:12px;background:rgba(255,255,255,.03);display:flex;flex-direction:column}
 .ba-card.sel{border-color:rgba(0,229,255,.6)}
-.ba-card-head{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ba-card-head{display:flex;gap:10px;align-items:flex-start}
+.ba-card .ba-ava{width:46px;height:46px;flex:0 0 46px;border-radius:12px}
+.ba-card .ba-ava svg{width:24px;height:24px}
+.ba-card .ba-name{font-size:15.5px}
+/* v47: the description/prompt is COLLAPSED by default — a 2-line
+   preview, never a wall of text. "Show more" expands it in place. */
+.ba-prompt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ba-prompt.open{display:block;-webkit-line-clamp:unset;max-height:230px;overflow-y:auto}
+.ba-desc-btn{background:none;border:0;padding:0;margin-top:3px;color:var(--cyan);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.ba-card .ba-activity{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ba-card .ba-perms-line{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.ba-card .ba-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.ba-card .ba-actions .exp-btn{padding:6px 4px;font-size:12.5px;text-align:center;white-space:nowrap}
+/* v47: the Save outcome lives ON the card, rendered from saved state,
+   so it survives the list re-renders that used to wipe it instantly. */
+.ba-save-line{font-size:12.5px;line-height:1.45;margin-top:9px;min-height:18px;overflow-wrap:anywhere}
+.ba-save-line.saving{color:var(--amber,#ffc857)}
+.ba-save-line.saved{color:var(--green)}
+.ba-save-line.error{color:var(--red,#ff5d73)}
+.ba-card .ba-actions .ba-save-btn.saving{opacity:.75}
+.ba-card .ba-actions .ba-save-btn.saved{border-color:rgba(0,255,157,.6);color:var(--green)}
+.ba-card .ba-actions .ba-save-btn.failed{border-color:rgba(255,93,115,.6);color:var(--red,#ff5d73)}
 .ba-ava{position:relative;width:56px;height:56px;flex:0 0 56px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#02121f}
 .ba-ava svg{width:30px;height:30px}
 .ba-ava .ba-ring{position:absolute;inset:-5px;border-radius:18px;border:2px solid var(--cyan);opacity:0;pointer-events:none}
@@ -3469,7 +3494,7 @@ Thank you</textarea>
 
     <div class="panel" style="padding:14px 18px">
       <h3 class="panel-title" style="font-size:15.5px">Voice &amp; wake word</h3>
-      <p style="margin:0 0 10px;color:var(--ink-2)">Wake-word listening runs continuously while it is on — <b style="color:var(--ink)">globally, in every section of X20</b>: call any agent by name from any screen — for example <b style="color:var(--ink)">“Hey Nova”</b> — and it answers immediately, right where you are, with a warm, human-sounding voice (the clearest natural voice on your device is auto-selected below; speed and pitch are yours to tune), its listening/talking animations moving with the speech, then it takes your command by voice. Your speech is transcribed on screen and the agent answers what you actually said, conversationally — like talking to a person.</p>
+      <p style="margin:0 0 10px;color:var(--ink-2)">Wake-word listening is <b style="color:var(--ink)">on by default and starts by itself</b> whenever an agent is active — <b style="color:var(--ink)">you never have to tap the glowing orb or any button first</b>. It runs continuously and <b style="color:var(--ink)">globally, in every section of X20</b>: call any agent by name from any screen — for example <b style="color:var(--ink)">“Hey Nova”</b> — and it answers immediately, right where you are, with a warm, human-sounding voice (the clearest natural voice on your device is auto-selected below; speed and pitch are yours to tune), its listening/talking animations moving with the speech, then it takes your command by voice. The glowing orb is only a picture of that listening — a tap target if you want it, never a requirement. Your speech is transcribed on screen and the agent answers what you actually said, conversationally — like talking to a person. The toggle below is only there if you ever want listening off; turning it off is remembered, everything else turns it back on by itself.</p>
       <div class="controls-row" style="align-items:flex-end">
         <div>
           <span class="ctl-label" id="baWakeAgentLabel">Wake agent</span>
@@ -3537,7 +3562,7 @@ Thank you</textarea>
       <div class="exp-head">
         <div>
           <h3 class="panel-title" style="font-size:15.5px;margin:0">Your bots &amp; agents</h3>
-          <p style="margin:6px 0 0;color:var(--ink-2)">Your agents <b style="color:var(--ink)">save automatically</b> — to this device instantly and to your server account the moment you create or change one — and they are <b style="color:var(--ink)">loaded back automatically every time you sign in</b>, on any device. The <b style="color:var(--ink)">Save</b> button on each agent also saves on demand and always tells you the result; if a server save ever fails, the reason is shown and the agent stays safe on this device until the save retries and lands.</p>
+          <p style="margin:6px 0 0;color:var(--ink-2)">Your agents sit <b style="color:var(--ink)">side by side in a row</b> below (scroll the row sideways when you have many). Each card shows a <b style="color:var(--ink)">short 2-line preview</b> of its prompt — tap <b style="color:var(--ink)">Show more</b> on a card to read the whole thing. Your agents <b style="color:var(--ink)">save automatically</b> — to this device instantly and to your server account the moment you create or change one — and they are <b style="color:var(--ink)">loaded back automatically every time you sign in</b>, on any device. The <b style="color:var(--ink)">Save</b> button on each agent also saves the moment you press it and always tells you the result right on the card — <b style="color:var(--ink)">Saving…</b>, then <b style="color:var(--ink)">Saved ✓</b> with the time, or the honest reason if it ever fails, with the agent kept safe on this device until the save retries and lands.</p>
         </div>
       </div>
       <div class="ba-cards" id="baList"><p style="color:var(--ink-2);margin:4px 0 0">No bots or agents yet — create your first one above.</p></div>
@@ -15165,7 +15190,7 @@ function deriveAddressSet(mnemonic, count) {
       return;
     }
     var sameOrigin = false;
-    try { sameOrigin = new URL(t.url).origin === location.origin; } catch (e) { }
+    try { sameOrigin = new URL(t.url).origin === new URL(document.URL).origin; } catch (e) { }
     if (sameOrigin) {
       t.remote = false;
       pending = { seq: seq, url: t.url, remote: false, keepPanel: true };
@@ -17581,6 +17606,13 @@ function deriveAddressSet(mnemonic, count) {
     agents: [], selId: null, editId: null, seq: 0,
     formIcon: 'bot', formColor: '#00e5ff', formPerms: allPerms(),
     wakeOn: false, wakeRec: null, wakeBusy: false, wakeAlive: false, wakeRecSince: 0, wakeStartFails: 0, talkRec: null, synth: ('speechSynthesis' in window) ? window.speechSynthesis : null,
+    /* v47: wake listening is ON by default whenever an agent is
+       active — wakeUserOff is set ONLY by the owner explicitly
+       turning it off. wakeBlocked records a microphone-permission
+       denial WITHOUT switching wake off, so the watchdog and the
+       next tap anywhere in X20 revive listening the moment the mic
+       is allowed — the owner never has to tap the orb first. */
+    wakeUserOff: false, wakeBlocked: false, wakeBlockedAt: 0,
     /* v44 voice: the owner's pick from the voice list (once he picks,
        auto-selection never overrides it), plus speed / pitch from the
        Voice panel sliders. */
@@ -17609,7 +17641,7 @@ function deriveAddressSet(mnemonic, count) {
   var BA_LS_KEY = 'x20-agents-local-v1';
   var baClientCache = null, baUidCache = null, baLoadedFor = null, baOwnerUid = null;
   var baLocalTimer = null, baSaveTimers = {}, baRetryTimers = {}, baLoadTries = 0;
-  var baMeta = { voiceName: '', rate: 1, pitch: 1, voiceTouched: false, wakeOn: false, selId: null };
+  var baMeta = { voiceName: '', rate: 1, pitch: 1, voiceTouched: false, wakeOn: false, wakeUserOff: false, selId: null };
   function syncLabel(a) {
     if (a.syncState === 'saved') return '<span style="color:var(--green)">saved to your account ✓</span>';
     if (a.syncState === 'saving') return '<span style="color:var(--amber,#ffc857)">saving to your account…</span>';
@@ -17635,6 +17667,7 @@ function deriveAddressSet(mnemonic, count) {
     if (pEl) baMeta.pitch = parseFloat(pEl.value) || 1;
     baMeta.voiceTouched = !!BA.voiceTouched;
     baMeta.wakeOn = !!BA.wakeOn;
+    baMeta.wakeUserOff = !!BA.wakeUserOff;
     baMeta.selId = BA.selId;
     return baMeta;
   }
@@ -17686,11 +17719,57 @@ function deriveAddressSet(mnemonic, count) {
     if (pEl && baMeta.pitch) { pEl.value = String(baMeta.pitch); var pv = $('baPitchVal'); if (pv) pv.textContent = Number(baMeta.pitch).toFixed(2); }
     applyVoiceChoice();
     if (baMeta.selId && byId(baMeta.selId)) BA.selId = baMeta.selId;
-    if (baMeta.wakeOn && SR && BA.agents.length && !BA.wakeOn) {
-      BA.wakeOn = true; prewarmSpeech();
-      try { startWake(); } catch (e) { }
-      updateWakeStatus();
-    }
+    BA.wakeUserOff = !!baMeta.wakeUserOff;
+    /* v47: wake listening comes back ON by itself whenever an agent
+       exists and the owner has not explicitly turned it off — it no
+       longer depends on a persisted wakeOn flag surviving. */
+    autoEnableWake();
+  }
+  /* v47 — wake listening is ALWAYS ON while an agent is active,
+     unless the owner explicitly turned it off with the toggle. This
+     is called on boot, on sign-in, when agents load from the
+     account, and when an agent is created: listening starts on its
+     own — no tap on the orb, no tap on the toggle, nothing. */
+  function autoEnableWake() {
+    if (!SR || !BA.agents.length || BA.wakeUserOff) return;
+    if (!BA.wakeOn) { BA.wakeOn = true; prewarmSpeech(); }
+    try { startWake(); } catch (e) { }
+    try { updateWakeStatus(); } catch (e) { }
+    try { updateAgentOrb(); } catch (e) { }
+  }
+  /* v47: ask the browser for the microphone ONCE per session, in the
+     open — the recognizer's own permission failure used to be the
+     first and only signal, swallowed inside an error handler. The
+     stream is released immediately; the recognizer opens its own.
+     A denial marks wakeBlocked (wake stays ON) so the next tap
+     anywhere in X20 — or the slow watchdog retry — revives it the
+     moment access is allowed. */
+  var baMicAsked = false;
+  function requestMicOnce() {
+    if (baMicAsked) return;
+    baMicAsked = true;
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      stream.getTracks().forEach(function (tr) { tr.stop(); });
+      if (BA.wakeBlocked) { BA.wakeBlocked = false; if (BA.wakeOn && !BA.wakeRec) try { startWake(); } catch (e) { } }
+      try { updateAgentOrb(); } catch (e) { }
+    }, function () {
+      BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now();
+      try { updateWakeStatus(); } catch (e) { }
+      try { updateAgentOrb(); } catch (e) { }
+    });
+  }
+  /* v47: any tap, click or keypress ANYWHERE in X20 (signing in,
+     navigating, anything) re-arms wake listening and re-asks for the
+     microphone if it was blocked. The owner never has to tap the
+     glowing orb specifically — ordinary use of the app is enough. */
+  function kickWake() {
+    if (!SR || !BA.agents.length || BA.wakeUserOff) return;
+    if (!BA.wakeOn) { BA.wakeOn = true; prewarmSpeech(); try { updateWakeStatus(); } catch (e) { } }
+    requestMicOnce();
+    if (BA.wakeBlocked) { BA.wakeBlocked = false; }
+    if (!BA.wakeRec && !micBusy()) { try { startWake(); } catch (e) { } }
+    try { updateAgentOrb(); } catch (e) { }
   }
   function applyVoiceChoice() {
     var sel = $('baVoiceSel'); if (!sel || !BA.synth || !baMeta.voiceName) return;
@@ -17769,7 +17848,12 @@ function deriveAddressSet(mnemonic, count) {
       baRetryTimers[a.id] = null;
       if (!byId(a.id) || a.syncState === 'saved') return;
       serverSaveAgent(a).then(function (r) {
-        if (!r.ok && attempt < delays.length) { attempt++; baRetryTimers[a.id] = setTimeout(step, delays[attempt - 1]); }
+        if (r.ok) {
+          var when = a.savedAt ? new Date(a.savedAt) : new Date();
+          a.saveUi = { state: 'saved', msg: 'Saved ✓ ' + when.toLocaleTimeString() + ' — the retry landed; on your account now.', at: Date.now() };
+          renderListSoon();
+        }
+        else if (attempt < delays.length) { attempt++; baRetryTimers[a.id] = setTimeout(step, delays[attempt - 1]); }
       });
     };
     baRetryTimers[a.id] = setTimeout(step, delays[0]);
@@ -17783,7 +17867,18 @@ function deriveAddressSet(mnemonic, count) {
       if (!byId(a.id)) return;
       a.syncState = 'saving'; renderListSoon();
       serverSaveAgent(a).then(function (r) {
-        if (!r.ok) { a.syncState = 'error'; renderListSoon(); persistLocal(); scheduleRetry(a); }
+        if (r.ok) {
+          /* v47: auto-save results are painted on the card too, so
+             the owner can SEE the agent is safely on his account
+             without ever pressing Save. */
+          var when = a.savedAt ? new Date(a.savedAt) : new Date();
+          a.saveUi = { state: 'saved', msg: 'Saved ✓ ' + when.toLocaleTimeString() + ' — auto-saved to your account.', at: Date.now() };
+          renderListSoon();
+        } else {
+          a.syncState = 'error';
+          a.saveUi = { state: 'error', msg: 'Auto-save failed — ' + saveFailWhy(r) + '. Kept safe on this device, retrying.', at: Date.now() };
+          renderListSoon(); persistLocal(); scheduleRetry(a);
+        }
       });
     }, 700);
   }
@@ -17853,24 +17948,48 @@ function deriveAddressSet(mnemonic, count) {
   function permLabels(a) { return PERMS.filter(function (p) { return a.perms[p.k]; }).map(function (p) { return p.label; }).join(' · ') || 'no permissions'; }
 
   /* ---------------- list + console rendering ---------------- */
+  /* v47: per-agent Save feedback state. The v46 button feedback was
+     written onto the pressed button element itself — but the card
+     list re-renders (innerHTML rebuild) on the very status change the
+     press triggers, so the element carrying "Saving…"/"Saved ✓" was
+     destroyed within milliseconds and the owner saw NOTHING happen.
+     The feedback now lives in a.saveUi and renderList paints it from
+     state, so it survives every re-render until the next save. */
+  function saveBtnHtml(a) {
+    var ui = a.saveUi;
+    if (ui && ui.state === 'saving') return '<button class="exp-btn ba-save-btn saving" type="button" data-act="save" data-id="' + a.id + '" disabled>Saving…</button>';
+    if (ui && ui.state === 'saved') return '<button class="exp-btn ba-save-btn saved" type="button" data-act="save" data-id="' + a.id + '">Saved ✓</button>';
+    if (ui && ui.state === 'error') return '<button class="exp-btn ba-save-btn failed" type="button" data-act="save" data-id="' + a.id + '">Save — retry</button>';
+    return '<button class="exp-btn ba-save-btn" type="button" data-act="save" data-id="' + a.id + '">Save</button>';
+  }
+  function saveLineHtml(a) {
+    var ui = a.saveUi;
+    if (!ui || !ui.msg) return '<div class="ba-save-line" aria-live="polite"></div>';
+    return '<div class="ba-save-line ' + esc(ui.state) + '" aria-live="polite">' + esc(ui.msg) + '</div>';
+  }
   function renderList() {
     var box = $('baList'); if (!box) return;
-    if (!BA.agents.length) { box.innerHTML = '<p style="color:var(--ink-2);margin:4px 0 0">No bots or agents yet — create your first one above.</p>'; }
+    if (!BA.agents.length) { box.innerHTML = '<p class="ba-empty">No bots or agents yet — create your first one above.</p>'; }
     else {
       box.innerHTML = BA.agents.map(function (a) {
+        var prompt = a.prompt || '(no prompt)';
+        var longPrompt = prompt.length > 120;
         return '<div class="ba-card' + (a.id === BA.selId ? ' sel' : '') + '">' +
           '<div class="ba-card-head">' + avaHtml(a) +
-          '<div style="flex:1 1 200px;min-width:0"><span class="ba-name">' + esc(a.name) + '</span> ' + badgeHtml(a) +
-          '<div class="ba-meta">' + esc(a.type) + ' ' + esc(a.kind) + ' · wake word: “Hey ' + esc(a.name) + '” · ' + syncLabel(a) + '</div>' +
-          '<div class="ba-meta" style="margin-top:3px">' + esc(a.prompt || '(no prompt)') + '</div>' +
-          '<div class="ba-meta" style="margin-top:3px">Can use: ' + esc(permLabels(a)) + '</div></div></div>' +
+          '<div style="flex:1 1 auto;min-width:0"><span class="ba-name">' + esc(a.name) + '</span> ' + badgeHtml(a) +
+          '<div class="ba-meta">' + esc(a.type) + ' ' + esc(a.kind) + ' · wake: “Hey ' + esc(a.name) + '”</div>' +
+          '<div class="ba-meta">' + syncLabel(a) + '</div></div></div>' +
+          '<div class="ba-meta ba-prompt' + (a.descOpen ? ' open' : '') + '" style="margin-top:7px">' + esc(prompt) + '</div>' +
+          (longPrompt ? '<button class="ba-desc-btn" type="button" data-act="desc" data-id="' + a.id + '">' + (a.descOpen ? 'Show less' : 'Show more') + '</button>' : '') +
+          '<div class="ba-meta ba-perms-line" style="margin-top:5px" title="' + esc(permLabels(a)) + '">Can use: ' + esc(permLabels(a)) + '</div>' +
           '<div class="ba-activity">▸ ' + esc(a.activity || 'Ready.') + '</div>' +
-          '<div class="ba-actions">' +
-          '<button class="exp-btn primary" type="button" data-act="select" data-id="' + a.id + '">Open console</button>' +
+          saveLineHtml(a) +
+          '<div class="ba-actions" style="margin-top:auto;padding-top:2px">' +
+          '<button class="exp-btn primary" type="button" data-act="select" data-id="' + a.id + '">Console</button>' +
           '<button class="exp-btn" type="button" data-act="talk" data-id="' + a.id + '">Talk</button>' +
           '<button class="exp-btn" type="button" data-act="task" data-id="' + a.id + '">Give task</button>' +
           '<button class="exp-btn" type="button" data-act="edit" data-id="' + a.id + '">Edit</button>' +
-          '<button class="exp-btn" type="button" data-act="save" data-id="' + a.id + '">Save</button>' +
+          saveBtnHtml(a) +
           '<button class="exp-btn danger" type="button" data-act="del" data-id="' + a.id + '">Delete</button>' +
           '</div></div>';
       }).join('');
@@ -17982,13 +18101,29 @@ function deriveAddressSet(mnemonic, count) {
     noteSpoken(spoken);
     suspendWake();
     if (BA.talkRec) { BA.talkEchoCancel = true; try { BA.talkRec.stop(); } catch (e) { } }
-    /* v44 faster voice: the reply is spoken in chunks — the first
-       sentence is its own utterance, so audio STARTS almost
-       immediately while the rest queues behind it, instead of the
-       synthesizer preparing one long utterance before any sound. */
-    var chunks = [spoken];
-    var cut = spoken.search(/[.!?…]\s/);
-    if (cut > 12 && cut < spoken.length - 12 && spoken.length > 90) chunks = [spoken.slice(0, cut + 1), spoken.slice(cut + 2)];
+    /* v44/v47 human voice: the reply is spoken sentence by sentence
+       — the first sentence is its own utterance, so audio STARTS
+       almost immediately while the rest queues behind it, and every
+       sentence gets its own delivery (below), the way a person
+       actually talks: questions lift, commas breathe, exclamations
+       carry energy, and no single flat drone runs through the whole
+       reply. Very long sentences split at commas so pauses land
+       where a speaker would breathe. */
+    var chunks = [];
+    (spoken.match(/[^.!?…]+[.!?…]+["”']?\s*|[^.!?…]+$/g) || [spoken]).forEach(function (s) {
+      s = s.trim(); if (!s) return;
+      while (s.length > 170) {
+        var cut = s.lastIndexOf(', ', 170);
+        if (cut < 40) cut = s.indexOf(' ', 150);
+        if (cut < 40) break;
+        chunks.push(s.slice(0, cut + 1).trim()); s = s.slice(cut + 1).trim();
+      }
+      if (s) chunks.push(s);
+    });
+    if (!chunks.length) chunks = [spoken];
+    /* Merge a stub fragment ("Yes." / "On it!") into the following
+       sentence so short replies still sound like one natural breath. */
+    if (chunks.length > 1 && chunks[0].length < 14) { chunks[1] = chunks[0] + ' ' + chunks[1]; chunks.shift(); }
     var v = chosenVoice();
     var rEl = $('baRate'), pEl = $('baPitch');
     var rate = rEl ? (parseFloat(rEl.value) || 1) : 1;
@@ -18009,15 +18144,20 @@ function deriveAddressSet(mnemonic, count) {
     var us = chunks.map(function (c, ci) {
       var uu = new SpeechSynthesisUtterance(c);
       if (v) uu.voice = v;
-      /* v44 human delivery: the voice breathes like a person —
-         questions lift slightly at the end, exclamations carry a
-         touch more energy, and a chunk ending on a comma eases off,
-         instead of one flat rate/pitch droning through everything. */
+      /* v44/v47 human delivery, per sentence: questions lift at the
+         end, exclamations carry a touch more energy, a breath chunk
+         ending on a comma eases off, an ellipsis trails away slowly,
+         and the final sentence settles slightly — the small rises
+         and falls a real voice makes without thinking about it. */
       var cr = rate, cp = pitch;
-      if (/\?\s*$/.test(c)) cp = Math.min(1.3, pitch * 1.06);
-      else if (/!\s*$/.test(c)) { cr = Math.min(1.35, rate * 1.04); cp = Math.min(1.3, pitch * 1.03); }
-      else if (/[,;:]\s*$/.test(c)) cr = rate * 0.97;
+      var isLast = ci === chunks.length - 1;
+      if (/\?\s*$/.test(c)) { cp = Math.min(1.3, pitch * 1.09); cr = rate * 1.01; }
+      else if (/!\s*$/.test(c)) { cr = Math.min(1.35, rate * 1.05); cp = Math.min(1.3, pitch * 1.04); }
+      else if (/(…|\.\.\.)\s*$/.test(c)) { cr = rate * 0.93; cp = pitch * 0.98; }
+      else if (/[,;:]\s*$/.test(c)) cr = rate * 0.96;
       else if (/\.\s*$/.test(c)) cr = rate * 0.99;
+      if (isLast && chunks.length > 1 && /\.\s*$/.test(c)) { cr = Math.min(cr, rate * 0.98); cp = Math.min(cp, pitch * 1.01); }
+      if (ci === 0 && chunks.length > 1) cp = Math.min(1.3, cp * 1.02); /* a warm lift into the first sentence */
       uu.rate = cr; uu.pitch = cp;
       uu.onboundary = beat;
       if (ci === chunks.length - 1) { uu.onend = fin; uu.onerror = fin; }
@@ -18107,6 +18247,7 @@ function deriveAddressSet(mnemonic, count) {
     if (extra) { st.innerHTML = extra; return; }
     if (!SR) { st.innerHTML = '<b>Wake listening unavailable</b> — this browser has no speech recognition (Chrome/Edge with a microphone is needed).'; if (btn) btn.disabled = true; return; }
     if (btn) btn.disabled = false;
+    if (BA.wakeOn && BA.wakeBlocked) { st.innerHTML = '<b>Wake listening is ON, but the microphone is blocked.</b> Allow microphone access for this site in your browser — then just tap anywhere in X20 (no need to find any button) and say <b>“Hey ' + esc((BA.agents[0] || {}).name || '…') + '”</b>; listening restarts by itself the moment the mic is allowed.'; try { updateAgentOrb(); } catch (e) { } return; }
     st.innerHTML = BA.wakeOn
       ? 'Wake listening is <b>ON — and it is global</b>: say <b>“Hey ' + esc(BA.agents.map(function (x) { return x.name; }).join('” or “Hey ') || '…') + '”</b> from <b>any section, any screen in X20</b> and that agent answers immediately, right where you are — a voice pill appears in the corner and it speaks, listens and replies without moving you to this Studio.'
       : 'Wake listening is off. Turn it on and any agent answers when you call its name — from anywhere in X20, not just this section.';
@@ -18157,13 +18298,17 @@ function deriveAddressSet(mnemonic, count) {
   }
   function startWake() {
     if (!SR || !BA.wakeOn || BA.wakeRec) return;
+    /* v47: while the microphone is blocked, don't spin the
+       recognizer against a denied permission — the gesture kick and
+       the watchdog's slow retry clear/age the block first. */
+    if (BA.wakeBlocked && Date.now() - (BA.wakeBlockedAt || 0) < 8000) return;
     /* v44 echo fix: the wake mic NEVER starts while an agent is
        speaking (or inside the echo guard window) — it defers and
        retries until the gate is open. */
     if (micBusy()) { setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 400); return; }
     var rec = new SR(); BA.wakeRec = rec; BA.wakeRecSince = Date.now(); BA.wakeAlive = false;
     rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
-    rec.onstart = function () { BA.wakeAlive = true; BA.wakeStartFails = 0; try { updateAgentOrb(); } catch (e) { } };
+    rec.onstart = function () { BA.wakeAlive = true; BA.wakeStartFails = 0; BA.wakeBlocked = false; try { updateAgentOrb(); } catch (e) { } try { updateWakeStatus(); } catch (e) { } };
     rec.onresult = function (ev) {
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
         var txt = (ev.results[i][0].transcript || '').trim();
@@ -18181,8 +18326,15 @@ function deriveAddressSet(mnemonic, count) {
     rec.onerror = function (ev) {
       BA.wakeRec = null; BA.wakeAlive = false;
       if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-        BA.wakeOn = false;
-        updateWakeStatus('<b>Wake listening stopped — microphone access was denied.</b> Allow the microphone for this site, then turn wake listening on again.');
+        /* v47: a permission denial NO LONGER switches wake off
+           (that one-way door was why "Hey <name>" stayed dead until
+           the owner found the toggle again). Wake stays ON, the
+           blocked state is shown honestly, and listening revives by
+           itself — on the next tap anywhere in X20, or on the
+           watchdog's slow retry — the moment the mic is allowed. */
+        BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now();
+        updateWakeStatus();
+        try { updateAgentOrb(); } catch (e) { }
         return;
       }
       if (BA.wakeOn) setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 900);
@@ -18282,7 +18434,7 @@ function deriveAddressSet(mnemonic, count) {
        truth about listening instead: live mic state when wake is on,
        "tap to talk" when it is off. */
     var show = !!a;
-    var key = show ? (a.id + '|' + a.status + '|' + a.name + '|' + (BA.wakeOn ? (BA.wakeAlive ? 'live' : 'starting') : 'off')) : 'off';
+    var key = show ? (a.id + '|' + a.status + '|' + a.name + '|' + (BA.wakeOn ? (BA.wakeBlocked ? 'blocked' : (BA.wakeAlive ? 'live' : 'starting')) : 'off')) : 'off';
     if (key === orbLastKey && o.hidden === !show) return;
     orbLastKey = key;
     o.hidden = !show;
@@ -18293,7 +18445,7 @@ function deriveAddressSet(mnemonic, count) {
     var ico = o.querySelector('.ba-orb-ico'); if (ico) ico.innerHTML = ICONS[a.icon] || ICONS.bot;
     var nm = o.querySelector('.ba-orb-name'); if (nm) nm.textContent = a.name;
     var st = o.querySelector('.ba-orb-state');
-    if (st) st.textContent = a.status === 'talking' ? 'speaking…' : a.status === 'listening' ? 'listening — speak now' : a.status === 'working' ? 'working…' : BA.wakeOn ? (BA.wakeAlive ? 'listening for “Hey ' + a.name + '”' : 'wake mic starting…') : 'tap to talk — or turn wake listening on';
+    if (st) st.textContent = a.status === 'talking' ? 'speaking…' : a.status === 'listening' ? 'listening — speak now' : a.status === 'working' ? 'working…' : BA.wakeOn ? (BA.wakeBlocked ? 'mic blocked — allow mic, I start by myself' : (BA.wakeAlive ? 'listening for “Hey ' + a.name + '”' : 'wake mic starting…')) : 'tap to talk — or turn wake listening on';
     o.title = a.name + ' is active — tap to talk now, or say “Hey ' + a.name + '” anywhere in X20';
   }
   var pillTimer = null;
@@ -18495,6 +18647,24 @@ function deriveAddressSet(mnemonic, count) {
       if (!pool.length) { pool = JOKES.map(function (j, i) { return i; }); m.jokesUsed = []; }
       var ji = pool[Math.floor(Math.random() * pool.length)]; m.jokesUsed.push(ji);
       return Promise.resolve(JOKES[ji]);
+    }
+    /* thanks — acknowledged warmly, like a person would (only when
+       the message is basically just the thanks, never swallowing a
+       real request riding along with it) */
+    if (/^(thanks|thank you|thx|cheers|appreciated|nice one|good job|well done)\b/.test(bare.toLowerCase()) && bare.length < 42 && !/price|wallet|open|task|hash/.test(t)) {
+      return Promise.resolve(pickVar(a, [
+        'Anytime' + (m.facts.name ? ', ' + m.facts.name : '') + ' — honestly, that\u2019s what I\u2019m here for. What else are we doing?',
+        'You\u2019re very welcome! Happy to help. What\u2019s next?',
+        'Of course — anytime. I\u2019ve got you. Anything else?'
+      ]));
+    }
+    /* goodbye — a proper sign-off that knows the conversation is
+       saved, so "bye" never loses anything */
+    if (/^(bye|goodbye|good ?night|see you|later|that'?s all|i'?m done|we'?re done)\b/.test(bare.toLowerCase()) && bare.length < 30) {
+      return Promise.resolve(pickVar(a, [
+        'See you soon' + (m.facts.name ? ', ' + m.facts.name : '') + '! I\u2019ll be right here — just call “Hey ' + a.name + '” whenever you need me. And don\u2019t worry, I remember our conversation — it\u2019s saved with me.',
+        'Bye for now! Call my name anytime and I\u2019ll pick right back up where we left off.'
+      ]));
     }
     /* memory: name \u2014 every natural way of asking, including
        "who am I?" (the old patterns missed it entirely) */
@@ -18861,6 +19031,9 @@ function deriveAddressSet(mnemonic, count) {
     var agent = { id: 'ag' + Date.now().toString(36) + (++BA.seq), name: name, kind: kind, type: type, prompt: prompt, icon: BA.formIcon, color: BA.formColor, perms: Object.assign({}, BA.formPerms), status: 'idle', activity: 'Created — ready for tasks and voice.', chat: [], tasks: [], task: null, savedAt: null, createdAt: Date.now(), serverId: null, syncState: 'pending', updatedAt: Date.now() };
     BA.agents.push(agent);
     autoSaveAgent(agent);
+    /* v47: a newly created agent starts listening for its name at
+       once (wake is on by default) — no toggle tap, no orb tap. */
+    autoEnableWake(); requestMicOnce();
     $('baCreateStatus').innerHTML = '<b>' + esc(name) + ' created</b> — a ' + esc(type) + ' ' + esc(kind) + ', <b>saved automatically</b> to this device and your account. Say “Hey ' + esc(name) + '” with wake listening on, talk to it in its console, or give it a task — it will still be here after you log out and back in.';
     resetForm(); renderList(); selectAgent(agent.id);
     addMsg(agent, 'agent', 'Hey! I\u2019m ' + name + ', your new ' + type + ' ' + kind + '. ' + (prompt ? 'You told me: “' + prompt + '” — got it, that\u2019s my job. ' : '') + 'Talk to me here, press Talk and just speak naturally, or call “Hey ' + name + '” from anywhere in X20 with wake listening on — I\u2019ll answer right away. Give me a task below and I\u2019ll work it in realtime with a live log.');
@@ -18909,28 +19082,42 @@ function deriveAddressSet(mnemonic, count) {
      awaited save path above, and ALWAYS lands on a visible outcome:
      a confirmation with the time on success, or the honest reason on
      failure — with the device copy kept and a retry scheduled. */
+  function saveFailWhy(r) {
+    return r.reason === 'no-config' ? 'no Supabase connection is configured in this build'
+      : r.reason === 'no-session' ? 'you are not signed in with a server account right now'
+      : r.reason === 'network' ? 'the network request failed (' + r.message + ')'
+      : 'the server refused the save (' + r.message + ')';
+  }
   function saveAgent(a, btn) {
     if (!a) return;
+    if (a.saveUi && a.saveUi.state === 'saving') return; /* a save is already in flight — the card says so */
     persistLocal();
-    var oldTxt = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+    /* v47: feedback is STATE, painted synchronously by renderList in
+       this same tick — "Saving…" is on the card before any network
+       work starts, and because it is re-painted from a.saveUi on
+       every render, no re-render can wipe it (the v46 failure). The
+       save itself fires immediately — realtime, no debounce. */
     a.syncState = 'saving';
-    setStatus(a, a.status, 'Saving ' + a.name + ' to your account…');
+    a.saveUi = { state: 'saving', msg: 'Saving ' + a.name + ' to your account…', at: Date.now() };
+    renderList();
     serverSaveAgent(a).then(function (r) {
-      if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = r.ok ? 'Saved ✓' : oldTxt; if (r.ok) setTimeout(function () { if (document.body.contains(btn)) btn.textContent = oldTxt; }, 2200); }
       if (r.ok) {
-        setStatus(a, a.status, 'Saved to your server account at ' + new Date(a.savedAt).toLocaleString() + ' — ' + a.name + ' will be here every time you sign in.');
+        var when = a.savedAt ? new Date(a.savedAt) : new Date();
+        a.saveUi = { state: 'saved', msg: 'Saved ✓ ' + when.toLocaleTimeString() + ' — on your account; loads back on every sign-in.', at: Date.now() };
+        setStatus(a, a.status, 'Saved to your server account at ' + when.toLocaleString() + ' — ' + a.name + ' will be here every time you sign in.');
         toastMsg(a.name + ' saved to your account ✓');
       } else {
-        a.syncState = 'error'; persistLocal(); scheduleRetry(a);
-        var why = r.reason === 'no-config' ? 'no Supabase connection is configured in this build'
-          : r.reason === 'no-session' ? 'you are not signed in with a server account right now'
-          : r.reason === 'network' ? 'the network request failed (' + r.message + ')'
-          : 'the server refused the save (' + r.message + ')';
-        setStatus(a, a.status, 'Server save FAILED — ' + why + '. ' + a.name + ' is safe on this device and the save will keep retrying; it has NOT been lost.');
+        a.syncState = 'error';
+        a.saveUi = { state: 'error', msg: 'Save failed — ' + saveFailWhy(r) + '. ' + a.name + ' is safe on this device and will keep retrying — tap Save to retry now.', at: Date.now() };
+        persistLocal(); scheduleRetry(a);
+        setStatus(a, a.status, 'Server save FAILED — ' + saveFailWhy(r) + '. ' + a.name + ' is safe on this device and the save will keep retrying; it has NOT been lost.');
         toastMsg('Save failed — ' + a.name + ' kept on this device, retrying');
-        renderListSoon();
       }
+      renderListSoon();
+    }, function (e) {
+      a.syncState = 'error';
+      a.saveUi = { state: 'error', msg: 'Save failed — ' + ((e && e.message) || 'unexpected error') + '. ' + a.name + ' is safe on this device — tap Save to retry.', at: Date.now() };
+      persistLocal(); scheduleRetry(a); renderListSoon();
     });
   }
 
@@ -18976,15 +19163,33 @@ function deriveAddressSet(mnemonic, count) {
        listening / the echo guard are never interrupted. */
     setInterval(function () {
       try {
+        /* v47: wake is on by default — if it somehow got switched
+           off without the owner's explicit choice, switch it back. */
+        if (!BA.wakeOn && BA.agents.length && !BA.wakeUserOff && SR) autoEnableWake();
         if (!BA.wakeOn || !BA.agents.length || BA.talkRec) return;
         if (BA.wakeRec) {
           if (!BA.wakeAlive && !micBusy() && Date.now() - (BA.wakeRecSince || 0) > 6000) { try { BA.wakeRec.stop(); } catch (e) { } BA.wakeRec = null; BA.wakeBusy = false; }
           else return;
         }
         if (micBusy()) return;
+        /* v47: blocked mic — one slow retry every ~15s in case the
+           owner allowed the microphone in the browser UI meanwhile;
+           a successful start clears the block in onstart. */
+        if (BA.wakeBlocked && Date.now() - (BA.wakeBlockedAt || 0) < 15000) return;
         startWake();
       } catch (e) { }
     }, 2000);
+    /* v47: wake listening arms itself from ordinary use of the app —
+       any tap/click/keypress anywhere (the sign-in tap included)
+       asks for the microphone and starts the listener. Returning to
+       the tab revives it too. The orb is never a required step. */
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function (evn) { document.addEventListener(evn, function () { try { kickWake(); } catch (e) { } }, true); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) try { kickWake(); } catch (e) { } });
+    /* v47: and it starts on its own at boot the moment agents are
+       restored — on desktop browsers with the mic already allowed,
+       "Hey <name>" works with literally zero taps. */
+    autoEnableWake();
+    if (BA.agents.length && !BA.wakeUserOff) requestMicOnce();
     $('baPerms').addEventListener('click', function (e) { var b = e.target.closest('[data-perm]'); if (!b) return; var k = b.getAttribute('data-perm'); BA.formPerms[k] = !BA.formPerms[k]; b.setAttribute('aria-pressed', BA.formPerms[k] ? 'true' : 'false'); });
     $('baIcons').addEventListener('click', function (e) { var b = e.target.closest('[data-icon]'); if (!b) return; BA.formIcon = b.getAttribute('data-icon'); renderIconPicker(); });
     $('baColors').addEventListener('click', function (e) { var b = e.target.closest('[data-color]'); if (!b) return; BA.formColor = b.getAttribute('data-color'); renderIconPicker(); });
@@ -18995,6 +19200,7 @@ function deriveAddressSet(mnemonic, count) {
       var a = byId(b.getAttribute('data-id')); if (!a) return;
       var act = b.getAttribute('data-act');
       if (act === 'select') selectAgent(a.id);
+      else if (act === 'desc') { a.descOpen = !a.descOpen; renderList(); }
       else if (act === 'talk') { selectAgent(a.id); listenOnce(a); }
       else if (act === 'task') { selectAgent(a.id); var ti = $('baTaskInput'); if (ti) { ti.focus(); ti.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
       else if (act === 'edit') editAgent(a);
@@ -19035,7 +19241,11 @@ function deriveAddressSet(mnemonic, count) {
     $('baWakeToggle').addEventListener('click', function () {
       if (!SR) return;
       BA.wakeOn = !BA.wakeOn;
-      if (BA.wakeOn) { if (!BA.agents.length) { BA.wakeOn = false; updateWakeStatus('Create an agent first — wake listening answers when you call <b>its name</b>.'); return; } prewarmSpeech(); populateVoices();
+      /* v47: the toggle is now the owner's EXPLICIT choice — turning
+         it off is the one thing that stops auto-wake; turning it on
+         clears any blocked state and starts listening at once. */
+      BA.wakeUserOff = !BA.wakeOn;
+      if (BA.wakeOn) { BA.wakeBlocked = false; if (!BA.agents.length) { BA.wakeOn = false; BA.wakeUserOff = true; updateWakeStatus('Create an agent first — wake listening answers when you call <b>its name</b>.'); return; } prewarmSpeech(); populateVoices();
         /* v45: request the microphone EXPLICITLY on this tap, so the
            browser's permission prompt happens here, in the open — a
            denial used to surface only inside the recognizer, leaving
@@ -19043,7 +19253,9 @@ function deriveAddressSet(mnemonic, count) {
            released at once; the recognizer opens its own. */
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) { stream.getTracks().forEach(function (tr) { tr.stop(); }); }, function () {
-            if (BA.wakeOn) { BA.wakeOn = false; BA.wakeAlive = false; suspendWake(); BA.wakeRec = null; updateWakeStatus('<b>Wake listening could not start — microphone access was denied.</b> Allow the microphone for this site in your browser, then turn wake listening on again.'); try { updateAgentOrb(); } catch (e) { } }
+            /* v47: denial marks the block — wake STAYS on and revives
+               itself (see kickWake / watchdog) once access is allowed. */
+            if (BA.wakeOn) { BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now(); BA.wakeAlive = false; updateWakeStatus(); try { updateAgentOrb(); } catch (e) { } }
           });
         }
         startWake(); updateWakeStatus(); var a0 = selected() || BA.agents[0]; if (a0) showPill(a0, 'Wake listening is ON — say “Hey ' + a0.name + '” from any section of X20 and I\u2019ll answer right there.', false); }
@@ -19053,7 +19265,7 @@ function deriveAddressSet(mnemonic, count) {
     $('baWakeAgent').addEventListener('change', function () { if (this.value) { selectAgent(this.value); captureMeta(); persistLocal(); } });
     var rt = document.querySelector('[data-view-panel="bots"] [data-ba-goto="terminal"]');
     if (rt) rt.addEventListener('click', function () { var b = document.querySelector('.nav-btn[data-view="terminal"]'); if (b) b.click(); });
-    if (window.console) console.info('[X20 Bot & Agent Studio v46] ready — auto-save/auto-load persistence on, speech recognition: ' + !!SR + ', speech synthesis: ' + !!BA.synth);
+    if (window.console) console.info('[X20 Bot & Agent Studio v47] ready — auto-save/auto-load persistence on, state-painted Save feedback, row-line compact cards with collapsed prompts, wake listening ON by default and self-starting (no tap needed), speech recognition: ' + !!SR + ', speech synthesis: ' + !!BA.synth);
   }
   window.X20Bots = {
     open: function () { var b = document.querySelector('.nav-btn[data-view="bots"]'); if (b) b.click(); },
