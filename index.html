@@ -1023,11 +1023,28 @@ body.x20-lay-compact .side-scroll{gap:2px}
 .dw-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .dw-bar .dw-addr{flex:1;min-width:210px;margin:0;font-family:var(--mono)}
 .dw-chips{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
-.dw-frame{width:100%;height:480px;border:1px solid rgba(148,197,255,.3);border-radius:10px;background:#fff;margin-top:4px}
+.dw-frame{width:100%;height:480px;border:1px solid rgba(148,197,255,.3);border-radius:10px;background:#0a1119;margin-top:4px;display:block}
 .dw-onion{border:1px solid rgba(250,204,21,.55);background:rgba(250,204,21,.07);border-radius:10px;padding:14px 16px;margin:10px 0;color:var(--ink)}
 .dw-onion h4{margin:0 0 6px;color:#fde68a}
 .dw-onion p{color:var(--ink-2);font-size:14px;line-height:1.6}
 .dw-onion b{color:var(--ink)}
+/* ===== v37: Dark Web Browser stage — visible loading + blocked states,
+   never a silent white blank frame ===== */
+.dw-stage{position:relative;margin-top:4px}
+.dw-stage .dw-frame{margin-top:0}
+.dw-overlay{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;text-align:center;padding:22px;background:#05080d;border:1px solid rgba(148,197,255,.3);border-radius:10px;color:var(--ink);overflow:auto}
+.dw-overlay[hidden]{display:none!important}
+.dw-spin{width:40px;height:40px;flex:none;border-radius:50%;border:3px solid rgba(0,229,255,.22);border-top-color:var(--cyan);animation:dwspin .8s linear infinite}
+@keyframes dwspin{to{transform:rotate(360deg)}}
+.dw-load-txt{margin:0;font-size:15.5px;color:var(--ink)}
+.dw-load-txt b{color:var(--cyan);font-family:var(--mono);font-size:14px;word-break:break-all}
+.dw-load-sub{margin:0;color:var(--ink-2);font-size:13.5px;max-width:540px;line-height:1.55}
+.dw-blocked h4{margin:0;color:#fde68a;font-size:16.5px}
+.dw-blocked p{margin:0;color:var(--ink-2);font-size:14px;line-height:1.6;max-width:580px}
+.dw-blocked p b{color:var(--ink)}
+.dw-block-note{font-size:12.5px !important}
+.dw-overlay .exp-btn:disabled,.dw-bar .exp-btn:disabled{opacity:.45;cursor:not-allowed}
+@media (prefers-reduced-motion:reduce){.dw-spin{animation:none}}
 .au-frame{width:100%;height:460px;border:0;background:#fff;display:block}
 .app-window.is-maximized .au-frame{height:62vh}
 .au-dock{display:flex;align-items:center;gap:10px;margin-top:10px;background:linear-gradient(180deg,#232c33,#070d12);border:1px solid rgba(0,229,255,.5);border-radius:999px;padding:7px 8px 7px 16px;color:var(--ink)}
@@ -2371,9 +2388,10 @@ body.x20-locked.x20-booting #loader{display:flex !important}
           <ul>
             <li><b>No history</b> — visited addresses are never recorded anywhere.</li>
             <li><b>No traces in X20</b> — tabs and addresses exist only in this page’s memory and are wiped when you end the session.</li>
-            <li><b>Isolated session</b> — pages run in a sandboxed frame with an opaque origin, cut off from X20 and from your other tabs.</li>
+            <li><b>Isolated session</b> — pages run in a sandboxed frame on their own origin, cut off from X20 and from your other tabs by the browser’s same-origin rules: a framed site cannot read or touch X20.</li>
             <li><b>No referrer</b> — sites are not told which page you came from.</li>
-            <li><b>Cookies</b> — X20 stores none; the isolated sandbox blocks sites from keeping cookies for later sessions in most browsers.</li>
+            <li><b>Cookies</b> — X20 itself stores none for this browser. A site you open may set its own cookies inside its frame under your browser’s normal third-party cookie rules, exactly as in a regular tab.</li>
+            <li><b>No silent blanks</b> — if a site refuses to be framed, takes too long, or a link leads somewhere unframeable, X20 explains why and offers a real browser tab instead of a white blank screen.</li>
           </ul>
         </div>
         <div class="dw-col bad">
@@ -2391,6 +2409,8 @@ body.x20-locked.x20-booting #loader{display:flex !important}
     <div class="panel" style="padding:14px 18px">
       <div class="dw-tabs" id="dwTabs" role="tablist" aria-label="Browser tabs"></div>
       <div class="dw-bar">
+        <button class="exp-btn" type="button" id="dwBack" aria-label="Back">← Back</button>
+        <button class="exp-btn" type="button" id="dwFwd" aria-label="Forward">Forward →</button>
         <input class="exp-in dw-addr" id="dwAddr" type="text" placeholder="Enter an address — e.g. example.com, a search, or a .onion address" aria-label="Address bar" autocomplete="off" autocapitalize="none" spellcheck="false">
         <button class="exp-btn primary" type="button" id="dwGo">Go</button>
         <button class="exp-btn" type="button" id="dwReload">↻ Reload</button>
@@ -2413,15 +2433,36 @@ body.x20-locked.x20-booting #loader{display:flex !important}
         <p>.onion sites exist only on the Tor network — no regular browser, including this one, can open them, and this browser will not fetch them through a clearnet proxy (that would expose you and defeat the point). To visit it: open <b>Tor Browser</b>, paste the address there, and browse with Tor’s IP protection. You can then open X20 inside Tor Browser and use this no-trace session on top of it.</p>
         <div class="exp-row"><button class="exp-btn" type="button" id="dwCopyOnion">Copy .onion address</button><button class="exp-btn" type="button" id="dwOnionBack">Back to page</button></div>
       </div>
-      <iframe class="dw-frame" id="dwFrame" title="Dark Web Browser — isolated private session" sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer"></iframe>
-      <div class="exp-out" id="dwStatus">Private session ready. Some sites refuse to be shown inside any frame (their own X-Frame-Options / CSP) — if a page stays blank, that is the site’s choice, not a trace being kept. Use “Open externally” for those (external tabs follow your browser’s normal rules).</div>
+      <div class="dw-stage">
+        <iframe class="dw-frame" id="dwFrame" title="Dark Web Browser — isolated private session" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-top-navigation-by-user-activation" referrerpolicy="no-referrer"></iframe>
+        <div class="dw-overlay" id="dwLoading" role="status" hidden>
+          <div class="dw-spin" aria-hidden="true"></div>
+          <p class="dw-load-txt">Loading <b id="dwLoadHost">…</b></p>
+          <p class="dw-load-sub" id="dwLoadSub">Loading inside the isolated frame — nothing is recorded.</p>
+          <div class="exp-row" style="justify-content:center">
+            <button class="exp-btn" type="button" id="dwLoadExternal">Open in a real tab instead</button>
+            <button class="exp-btn danger" type="button" id="dwLoadStop">Stop loading</button>
+          </div>
+        </div>
+        <div class="dw-overlay dw-blocked" id="dwBlocked" role="alert" hidden>
+          <h4 id="dwBlockTitle">This site could not be shown in the frame</h4>
+          <p id="dwBlockMsg"></p>
+          <div class="exp-row" style="justify-content:center">
+            <button class="exp-btn primary" type="button" id="dwBlockOpen">Open in a real browser tab</button>
+            <button class="exp-btn" type="button" id="dwBlockRetry">Try again in the frame</button>
+            <button class="exp-btn" type="button" id="dwBlockHome">Browser home</button>
+          </div>
+          <p class="dw-block-note" id="dwBlockNote"></p>
+        </div>
+      </div>
+      <div class="exp-out" id="dwStatus">Private session ready. Pages load inside the isolated frame with a visible loading state; if a site refuses framing, stalls, or a link leads somewhere unframeable, X20 explains why here and in the panel above — and opens the site in a real browser tab — instead of ever leaving a white blank screen.</div>
     </div>
 
     <div class="panel" style="padding:14px 18px">
       <h3 style="margin:0 0 6px">Bookmarks — saved only when you choose</h3>
       <p style="margin:0 0 10px;color:var(--ink-2)">Bookmarks are the single exception to “nothing is saved”: an address lands here <b>only</b> when you press “★ Save bookmark”, and you can delete it any time. They are stored in this browser only, for the admin account’s convenience — never synced, never logged as history.</p>
       <div class="exp-list" id="dwMarks"><p class="exp-help">No bookmarks saved.</p></div>
-      <details class="exp-help"><summary>Help — Dark Web Browser</summary><p>Tabs: each tab remembers only its current address, in memory. Close a tab with its ✕. “End session &amp; wipe” destroys every tab and address instantly. Signing out of X20 also wipes the session. Nothing from this browser appears in Universal Search, activity, or any other X20 section.</p></details>
+      <details class="exp-help"><summary>Help — Dark Web Browser</summary><p>Tabs: each tab remembers only its current address, in memory. Close a tab with its ✕. “End session &amp; wipe” destroys every tab and address instantly. Signing out of X20 also wipes the session. Nothing from this browser appears in Universal Search, activity, or any other X20 section.</p><p><b>Navigation:</b> Back / Forward step through the addresses you opened in a tab, and then through the framed page’s own history (pages reached by clicking links inside a site). Reload reloads the page you are actually looking at, including one reached by clicking links. Links inside pages work in the frame; links that open a new window open as real browser tabs.</p><p><b>Blank pages:</b> some sites (Google, GitHub, YouTube, DuckDuckGo and many banks and news sites) forbid every website from framing them. When X20 detects that — or a load that stalls past 15 seconds — it replaces the frame with an explanation and opens the site in a real browser tab, automatically when the address is known. A link clicked inside a page cannot be read back by X20 (that isolation protects you), so for those the panel explains and asks you to paste the address in the address bar, where the same detection applies. Searches typed in the address bar go to Marginalia Search, which allows framing; the big search engines do not.</p></details>
     </div>
   </div>
 </section>
@@ -13901,15 +13942,36 @@ function deriveAddressSet(mnemonic, count) {
 </script>
 
 <script>
-/* ================= X20 v35 — DARK WEB BROWSER (admin only) =================
-   Privacy model, honestly: this browser keeps NO local traces — tab
-   addresses live only in this script's memory, are never written to
-   localStorage / cookies / X20 state, and are wiped on "End session",
-   on sign-out, and whenever a non-admin session is detected. Pages run
-   in an iframe WITHOUT allow-same-origin (opaque origin, isolated from
-   X20) and with referrerpolicy="no-referrer". Bookmarks are the only
-   persisted data, and only on the admin's explicit Save click.
-   It does NOT hide the user's IP and says so in its own UI: IP hiding
+/* ================= X20 v37 — DARK WEB BROWSER (admin only) =================
+   v37 fix — the white blank screen. Root causes found in the v35 browser:
+   1) The frame sandbox had NO allow-same-origin, so every framed page ran
+      with an opaque origin: any site touching localStorage / sessionStorage
+      / cookies (nearly all modern sites) threw a SecurityError while
+      booting and painted nothing — a white blank screen. allow-same-origin
+      is now granted, so a framed site keeps its OWN origin and its scripts
+      work; it still cannot reach X20, because the browser's same-origin
+      policy separates the two origins. X20's own origin is refused framing
+      outright (see loadTab) so nothing framed can ever be same-origin
+      with X20 itself.
+   2) Popups opened from inside pages inherited the sandbox and broke the
+      same way; allow-popups-to-escape-sandbox lets target=_blank links
+      open as real, fully working browser tabs. allow-downloads and
+      user-activated top navigation stop other silent dead clicks.
+   3) Sites that refuse framing (X-Frame-Options / CSP frame-ancestors —
+      Google, GitHub, YouTube and DuckDuckGo all refuse, verified from
+      their live response headers) rendered a silent white page. v37
+      detects that (see probeBlocked), plus load timeouts, and replaces
+      the blank with a clear panel that explains why and opens the site
+      in a real browser tab — automatically where the address is known.
+   4) The old search fallback sent queries to duckduckgo.com, which itself
+      refuses framing — every search was a guaranteed blank. Queries now
+      go to Marginalia Search, which allows framing (also verified).
+   Privacy model is unchanged and honest: NO local traces — tab addresses
+   live only in this script's memory, never in localStorage / cookies /
+   X20 state; wiped on "End session", on sign-out, and whenever a
+   non-admin session is detected. referrerpolicy="no-referrer" stays.
+   Bookmarks persist only on the admin's explicit Save click. This browser
+   does NOT hide the user's IP and says so in its own UI: IP hiding
    requires Tor/VPN outside the page. .onion addresses are never fetched
    over the clearnet — they get an explainer and a copy button. */
 (function () {
@@ -13919,11 +13981,22 @@ function deriveAddressSet(mnemonic, count) {
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var BM_KEY = 'x20-v35-dw-bookmarks';
+  var LOAD_TIMEOUT = 15000;
   var startedAt = new Date();
   var tabs = [], active = -1;
-  var START_HTML = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{background:#05080d;color:#cfe6f5;font-family:system-ui,sans-serif;margin:0;padding:34px;line-height:1.65}h1{font-size:22px;color:#fff}.ok{color:#4ade80}.bad{color:#f87171}li{margin:5px 0}.card{max-width:640px;margin:0 auto;background:#0a1119;border:1px solid #1d2f42;border-radius:12px;padding:26px}</style></head><body><div class="card"><h1>🧅 Private session — no traces kept here</h1><p>Type an address above to browse. This tab:</p><ul><li class="ok">✓ saves no history and leaves no traces in X20</li><li class="ok">✓ runs isolated, with no referrer sent</li><li class="bad">✕ does NOT hide your IP address — only Tor Browser or a VPN outside this page can do that</li><li>.onion addresses are explained, never fetched over the regular internet</li></ul></div></body></html>';
+  var navSeq = 0;        /* increments on every load X20 starts or observes */
+  var pending = null;    /* {seq, url, remote, inframe, keepPanel} in flight */
+  var watchdog = null, settleTimer = null;
+  var blockedUrl = '';   /* address the blocked panel can open externally */
+  var START_HTML = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{background:#05080d;color:#cfe6f5;font-family:system-ui,sans-serif;margin:0;padding:30px;line-height:1.65}h1{font-size:21px;color:#fff}h2{font-size:16px;color:#fff;margin:20px 0 4px}.ok{color:#4ade80}.bad{color:#f87171}li{margin:5px 0}a{color:#22d3ee}.card{max-width:660px;margin:0 auto;background:#0a1119;border:1px solid #1d2f42;border-radius:12px;padding:24px 26px}</style></head><body><div class="card"><h1>🧅 Private session — no traces kept here</h1><p>Type an address above to browse. This tab:</p><ul><li class="ok">✓ saves no history and leaves no traces in X20</li><li class="ok">✓ runs isolated in a sandboxed frame, with no referrer sent</li><li class="bad">✕ does NOT hide your IP address — only Tor Browser or a VPN outside this page can do that</li><li>.onion addresses are explained, never fetched over the regular internet</li></ul><h2>Try it — these sites allow framing and load right here</h2><p><a href="https://example.com">example.com</a> · <a href="https://example.org">example.org</a> · <a href="https://en.wikipedia.org/wiki/Web_browser">Wikipedia</a> · <a href="https://search.marginalia.nu/">Marginalia Search</a></p><h2>These refuse framing everywhere</h2><p>Google, GitHub and YouTube will not display inside any frame on any site. Open one and watch X20 detect the refusal and open it in a real browser tab instead of leaving a blank page:</p><p><a href="https://www.google.com">google.com</a> · <a href="https://github.com">github.com</a> · <a href="https://www.youtube.com">youtube.com</a></p></div></body></html>';
   function isAdmin() { var i = window.__x20SessionInfo; return !!i && i.role === 'admin'; }
   function hostOf(u) { try { return new URL(u).hostname || u; } catch (e) { return u; } }
+  function cur() { return active >= 0 && active < tabs.length ? tabs[active] : null; }
+  function setStatus(t) { var s = $('dwStatus'); if (s) s.textContent = t; }
+  function stopTimers() { if (watchdog) { clearTimeout(watchdog); watchdog = null; } if (settleTimer) { clearTimeout(settleTimer); settleTimer = null; } }
+  function hideOverlays() { var l = $('dwLoading'); if (l) l.hidden = true; var b = $('dwBlocked'); if (b) b.hidden = true; }
+  function openExternal(url) { if (!url || /\.onion/i.test(url)) return null; try { return window.open(url, '_blank', 'noopener,noreferrer'); } catch (e) { return null; } }
+  function updateNavBtns() { var t = cur(); var b = $('dwBack'), f = $('dwFwd'); if (b) b.disabled = !t; if (f) f.disabled = !t; }
   function renderTabs() {
     var el = $('dwTabs'); if (!el) return;
     el.innerHTML = '';
@@ -13939,47 +14012,188 @@ function deriveAddressSet(mnemonic, count) {
     });
     var info = $('dwSessInfo');
     if (info) info.textContent = 'Session: started ' + startedAt.toLocaleTimeString() + ' · ' + tabs.length + ' tab(s) · memory only';
+    updateNavBtns();
   }
-  function showStart() { frame.removeAttribute('src'); frame.srcdoc = START_HTML; }
-  function load(i) {
-    var t = tabs[i]; if (!t) return;
+  function showLoading(url) {
+    var b = $('dwBlocked'); if (b) b.hidden = true;
+    var l = $('dwLoading'); if (!l) return;
+    $('dwLoadHost').textContent = hostOf(url) || url;
+    $('dwLoadSub').textContent = 'Loading inside the isolated frame — nothing is recorded. If ' + (hostOf(url) || 'the site') + ' refuses to be framed, X20 will say so here and open it in a real tab instead of leaving a blank page.';
+    l.hidden = false;
+  }
+  function showBlocked(kind, url, autoOpened) {
+    stopTimers();
+    var l = $('dwLoading'); if (l) l.hidden = true;
+    blockedUrl = url || '';
+    var host = hostOf(blockedUrl) || 'The site';
+    var title = $('dwBlockTitle'), msg = $('dwBlockMsg'), note = $('dwBlockNote'), openBtn = $('dwBlockOpen');
+    if (kind === 'framing') {
+      title.textContent = 'This site refused to be shown inside a frame';
+      msg.innerHTML = '<b>' + esc(host) + '</b> told your browser not to display it inside another page (its X-Frame-Options / Content-Security-Policy). That is the site\u2019s own security choice — no frame on any website can show it.' + (autoOpened === true ? ' <b>X20 has already opened it in a real browser tab for you</b> — check your browser tabs.' : '');
+      note.textContent = autoOpened === false ? 'X20 tried to open the tab automatically, but your browser blocked the automatic popup — use the button above; a direct click always works.' : 'In a real tab the site runs with no frame restrictions. Your IP is visible to the site there exactly as it would be here — this page never hides your IP.';
+    } else if (kind === 'timeout') {
+      title.textContent = 'The site did not answer in time';
+      msg.innerHTML = '<b>' + esc(host) + '</b> produced nothing after 15 seconds — it may be refusing the frame silently, be very slow, or be unreachable from your connection right now. A blank white frame would have told you none of that.';
+      note.textContent = 'Open it in a real tab to reach the site directly, or try the frame again. Nothing about the attempt was recorded.';
+    } else if (kind === 'sameorigin') {
+      title.textContent = 'That address is X20 itself — never framed';
+      msg.innerHTML = '<b>' + esc(host) + '</b> is the same origin as this X20 page. Framing it inside this browser would break the sandbox isolation that keeps framed sites away from X20, so X20 refuses and offers a real tab instead.';
+      note.textContent = 'This protects the isolation of the private session. The site itself is fine — it simply cannot be one of the framed pages.';
+    } else { /* inframe: a link clicked inside a page led somewhere unframeable */
+      title.textContent = 'That link led to a site that refuses framing';
+      msg.innerHTML = 'A link you clicked inside the page pointed to a site that will not display inside any frame (X-Frame-Options / Content-Security-Policy). For your privacy X20 cannot read the exact address of a page inside the isolated frame, so it cannot open that link for you. Type or paste the address in the address bar above and press Go — X20 will detect the refusal and open it in a real tab automatically.';
+      note.textContent = blockedUrl ? 'The button above reopens the last address this tab was on (' + host + ') in a real tab.' : 'Use Browser home below to return to the start page.';
+    }
+    if (openBtn) openBtn.disabled = !blockedUrl || /\.onion/i.test(blockedUrl);
+    var panel = $('dwBlocked'); if (panel) panel.hidden = false;
+  }
+  function probeBlocked() {
+    /* A real cross-origin page denies all access to its document — that
+       throw IS the success signal. A frame refused by X-Frame-Options /
+       frame-ancestors is replaced by the browser with an about:blank
+       document that inherits THIS page's origin, so it stays readable
+       and its document URL reports about:blank even though a remote
+       URL was requested. (This reads the FRAMED page's document only —
+       never X20's own address.) */
+    try {
+      var w = frame.contentWindow;
+      if (!w) return false;
+      var docUrl = w.document.URL;
+      return docUrl === 'about:blank' || docUrl === '';
+    } catch (e) { return false; }
+  }
+  function armWatchdog(p) {
+    if (watchdog) clearTimeout(watchdog);
+    watchdog = setTimeout(function () {
+      if (!pending || pending.seq !== p.seq) return;
+      pending = null;
+      showBlocked('timeout', p.url);
+      setStatus('Timed out loading ' + p.url + ' — the frame was not left blank: see the panel above the status line. Nothing was recorded.');
+    }, LOAD_TIMEOUT);
+  }
+  function settleLoad(p) {
+    if (settleTimer) clearTimeout(settleTimer);
+    settleTimer = setTimeout(function () {
+      if (!pending || pending.seq !== p.seq) return;
+      pending = null;
+      if (probeBlocked()) {
+        if (p.inframe) {
+          showBlocked('inframe', p.url);
+          setStatus('A link inside the page led to a site that refuses framing — see the panel above. The frame was not left blank, and nothing was recorded.');
+        } else {
+          var w = openExternal(p.url);
+          showBlocked('framing', p.url, !!w);
+          setStatus(w ? ('Blocked by the site\u2019s framing policy — ' + p.url + ' was opened in a real browser tab instead of a blank frame.') : ('Blocked by the site\u2019s framing policy — ' + p.url + ' could not be auto-opened (popup blocked). Use the button in the panel above.'));
+        }
+      } else {
+        hideOverlays();
+        var t = cur(); if (t) t.remote = true;
+        setStatus('Loaded in the isolated frame: ' + p.url + ' — links, forms and buttons work inside the page. If a page ever looks blank or shows a browser error instead of the site, use “Open externally”. Nothing was recorded; your IP is visible to the site.');
+      }
+    }, 500);
+  }
+  frame.addEventListener('load', function () {
+    var p = pending;
+    if (!p) {
+      /* A navigation X20 did not start: a link clicked inside a framed
+         page or on the start page. Observe it the same way, so a blocked
+         in-frame navigation never ends in a silent blank either. */
+      var t = cur();
+      if (!t) return;
+      p = { seq: ++navSeq, url: t.url || '', remote: true, inframe: true };
+      pending = p;
+      settleLoad(p);
+      return;
+    }
+    if (!p.remote) { if (pending === p) pending = null; stopTimers(); if (!p.keepPanel) hideOverlays(); return; }
+    if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+    settleLoad(p);
+  });
+  function showStart() {
+    pending = { seq: ++navSeq, url: '', remote: false };
+    frame.removeAttribute('src');
+    frame.srcdoc = START_HTML;
+  }
+  function loadTab(t) {
+    if (!t) return;
     $('dwOnion').hidden = true;
-    if (!t.url) { showStart(); return; }
+    hideOverlays(); stopTimers();
+    var seq = ++navSeq;
+    if (!t.url) { t.remote = false; showStart(); return; }
     if (/\.onion($|\/|:)/i.test(t.url)) {
+      t.remote = false;
+      pending = { seq: seq, url: t.url, remote: false, keepPanel: true };
       frame.removeAttribute('srcdoc'); frame.src = 'about:blank';
       $('dwOnionAddr').textContent = t.url;
       $('dwOnion').hidden = false;
-      $('dwStatus').textContent = '.onion address held — not fetched. .onion sites only open inside Tor Browser; see the panel above the page.';
+      setStatus('.onion address held — not fetched. .onion sites only open inside Tor Browser; see the panel above the page.');
       return;
     }
+    var sameOrigin = false;
+    try { sameOrigin = new URL(t.url).origin === location.origin; } catch (e) { }
+    if (sameOrigin) {
+      t.remote = false;
+      pending = { seq: seq, url: t.url, remote: false, keepPanel: true };
+      frame.removeAttribute('srcdoc'); frame.src = 'about:blank';
+      showBlocked('sameorigin', t.url);
+      setStatus('That address belongs to X20\u2019s own origin, so it is never framed — see the panel above. Nothing was fetched.');
+      return;
+    }
+    t.remote = true;
+    pending = { seq: seq, url: t.url, remote: true };
+    showLoading(t.url);
     frame.removeAttribute('srcdoc');
     frame.src = t.url;
-    $('dwStatus').textContent = 'Loaded in the isolated session (no referrer sent, nothing recorded): ' + t.url + ' — if the page stays blank, the site refuses framing; use “Open externally”. Your IP is visible to the site — this page does not hide it.';
+    armWatchdog(pending);
   }
-  function activate(i) { if (i < 0 || i >= tabs.length) return; active = i; $('dwAddr').value = tabs[i].url || ''; renderTabs(); load(i); }
-  function newTab(url) { tabs.push({ url: url || '' }); if (tabs.length > 12) tabs.shift(); activate(tabs.length - 1); }
+  function navigate(url) {
+    var t = cur();
+    if (!t) { newTab(''); t = cur(); }
+    if (!t) return;
+    if (t.stack[t.idx] !== url) {
+      t.stack = t.stack.slice(0, t.idx + 1);
+      t.stack.push(url);
+      t.idx = t.stack.length - 1;
+    }
+    t.url = url;
+    $('dwAddr').value = url;
+    renderTabs();
+    loadTab(t);
+  }
+  function activate(i) { if (i < 0 || i >= tabs.length) return; active = i; $('dwAddr').value = tabs[i].url || ''; renderTabs(); loadTab(tabs[i]); }
+  function newTab(url) {
+    tabs.push({ url: '', stack: [], idx: -1, remote: false });
+    if (tabs.length > 12) tabs.shift();
+    active = tabs.length - 1;
+    $('dwAddr').value = '';
+    renderTabs();
+    if (url) navigate(url); else loadTab(cur());
+  }
   function closeTab(i) { tabs.splice(i, 1); if (!tabs.length) { active = -1; newTab(''); return; } if (active >= tabs.length) active = tabs.length - 1; activate(active); }
   function normalize(raw) {
     raw = String(raw || '').trim(); if (!raw) return '';
     if (/^[a-z][a-z0-9+.-]*:\/\//i.test(raw)) return raw;
     if (/\.onion/i.test(raw)) return 'http://' + raw.replace(/^\/+/, '');
     if (!/\s/.test(raw) && raw.indexOf('.') > 0) return 'https://' + raw;
-    return 'https://duckduckgo.com/?q=' + encodeURIComponent(raw);
+    /* Search: Marginalia allows framing (verified). DuckDuckGo, Google,
+       Brave, Ecosia and Startpage all refuse framing, so sending a search
+       there guaranteed the white blank screen this build fixes. */
+    return 'https://search.marginalia.nu/search?query=' + encodeURIComponent(raw);
   }
   function go() {
     var u = normalize($('dwAddr').value);
-    if (!u) { $('dwStatus').textContent = 'Type an address first.'; return; }
-    if (active < 0) newTab('');
-    tabs[active].url = u; $('dwAddr').value = u; renderTabs(); load(active);
+    if (!u) { setStatus('Type an address first.'); return; }
+    navigate(u);
   }
   function wipe(msg) {
+    stopTimers(); pending = null; hideOverlays();
     tabs = []; active = -1;
     try { frame.removeAttribute('src'); frame.srcdoc = ''; } catch (e) { }
     var o = $('dwOnion'); if (o) o.hidden = true;
     var a = $('dwAddr'); if (a) a.value = '';
     startedAt = new Date();
     newTab('');
-    if (msg) $('dwStatus').textContent = msg;
+    if (msg) setStatus(msg);
   }
   function getMarks() { try { return JSON.parse(localStorage.getItem(BM_KEY) || '[]'); } catch (e) { return []; } }
   function setMarks(m) { try { localStorage.setItem(BM_KEY, JSON.stringify(m)); } catch (e) { } }
@@ -14003,31 +14217,96 @@ function deriveAddressSet(mnemonic, count) {
     var admin = isAdmin();
     if (nav) { nav.hidden = !admin; nav.style.display = admin ? '' : 'none'; }
     if (!admin) {
+      stopTimers(); pending = null; hideOverlays();
       tabs = []; active = -1;
       try { frame.removeAttribute('src'); frame.srcdoc = ''; } catch (e) { }
       var panel = document.querySelector('[data-view-panel="darkweb"]');
       if (panel && !panel.hidden) { var b = document.querySelector('.nav-btn[data-view="discovery"]'); if (b) b.click(); }
     } else if (!tabs.length) { newTab(''); }
   }
+  function stopFrame(msg) {
+    stopTimers(); pending = null;
+    var t = cur(); if (t) t.remote = false;
+    try { frame.removeAttribute('srcdoc'); frame.src = 'about:blank'; } catch (e) { }
+    hideOverlays();
+    if (msg) setStatus(msg);
+  }
   $('dwGo').addEventListener('click', go);
   $('dwAddr').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-  $('dwReload').addEventListener('click', function () { if (active >= 0) load(active); });
+  $('dwBack').addEventListener('click', function () {
+    var t = cur(); if (!t) return;
+    if (t.idx > 0) {
+      t.idx--; t.url = t.stack[t.idx];
+      $('dwAddr').value = t.url; renderTabs(); loadTab(t);
+      setStatus('Back — ' + t.url);
+      return;
+    }
+    /* Fall back to the frame's own history, which holds the pages reached
+       by clicking links inside a framed site. history.back() is one of the
+       few calls a page may make on a cross-origin frame. */
+    var stepped = false;
+    try { if (frame.contentWindow && frame.contentWindow.history) { frame.contentWindow.history.back(); stepped = true; } } catch (e) { }
+    setStatus(stepped ? 'Back — stepped back inside the framed page\u2019s own history. If nothing changed, this tab has no earlier page.' : 'Nothing to go back to in this tab yet.');
+  });
+  $('dwFwd').addEventListener('click', function () {
+    var t = cur(); if (!t) return;
+    if (t.idx < t.stack.length - 1) {
+      t.idx++; t.url = t.stack[t.idx];
+      $('dwAddr').value = t.url; renderTabs(); loadTab(t);
+      setStatus('Forward — ' + t.url);
+      return;
+    }
+    var stepped = false;
+    try { if (frame.contentWindow && frame.contentWindow.history) { frame.contentWindow.history.forward(); stepped = true; } } catch (e) { }
+    setStatus(stepped ? 'Forward — stepped forward inside the framed page\u2019s own history. If nothing changed, there is no later page.' : 'Nothing to go forward to in this tab yet.');
+  });
+  $('dwReload').addEventListener('click', function () {
+    var t = cur(); if (!t) return;
+    if (!t.url) { loadTab(t); return; }
+    /* A true reload keeps the page reached by clicking links inside the
+       frame; re-setting src would lose it and go back to the tab address.
+       location.reload() is callable on a cross-origin frame. */
+    var reloaded = false;
+    try { if (frame.contentWindow && frame.contentWindow.location) { frame.contentWindow.location.reload(); reloaded = true; } } catch (e) { }
+    if (reloaded) {
+      hideOverlays();
+      pending = { seq: ++navSeq, url: t.url, remote: true, inframe: true };
+      showLoading(t.url);
+      armWatchdog(pending);
+      setStatus('Reloading ' + t.url + ' …');
+    } else { loadTab(t); }
+  });
   $('dwNewTab').addEventListener('click', function () { newTab(''); $('dwAddr').focus(); });
   $('dwWipe').addEventListener('click', function () { wipe('Session ended and wiped — every tab and address is gone from memory. Nothing was saved anywhere. Bookmarks you explicitly saved are kept (delete them below if you want them gone too).'); });
-  $('dwExternal').addEventListener('click', function () { var u = active >= 0 ? tabs[active].url : ''; if (!u || /\.onion/i.test(u)) { $('dwStatus').textContent = 'Nothing openable externally in this tab (empty or .onion — .onion needs Tor Browser).'; return; } window.open(u, '_blank', 'noopener,noreferrer'); });
+  $('dwExternal').addEventListener('click', function () { var u = active >= 0 ? tabs[active].url : ''; if (!u || /\.onion/i.test(u)) { setStatus('Nothing openable externally in this tab (empty or .onion — .onion needs Tor Browser).'); return; } var w = openExternal(u); setStatus(w ? ('Opened in a real browser tab: ' + u + ' — it runs there with no frame restrictions, under your browser\u2019s normal rules.') : ('Your browser blocked the popup for ' + u + ' — allow popups for X20 and try again.')); });
+  $('dwLoadExternal').addEventListener('click', function () {
+    var u = (pending && pending.url) || (cur() ? cur().url : '');
+    var w = openExternal(u);
+    stopFrame(w ? ('Opened in a real browser tab: ' + u + ' — loading in the frame was stopped.') : ('Your browser blocked the popup for ' + u + ' — allow popups for X20 and try again. The frame is still loading.'));
+    if (!w) { var t = cur(); if (t && t.url) loadTab(t); }
+  });
+  $('dwLoadStop').addEventListener('click', function () { stopFrame('Loading stopped. The frame was not left blank — type another address, or use Browser home from a tab\u2019s start page.'); var t = cur(); if (t) { t.url = ''; t.stack = []; t.idx = -1; $('dwAddr').value = ''; renderTabs(); showStart(); } });
+  $('dwBlockOpen').addEventListener('click', function () {
+    if (!blockedUrl) return;
+    var w = openExternal(blockedUrl);
+    if (w) { $('dwBlocked').hidden = true; setStatus('Opened in a real browser tab: ' + blockedUrl + ' — it runs there with no frame restrictions, under your browser\u2019s normal rules.'); }
+    else setStatus('Your browser blocked the popup for ' + blockedUrl + ' — allow popups for X20, then click the button again.');
+  });
+  $('dwBlockRetry').addEventListener('click', function () { var t = cur(); if (t) { $('dwBlocked').hidden = true; loadTab(t); } });
+  $('dwBlockHome').addEventListener('click', function () { $('dwBlocked').hidden = true; navigate(''); });
   $('dwBookmark').addEventListener('click', function () {
     var u = active >= 0 ? tabs[active].url : '';
-    if (!u) { $('dwStatus').textContent = 'Open a page first — there is no address to bookmark in this tab.'; return; }
+    if (!u) { setStatus('Open a page first — there is no address to bookmark in this tab.'); return; }
     var marks = getMarks();
-    if (marks.some(function (m) { return m.url === u; })) { $('dwStatus').textContent = 'That address is already bookmarked.'; return; }
+    if (marks.some(function (m) { return m.url === u; })) { setStatus('That address is already bookmarked.'); return; }
     marks.unshift({ name: hostOf(u), url: u });
     setMarks(marks); renderMarks();
-    $('dwStatus').textContent = 'Bookmark saved — this is the ONLY thing this browser stores, because you clicked Save. Delete it any time below.';
+    setStatus('Bookmark saved — this is the ONLY thing this browser stores, because you clicked Save. Delete it any time below.');
   });
-  $('dwCopyOnion').addEventListener('click', function () { var u = $('dwOnionAddr').textContent; if (navigator.clipboard) navigator.clipboard.writeText(u); $('dwStatus').textContent = '.onion address copied — paste it into Tor Browser to visit it with real IP protection.'; });
-  $('dwOnionBack').addEventListener('click', function () { $('dwOnion').hidden = true; showStart(); });
+  $('dwCopyOnion').addEventListener('click', function () { var u = $('dwOnionAddr').textContent; if (navigator.clipboard) navigator.clipboard.writeText(u); setStatus('.onion address copied — paste it into Tor Browser to visit it with real IP protection.'); });
+  $('dwOnionBack').addEventListener('click', function () { $('dwOnion').hidden = true; var t = cur(); if (t) { t.url = ''; } showStart(); });
   var logout = $('x20LogoutBtn');
-  if (logout) logout.addEventListener('click', function () { tabs = []; active = -1; try { frame.removeAttribute('src'); frame.srcdoc = ''; } catch (e) { } });
+  if (logout) logout.addEventListener('click', function () { stopTimers(); pending = null; hideOverlays(); tabs = []; active = -1; try { frame.removeAttribute('src'); frame.srcdoc = ''; } catch (e) { } });
   document.addEventListener('x20-session', gate);
   renderMarks();
   gate();
