@@ -3477,7 +3477,56 @@ Thank you</textarea>
 .ba-orb-label{max-width:150px;background:rgba(3,14,22,.88);border:1px solid rgba(0,229,255,.4);border-radius:999px;padding:3px 11px;color:var(--ink);font-size:12px;line-height:1.35;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ba-orb-label b{color:#fff}
 .ba-orb-label .st{color:var(--green)}
-@media (prefers-reduced-motion: reduce){.ba-ava .ba-ring,.ba-ava.talking .ba-mouth i,.ba-ava.listening .ba-ears i,.ba-wake-dot.on,.ba-orb-disc,.ba-orb-disc::after,.ba-orb.talking .ba-mouth i{animation:none}}
+/* ===== v48: TRUTHFUL MIC — the orb glow IS the voice catch. The disc
+   scale and glow are driven in realtime by the actual microphone
+   level (analyser on the live mic stream, backed by the recognizer's
+   own sound/speech events): louder voice = bigger, brighter glow.
+   Silent = calm idle pulse. Blocked / unsupported = dim and honest,
+   never a fake glow pretending to hear. ===== */
+.ba-orb-label{white-space:normal;max-width:172px}
+.ba-orb-meter{display:block;height:5px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:3px}
+.ba-orb-meter i{display:block;height:100%;width:0%;background:var(--green);border-radius:99px;transition:width .07s linear}
+.ba-orb.hearing .ba-orb-disc{animation:none}
+.ba-orb.blocked .ba-orb-disc{animation:none;filter:grayscale(.7) brightness(.6);box-shadow:0 0 0 2px rgba(255,93,115,.5),0 0 10px 2px rgba(255,93,115,.35),0 10px 26px rgba(0,0,0,.5)}
+.ba-orb.blocked .ba-orb-disc::after{animation:none;opacity:.25;border-color:rgba(255,93,115,.6)}
+.ba-orb.blocked .ba-orb-label .st{color:var(--red,#ff5d73)}
+.ba-orb.unsupported .ba-orb-disc{animation:none;filter:grayscale(.85) brightness(.65)}
+.ba-orb.unsupported .ba-orb-disc::after{animation:none;opacity:.2}
+.ba-orb.unsupported .ba-orb-label .st{color:var(--amber,#ffc857)}
+.ba-orb.starting .ba-orb-label .st{color:var(--amber,#ffc857)}
+.ba-mic{margin-top:12px;border:1px solid var(--line-soft);border-radius:10px;padding:11px 13px;background:rgba(0,0,0,.25)}
+.ba-mic-head{display:flex;align-items:center;gap:9px;font-size:15px}
+.ba-mic-dot{width:12px;height:12px;border-radius:50%;background:#5b7a8a;flex:none}
+.ba-mic-dot.listening,.ba-mic-dot.talk{background:var(--green);animation:baEar .7s ease-in-out infinite alternate}
+.ba-mic-dot.starting,.ba-mic-dot.restarting{background:var(--amber,#ffc857);animation:baEar .45s ease-in-out infinite alternate}
+.ba-mic-dot.blocked{background:var(--red,#ff5d73)}
+.ba-mic-dot.speaking{background:var(--cyan)}
+.ba-mic-dot.unsupported{background:#5b7a8a}
+.ba-mic-pct{margin-left:auto;color:var(--green);font-size:13px;font-family:var(--mono)}
+.ba-mic-meter{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px}
+.ba-mic-meter i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--green));border-radius:99px;transition:width .07s linear}
+.ba-mic-note{color:var(--ink-2);margin:9px 0 0;font-size:13.5px;line-height:1.5}
+.ba-mic-note b{color:var(--ink)}
+.ba-mic-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+/* ===== v48 MOBILE — the Studio, orb and voice work on a phone
+   exactly as on desktop: the orb sits thumb-reachable above the
+   phone's bottom safe area, never off-screen; its label wraps
+   inside the screen; every Studio control is a real 44px touch
+   target; inputs are 16px so iOS Safari never auto-zooms on focus;
+   the voice pill stacks above the orb instead of colliding. ===== */
+@media (max-width:700px){
+  .ba-orb{left:10px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .ba-orb-disc{width:60px;height:60px}
+  .ba-orb-label{max-width:46vw;font-size:11.5px;padding:3px 9px}
+  #baGlobalPill{left:10px!important;right:10px!important;max-width:none!important;bottom:calc(158px + env(safe-area-inset-bottom,0px))!important}
+  [data-view-panel="bots"] .btn,[data-view-panel="bots"] .exp-btn{min-height:44px}
+  [data-view-panel="bots"] .ba-actions .exp-btn{min-height:40px}
+  [data-view-panel="bots"] input,[data-view-panel="bots"] select,[data-view-panel="bots"] textarea{font-size:16px}
+  [data-view-panel="bots"] .controls-row{gap:10px}
+  .ba-mic{padding:10px 11px}
+  .ba-mic-head{font-size:14.5px}
+}
+@media (prefers-reduced-motion: reduce){.ba-ava .ba-ring,.ba-ava.talking .ba-mouth i,.ba-ava.listening .ba-ears i,.ba-wake-dot.on,.ba-orb-disc,.ba-orb-disc::after,.ba-orb.talking .ba-mouth i,.ba-mic-dot.listening,.ba-mic-dot.talk,.ba-mic-dot.starting,.ba-mic-dot.restarting{animation:none}}
 </style>
 <section data-view-panel="bots" hidden>
   <div class="view-stack">
@@ -3485,7 +3534,7 @@ Thank you</textarea>
       <div class="exp-head">
         <div>
           <h2 class="panel-title">Bot &amp; Agent Studio</h2>
-          <p class="exp-desc">Create a bot or agent of any type from a plain-words prompt, give it tasks, talk to it by voice and hear it talk back. Agents work in realtime inside this X20 tab — wallets, terminal, plugins, sections, search and analysis. One honest limit: a bot inside X20 runs in this browser tab, so it can do everything X20 itself can do here, but it cannot reach outside the tab the way Remy can from his own computer (memory, files, connected accounts).</p>
+          <p class="exp-desc">Create a bot or agent of any type from a plain-words prompt, give it tasks, talk to it by voice and hear it talk back. Agents work in realtime inside this X20 tab — wallets, terminal, plugins, sections, search and analysis. One honest line about reach: a bot inside X20 can do everything X20 can do in this tab — every section, every tool, every action — but it cannot reach outside the tab the way Remy can: it cannot push to GitHub, run Supabase SQL, deploy to Cloudflare, or browse the web outside X20. Every agent is born knowing X20 inside out (below) — ask it what any section does, how to do anything, or just tell it to do it.</p>
         </div>
         <button class="exp-btn" type="button" data-ba-goto="terminal">⌘ Return to Terminal</button>
       </div>
@@ -3494,7 +3543,7 @@ Thank you</textarea>
 
     <div class="panel" style="padding:14px 18px">
       <h3 class="panel-title" style="font-size:15.5px">Voice &amp; wake word</h3>
-      <p style="margin:0 0 10px;color:var(--ink-2)">Wake-word listening is <b style="color:var(--ink)">on by default and starts by itself</b> whenever an agent is active — <b style="color:var(--ink)">you never have to tap the glowing orb or any button first</b>. It runs continuously and <b style="color:var(--ink)">globally, in every section of X20</b>: call any agent by name from any screen — for example <b style="color:var(--ink)">“Hey Nova”</b> — and it answers immediately, right where you are, with a warm, human-sounding voice (the clearest natural voice on your device is auto-selected below; speed and pitch are yours to tune), its listening/talking animations moving with the speech, then it takes your command by voice. The glowing orb is only a picture of that listening — a tap target if you want it, never a requirement. Your speech is transcribed on screen and the agent answers what you actually said, conversationally — like talking to a person. The toggle below is only there if you ever want listening off; turning it off is remembered, everything else turns it back on by itself.</p>
+      <p style="margin:0 0 10px;color:var(--ink-2)">Wake-word listening is <b style="color:var(--ink)">on by default and starts by itself</b> whenever an agent is active — <b style="color:var(--ink)">you never have to tap the glowing orb or any button first</b>. It runs continuously and <b style="color:var(--ink)">globally, in every section of X20</b>: call any agent by name from any screen — for example <b style="color:var(--ink)">“Hey Nova”</b> — <b style="color:var(--ink)">or just start talking to it directly, no name needed</b> — and it answers immediately, right where you are, with a warm, human-sounding voice (the clearest natural voice on your device is auto-selected below; speed and pitch are yours to tune), its listening/talking animations moving with the speech, then it takes your command by voice. The glowing orb <b style="color:var(--ink)">is</b> the listening, made visible: its glow grows and pulses <b style="color:var(--ink)">with your actual voice</b> as the microphone hears you, settles to a calm pulse when you are silent, switches to a talking animation while the agent speaks, and goes dim and honest when the mic is blocked. One browser truth: <b style="color:var(--ink)">Safari cannot listen at all</b> — it has no working speech recognition for web pages — so in Safari X20 says so plainly and offers Talk-to-record and typing instead of a glowing orb pretending to hear; <b style="color:var(--ink)">Chrome is the browser for voice</b>. Your speech is transcribed on screen and the agent answers what you actually said, conversationally — like talking to a person. The toggle below is only there if you ever want listening off; turning it off is remembered, everything else turns it back on by itself.</p>
       <div class="controls-row" style="align-items:flex-end">
         <div>
           <span class="ctl-label" id="baWakeAgentLabel">Wake agent</span>
@@ -3518,6 +3567,15 @@ Thank you</textarea>
       <p class="ba-status" id="baVoiceNote" role="status"></p>
       <p class="ba-status"><span class="ba-wake-dot" id="baWakeDot"></span><span id="baWakeStatus">Wake listening is off.</span></p>
       <p class="ba-status" id="baHeard" aria-live="polite"></p>
+      <div class="ba-mic" id="baMicPanel">
+        <div class="ba-mic-head"><span class="ba-mic-dot" id="baMicDot"></span><b id="baMicState">Mic starting…</b><span class="ba-mic-pct" id="baMicPct"></span></div>
+        <div class="ba-mic-meter" aria-hidden="true"><i id="baMicBar"></i></div>
+        <p class="ba-mic-note" id="baMicNote">This is the live microphone state — it always tells the truth. “Listening…” with the bar moving means your voice is being heard right now; anything else says exactly why not, in plain words.</p>
+        <div class="ba-mic-actions">
+          <button class="exp-btn" id="baMicAllow" type="button" hidden>Tap to allow microphone</button>
+          <button class="exp-btn" id="baMicTalk" type="button" hidden>Talk — record with the microphone</button>
+        </div>
+      </div>
     </div>
 
     <div class="panel" style="padding:14px 18px">
@@ -15693,10 +15751,10 @@ function deriveAddressSet(mnemonic, count) {
       try { reg = navigator.serviceWorker.register('x20-sw.js'); } catch (e) { reg = null; }
       if (reg && typeof reg.catch === 'function') {
         reg.catch(function () {
-          try { navigator.serviceWorker.register('data:application/javascript;base64,LyogWDIwIHNlcnZpY2Ugd29ya2VyIOKAlCBvZmZsaW5lIHNoZWxsIGNhY2hpbmcuCiAgIExpdmVzIHVuZGVyIGFzc2V0cy8sIHNvIGl0IGNhY2hlcyB0aGUgYXBwIHNoZWxsIGZpbGVzIGl0IGNhbiByZWFjaAogICAodGhlIHBhZ2UsIG1hbmlmZXN0LCBpY29ucyBhbmQgaW1hZ2VzKSBhbmQgc2VydmVzIHRoZW0gY2FjaGUtZmlyc3QKICAgZm9yIHJlcGVhdCBvcGVucy4gQVBJIC8gZXhwbG9yZXIgLyBwcmljZSB0cmFmZmljIGlzIG5ldmVyIGNhY2hlZCDigJQKICAgbGl2ZSBkYXRhIGFsd2F5cyBjb21lcyBmcm9tIHRoZSBuZXR3b3JrLiAqLwondXNlIHN0cmljdCc7CnZhciBDQUNIRSA9ICd4MjAtc2hlbGwtdjQ2JzsKdmFyIFNIRUxMID0gWwogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9pY29uLTUxMi5wbmcnLAogICcuL2xvZ28taWNvbi5qcGcnLAogICcuL2xvZ28uanBnJywKICAnLi94MjAtY2hhcmFjdGVyLmpwZycKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChTSEVMTC5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvbmUgbWlzc2luZyBmaWxlIG11c3Qgbm90IGZhaWwgdGhlIGluc3RhbGwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsgLyogbGl2ZSBkYXRhOiBuZXR3b3JrIG9ubHkgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIGlmIChoaXQpIHJldHVybiBoaXQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rICYmIChyZXEubW9kZSA9PT0gJ25hdmlnYXRlJyB8fCAvXC4oPzpodG1sfHdlYm1hbmlmZXN0fHBuZ3xqcGU/Z3xqcykkL2kudGVzdCh1cmwucGF0aG5hbWUpKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK').catch(function () { }); } catch (e) { }
+          try { navigator.serviceWorker.register('data:application/javascript;base64,LyogWDIwIHNlcnZpY2Ugd29ya2VyIOKAlCBvZmZsaW5lIHNoZWxsIGNhY2hpbmcuCiAgIExpdmVzIHVuZGVyIGFzc2V0cy8sIHNvIGl0IGNhY2hlcyB0aGUgYXBwIHNoZWxsIGZpbGVzIGl0IGNhbiByZWFjaAogICAodGhlIHBhZ2UsIG1hbmlmZXN0LCBpY29ucyBhbmQgaW1hZ2VzKSBhbmQgc2VydmVzIHRoZW0gY2FjaGUtZmlyc3QKICAgZm9yIHJlcGVhdCBvcGVucy4gQVBJIC8gZXhwbG9yZXIgLyBwcmljZSB0cmFmZmljIGlzIG5ldmVyIGNhY2hlZCDigJQKICAgbGl2ZSBkYXRhIGFsd2F5cyBjb21lcyBmcm9tIHRoZSBuZXR3b3JrLiAqLwondXNlIHN0cmljdCc7CnZhciBDQUNIRSA9ICd4MjAtc2hlbGwtdjQ4JzsKdmFyIFNIRUxMID0gWwogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9pY29uLTUxMi5wbmcnLAogICcuL2xvZ28taWNvbi5qcGcnLAogICcuL2xvZ28uanBnJywKICAnLi94MjAtY2hhcmFjdGVyLmpwZycKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChTSEVMTC5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvbmUgbWlzc2luZyBmaWxlIG11c3Qgbm90IGZhaWwgdGhlIGluc3RhbGwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsgLyogbGl2ZSBkYXRhOiBuZXR3b3JrIG9ubHkgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIGlmIChoaXQpIHJldHVybiBoaXQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rICYmIChyZXEubW9kZSA9PT0gJ25hdmlnYXRlJyB8fCAvXC4oPzpodG1sfHdlYm1hbmlmZXN0fHBuZ3xqcGU/Z3xqcykkL2kudGVzdCh1cmwucGF0aG5hbWUpKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK').catch(function () { }); } catch (e) { }
         });
       } else if (!reg) {
-        try { navigator.serviceWorker.register('data:application/javascript;base64,LyogWDIwIHNlcnZpY2Ugd29ya2VyIOKAlCBvZmZsaW5lIHNoZWxsIGNhY2hpbmcuCiAgIExpdmVzIHVuZGVyIGFzc2V0cy8sIHNvIGl0IGNhY2hlcyB0aGUgYXBwIHNoZWxsIGZpbGVzIGl0IGNhbiByZWFjaAogICAodGhlIHBhZ2UsIG1hbmlmZXN0LCBpY29ucyBhbmQgaW1hZ2VzKSBhbmQgc2VydmVzIHRoZW0gY2FjaGUtZmlyc3QKICAgZm9yIHJlcGVhdCBvcGVucy4gQVBJIC8gZXhwbG9yZXIgLyBwcmljZSB0cmFmZmljIGlzIG5ldmVyIGNhY2hlZCDigJQKICAgbGl2ZSBkYXRhIGFsd2F5cyBjb21lcyBmcm9tIHRoZSBuZXR3b3JrLiAqLwondXNlIHN0cmljdCc7CnZhciBDQUNIRSA9ICd4MjAtc2hlbGwtdjQ2JzsKdmFyIFNIRUxMID0gWwogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9pY29uLTUxMi5wbmcnLAogICcuL2xvZ28taWNvbi5qcGcnLAogICcuL2xvZ28uanBnJywKICAnLi94MjAtY2hhcmFjdGVyLmpwZycKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChTSEVMTC5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvbmUgbWlzc2luZyBmaWxlIG11c3Qgbm90IGZhaWwgdGhlIGluc3RhbGwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsgLyogbGl2ZSBkYXRhOiBuZXR3b3JrIG9ubHkgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIGlmIChoaXQpIHJldHVybiBoaXQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rICYmIChyZXEubW9kZSA9PT0gJ25hdmlnYXRlJyB8fCAvXC4oPzpodG1sfHdlYm1hbmlmZXN0fHBuZ3xqcGU/Z3xqcykkL2kudGVzdCh1cmwucGF0aG5hbWUpKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK').catch(function () { }); } catch (e) { }
+        try { navigator.serviceWorker.register('data:application/javascript;base64,LyogWDIwIHNlcnZpY2Ugd29ya2VyIOKAlCBvZmZsaW5lIHNoZWxsIGNhY2hpbmcuCiAgIExpdmVzIHVuZGVyIGFzc2V0cy8sIHNvIGl0IGNhY2hlcyB0aGUgYXBwIHNoZWxsIGZpbGVzIGl0IGNhbiByZWFjaAogICAodGhlIHBhZ2UsIG1hbmlmZXN0LCBpY29ucyBhbmQgaW1hZ2VzKSBhbmQgc2VydmVzIHRoZW0gY2FjaGUtZmlyc3QKICAgZm9yIHJlcGVhdCBvcGVucy4gQVBJIC8gZXhwbG9yZXIgLyBwcmljZSB0cmFmZmljIGlzIG5ldmVyIGNhY2hlZCDigJQKICAgbGl2ZSBkYXRhIGFsd2F5cyBjb21lcyBmcm9tIHRoZSBuZXR3b3JrLiAqLwondXNlIHN0cmljdCc7CnZhciBDQUNIRSA9ICd4MjAtc2hlbGwtdjQ4JzsKdmFyIFNIRUxMID0gWwogICcuLi9pbmRleC5odG1sJywKICAnLi9tYW5pZmVzdC53ZWJtYW5pZmVzdCcsCiAgJy4vaWNvbi0xOTIucG5nJywKICAnLi9pY29uLTUxMi5wbmcnLAogICcuL2xvZ28taWNvbi5qcGcnLAogICcuL2xvZ28uanBnJywKICAnLi94MjAtY2hhcmFjdGVyLmpwZycKXTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdpbnN0YWxsJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7CiAgICAgIHJldHVybiBQcm9taXNlLmFsbChTSEVMTC5tYXAoZnVuY3Rpb24gKHUpIHsKICAgICAgICByZXR1cm4gYy5hZGQodSkuY2F0Y2goZnVuY3Rpb24gKCkgeyAvKiBvbmUgbWlzc2luZyBmaWxlIG11c3Qgbm90IGZhaWwgdGhlIGluc3RhbGwgKi8gfSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoJ2FjdGl2YXRlJywgZnVuY3Rpb24gKGUpIHsKICBlLndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGspIHsgaWYgKGsgIT09IENBQ0hFKSByZXR1cm4gY2FjaGVzLmRlbGV0ZShrKTsgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uIChlKSB7CiAgdmFyIHJlcSA9IGUucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gJ0dFVCcpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGVycikgeyByZXR1cm47IH0KICBpZiAodXJsLm9yaWdpbiAhPT0gc2VsZi5sb2NhdGlvbi5vcmlnaW4pIHJldHVybjsgLyogbGl2ZSBkYXRhOiBuZXR3b3JrIG9ubHkgKi8KICBlLnJlc3BvbmRXaXRoKAogICAgY2FjaGVzLm1hdGNoKHJlcSwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgIGlmIChoaXQpIHJldHVybiBoaXQ7CiAgICAgIHJldHVybiBmZXRjaChyZXEpLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMgJiYgcmVzLm9rICYmIChyZXEubW9kZSA9PT0gJ25hdmlnYXRlJyB8fCAvXC4oPzpodG1sfHdlYm1hbmlmZXN0fHBuZ3xqcGU/Z3xqcykkL2kudGVzdCh1cmwucGF0aG5hbWUpKSkgewogICAgICAgICAgdmFyIGNvcHkgPSByZXMuY2xvbmUoKTsKICAgICAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjKSB7IGMucHV0KHJlcSwgY29weSk7IH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgfSk7CiAgICAgICAgfQogICAgICAgIHJldHVybiByZXM7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK').catch(function () { }); } catch (e) { }
       }
     });
   }
@@ -17621,9 +17679,39 @@ function deriveAddressSet(mnemonic, count) {
        short memory of everything the agent itself just said — the
        microphone gate and self-echo filter below use these so the
        agent can NEVER hear, transcribe or answer its own voice. */
-    speaking: 0, lastSpokeAt: 0, lastSpoken: [], talkEchoCancel: false
+    speaking: 0, lastSpokeAt: 0, lastSpoken: [], talkEchoCancel: false,
+    /* v48 — live mic truth: micState is the ONE state every surface
+       paints (orb, Studio mic panel, wake status): 'off', 'starting',
+       'listening', 'talk', 'speaking', 'blocked', 'unsupported',
+       'restarting'. micLevel (0..1) is the REAL incoming voice level
+       from the microphone stream's analyser (backed by the
+       recognizer's own sound/speech events) — it drives the orb glow
+       and the level bars, so the glow is the voice catch itself,
+       never decoration. handlingVoice dedupes continuous-mode finals
+       while a heard utterance is being answered; lastFinal* drops
+       Chrome's repeated final results. levelConflict is set if the
+       meter stream ever fights the recognizer for the mic on a
+       device — the stream is then released for the session. */
+    micState: 'off', micDetail: '', micLevel: 0, srSoundUntil: 0,
+    handlingVoice: false, lastFinalTxt: '', lastFinalAt: 0, wakeRetryMs: 0, levelConflict: false
   };
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var SR_RAW = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  /* v48 — BROWSER TRUTH. The owner uses Chrome AND Safari. Chrome
+     (and Edge) ship a working SpeechRecognition. Safari does not:
+     Apple gives web pages no working speech recognition, so in
+     Safari the recognizer is treated as UNSUPPORTED no matter what
+     constructor appears — X20 says so on screen, by name, and offers
+     the microphone-recording Talk fallback and typing instead of
+     leaving the owner shouting at a mic that cannot hear him. */
+  var BA_UA = navigator.userAgent || '';
+  var BA_BROWSER = /Edg\//.test(BA_UA) ? 'Microsoft Edge'
+    : /CriOS\//.test(BA_UA) ? 'Chrome on iOS'
+    : /FxiOS\//.test(BA_UA) ? 'Firefox on iOS'
+    : /Chrome\/|Chromium\//.test(BA_UA) ? 'Google Chrome'
+    : (/Safari\//.test(BA_UA) && /Version\//.test(BA_UA)) ? 'Safari'
+    : /Firefox\//.test(BA_UA) ? 'Firefox' : 'this browser';
+  var SR = (BA_BROWSER === 'Safari') ? null : SR_RAW;
+  var BA_SR_UNSUPPORTED = !SR;
 
   /* ================= v46 — AGENT PERSISTENCE (auto-save + auto-load) ==
      Two layers, so a created agent can never silently disappear:
@@ -17731,6 +17819,7 @@ function deriveAddressSet(mnemonic, count) {
      account, and when an agent is created: listening starts on its
      own — no tap on the orb, no tap on the toggle, nothing. */
   function autoEnableWake() {
+    if (BA_SR_UNSUPPORTED) { if (BA.agents.length) micStateSet('unsupported', micUnsupportedHelp()); return; }
     if (!SR || !BA.agents.length || BA.wakeUserOff) return;
     if (!BA.wakeOn) { BA.wakeOn = true; prewarmSpeech(); }
     try { startWake(); } catch (e) { }
@@ -17745,31 +17834,172 @@ function deriveAddressSet(mnemonic, count) {
      anywhere in X20 — or the slow watchdog retry — revives it the
      moment access is allowed. */
   var baMicAsked = false;
+  /* v48: the microphone is now opened ONCE and KEPT open (the v47
+     version grabbed a stream, stopped its tracks instantly, and
+     learned nothing from it). The kept stream feeds the live level
+     meter that makes the orb glow with the owner's real voice, and
+     the Permissions API watcher revives listening the MOMENT access
+     is granted — no tap, no toggle hunt. */
   function requestMicOnce() {
+    if (BA_SR_UNSUPPORTED) return;
+    startMicMeter();
     if (baMicAsked) return;
     baMicAsked = true;
-    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
-    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
-      stream.getTracks().forEach(function (tr) { tr.stop(); });
-      if (BA.wakeBlocked) { BA.wakeBlocked = false; if (BA.wakeOn && !BA.wakeRec) try { startWake(); } catch (e) { } }
-      try { updateAgentOrb(); } catch (e) { }
-    }, function () {
-      BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now();
-      try { updateWakeStatus(); } catch (e) { }
-      try { updateAgentOrb(); } catch (e) { }
-    });
+    watchMicPermission();
+  }
+  function micBlockedHelp() {
+    return '<b>Mic blocked — tap to allow microphone.</b> Tap the <b>“Tap to allow microphone”</b> button below and choose <b>Allow</b>. If no prompt appears: on a computer, click the lock / tune icon at the left of the address bar → Site settings → Microphone → <b>Allow</b>; on a phone, tap the lock / “aA” icon in the address bar → Site / Website settings → Microphone → <b>Allow</b>. Then come back — listening restarts <b>by itself</b> the moment access is granted. Until then, honestly, I cannot hear you at all.';
+  }
+  function micUnsupportedHelp() {
+    return '<b>Voice listening is not supported in ' + esc(BA_BROWSER) + '.</b> ' + (BA_BROWSER === 'Safari' ? 'Safari gives web pages no working speech recognition, so no website or agent can hear you in Safari — this orb will not pretend otherwise. ' : 'This browser gives web pages no speech recognition, so no website or agent can hear you here. ') + '<b>Open X20 in Chrome</b> for full voice — there your agent catches you the instant you speak. Right here, tap <b>Talk</b> in the agent console to record with the microphone, or type to your agent — typing always works.';
+  }
+  function watchMicPermission() {
+    if (!(navigator.permissions && navigator.permissions.query)) return;
+    navigator.permissions.query({ name: 'microphone' }).then(function (st) {
+      var apply = function () {
+        if (st.state === 'granted' && BA.wakeBlocked) {
+          BA.wakeBlocked = false;
+          micStateSet('starting', 'Microphone allowed — listening is starting right now…');
+          if (BA.wakeOn && !BA.wakeRec && !micBusy()) try { startWake(); } catch (e) { }
+        } else if (st.state === 'denied' && BA.wakeOn && !BA_SR_UNSUPPORTED) {
+          BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now();
+          micStateSet('blocked', micBlockedHelp());
+        }
+      };
+      st.onchange = apply; apply();
+    }, function () { });
   }
   /* v47: any tap, click or keypress ANYWHERE in X20 (signing in,
      navigating, anything) re-arms wake listening and re-asks for the
      microphone if it was blocked. The owner never has to tap the
      glowing orb specifically — ordinary use of the app is enough. */
   function kickWake() {
+    if (baMicCtx && baMicCtx.state === 'suspended') { try { baMicCtx.resume(); } catch (e) { } }
+    if (BA_SR_UNSUPPORTED) { if (BA.agents.length) micStateSet('unsupported', micUnsupportedHelp()); return; }
     if (!SR || !BA.agents.length || BA.wakeUserOff) return;
     if (!BA.wakeOn) { BA.wakeOn = true; prewarmSpeech(); try { updateWakeStatus(); } catch (e) { } }
     requestMicOnce();
     if (BA.wakeBlocked) { BA.wakeBlocked = false; }
     if (!BA.wakeRec && !micBusy()) { try { startWake(); } catch (e) { } }
     try { updateAgentOrb(); } catch (e) { }
+  }
+
+  /* ================= v48 — LIVE MIC ENGINE =================
+     One state (BA.micState) painted everywhere; one level
+     (BA.micLevel) measured from the REAL microphone stream and
+     painted onto the orb glow + both level bars ~18 times a second.
+     While an agent speaks, the level is forced to zero and the state
+     reads Speaking… — the glow can never react to the agent's own
+     voice, only the owner's. */
+  var baMicStream = null, baMicCtx = null, baMicAnalyser = null, baMicData = null, baMicTimer = null, baMicPaintBucket = -1;
+  function micStateLabel() {
+    switch (BA.micState) {
+      case 'listening': return 'Listening…';
+      case 'talk': return 'Listening… speak now';
+      case 'starting': return 'Mic starting…';
+      case 'restarting': return 'Mic restarting…';
+      case 'blocked': return 'Mic blocked';
+      case 'unsupported': return 'Not supported in ' + BA_BROWSER + ' — use Chrome';
+      case 'speaking': return 'Speaking…';
+      default: return BA.agents.length ? 'Mic off — tap Talk or turn wake listening on' : 'Mic idle — create an agent and it starts listening by itself';
+    }
+  }
+  function paintMicState() {
+    var st = $('baMicState'), note = $('baMicNote'), dot = $('baMicDot'), allow = $('baMicAllow'), talkB = $('baMicTalk');
+    if (st) st.textContent = micStateLabel();
+    if (dot) dot.className = 'ba-mic-dot ' + BA.micState;
+    if (note && BA.micDetail) note.innerHTML = BA.micDetail;
+    if (allow) allow.hidden = BA.micState !== 'blocked';
+    if (talkB) talkB.hidden = BA.micState !== 'unsupported';
+    try { updateAgentOrb(); } catch (e) { }
+  }
+  function micStateSet(state, detail) {
+    BA.micState = state;
+    if (detail != null) BA.micDetail = detail;
+    paintMicState();
+  }
+  function attachMicMeter(stream) {
+    if (baMicStream === stream && baMicAnalyser) return;
+    if (baMicStream && baMicStream !== stream) { try { baMicStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { } }
+    baMicStream = stream;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!baMicCtx) baMicCtx = new AC();
+      var src = baMicCtx.createMediaStreamSource(stream);
+      baMicAnalyser = baMicCtx.createAnalyser();
+      baMicAnalyser.fftSize = 512;
+      baMicData = new Uint8Array(baMicAnalyser.fftSize);
+      src.connect(baMicAnalyser);
+      if (baMicCtx.state === 'suspended') baMicCtx.resume();
+    } catch (e) { }
+  }
+  function startMicMeter() {
+    if (!baMicTimer) baMicTimer = setInterval(micMeterTick, 55);
+    if (baMicCtx && baMicCtx.state === 'suspended') { try { baMicCtx.resume(); } catch (e) { } }
+    if (BA.levelConflict || baMicStream) return;
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      attachMicMeter(stream);
+      if (BA.wakeBlocked) {
+        BA.wakeBlocked = false;
+        micStateSet('starting', 'Microphone allowed — listening is starting right now…');
+        if (BA.wakeOn && !BA.wakeRec && !micBusy()) try { startWake(); } catch (e) { }
+      }
+    }, function () {
+      if (BA.wakeOn && !BA_SR_UNSUPPORTED) {
+        BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now();
+        micStateSet('blocked', micBlockedHelp());
+        try { updateWakeStatus(); } catch (e) { }
+      }
+    });
+  }
+  function micMeterTick() {
+    var lvl = 0;
+    if (!micBusy()) {
+      if (baMicAnalyser && baMicData) {
+        try {
+          baMicAnalyser.getByteTimeDomainData(baMicData);
+          var sum = 0;
+          for (var i = 0; i < baMicData.length; i++) { var d = (baMicData[i] - 128) / 128; sum += d * d; }
+          lvl = Math.min(1, Math.sqrt(sum / baMicData.length) * 3.4);
+        } catch (e) { }
+      }
+      /* recognizer sound/speech events keep the glow truthful even
+         on a device where the meter stream had to be released */
+      if (Date.now() < BA.srSoundUntil) lvl = Math.max(lvl, 0.38 + 0.28 * Math.abs(Math.sin(Date.now() / 90)));
+    }
+    /* fast attack, gentle release — the glow breathes with speech */
+    BA.micLevel += (lvl - BA.micLevel) * (lvl > BA.micLevel ? 0.55 : 0.16);
+    if (BA.micLevel < 0.004) BA.micLevel = 0;
+    paintMicLevel();
+  }
+  function paintMicLevel() {
+    var lvl = BA.micLevel || 0;
+    var o = $('baOrb');
+    if (o && !o.hidden) {
+      var disc = o.querySelector('.ba-orb-disc');
+      if (disc) {
+        if (lvl > 0.03 && (BA.micState === 'listening' || BA.micState === 'talk')) {
+          o.classList.add('hearing');
+          var col = 'rgba(0,229,255,.55)';
+          try { col = disc.style.getPropertyValue('--orb-glow') || col; } catch (e) { }
+          disc.style.transform = 'scale(' + (1 + lvl * 0.30).toFixed(3) + ')';
+          disc.style.boxShadow = '0 0 0 2px rgba(255,255,255,.25), 0 0 ' + Math.round(22 + lvl * 78) + 'px ' + Math.round(4 + lvl * 24) + 'px ' + col + ', 0 10px 26px rgba(0,0,0,.5)';
+        } else {
+          o.classList.remove('hearing');
+          disc.style.transform = '';
+          disc.style.boxShadow = '';
+        }
+      }
+      var fill = o.querySelector('.ba-orb-meter i');
+      if (fill) fill.style.width = Math.round(lvl * 100) + '%';
+    }
+    var bucket = Math.round(lvl * 24);
+    if (bucket === baMicPaintBucket) return;
+    baMicPaintBucket = bucket;
+    var bar = $('baMicBar'); if (bar) bar.style.width = Math.round(lvl * 100) + '%';
+    var pct = $('baMicPct'); if (pct) pct.textContent = ((BA.micState === 'listening' || BA.micState === 'talk') && lvl > 0.03) ? 'hearing you — ' + Math.round(lvl * 100) + '%' : '';
   }
   function applyVoiceChoice() {
     var sel = $('baVoiceSel'); if (!sel || !BA.synth || !baMeta.voiceName) return;
@@ -18100,6 +18330,7 @@ function deriveAddressSet(mnemonic, count) {
     BA.speaking = (BA.speaking || 0) + 1;
     noteSpoken(spoken);
     suspendWake();
+    if (!BA_SR_UNSUPPORTED) micStateSet('speaking', '<b>Speaking…</b> Wake listening is paused while I talk so I never transcribe my own voice — but you can <b>interrupt me anytime: just start speaking</b> and I stop mid-sentence and listen to you instead. Tapping my orb or my card stops me too.');
     if (BA.talkRec) { BA.talkEchoCancel = true; try { BA.talkRec.stop(); } catch (e) { } }
     /* v44/v47 human voice: the reply is spoken sentence by sentence
        — the first sentence is its own utterance, so audio STARTS
@@ -18134,7 +18365,7 @@ function deriveAddressSet(mnemonic, count) {
        word boundaries re-trigger the mouth animation so it moves in
        time with the actual speech. */
     var hb = setInterval(function () { try { if (BA.synth.speaking && BA.synth.paused) BA.synth.resume(); } catch (e) { } }, 4000);
-    function fin() { if (finished) return; finished = true; clearInterval(hb); BA.speaking = Math.max(0, (BA.speaking || 1) - 1); BA.lastSpokeAt = Date.now(); if (a.status === 'talking') setStatus(a, a.task && a.task.status === 'running' ? 'working' : 'idle', 'Finished speaking — ready.'); if (BA.wakeOn && BA.speaking <= 0) resumeWakeSoon(); if (done) done(); }
+    function fin() { if (finished) return; finished = true; clearInterval(hb); if (!BA.handlingVoice) stopBarge(); BA.speaking = Math.max(0, (BA.speaking || 1) - 1); BA.lastSpokeAt = Date.now(); if (a.status === 'talking') setStatus(a, a.task && a.task.status === 'running' ? 'working' : 'idle', 'Finished speaking — ready.'); if (BA.speaking <= 0) { if (BA_SR_UNSUPPORTED) micStateSet('unsupported', micUnsupportedHelp()); else if (!BA.talkRec) micStateSet(BA.wakeOn ? 'starting' : 'off', BA.wakeOn ? 'Finished speaking — listening resumes right now.' : ''); } if (BA.wakeOn && BA.speaking <= 0) resumeWakeSoon(); if (done) done(); }
     function beat() {
       try {
         var mouths = document.querySelectorAll('.ba-ava.talking .ba-mouth, .ba-orb.talking .ba-mouth');
@@ -18165,24 +18396,90 @@ function deriveAddressSet(mnemonic, count) {
     });
     setStatus(a, 'talking', 'Speaking: “' + spoken.slice(0, 90) + '”');
     try { us.forEach(function (uu) { BA.synth.speak(uu); }); } catch (e) { fin(); return; }
+    /* v48 barge-in: while this speech plays, the interrupt listener
+       runs — the owner's voice stops this speech mid-sentence. */
+    setTimeout(maybeStartBarge, 150);
     setTimeout(fin, Math.min(20000, 2000 + spoken.length * 110));
   }
 
   /* ---------------- speech in (listening) ---------------- */
+  /* v48 — TALK FALLBACK for browsers with no speech recognition
+     (Safari first): uses the microphone DIRECTLY — the live level
+     drives the orb glow and Studio meter while he speaks, the
+     utterance is recorded and placed in the chat as a playable voice
+     note so nothing he said is lost, and the screen says plainly
+     that transcription needs Chrome. Typing always works too. */
+  var baFallbackRec = null;
+  function listenFallback(a) {
+    var st = $('baListenStatus');
+    if (a.perms.voice === false) { if (st) st.textContent = a.name + ' has its Voice permission off — turn it on in Edit to talk by voice.'; return; }
+    if (baFallbackRec) { baFallbackRec.stop(); return; }
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+      if (st) st.innerHTML = '<b>' + esc(BA_BROWSER) + ' cannot open a microphone in a web page at all.</b> Type to ' + esc(a.name) + ' below — typing always works — or open X20 in Chrome for voice.';
+      var ci = $('baChatInput'); if (ci) ci.focus();
+      return;
+    }
+    micStateSet('starting', 'Opening the microphone directly…');
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      attachMicMeter(stream);
+      if (!baMicTimer) baMicTimer = setInterval(micMeterTick, 55);
+      var chunks = [], mr = null;
+      try { mr = new MediaRecorder(stream); } catch (e) { mr = null; }
+      var startedAt = Date.now(), cleaned = false;
+      setStatus(a, 'listening', 'Recording… speak now (tap Talk again to stop).');
+      if (st) st.innerHTML = '<b>' + esc(a.name) + ' is recording…</b> speak now — tap <b>Talk</b> again to stop. (In ' + esc(BA_BROWSER) + ' I can record your voice but not transcribe it — for instant voice answers, open X20 in Chrome.)';
+      micStateSet('talk', 'Recording your voice directly from the microphone — the orb glow is moving with your voice right now. Tap Talk again to stop.');
+      function cleanup() {
+        if (cleaned) return; cleaned = true;
+        baFallbackRec = null;
+        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { }
+        if (baMicStream === stream) { baMicStream = null; baMicAnalyser = null; }
+        if (a.status === 'listening') setStatus(a, 'idle', 'Voice note recorded.');
+        micStateSet('unsupported', micUnsupportedHelp());
+      }
+      baFallbackRec = { stop: function () { if (mr && mr.state !== 'inactive') { try { mr.stop(); } catch (e) { cleanup(); } } else cleanup(); } };
+      if (mr) {
+        mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        mr.onstop = function () {
+          var secs = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+          try {
+            var blob = new Blob(chunks, { type: mr.mimeType || 'audio/webm' });
+            var url = URL.createObjectURL(blob);
+            addMsg(a, 'user', 'Voice note (' + secs + 's) — recorded in ' + BA_BROWSER + ', which cannot transcribe it. Type what you said, or open X20 in Chrome and just speak.');
+            var box = $('baChat');
+            if (box) { var d = document.createElement('div'); d.className = 'ba-msg user'; d.innerHTML = '<div class="ba-who">YOUR VOICE NOTE</div>'; var au = document.createElement('audio'); au.controls = true; au.src = url; au.style.width = '100%'; d.appendChild(au); box.appendChild(d); box.scrollTop = box.scrollHeight; }
+          } catch (e) { }
+          if (st) st.innerHTML = '<b>Voice note recorded (' + secs + 's)</b> — it is in the chat above so you can play it back. ' + esc(BA_BROWSER) + ' cannot turn it into text for ' + esc(a.name) + ' — type your message, or open X20 in <b>Chrome</b> and simply speak: there ' + esc(a.name) + ' hears and answers instantly.';
+          cleanup();
+        };
+        try { mr.start(); } catch (e) { cleanup(); }
+        setTimeout(function () { if (baFallbackRec) baFallbackRec.stop(); }, 60000);
+      } else {
+        if (st) st.innerHTML = '<b>' + esc(BA_BROWSER) + ' can open the microphone but cannot record audio in a web page either.</b> Please type to ' + esc(a.name) + ' — typing always works — or open X20 in Chrome for full voice.';
+        cleanup();
+      }
+    }, function () {
+      micStateSet('blocked', micBlockedHelp());
+      if (st) st.innerHTML = '<b>Microphone blocked.</b> Allow microphone access for this site, then press Talk again — or type to ' + esc(a.name) + ' below.';
+    });
+  }
   function listenOnce(a, after) {
-    if (!SR) { $('baListenStatus').innerHTML = '<b>Voice input is unavailable</b> in this browser — speech recognition needs Chrome or Edge with microphone access. You can still type to ' + esc(a.name) + '.'; return; }
+    if (!SR) { listenFallback(a); return; }
     if (a.perms.voice === false) { $('baListenStatus').textContent = a.name + ' has its Voice permission off — turn it on in Edit to talk by voice.'; return; }
-    /* v44 echo fix: Talk listening NEVER opens while the agent is
-       speaking — it waits for the speech to fully finish plus the
-       guard window, so the first thing it can hear is the owner. */
+    /* v48: if a barge-in interruption is being answered right now, a
+       queued listen (e.g. the interrupted greeting's callback) must
+       not ALSO open — the interruption owns the conversation. */
+    if (!after && BA.bargeAnswerAt && Date.now() - BA.bargeAnswerAt < 6000) return;
+    /* v48 BARGE-IN: Talk pressed while the agent is speaking STOPS
+       the speech immediately and listens — the owner never has to
+       wait out a reply he no longer wants. (v44 waited for the
+       speech to finish; that rule is replaced by stop-and-listen,
+       and the self-echo filter still guarantees the agent never
+       transcribes its own voice.) */
     if ((BA.speaking || 0) > 0) {
-      $('baListenStatus').innerHTML = '<b>One moment</b> — ' + esc(a.name) + ' is still speaking; listening opens the instant it finishes, so it never hears its own voice.';
-      var echoTries = 0;
-      var echoIv = setInterval(function () {
-        echoTries++;
-        if ((BA.speaking || 0) <= 0 && Date.now() - (BA.lastSpokeAt || 0) > ECHO_GUARD_MS) { clearInterval(echoIv); listenOnce(a, after); }
-        else if (echoTries > 24) clearInterval(echoIv);
-      }, 200);
+      stopSpeakingNow();
+      $('baListenStatus').innerHTML = '<b>Stopped ' + esc(a.name) + ' mid-sentence — now listening…</b> speak now.';
+      setTimeout(function () { listenOnce(a, after); }, 250);
       return;
     }
     BA.talkEchoCancel = false;
@@ -18190,6 +18487,9 @@ function deriveAddressSet(mnemonic, count) {
     try { if (BA.talkRec) BA.talkRec.stop(); } catch (e) { }
     var rec = new SR(); BA.talkRec = rec;
     rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onaudiostart = function () { micStateSet('talk', esc(a.name) + ' is listening — speak now.'); startMicMeter(); };
+    rec.onspeechstart = function () { BA.srSoundUntil = Date.now() + 700; };
+    rec.onspeechend = function () { BA.srSoundUntil = Date.now() + 250; };
     var pill0 = $('baGlobalPill'); if (pill0 && !pill0.hidden) showPill(a, 'Listening… speak now.', true);
     setStatus(a, 'listening', 'Listening… speak now.');
     $('baListenStatus').innerHTML = '<b>' + esc(a.name) + ' is listening…</b> speak now.';
@@ -18204,13 +18504,14 @@ function deriveAddressSet(mnemonic, count) {
       $('baListenStatus').innerHTML = '<b>Heard:</b> ' + esc((finalText || interim).trim());
     };
     rec.onerror = function (ev) {
-      if (settled) return; settled = true;
+      if (settled) return; settled = true; BA.handlingVoice = false; BA.talkRec = null;
+      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now(); micStateSet('blocked', micBlockedHelp()); }
       if (a.status === 'listening') setStatus(a, 'idle', 'Listening stopped (' + (ev.error || 'error') + ').');
       $('baListenStatus').innerHTML = ev.error === 'not-allowed' ? '<b>Microphone blocked.</b> Allow microphone access for this site, then press Talk again.' : 'Listening stopped: ' + esc(ev.error || 'error') + '.';
       resumeWakeSoon();
     };
     rec.onend = function () {
-      if (settled) return; settled = true;
+      if (settled) return; settled = true; BA.handlingVoice = false; BA.talkRec = null;
       var said = finalText.trim();
       /* v44 echo fix: if this listening was cancelled because the
          agent started speaking, whatever was captured is discarded
@@ -18236,7 +18537,24 @@ function deriveAddressSet(mnemonic, count) {
       resumeWakeSoon();
       if (said) { if (after) after(said); else respond(a, said, true); }
     };
-    try { rec.start(); } catch (e) { $('baListenStatus').textContent = 'Could not start listening: ' + e.message; resumeWakeSoon(); }
+    /* v48: the Talk recognizer starts ONLY once the wake recognizer
+       has fully released the microphone — Chrome silently kills a
+       second recognizer started over a still-stopping one, which was
+       a real v47 Talk failure (tap Talk, nothing ever heard). Poll
+       briefly for the release, then start; a start() throw retries
+       instead of dying on the spot. */
+    var startTries = 0;
+    (function startTalk() {
+      if (BA.wakeRec && startTries < 12) { startTries++; setTimeout(startTalk, 60); return; }
+      try { rec.start(); }
+      catch (e) {
+        if (startTries < 16) { startTries++; setTimeout(startTalk, 200); return; }
+        settled = true; BA.talkRec = null;
+        $('baListenStatus').textContent = 'Could not start listening: ' + e.message;
+        micStateSet(BA.wakeOn ? 'restarting' : 'off', 'Talk could not start (' + esc(e.message) + ') — wake listening keeps retrying by itself.');
+        resumeWakeSoon();
+      }
+    })();
   }
 
   /* ---------------- wake word ---------------- */
@@ -18245,12 +18563,14 @@ function deriveAddressSet(mnemonic, count) {
     if (dot) dot.className = 'ba-wake-dot' + (BA.wakeOn ? ' on' : '');
     if (btn) btn.textContent = BA.wakeOn ? 'Turn wake listening OFF' : 'Turn wake listening ON';
     if (extra) { st.innerHTML = extra; return; }
-    if (!SR) { st.innerHTML = '<b>Wake listening unavailable</b> — this browser has no speech recognition (Chrome/Edge with a microphone is needed).'; if (btn) btn.disabled = true; return; }
+    if (!SR) { st.innerHTML = '<b>Voice listening is not supported in ' + esc(BA_BROWSER) + '.</b> ' + (BA_BROWSER === 'Safari' ? 'Safari gives web pages <b>no working speech recognition at all</b>, so no agent can hear you in Safari — X20 will never pretend otherwise. ' : 'This browser gives web pages no speech recognition. ') + '<b>Open X20 in Chrome</b> for voice that catches you the instant you speak. Staying here: press <b>Talk</b> in the agent console below to <b>record with the microphone</b>, or type to your agent — typing always works.'; if (btn) { btn.disabled = true; btn.textContent = 'Voice listening needs Chrome'; } micStateSet('unsupported', micUnsupportedHelp()); return; }
     if (btn) btn.disabled = false;
-    if (BA.wakeOn && BA.wakeBlocked) { st.innerHTML = '<b>Wake listening is ON, but the microphone is blocked.</b> Allow microphone access for this site in your browser — then just tap anywhere in X20 (no need to find any button) and say <b>“Hey ' + esc((BA.agents[0] || {}).name || '…') + '”</b>; listening restarts by itself the moment the mic is allowed.'; try { updateAgentOrb(); } catch (e) { } return; }
+    if (BA.wakeOn && BA.wakeBlocked) { st.innerHTML = '<b>Wake listening is ON, but the microphone is blocked.</b> Tap <b>“Tap to allow microphone”</b> in the live mic panel below and choose <b>Allow</b> (or: lock icon in the address bar → Site settings → Microphone → Allow). Listening restarts <b>by itself</b> the moment access is granted — then just speak: say <b>“Hey ' + esc((BA.agents[0] || {}).name || '…') + '”</b>, or talk to it directly with no name at all.'; micStateSet('blocked', micBlockedHelp()); try { updateAgentOrb(); } catch (e) { } return; }
     st.innerHTML = BA.wakeOn
-      ? 'Wake listening is <b>ON — and it is global</b>: say <b>“Hey ' + esc(BA.agents.map(function (x) { return x.name; }).join('” or “Hey ') || '…') + '”</b> from <b>any section, any screen in X20</b> and that agent answers immediately, right where you are — a voice pill appears in the corner and it speaks, listens and replies without moving you to this Studio.'
-      : 'Wake listening is off. Turn it on and any agent answers when you call its name — from anywhere in X20, not just this section.';
+      ? (BA.micState === 'listening' || BA.wakeAlive
+        ? 'Wake listening is <b>ON and LIVE — the microphone is hearing right now</b>: say <b>“Hey ' + esc(BA.agents.map(function (x) { return x.name; }).join('” or “Hey ') || '…') + '”</b> from <b>any section, any screen in X20</b>, <b>or simply speak directly</b> — whatever you say to the agent, it catches and answers immediately, right where you are. The live mic panel below and the orb glow move with your voice as proof.'
+        : 'Wake listening is <b>ON — mic starting…</b> Watch the live mic panel below: it says “Listening…” the moment the microphone is live, and says plainly why if anything is wrong.')
+      : 'Wake listening is off. Turn it on and any agent answers the instant you speak — by name, or talking to it directly — from anywhere in X20, not just this section.';
     try { updateAgentOrb(); } catch (e) { }
   }
   function suspendWake() { if (BA.wakeRec) { BA.wakeBusy = true; try { BA.wakeRec.stop(); } catch (e) { } } }
@@ -18296,59 +18616,221 @@ function deriveAddressSet(mnemonic, count) {
       startWake();
     }, 350);
   }
-  function startWake() {
-    if (!SR || !BA.wakeOn || BA.wakeRec) return;
-    /* v47: while the microphone is blocked, don't spin the
-       recognizer against a denied permission — the gesture kick and
-       the watchdog's slow retry clear/age the block first. */
-    if (BA.wakeBlocked && Date.now() - (BA.wakeBlockedAt || 0) < 8000) return;
-    /* v44 echo fix: the wake mic NEVER starts while an agent is
-       speaking (or inside the echo guard window) — it defers and
-       retries until the gate is open. */
-    if (micBusy()) { setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 400); return; }
-    var rec = new SR(); BA.wakeRec = rec; BA.wakeRecSince = Date.now(); BA.wakeAlive = false;
+
+  /* ================= v48 — BARGE-IN: interrupt by voice ==============
+     The echo fix suspends the WAKE mic while an agent speaks — which
+     also meant the owner could not break in: he had to wait out a
+     long reply. Now, while any agent is speaking, a DEDICATED
+     barge-in recognizer runs. It is safe because of the self-echo
+     filter: everything the agent says is remembered (noteSpoken),
+     and any transcript matching the agent's own words is dropped —
+     so the only thing that can stop the speech is the OWNER's voice.
+     The moment his words arrive (interim is enough — no waiting for
+     the sentence to finish), the speech is cancelled instantly, the
+     agent listens to / answers the interruption instead, and the old
+     reply is never resumed. Tapping the orb or the agent's card also
+     stops speech immediately (see the click handlers). */
+  var baBargeRec = null, baBargePending = null, baBargeBlocked = false;
+  function clearHandling() { BA.handlingVoice = false; }
+  function cancelSpeechOnly() {
+    if (!BA.synth) return;
+    try { BA.synth.cancel(); } catch (e) { }
+    BA.speaking = 0;
+    /* the clock guard opens at once for the interruption path — the
+       self-echo FILTER (not the clock) is what guards this mic */
+    BA.lastSpokeAt = 0;
+  }
+  function stopSpeakingNow() {
+    cancelSpeechOnly();
+    stopBarge();
+  }
+  function stopBarge() {
+    if (!baBargeRec) return;
+    var r = baBargeRec; baBargeRec = null;
+    try { r.onend = null; r.onerror = null; r.onresult = null; r.stop(); } catch (e) { try { r.abort(); } catch (e2) { } }
+  }
+  function maybeStartBarge() {
+    if (!SR || BA_SR_UNSUPPORTED || baBargeBlocked || baBargeRec) return;
+    if ((BA.speaking || 0) <= 0 || !BA.agents.length) return;
+    startBarge();
+  }
+  function flushBarge() {
+    var p = baBargePending; baBargePending = null;
+    if (!p || !p.a) { BA.handlingVoice = false; return; }
+    var txt = (p.final || '').trim();
+    if (!txt && (p.interim || '').trim().length >= 8) txt = p.interim.trim();
+    if (!txt || isSelfEcho(txt)) {
+      /* he made a sound / said "stop" — speech is already cancelled;
+         open a fresh Talk listen so he can say it properly */
+      BA.handlingVoice = false;
+      showPill(p.a, 'Stopped — I\u2019m listening, say it now.', true);
+      setStatus(p.a, 'idle', 'Speech interrupted by your voice — listening.');
+      listenOnce(p.a);
+      return;
+    }
+    BA.bargeAnswerAt = Date.now();
+    selectAgent(p.a.id);
+    setStatus(p.a, 'listening', 'Interrupted mid-speech by your voice: “' + txt.slice(0, 80) + '”');
+    showPill(p.a, 'You interrupted: “' + txt.slice(0, 120) + '” — answering that instead of finishing the old reply.', true);
+    respond(p.a, txt, true).then(clearHandling, clearHandling);
+  }
+  function startBarge() {
+    var rec = new SR(); baBargeRec = rec;
     rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
-    rec.onstart = function () { BA.wakeAlive = true; BA.wakeStartFails = 0; BA.wakeBlocked = false; try { updateAgentOrb(); } catch (e) { } try { updateWakeStatus(); } catch (e) { } };
     rec.onresult = function (ev) {
       for (var i = ev.resultIndex; i < ev.results.length; i++) {
-        var txt = (ev.results[i][0].transcript || '').trim();
+        var r = ev.results[i], txt = (r[0].transcript || '').trim();
         if (!txt) continue;
-        /* v44 echo fix: even if a stray result slips in while an
-           agent's voice is in the air (or it matches what the agent
-           itself just said), it is dropped — the agent only ever
+        if (isSelfEcho(txt)) continue; /* the agent's own voice — never an interruption */
+        BA.srSoundUntil = Date.now() + 400;
+        if (!r.isFinal) {
+          if (!BA.handlingVoice && txt.replace(/[^a-z0-9]/gi, '').length >= 2) {
+            /* owner's words, mid-sentence: STOP NOW, don't wait —
+               the speech is cancelled but THIS recognizer stays
+               alive to catch the rest of what he is saying */
+            BA.handlingVoice = true;
+            var a = activeAgent();
+            cancelSpeechOnly();
+            if (a) { showPill(a, 'Heard you — stopped. Listening to what you\u2019re saying…', true); setStatus(a, 'listening', 'You interrupted — listening…'); }
+            baBargePending = { a: a, interim: txt, final: '' };
+            setTimeout(flushBarge, 900);
+          } else if (baBargePending) {
+            baBargePending.interim = txt;
+          }
+          continue;
+        }
+        if (baBargePending) { baBargePending.final = txt; flushBarge(); return; }
+        if (!BA.handlingVoice) {
+          BA.handlingVoice = true;
+          var a2 = activeAgent();
+          cancelSpeechOnly();
+          if (a2) { baBargePending = { a: a2, interim: '', final: txt }; flushBarge(); }
+          else BA.handlingVoice = false;
+          return;
+        }
+      }
+    };
+    rec.onerror = function (ev) {
+      baBargeRec = null;
+      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') { baBargeBlocked = true; return; }
+      setTimeout(maybeStartBarge, 1200);
+    };
+    rec.onend = function () { baBargeRec = null; setTimeout(maybeStartBarge, 350); };
+    try { rec.start(); } catch (e) { baBargeRec = null; setTimeout(maybeStartBarge, 1500); }
+  }
+  function wakeRetry(ms) {
+    setTimeout(function () { if (BA.wakeOn && !BA.wakeRec && !BA.talkRec && !micBusy()) startWake(); }, ms);
+  }
+  function startWake() {
+    if (!SR || !BA.wakeOn || BA.wakeRec) return;
+    /* v48: while the microphone is blocked, don't spin the
+       recognizer against a denied permission — the state on screen
+       says "Mic blocked — tap to allow microphone", the Permissions
+       watcher and the watchdog revive listening the moment access
+       is granted, and any tap re-asks. */
+    if (BA.wakeBlocked && Date.now() - (BA.wakeBlockedAt || 0) < 8000) { micStateSet('blocked', micBlockedHelp()); return; }
+    /* v44 echo fix (kept): the wake mic NEVER starts while an agent
+       is speaking (or inside the echo guard window) — it defers and
+       retries until the gate is open. Interrupting the speech is
+       the barge-in recognizer's job, not this one's. */
+    if (micBusy()) { micStateSet('speaking', '<b>Speaking…</b> listening resumes the instant the agent finishes — or just <b>speak up to interrupt it</b> mid-sentence.'); setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 400); return; }
+    micStateSet('starting', 'Starting the microphone…');
+    var rec = new SR(); BA.wakeRec = rec; BA.wakeRecSince = Date.now(); BA.wakeAlive = false;
+    rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onstart = function () {
+      BA.wakeAlive = true; BA.wakeStartFails = 0; BA.wakeBlocked = false; BA.wakeRetryMs = 0;
+      micStateSet('listening', 'I am <b>listening right now</b> — speak normally, no shouting, no tapping anything first. Say <b>“Hey ' + esc(((typeof activeAgent === 'function' ? activeAgent() : null) || {}).name || '…') + '”</b>, or <b>just talk to me directly</b> and I will answer what you said. My orb glow moves with your voice when I hear you.');
+      startMicMeter();
+      try { updateWakeStatus(); } catch (e) { }
+    };
+    rec.onaudiostart = function () { BA.wakeAlive = true; };
+    rec.onspeechstart = function () { BA.srSoundUntil = Date.now() + 700; };
+    rec.onspeechend = function () { BA.srSoundUntil = Date.now() + 250; };
+    rec.onresult = function (ev) {
+      BA.srSoundUntil = Date.now() + 500;
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var res = ev.results[i], txt = (res[0].transcript || '').trim();
+        if (!txt) continue;
+        /* v44 echo fix (kept): a stray result that slips in while an
+           agent's voice is in the air, or that matches what the
+           agent itself just said, is dropped — the agent only ever
            acts on the owner's speech. */
         if (micBusy() || isSelfEcho(txt)) continue;
-        $('baHeard').innerHTML = 'Wake listener heard: <b>' + esc(txt) + '</b>';
+        var heardEl = $('baHeard'); if (heardEl) heardEl.innerHTML = (res.isFinal ? 'Heard: ' : 'Hearing: ') + '<b>' + esc(txt) + '</b>';
+        if (!res.isFinal || BA.handlingVoice) continue;
+        /* Chrome's continuous mode can deliver the same final twice */
+        var low = txt.toLowerCase();
+        if (low === BA.lastFinalTxt && Date.now() - BA.lastFinalAt < 3000) continue;
+        BA.lastFinalTxt = low; BA.lastFinalAt = Date.now();
         var hit = matchWake(txt);
-        if (hit) { onWake(hit.agent, hit.command); return; }
+        if (hit) { BA.handlingVoice = true; onWake(hit.agent, hit.command); return; }
+        /* v48 DIRECT SPEECH — one root cause of "it never catches my
+           voice": the v47 listener only ever acted when the agent's
+           NAME was in the sentence, and silently dropped everything
+           else the owner said. Now ANY final utterance spoken to the
+           active agent is caught and answered — name or no name. */
+        var a = activeAgent();
+        if (a && low.replace(/[^a-z0-9]/g, '').length >= 2) {
+          BA.handlingVoice = true;
+          selectAgent(a.id);
+          showPill(a, 'Heard you: “' + txt.slice(0, 120) + '” — answering now…', true);
+          respond(a, txt, true).then(clearHandling, clearHandling);
+          return;
+        }
       }
     };
     rec.onerror = function (ev) {
       BA.wakeRec = null; BA.wakeAlive = false;
-      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
-        /* v47: a permission denial NO LONGER switches wake off
-           (that one-way door was why "Hey <name>" stayed dead until
-           the owner found the toggle again). Wake stays ON, the
-           blocked state is shown honestly, and listening revives by
-           itself — on the next tap anywhere in X20, or on the
-           watchdog's slow retry — the moment the mic is allowed. */
+      var err = (ev && ev.error) || 'error';
+      if (err === 'not-allowed' || err === 'service-not-allowed') {
+        /* A permission denial NEVER switches wake off. Wake stays
+           ON, the blocked state is shown honestly with the way out,
+           and listening revives by itself — Permissions watcher,
+           next tap, or watchdog slow retry — the moment the mic is
+           allowed. */
         BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now();
-        updateWakeStatus();
-        try { updateAgentOrb(); } catch (e) { }
+        micStateSet('blocked', micBlockedHelp());
+        try { updateWakeStatus(); } catch (e) { }
         return;
       }
-      if (BA.wakeOn) setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 900);
+      if (err === 'aborted') { if (BA.wakeOn && !BA.wakeBusy) wakeRetry(120); return; }
+      if (err === 'audio-capture' && baMicStream && !BA.levelConflict) {
+        /* The level-meter stream is fighting the recognizer for the
+           mic on this device — release it for the session and retry;
+           the glow then runs on the recognizer's own sound events. */
+        BA.levelConflict = true;
+        try { baMicStream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { }
+        baMicStream = null; baMicAnalyser = null;
+        wakeRetry(200);
+        return;
+      }
+      if (err === 'network') {
+        micStateSet('restarting', 'The voice service could not be reached just now (Chrome transcribes speech online) — check the connection; I keep retrying by myself, no tap needed.');
+        BA.wakeRetryMs = Math.min(6000, (BA.wakeRetryMs || 800) * 2);
+        wakeRetry(BA.wakeRetryMs);
+        return;
+      }
+      if (err === 'no-speech') { wakeRetry(150); return; }
+      micStateSet('restarting', 'The listener stopped (' + esc(err) + ') — restarting it right now, by itself.');
+      wakeRetry(300);
     };
-    rec.onend = function () { BA.wakeRec = null; BA.wakeAlive = false; if (BA.wakeOn && !BA.wakeBusy) setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 250); BA.wakeBusy = false; };
+    rec.onend = function () {
+      var wasBusy = BA.wakeBusy;
+      BA.wakeRec = null; BA.wakeAlive = false; BA.wakeBusy = false;
+      /* Continuous listening: the instant Chrome ends a session
+         (silence timeout, service cycle), the next one starts —
+         120ms, not a human-perceptible gap. If the end came from
+         our own suspend (agent speaking / Talk), the resume paths
+         and the watchdog own the restart. */
+      if (BA.wakeOn && !wasBusy && !BA.talkRec) wakeRetry(micBusy() ? 500 : 120);
+      else if (BA.wakeOn && !BA.talkRec) setTimeout(function () { if (BA.wakeOn && !BA.wakeRec && !micBusy()) startWake(); }, 600);
+    };
     try { rec.start(); } catch (e) {
-      /* v45: a synchronous start() failure (a previous recognizer still
-         stopping, mic contention) used to kill wake listening SILENTLY
-         — wakeRec cleared, nothing retried, the panel kept saying ON
-         with no microphone behind it and "Hey <name>" never answered.
-         It now retries with a growing backoff, and the wake watchdog
-         in init() keeps reviving the listener while wake is on. */
+      /* A synchronous start() failure retries with a growing
+         backoff and the watchdog keeps reviving the listener —
+         never a silent death with the panel claiming ON. */
       BA.wakeRec = null; BA.wakeAlive = false;
-      if (BA.wakeOn) { BA.wakeStartFails = (BA.wakeStartFails || 0) + 1; var dly = Math.min(4000, 500 + BA.wakeStartFails * 450); setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, dly); }
+      if (BA.wakeOn) { BA.wakeStartFails = (BA.wakeStartFails || 0) + 1; micStateSet('restarting', 'The listener could not start just then — retrying by itself…'); wakeRetry(Math.min(4000, 400 + BA.wakeStartFails * 400)); }
     }
   }
   function matchWake(txt) {
@@ -18412,11 +18894,30 @@ function deriveAddressSet(mnemonic, count) {
       o = document.createElement('button');
       o.type = 'button'; o.id = 'baOrb'; o.className = 'ba-orb'; o.hidden = true;
       o.setAttribute('aria-label', 'Active agent — tap to talk to it now');
-      o.innerHTML = '<span class="ba-orb-disc"><span class="ba-orb-ico"></span><span class="ba-mouth"><i></i><i></i><i></i><i></i><i></i></span></span><span class="ba-orb-label"><b class="ba-orb-name">Agent</b><br><span class="st ba-orb-state">listening</span></span>';
+      o.innerHTML = '<span class="ba-orb-disc"><span class="ba-orb-ico"></span><span class="ba-mouth"><i></i><i></i><i></i><i></i><i></i></span></span><span class="ba-orb-label"><b class="ba-orb-name">Agent</b><br><span class="st ba-orb-state">listening</span><span class="ba-orb-meter"><i></i></span></span>';
       document.body.appendChild(o);
       o.addEventListener('click', function () {
         var a = activeAgent(); if (!a) return;
         selectAgent(a.id);
+        /* v48 BARGE-IN by tap: tapping the orb while the agent is
+           speaking stops the speech immediately and listens. */
+        if ((BA.speaking || 0) > 0 || (BA.synth && (BA.synth.speaking || BA.synth.pending))) {
+          stopSpeakingNow();
+          showPill(a, 'Stopped — I\u2019m listening now. Speak.', true);
+          setStatus(a, 'idle', 'Speech stopped by your tap on the orb — listening.');
+          setTimeout(function () { if (!BA.talkRec) listenOnce(a); }, 300);
+          return;
+        }
+        if (baFallbackRec) { baFallbackRec.stop(); return; }
+        if (BA_SR_UNSUPPORTED) { showPill(a, 'Voice listening is not supported in ' + BA_BROWSER + ' — open X20 in Chrome for voice. Here I can record you instead: this tap starts a voice-note recording, or type to me in my console.', true); listenOnce(a); return; }
+        if (BA.micState === 'blocked') {
+          BA.wakeBlocked = false; BA.wakeBlockedAt = 0;
+          micStateSet('starting', 'Asking for the microphone again — choose <b>Allow</b> and listening starts by itself.');
+          startMicMeter();
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) { attachMicMeter(s); if (BA.wakeOn && !BA.wakeRec && !micBusy()) try { startWake(); } catch (e) { } }, function () { BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now(); micStateSet('blocked', micBlockedHelp()); });
+          showPill(a, 'Mic was blocked — I just asked again. Choose “Allow” and I start listening by myself.', true);
+          return;
+        }
         if (BA.talkRec) { try { BA.talkRec.stop(); } catch (e) { } BA.talkRec = null; return; }
         showPill(a, 'You tapped my icon — I\u2019m listening, speak now.', true);
         listenOnce(a);
@@ -18434,19 +18935,36 @@ function deriveAddressSet(mnemonic, count) {
        truth about listening instead: live mic state when wake is on,
        "tap to talk" when it is off. */
     var show = !!a;
-    var key = show ? (a.id + '|' + a.status + '|' + a.name + '|' + (BA.wakeOn ? (BA.wakeBlocked ? 'blocked' : (BA.wakeAlive ? 'live' : 'starting')) : 'off')) : 'off';
+    var key = show ? (a.id + '|' + a.status + '|' + a.name + '|' + BA.micState + '|' + (BA.wakeOn ? 'on' : 'off')) : 'off';
     if (key === orbLastKey && o.hidden === !show) return;
     orbLastKey = key;
     o.hidden = !show;
     if (!show) return;
-    o.className = 'ba-orb' + (a.status === 'talking' ? ' talking' : (a.status === 'listening' || (BA.wakeOn && BA.wakeAlive)) ? ' listening' : '');
+    /* v48: the orb's look is the mic truth — talking animation while
+       the agent speaks, live listening pulse + level-reactive glow
+       while it hears, dimmed grey when the browser cannot listen,
+       dimmed red when the mic is blocked, amber while (re)starting. */
+    o.className = 'ba-orb'
+      + (a.status === 'talking' || BA.micState === 'speaking' ? ' talking' : '')
+      + (a.status === 'listening' || BA.micState === 'talk' || BA.micState === 'listening' ? ' listening' : '')
+      + (BA.micState === 'blocked' ? ' blocked' : '')
+      + (BA.micState === 'unsupported' ? ' unsupported' : '')
+      + (BA.micState === 'starting' || BA.micState === 'restarting' ? ' starting' : '');
     var disc = o.querySelector('.ba-orb-disc');
     if (disc) { disc.style.background = a.color; disc.style.setProperty('--orb-glow', a.color); }
     var ico = o.querySelector('.ba-orb-ico'); if (ico) ico.innerHTML = ICONS[a.icon] || ICONS.bot;
     var nm = o.querySelector('.ba-orb-name'); if (nm) nm.textContent = a.name;
     var st = o.querySelector('.ba-orb-state');
-    if (st) st.textContent = a.status === 'talking' ? 'speaking…' : a.status === 'listening' ? 'listening — speak now' : a.status === 'working' ? 'working…' : BA.wakeOn ? (BA.wakeBlocked ? 'mic blocked — allow mic, I start by myself' : (BA.wakeAlive ? 'listening for “Hey ' + a.name + '”' : 'wake mic starting…')) : 'tap to talk — or turn wake listening on';
-    o.title = a.name + ' is active — tap to talk now, or say “Hey ' + a.name + '” anywhere in X20';
+    if (st) st.textContent = (a.status === 'talking' || BA.micState === 'speaking') ? 'Speaking… — speak to interrupt, or tap me to stop'
+      : BA.micState === 'blocked' ? 'Mic blocked — tap to allow microphone'
+      : BA.micState === 'unsupported' ? 'Voice not supported in ' + BA_BROWSER + ' — use Chrome'
+      : (a.status === 'listening' || BA.micState === 'talk') ? 'Listening… speak now'
+      : BA.micState === 'listening' ? 'Listening… say “Hey ' + a.name + '” — or just talk to me'
+      : BA.micState === 'starting' ? 'Mic starting…'
+      : BA.micState === 'restarting' ? 'Mic restarting…'
+      : a.status === 'working' ? 'working…'
+      : BA.wakeOn ? 'Mic starting…' : 'tap to talk — or turn wake listening on';
+    o.title = a.name + ' is active — the glow is its live microphone: it grows with your voice while it hears you. Tap to talk — or, while it speaks, tap to stop it. Or say “Hey ' + a.name + '” anywhere in X20';
   }
   var pillTimer = null;
   function showPill(a, text, sticky) {
@@ -18466,11 +18984,11 @@ function deriveAddressSet(mnemonic, count) {
        and the talking animation starts with the speech. */
     if (command && command.length > 1) {
       showPill(a, 'Heard you — working on: “' + command + '”', true);
-      speak(a, 'On it!', function () { respond(a, command, true); showPill(a, 'Done — reply is in my console, and I\u2019m still listening for my name.', false); });
+      speak(a, 'On it!', function () { BA.handlingVoice = false; respond(a, command, true); showPill(a, 'Done — reply is in my console, and I\u2019m still listening for my name.', false); });
     } else {
       var g = WAKE_GREETINGS[Math.floor(Math.random() * WAKE_GREETINGS.length)];
       showPill(a, 'Heard you! ' + g + ' Speak now…', true);
-      speak(a, g, function () { showPill(a, 'Listening… speak now.', true); listenOnce(a); });
+      speak(a, g, function () { BA.handlingVoice = false; showPill(a, 'Listening… speak now.', true); listenOnce(a); });
     }
   }
 
@@ -18515,6 +19033,77 @@ function deriveAddressSet(mnemonic, count) {
     }
     return null;
   }
+  /* ================= v48 — BUILT-IN X20 KNOWLEDGE =================
+     Every bot/agent is BORN with this — a working knowledge of X20
+     itself: every section, what it does, and how to do each thing
+     step by step. Questions about X20 ("what is Unhash?", "how do I
+     recover a wallet?", "where are my saved wallets?") are answered
+     from here, briefly and in plain words; commands are NOT answered
+     from here — they fall through to the real action handlers and
+     the task engine, so the agent DOES things instead of describing
+     them. Combined with the conversation memory below (owner's name,
+     likes, topics, earlier turns), this is the agent's mind. */
+  var X20_KB = [
+    { keys: ['wallet discovery', 'discovery results', 'discover wallet'], name: 'Wallet Discovery', what: 'Generates brand-new, unique crypto wallets with X20\u2019s real wallet engine. Each wallet comes as one recovery-phrase row with its addresses for 5 chains grouped under it.', steps: 'open Wallet Discovery, pick how many, and generate. Write each phrase down offline — anyone with the phrase owns that wallet. Or just tell me “generate a wallet” and I\u2019ll do it from here.' },
+    { keys: ['phrase fetcher', 'fetcher'], name: 'Phrase Fetcher', what: 'Takes a recovery phrase from one of your own wallets and fetches the wallet and its addresses from it.', steps: 'open Phrase Fetcher and enter your phrase — only ever your own, and never on any other site.' },
+    { keys: ['address scanner', 'scanner', 'scan an address', 'scan address'], name: 'Address Scanner', what: 'Scans a crypto address and reports what it finds about it.', steps: 'open Address Scanner and paste the address.' },
+    { keys: ['balance checker', 'check balance', 'balance of'], name: 'Balance Checker', what: 'Checks the live balance of a wallet address.', steps: 'open Balance Checker, paste the address, and run it — or give me the address and mention “balance”.' },
+    { keys: ['wallet analyzer', 'analyzer', 'analyse a wallet', 'analyze a wallet', 'analyse wallet'], name: 'Wallet Analyzer', what: 'Analyses a wallet in depth, with a coin filter so you can focus on one coin at a time.', steps: 'open Wallet Analyzer, pick the wallet, and use the coin filter to narrow it down.' },
+    { keys: ['transaction trace', 'trace'], name: 'Transaction Trace', what: 'Traces transactions — following where funds moved.', steps: 'open Transaction Trace and enter the address or transaction you want followed.' },
+    { keys: ['multi-chain', 'multichain', 'multi chain'], name: 'Multi-Chain Scan', what: 'Scans across multiple chains at once instead of one chain at a time.', steps: 'open Multi-Chain Scan and enter what you want scanned.' },
+    { keys: ['recover', 'recovery', 'missing words', 'forgot a word', 'lost word', 'verify a phrase', 'first words', 'merge phrase'], name: 'Recovery', what: 'Helps you recover YOUR OWN wallet: find missing phrase words, verify a phrase offline, find a wallet by its first words, or merge phrase fragments.', steps: 'open Recovery and pick the tool that matches your situation. Everything phrase-related stays in this tab — never share a phrase anywhere else.' },
+    { keys: ['session report', 'reports'], name: 'Reports', what: 'Shows reports of what your X20 sessions produced — wallets and results, written up.', steps: 'open Reports to read or download a session report.' },
+    { keys: ['saved wallets', 'saved wallet', 'my wallets'], name: 'Saved Wallets', what: 'Your permanent saved live wallets — they stay saved to your account and their balances are polled automatically on the interval the admin sets.', steps: 'open Saved Wallets to see them; saving a wallet from Discovery or the Analyzer puts it here for good.' },
+    { keys: ['live wallets', 'live wallet'], name: 'Live', what: 'Live wallet watching — saved wallets\u2019 balances kept up to date on the admin-set polling interval.', steps: 'open Live to watch balances move without refreshing anything yourself.' },
+    { keys: ['market analysis', 'market', 'flow chart', 'price chart'], name: 'Market Analysis', what: 'Live crypto prices and a live moving flow chart. Prices come from a multi-source engine — Binance first, then Coinbase, Kraken, CoinCap, with CoinGecko last — and the chart streams from Binance\u2019s websocket.', steps: 'open Market Analysis to watch prices live — or just ask me “what is the price of BTC?” and I\u2019ll fetch it on the spot.' },
+    { keys: ['terminal'], name: 'Terminal', what: 'X20\u2019s command terminal — run X20 commands directly.', steps: 'open Terminal and type a command. Or tell me to open it: “open the terminal”.' },
+    { keys: ['x20 modules', 'modules', 'all 20 modules', 'the modules'], name: 'X20 Modules', what: 'The hub of X20\u2019s 20 modules — every major tool grouped in one place.', steps: 'open X20 Modules and pick the module you need.' },
+    { keys: ['advanced cyber', 'cyber'], name: 'Advanced Cyber', what: 'X20\u2019s advanced security and cyber toolset.', steps: 'open Advanced Cyber from the sidebar.' },
+    { keys: ['dark web', 'darkweb', '.onion', 'onion'], name: 'Dark Web Browser', what: 'A browser inside X20 with tabs and its own address bar. Honest limit: some sites (Google, GitHub, YouTube, blockchair.com and others) forbid being framed by ANY website — X20 detects those up front and opens them in a real browser tab instead of showing a blank frame, and any unlisted site gets a frame-check bar so a blank page is never silent.', steps: 'open Dark Web Browser and type an address. For an .onion address, use the select-in-place button to copy it exactly.' },
+    { keys: ['marketplace', 'plugin marketplace'], name: 'Marketplace', what: 'The plugin marketplace — browse plugins, including ones published from Plugin Forge, and install them.', steps: 'open Marketplace, pick a plugin, and install it; it then lives under Installed Plugins and runs in the shared app window.' },
+    { keys: ['installed plugins', 'my plugins'], name: 'Installed Plugins', what: 'Every plugin you have installed — all of them run as real apps in the shared plugin window.', steps: 'open Installed Plugins and launch any of them.' },
+    { keys: ['plugin forge', 'forge', 'build a plugin', 'create a plugin', 'prompt-to-app', 'prompt to app'], name: 'Plugin Forge', what: 'Builds real working plugins from a plain-words prompt: it generates the app, gives it an icon (Iconify), lets you edit the code, runs it through the Error Correction Center and the Testing Laboratory with a live runtime test, and can publish it to the Marketplace. Plugins run on the same shared app-window runtime as all 100 built-in plugins.', steps: 'open Plugin Forge, describe the app you want, generate it, test it live, fix anything the Error Correction Center flags, then publish. Or give me the job as a task and I\u2019ll walk it through.' },
+    { keys: ['creator factory', 'creator'], name: 'Creator Factory', what: 'Creates content and apps with a preview at real desktop and phone viewports, so you see exactly how it looks on each.', steps: 'open Creator Factory, build your thing, and flip between the desktop and phone previews.' },
+    { keys: ['universal bridge', 'bridge'], name: 'X20 Universal Bridge', what: 'Bridges and converts between formats, chains and tools across X20.', steps: 'open Universal Bridge and pick what you are converting from and to.' },
+    { keys: ['reality studio', 'reality', '3d scene'], name: 'X20 Reality Studio', what: 'A real-time 3D scene editor on canvas: add objects, transform them, orbit the camera, set lighting and materials, play the animation timeline, export the scene as JSON.', steps: 'open Reality Studio and build your scene; export is JSON when you are done.' },
+    { keys: ['data alchemy', 'alchemy'], name: 'X20 Data Alchemy', what: 'Transforms and reshapes data — convert, clean and restructure it inside X20.', steps: 'open Data Alchemy and feed it the data you want transformed.' },
+    { keys: ['language engine', 'global language', 'translate'], name: 'X20 Global Language Engine', what: 'Language tools — translation and language work inside X20.', steps: 'open Global Language Engine and enter your text.' },
+    { keys: ['commerce studio', 'digital commerce', 'commerce'], name: 'X20 Digital Commerce Studio', what: 'Commerce tools for running digital business inside X20.', steps: 'open Digital Commerce Studio from the sidebar.' },
+    { keys: ['media engine'], name: 'X20 Media Engine', what: 'Media tools — work with images and audio inside X20.', steps: 'open Media Engine and load the media you want to work on.' },
+    { keys: ['knowledge constructor', 'knowledge'], name: 'X20 Knowledge Constructor', what: 'Builds and organises knowledge inside X20.', steps: 'open Knowledge Constructor from the sidebar.' },
+    { keys: ['app universe', 'universe'], name: 'X20 App Universe', what: 'A universe of apps inside X20 — browse and open them from one place.', steps: 'open App Universe and pick an app.' },
+    { keys: ['resource exchange', 'resourcex', 'exchange'], name: 'X20 Resource Exchange', what: 'Exchange resources inside X20.', steps: 'open Resource Exchange from the sidebar.' },
+    { keys: ['holographic desk', 'holodesk', 'holographic'], name: 'X20 Holographic Desk', what: 'A holographic workspace desk inside X20.', steps: 'open Holographic Desk from the sidebar.' },
+    { keys: ['universal search', 'search x20', 'search everything'], name: 'Universal Search', what: 'Searches every X20 module, plugin and wallet in this tab from one box.', steps: 'open Universal Search and type — or tell me “search for …” and I\u2019ll open it for you.' },
+    { keys: ['personal factory', 'pfactory'], name: 'X20 Personal Factory', what: 'Your personal factory for building your own things inside X20.', steps: 'open Personal Factory from the sidebar.' },
+    { keys: ['live collaboration', 'collaboration', 'collab'], name: 'X20 Live Collaboration', what: 'Live collaboration space inside X20.', steps: 'open Live Collaboration from the sidebar.' },
+    { keys: ['identity studio', 'digital identity', 'identity'], name: 'X20 Digital Identity Studio', what: 'Digital identity tools inside X20.', steps: 'open Digital Identity Studio from the sidebar.' },
+    { keys: ['unhash', 'hash', 'analyse a hash', 'analyze a hash', 'hash inspector'], name: 'Unhash', what: 'The Hash Inspector: a deep 4-stage search of roughly 90,000 candidates that analyses a hash and reports what it finds — honestly, including when it finds nothing.', steps: 'paste a hash and mention “hash”, or open Unhash and paste it there. Results can be downloaded, shared or saved.' },
+    { keys: ['bot and agent studio', 'bot studio', 'agent studio', 'this studio', 'create an agent', 'create a bot', 'wake word'], name: 'Bot & Agent Studio', what: 'This very studio: create bots and agents (they save to your account automatically and come back on every sign-in), talk to them by voice or text, give them tasks that run in realtime, and call them by name — “Hey <name>” — from anywhere in X20. You can even interrupt them mid-sentence just by speaking.', steps: 'you are already here: name an agent, give it a prompt and permissions, create it — then talk, task it, or call its name from any screen.' },
+    { keys: ['settings', 'setting'], name: 'Settings', what: 'X20\u2019s settings — including voice, sounds, saved-wallet polling (admin) and app preferences.', steps: 'open Settings from the sidebar; some settings are admin-only.' },
+    { keys: ['admin', 'admin users', 'admin activity', 'users', 'activity log'], name: 'Admin', what: 'Admin-only sections: Admin Users manages accounts, Admin Activity shows the activity log. They appear in the sidebar only for the admin.', steps: 'if you are the admin, open Admin Users or Admin Activity from the sidebar.' },
+    { keys: ['overview', 'dashboard', 'home'], name: 'Overview', what: 'The X20 overview — your home dashboard for the whole app.', steps: 'open Overview from the sidebar to get back home.' },
+    { keys: ['idle', 'auto-logout', 'auto logout', 'log out automatically', 'session timeout'], name: 'Idle auto-logout', what: 'For safety, X20 warns after 5 minutes idle with a big countdown clock and logs out at 10 minutes. Only real taps, clicks and keys count as activity.', steps: 'any genuine interaction resets the timer; there is a test mode with ?idleTest=1 in the address.' },
+    { keys: ['install x20', 'install the app', 'pwa', 'add to home'], name: 'Installing X20', what: 'X20 is a PWA — it can be installed like an app from the browser\u2019s own install prompt, with its root service worker caching the shell.', steps: 'use the browser\u2019s Install / Add to Home Screen option while X20 is open.' }
+  ];
+  function kbFind(text) {
+    var t = ' ' + String(text || '').toLowerCase() + ' ', best = null, bs = 0;
+    X20_KB.forEach(function (e) { var s = 0; e.keys.forEach(function (k) { if (t.indexOf(k) > -1) s += k.length; }); if (s > bs) { bs = s; best = e; } });
+    return bs ? best : null;
+  }
+  function kbAnswer(a, raw) {
+    /* Only genuine QUESTIONS about X20 are answered from knowledge.
+       Anything else returns null so commands reach the real action
+       handlers — knowledge explains, handlers DO. */
+    var t = ' ' + String(raw || '').toLowerCase() + ' ';
+    if (!/what is|what's|what does|what do|how do i|how to|how can i|how does|where is|where are|where do i|where can i|explain|tell me about|which section|show me how|describe/.test(t)) return null;
+    if (/\b(btc|bitcoin|eth|ethereum|bnb|sol|solana|trx|tron|xrp)\b/.test(t) && /price|worth|cost|trading|value|rate/.test(t)) return null; /* a live price question — the price handler answers with a real number, not a description */
+    var e = kbFind(raw);
+    if (!e) return null;
+    noteTopic(a, e.name);
+    return Promise.resolve(e.name + ' — ' + e.what + ' How it works: ' + e.steps);
+  }
+
   /* ---------------- v44 HUMAN CONVERSATION layer ----------------
      Sits in front of computeReply and gives the agent the things a
      person has in a conversation: it REMEMBERS this conversation
@@ -18635,7 +19224,7 @@ function deriveAddressSet(mnemonic, count) {
        directly and FIRST, before the greeting branch in
        computeReply can swallow a "Hey, what's your name?" */
     if (/your name|who are you|what are you called|introduce yourself|what do (i|we) call you/.test(t)) {
-      return Promise.resolve('I\u2019m ' + a.name + ' \u2014 your ' + a.type + ' ' + a.kind + ', right here in your Bot & Agent Studio. ' + (a.prompt ? 'My prompt is: \u201C' + a.prompt + '\u201D. ' : '') + 'Call me by name \u2014 \u201CHey ' + a.name + '\u201D \u2014 from anywhere in X20 and I\u2019ll answer right away.');
+      return Promise.resolve('I\u2019m ' + a.name + ' \u2014 your ' + a.type + ' ' + a.kind + ', right here in your Bot & Agent Studio. Call me by name \u2014 \u201CHey ' + a.name + '\u201D \u2014 from anywhere in X20 and I\u2019ll answer right away.');
     }
     /* pure laughter \u2014 laugh together, briefly and naturally */
     if (/^(ha[ha ]*)!?$/.test(bare.toLowerCase()) || /^\blol\b/.test(t) && bare.length < 16 || /^[\uD83D\uDE02\uD83E\uDD23\s]+$/.test(bare)) {
@@ -18727,6 +19316,22 @@ function deriveAddressSet(mnemonic, count) {
       ] };
       return Promise.resolve('I want to get this right, so let me clarify before I guess: do you mean 1) check a live price, 2) lighten the mood with a joke, or 3) a quick tour of what I can actually do? Just say the number \u2014 or tell me in your own words what you\u2019d like me to do.');
     }
+    /* v48 — TALK LIKE A PERSON, not a menu. A plain statement or
+       opinion that is not a question, a command, or anything handled
+       above gets a real conversational reaction: warm, specific to
+       what he has actually told me (his name, the thread we are on,
+       what we have covered), and honest — it acknowledges him and
+       keeps the conversation moving, instead of generic praise,
+       scripted filler, or a recital of capabilities. */
+    if (bare.length >= 10 && bare.indexOf('?') === -1 && !/\b(check|generate|create|make|build|run|analyse|analyze|review|write|draft|plan|research|find|search|calculate|fetch|open|start|fix|update|set up|design|test|send|show|give|take)\b/.test(t) && !/\b(btc|bitcoin|eth|ethereum|bnb|sol|solana|trx|xrp|wallet|hash|price)\b/.test(t)) {
+      var who = m.facts.name ? ', ' + m.facts.name : '';
+      var thread = m.lastTopic ? ' I\u2019ve got that filed right next to our ' + m.lastTopic + ' thread.' : (m.topics && m.topics.length ? ' Noted — that sits right alongside what we\u2019ve been talking about (' + m.topics.slice(-2).join(', ') + ').' : '');
+      return Promise.resolve(pickVar(a, [
+        'I hear you' + who + '.' + thread + ' Want me to do anything with that, or are we just talking it through?',
+        'Noted, honestly.' + thread + ' Say the word if you want me to act on it — otherwise I\u2019m right here.',
+        'Mm, I get you.' + thread + ' Anything you want me to pick up from that, or shall we keep chatting?'
+      ]));
+    }
     return null;
   }
   function computeReply(a, raw) {
@@ -18740,37 +19345,43 @@ function deriveAddressSet(mnemonic, count) {
     var t = ' ' + raw.toLowerCase().trim() + ' ';
     var now = new Date();
     var early = conversationalReply(a, raw); if (early) return early;
+    /* v48: questions about X20 itself are answered from the agent's
+       built-in X20 knowledge — what a section is and how it works,
+       in plain words. Commands never stop here (kbAnswer returns
+       null for them); they reach the action handlers below. */
+    var kb = kbAnswer(a, raw); if (kb) return kb;
     /* A greeting is answered as a greeting ONLY when the message is
        just a greeting — never when it carries a question or request
        ("Hey, what's the price of BTC?" must fetch the price). */
-    if (/\b(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(t) && raw.length < 40 && raw.indexOf('?') === -1 && !/price|wallet|open|name|task|hash|recap|remember/.test(t)) return Promise.resolve('Hey! Great to hear from you. I\u2019m ' + a.name + ', your ' + a.type + ' ' + a.kind + ' — ' + (a.prompt ? 'my job is: ' + a.prompt + '. ' : '') + 'What are we getting done today?');
+    if (/\b(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(t) && raw.length < 40 && raw.indexOf('?') === -1 && !/price|wallet|open|name|task|hash|recap|remember/.test(t)) return Promise.resolve('Hey! Great to hear from you. I\u2019m ' + a.name + ', your ' + a.type + ' ' + a.kind + '. What are we getting done today?');
     if (/how are you|how('s| is) it going|how do you feel/.test(t)) return Promise.resolve('I\u2019m doing great, thanks for asking! Ready and raring to go. How about you — what can I help with?');
     if (/ha ?ha|😂|🤣|\blol\b|\blmao\b/.test(t) && raw.length < 60 && !/price|wallet|open|task/.test(t)) return Promise.resolve('Ha ha! I love it. Okay okay — I\u2019m glad we\u2019re having fun. What are we doing next?');
-    if (t.indexOf('your name') > -1 || t.indexOf('who are you') > -1 || t.indexOf('what are you') > -1) return Promise.resolve('I\u2019m ' + a.name + ' — your ' + a.type + ' ' + a.kind + ', right here in your Bot & Agent Studio. ' + (a.prompt ? 'My prompt is: “' + a.prompt + '” ' : '') + 'I listen, I talk, and I work in realtime inside this X20 tab.');
+    if (t.indexOf('your name') > -1 || t.indexOf('who are you') > -1 || t.indexOf('what are you') > -1) return Promise.resolve('I\u2019m ' + a.name + ' — your ' + a.type + ' ' + a.kind + ', right here in your Bot & Agent Studio. ' + 'I listen, I talk, and I work in realtime inside this X20 tab.');
     if (t.indexOf('time') > -1 && (t.indexOf('what') > -1 || t.indexOf('current') > -1)) return Promise.resolve('Right now it\u2019s ' + now.toLocaleTimeString() + '.');
     if (t.indexOf('date') > -1 || t.indexOf('today') > -1 || t.indexOf('day is it') > -1) return Promise.resolve('Today is ' + now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) + '.');
     if (t.indexOf('thank') > -1) return Promise.resolve('Anytime! Seriously — that\u2019s what I\u2019m here for. Just call “Hey ' + a.name + '” whenever you need me.');
-    if (t.indexOf('help') > -1 || t.indexOf('what can you do') > -1) return Promise.resolve('Here is what I can do in realtime inside X20: answer questions and hold a conversation by text or voice; run tasks step by step (watch the live log below); ' + (a.perms.analysis ? 'fetch live crypto prices; ' : '') + (a.perms.wallets ? 'generate real wallets; ' : '') + (a.perms.sections ? 'open any X20 section for you; ' : '') + (a.perms.search ? 'search X20; ' : '') + 'calculate; and analyse hashes through Unhash. Try: “What is the price of BTC?”, “Open the terminal”, “Generate a wallet”, or give me a task in the task box.');
+    if (t.indexOf('help') > -1 || t.indexOf('what can you do') > -1) return Promise.resolve('Here is what I can do in realtime inside X20: answer questions and hold a conversation by text or voice; run tasks step by step (watch the live log below); ' + (a.perms.analysis ? 'fetch live crypto prices; ' : '') + (a.perms.wallets ? 'generate real wallets; ' : '') + (a.perms.sections ? 'open any X20 section for you; ' : '') + (a.perms.search ? 'search X20; ' : '') + 'calculate; and analyse hashes through Unhash. I also know every X20 section and how each one works — ask “what is Unhash?” or “how do I recover a wallet?” — or skip the questions and just tell me to do it: “Check the price of BTC”, “Generate a wallet”, “Open the terminal”.');
     var taskMatch = raw.match(/^(task|do this|work on)[:\s]+(.+)/i);
     if (taskMatch) { startTask(a, taskMatch[2]); return Promise.resolve('On it — I started that task now. Watch my live progress, steps and log in the task panel below.'); }
     var coinSym = null, coinName = '';
     Object.keys(COINS).forEach(function (k) { if (t.indexOf(' ' + k + ' ') > -1 || t.indexOf(' ' + k + '?') > -1) { coinSym = COINS[k]; coinName = k; } });
-    if (coinSym && (t.indexOf('price') > -1 || t.indexOf('trading') > -1 || t.indexOf('worth') > -1 || t.indexOf('cost') > -1)) {
+    if (coinSym && (t.indexOf('price') > -1 || t.indexOf('trading') > -1 || t.indexOf('worth') > -1 || t.indexOf('cost') > -1 || t.indexOf('check') > -1 || t.indexOf('how much') > -1 || t.indexOf('value') > -1 || t.indexOf('rate') > -1 || t.indexOf('quote') > -1 || t.indexOf('doing') > -1)) {
       if (!a.perms.analysis) return Promise.resolve('I would fetch that price, but my Analysis & prices permission is off. Edit me and turn it on, then ask again.');
       return fetchPrice(coinSym).then(function (r) { return 'Live ' + coinSym + ' price: $' + fmtPrice(r.price) + ' (via ' + r.src + ', fetched just now).'; }, function () { return 'I tried Binance and Coinbase for the live ' + coinSym + ' price just now, but neither answered — no price is shown rather than an invented one. Try again in a moment.'; });
     }
-    if ((t.indexOf('generate') > -1 || t.indexOf('create') > -1) && t.indexOf('wallet') > -1) {
+    if ((t.indexOf('generate') > -1 || t.indexOf('create') > -1 || t.indexOf('make') > -1 || t.indexOf('new wallet') > -1 || t.indexOf('need a wallet') > -1 || t.indexOf('want a wallet') > -1 || t.indexOf('get me a wallet') > -1) && t.indexOf('wallet') > -1) {
       if (!a.perms.wallets) return Promise.resolve('My Wallets permission is off, so I cannot generate wallets. Edit me and turn Wallets on first.');
-      var addrs = genWallets(1);
+      var wCount = 1, wcm = raw.match(/(\d+)\s*wallet/i); if (wcm) wCount = Math.min(10, Math.max(1, parseInt(wcm[1], 10)));
+      var addrs = genWallets(wCount);
       if (!addrs) return Promise.resolve('The wallet engine is still loading in this tab, so I cannot generate a wallet yet — try again in a few seconds.');
-      return Promise.resolve('Done — I generated a brand-new wallet with X20’s real wallet engine and added it to Discovery Results. Its Ethereum address is ' + addrs[0] + '. The full wallet, including its phrase, is in the Wallet Discovery section — write the phrase down offline.');
+      return Promise.resolve('Done — I generated ' + addrs.length + ' brand-new wallet' + (addrs.length > 1 ? 's' : '') + ' with X20’s real wallet engine and added ' + (addrs.length > 1 ? 'them' : 'it') + ' to Discovery Results. First Ethereum address: ' + addrs[0] + '. The full wallets, including phrases, are in the Wallet Discovery section — write the phrases down offline.');
     }
     var hexMatch = raw.match(/\b[0-9a-fA-F]{32,128}\b/);
     if (hexMatch && (t.indexOf('hash') > -1 || t.indexOf('unhash') > -1 || t.indexOf('analyse') > -1 || t.indexOf('analyze') > -1)) {
       if (window.X20Unhash) { window.X20Unhash.open(hexMatch[0]); return Promise.resolve('I sent that hash to the Unhash section and started the analysis — switch to Unhash to see the live result, then Download, Share or Save it there.'); }
       return Promise.resolve('The Unhash section is not available in this build, so I cannot analyse that hash.');
     }
-    var openMatch = raw.match(/(?:open|go to|show me|take me to|launch)\s+(.+)/i);
+    var openMatch = raw.match(/(?:open|go to|show me|take me to|launch|switch to|bring up|jump to|navigate to)\s+(.+)/i);
     if (openMatch) {
       if (!a.perms.sections) return Promise.resolve('My “Open sections” permission is off, so I cannot navigate X20 for you. Edit me and turn it on first.');
       var btn = findSectionBtn(openMatch[1]);
@@ -18787,13 +19398,25 @@ function deriveAddressSet(mnemonic, count) {
     var calcMatch = raw.match(/(?:calculate|compute|what(?:'s| is))\s+([0-9][0-9\s+\-*/().]*)/i);
     if (calcMatch) { try { var v = calcExpr(calcMatch[1]); if (v != null && isFinite(v)) return Promise.resolve(calcMatch[1].trim() + ' = ' + (Math.round(v * 1e10) / 1e10) + '.'); } catch (e) { } }
     if (t.indexOf('joke') > -1 || t.indexOf('make me laugh') > -1 || t.indexOf('something funny') > -1) return Promise.resolve('Ha! Okay, here\u2019s one for you. Why did the wallet go to the doctor? …Because it had too many outstanding transactions! Ha ha. Tough crowd. Anyway — I\u2019ll stick to ' + a.type + ' work, but I\u2019m always up for a laugh.');
-    var base = 'You said: “' + raw + '”. ';
-    if (a.type === 'researcher') return Promise.resolve(base + 'As your researcher, here is how I would break that down: (1) define the exact question, (2) gather what X20 can check live in this tab — prices, wallets, sections, hashes — and (3) summarise only what was actually found. Give it to me as a task below and I will work it step by step with a live log.');
-    if (a.type === 'writer') return Promise.resolve(base + 'As your writer, I can draft that properly as a task — give me the task below with the topic and tone you want, and I will produce the draft step by step in the live log.');
-    if (a.type === 'coder') return Promise.resolve(base + 'As your coder, I can plan and scaffold that as a task — put it in the task box below and I will lay out the structure, components and code outline step by step in the live log.');
-    if (a.type === 'trader' || a.type === 'analyst') return Promise.resolve(base + 'As your ' + a.type + ', ask me for a live price (“What is the price of ETH?”) and I will fetch it from Binance/Coinbase right now, or give me an analysis task below and I will work it with a live log.');
-    if (a.type === 'security') return Promise.resolve(base + 'As your security ' + a.kind + ', I can analyse a hash through Unhash (paste it and mention “hash”), review permissions, and work security checklists as tasks below — all inside this tab.');
-    return Promise.resolve(base + 'I am working as your ' + a.type + ' ' + a.kind + (a.prompt ? ' — my instructions: “' + a.prompt + '”' : '') + '. I can answer directly, fetch live prices, generate wallets, open sections, calculate, and run multi-step tasks with live progress. Give me a task below and watch me work, or just ask.');
+    /* v48 ACTIONS FIRST — the fix for "it reads its description
+       instead of doing what I asked". The old tail of this function
+       answered every unmatched request by reciting the agent's role
+       and its own prompt ("my instructions: …") — its description is
+       PRIVATE instructions, never something to speak. Now: anything
+       that reads as a request to DO something is started as a real
+       task immediately (the engine above handles prices, wallets,
+       sections, hashes and chaining live), and the spoken reply is
+       a brief confirmation — the RESULT is spoken when the task
+       finishes. Anything else gets a short, human reply that never
+       mentions the prompt, the role setup, or the raw echo. */
+    var asksAction = /\b(check|generate|create|make|build|run|analyse|analyze|review|write|draft|plan|research|find|search|calculate|compute|fetch|get|give|set up|setup|design|test|fix|update|prepare|compile|scan|monitor|track|summarise|summarize|explain how|show me how)\b/.test(t)
+      || /^(please\s+)?(can|could|will|would|i want|i need|let'?s|go ahead)\b/.test(raw.toLowerCase().trim());
+    if (asksAction) {
+      if (a.task && (a.task.status === 'running' || a.task.status === 'paused')) return Promise.resolve('I\u2019m already working on \u201C' + a.task.text + '\u201D — say \u201Cstop\u201D or tap Stop and I\u2019ll drop it and start that instead, or let it finish and I\u2019ll pick yours up next.');
+      startTask(a, raw);
+      return Promise.resolve('On it — doing that now, for real. Watch the live steps in my task panel; I\u2019ll speak the result the moment it lands.');
+    }
+    return Promise.resolve('Got it. Put it to me as something to do — \u201Ccheck the price of BTC\u201D, \u201Cgenerate a wallet\u201D, \u201Copen the terminal\u201D, \u201Cresearch this for me\u201D — and I\u2019ll do it right away and report the result. What\u2019s first?');
   }
   function respond(a, text, viaVoice) {
     text = String(text || '').trim(); if (!text) return Promise.resolve('');
@@ -18812,6 +19435,11 @@ function deriveAddressSet(mnemonic, count) {
          like a person would — then carry on with the real answer. */
       if (/ha ?ha|😂|🤣|\blol\b/.test(text.toLowerCase()) && reply.indexOf('Ha') !== 0) reply = 'Ha ha! ' + reply;
       reply = humanizeReply(a, reply);
+      /* v48 safety net: the agent's prompt is its PRIVATE
+         instructions — if any reply path ever includes it verbatim,
+         it is stripped before the reply is shown or spoken. The
+         agent reports results and answers, never its own setup. */
+      if (a.prompt && a.prompt.length > 12 && reply.indexOf(a.prompt) > -1) { reply = reply.split(a.prompt).join('').replace(/\s{2,}/g, ' ').trim() || 'Done — anything else?'; }
       rememberTurn(a, 'agent', reply);
       addMsg(a, 'agent', reply);
       setStatus(a, 'idle', 'Replied: “' + reply.slice(0, 90) + '”');
@@ -19036,8 +19664,8 @@ function deriveAddressSet(mnemonic, count) {
     autoEnableWake(); requestMicOnce();
     $('baCreateStatus').innerHTML = '<b>' + esc(name) + ' created</b> — a ' + esc(type) + ' ' + esc(kind) + ', <b>saved automatically</b> to this device and your account. Say “Hey ' + esc(name) + '” with wake listening on, talk to it in its console, or give it a task — it will still be here after you log out and back in.';
     resetForm(); renderList(); selectAgent(agent.id);
-    addMsg(agent, 'agent', 'Hey! I\u2019m ' + name + ', your new ' + type + ' ' + kind + '. ' + (prompt ? 'You told me: “' + prompt + '” — got it, that\u2019s my job. ' : '') + 'Talk to me here, press Talk and just speak naturally, or call “Hey ' + name + '” from anywhere in X20 with wake listening on — I\u2019ll answer right away. Give me a task below and I\u2019ll work it in realtime with a live log.');
-    speak(agent, 'Hey! I\u2019m ' + name + ', your ' + type + ' ' + kind + '. I\u2019m ready when you are — just talk to me.');
+    addMsg(agent, 'agent', 'Hey! I\u2019m ' + name + ', your new ' + type + ' ' + kind + '. ' + (prompt ? 'Got it — your instructions are saved with me, and I\u2019ll work to them, not read them out. ' : '') + 'Talk to me here, press Talk and just speak naturally, or call “Hey ' + name + '” from anywhere in X20 with wake listening on — I\u2019ll answer right away. Give me a task below and I\u2019ll work it in realtime with a live log.');
+    speak(agent, 'Hey! I\u2019m ' + name + ', your ' + type + ' ' + kind + '. I know X20 inside out, and I remember what we talk about — just tell me what to do, and I\u2019ll do it.');
   }
   function editAgent(a) {
     BA.editId = a.id; BA.formIcon = a.icon; BA.formColor = a.color; BA.formPerms = Object.assign({}, a.perms);
@@ -19140,11 +19768,29 @@ function deriveAddressSet(mnemonic, count) {
     if (BA.synth && BA.synth.onvoiceschanged !== undefined) BA.synth.onvoiceschanged = function () { populateVoices(); applyVoiceChoice(); };
     var sup = $('baVoiceSupport');
     if (sup) {
-      if (!SR && !BA.synth) sup.innerHTML = '<b>Voice unavailable:</b> this browser supports neither speech recognition nor speech synthesis, so agents can only be used by text here. Chrome or Edge gives full voice — listening, talking, and wake words.';
-      else if (!SR) sup.innerHTML = '<b>Listening unavailable:</b> this browser has no speech recognition (Chrome/Edge with a microphone is needed for Talk and wake words). Agents can still <b>talk back</b> by voice and work by text.';
+      if (BA_SR_UNSUPPORTED && BA_BROWSER === 'Safari') sup.innerHTML = '<b>Voice listening is not supported in Safari.</b> Safari gives web pages no working speech recognition, so no agent can hear you in Safari — open <b>X20 in Chrome</b> for voice that catches you the instant you speak. Here, agents can still <b>talk back</b> by voice, you can press <b>Talk</b> to <b>record</b> a voice note with the microphone, and typing always works.';
+      else if (BA_SR_UNSUPPORTED && !BA.synth) sup.innerHTML = '<b>Voice unavailable in ' + esc(BA_BROWSER) + ':</b> this browser supports neither speech recognition nor speech synthesis, so agents can only be used by text here. Chrome gives full voice — listening, talking, and wake words.';
+      else if (BA_SR_UNSUPPORTED) sup.innerHTML = '<b>Listening unavailable in ' + esc(BA_BROWSER) + ':</b> this browser has no speech recognition — <b>Chrome</b> is the browser for voice (Talk and wake words). Agents can still <b>talk back</b> by voice, record voice notes via Talk, and work fully by text.';
       else if (!BA.synth) sup.innerHTML = '<b>Talking unavailable:</b> this browser has no speech synthesis, so agents cannot speak aloud here — they still listen, answer by text, and work tasks in realtime.';
-      else sup.innerHTML = '<b>Voice ready:</b> microphone listening, spoken replies, talking/listening animations and wake-word listening are all available in this browser.';
+      else sup.innerHTML = '<b>Voice ready in ' + esc(BA_BROWSER) + ':</b> continuous microphone listening (by name or direct speech), voice interruption while the agent talks, spoken replies, talking/listening animations and wake-word listening are all available — and the orb glow is the live microphone level, so you can SEE it hearing you.';
     }
+    /* v48 live mic panel buttons */
+    var maBtn = $('baMicAllow');
+    if (maBtn) maBtn.addEventListener('click', function () {
+      BA.wakeBlocked = false; BA.wakeBlockedAt = 0;
+      micStateSet('starting', 'Asking for the microphone — choose <b>Allow</b> in the browser prompt…');
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+          attachMicMeter(s);
+          if (!baMicTimer) baMicTimer = setInterval(micMeterTick, 55);
+          if (BA.wakeOn && !BA.wakeRec && !micBusy()) try { startWake(); } catch (e) { }
+        }, function () { BA.wakeBlocked = true; BA.wakeBlockedAt = Date.now(); micStateSet('blocked', micBlockedHelp()); });
+      }
+    });
+    var mtBtn = $('baMicTalk');
+    if (mtBtn) mtBtn.addEventListener('click', function () { var a = selected() || BA.agents[0]; if (a) { selectAgent(a.id); listenOnce(a); } else { $('baListenStatus').innerHTML = '<b>Create an agent first</b>, then Talk can record for it.'; } });
+    if (BA_SR_UNSUPPORTED && BA.agents.length) micStateSet('unsupported', micUnsupportedHelp());
+    else if (BA.agents.length) micStateSet('starting', 'Starting the microphone…');
     updateWakeStatus();
     /* Keep the floating agent orb in sync with live agent state
        (status changes already call updateAgentOrb via setStatus;
@@ -19163,19 +19809,28 @@ function deriveAddressSet(mnemonic, count) {
        listening / the echo guard are never interrupted. */
     setInterval(function () {
       try {
-        /* v47: wake is on by default — if it somehow got switched
-           off without the owner's explicit choice, switch it back. */
+        /* v48: in a browser with no speech recognition, the state
+           simply stays honestly "unsupported" — nothing to revive. */
+        if (BA_SR_UNSUPPORTED) { if (BA.agents.length && BA.micState !== 'unsupported' && BA.micState !== 'talk' && (BA.speaking || 0) <= 0) micStateSet('unsupported', micUnsupportedHelp()); return; }
+        /* wake is on by default — if it somehow got switched off
+           without the owner's explicit choice, switch it back. */
         if (!BA.wakeOn && BA.agents.length && !BA.wakeUserOff && SR) autoEnableWake();
+        /* a voice-handling flag stuck by some dead path must never
+           mute the owner for long */
+        if (BA.handlingVoice && Date.now() - (BA.lastFinalAt || 0) > 25000 && !BA.talkRec && (BA.speaking || 0) <= 0) BA.handlingVoice = false;
         if (!BA.wakeOn || !BA.agents.length || BA.talkRec) return;
+        /* keep the level meter (the truthful glow) fed while wake is on */
+        if (!BA.levelConflict && !baMicStream && !micBusy()) startMicMeter();
         if (BA.wakeRec) {
-          if (!BA.wakeAlive && !micBusy() && Date.now() - (BA.wakeRecSince || 0) > 6000) { try { BA.wakeRec.stop(); } catch (e) { } BA.wakeRec = null; BA.wakeBusy = false; }
-          else return;
+          if (!BA.wakeAlive && !micBusy() && Date.now() - (BA.wakeRecSince || 0) > 6000) { try { BA.wakeRec.stop(); } catch (e) { } BA.wakeRec = null; BA.wakeBusy = false; micStateSet('restarting', 'The listener went quiet without a word — restarting it now.'); }
+          else { if (BA.wakeAlive && BA.micState !== 'listening' && BA.micState !== 'talk' && !micBusy()) micStateSet('listening', 'I am <b>listening right now</b> — speak normally; say my name or just talk to me.'); return; }
         }
         if (micBusy()) return;
-        /* v47: blocked mic — one slow retry every ~15s in case the
-           owner allowed the microphone in the browser UI meanwhile;
-           a successful start clears the block in onstart. */
-        if (BA.wakeBlocked && Date.now() - (BA.wakeBlockedAt || 0) < 15000) return;
+        /* blocked mic — one slow retry every ~15s in case the owner
+           allowed the microphone in the browser UI meanwhile; a
+           successful start clears the block in onstart, and the
+           Permissions watcher revives it instantly on grant. */
+        if (BA.wakeBlocked && Date.now() - (BA.wakeBlockedAt || 0) < 15000) { if (BA.micState !== 'blocked') micStateSet('blocked', micBlockedHelp()); return; }
         startWake();
       } catch (e) { }
     }, 2000);
@@ -19196,9 +19851,21 @@ function deriveAddressSet(mnemonic, count) {
     $('baCreate').addEventListener('click', submitForm);
     $('baCancelEdit').addEventListener('click', function () { resetForm(); $('baCreateStatus').textContent = 'Edit cancelled.'; });
     $('baList').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-act]'); if (!b) return;
+      var b = e.target.closest('[data-act]');
+      if (!b) {
+        /* v48: tapping the agent's avatar while it speaks stops it */
+        var avEl = e.target.closest('.ba-ava');
+        if (avEl && (BA.speaking || 0) > 0) {
+          var card = avEl.closest('.ba-card'), anyBtn = card ? card.querySelector('[data-id]') : null, aa = anyBtn ? byId(anyBtn.getAttribute('data-id')) : (selected() || BA.agents[0]);
+          stopSpeakingNow();
+          if (aa) { setStatus(aa, 'idle', 'Speech stopped by your tap on the agent — listening.'); showPill(aa, 'Stopped — say what you need.', false); }
+        }
+        return;
+      }
       var a = byId(b.getAttribute('data-id')); if (!a) return;
       var act = b.getAttribute('data-act');
+      /* v48: opening the agent (Console) while it is speaking also stops the speech first */
+      if (act === 'select' && (BA.speaking || 0) > 0) { stopSpeakingNow(); setStatus(a, 'idle', 'Speech stopped by your tap — I\u2019m listening.'); }
       if (act === 'select') selectAgent(a.id);
       else if (act === 'desc') { a.descOpen = !a.descOpen; renderList(); }
       else if (act === 'talk') { selectAgent(a.id); listenOnce(a); }
@@ -19265,7 +19932,7 @@ function deriveAddressSet(mnemonic, count) {
     $('baWakeAgent').addEventListener('change', function () { if (this.value) { selectAgent(this.value); captureMeta(); persistLocal(); } });
     var rt = document.querySelector('[data-view-panel="bots"] [data-ba-goto="terminal"]');
     if (rt) rt.addEventListener('click', function () { var b = document.querySelector('.nav-btn[data-view="terminal"]'); if (b) b.click(); });
-    if (window.console) console.info('[X20 Bot & Agent Studio v47] ready — auto-save/auto-load persistence on, state-painted Save feedback, row-line compact cards with collapsed prompts, wake listening ON by default and self-starting (no tap needed), speech recognition: ' + !!SR + ', speech synthesis: ' + !!BA.synth);
+    if (window.console) console.info('[X20 Bot & Agent Studio v48] ready — auto-save/auto-load persistence on, state-painted Save feedback, row-line compact cards with collapsed prompts, wake listening ON by default and self-starting (no tap needed), CONTINUOUS listening that catches direct speech with no wake name needed, voice BARGE-IN (speak or tap the orb/agent to stop speech mid-sentence), live mic state + real voice-level orb glow, ACTIONS FIRST (requests are done as real tasks with brief spoken results — the agent prompt is private and is never read out), mobile-ready (thumb orb, 44px targets, no iOS focus zoom), browser: ' + BA_BROWSER + ', speech recognition: ' + !!SR + ', speech synthesis: ' + !!BA.synth);
   }
   window.X20Bots = {
     open: function () { var b = document.querySelector('.nav-btn[data-view="bots"]'); if (b) b.click(); },
