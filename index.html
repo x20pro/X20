@@ -1394,7 +1394,8 @@ body.x20-locked.x20-booting #loader{display:flex !important}
             <div class="exp-cat">PLUGIN DEVELOPMENT</div>
             <button type="button" class="nav-btn" data-view="forge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>Plugin Forge</button>
             
-<button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
+<button type="button" class="nav-btn" data-view="unhash"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>Unhash</button>
+            <button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
             </div>
             <div class="side-note"><strong>Discover first.</strong> Paste a phrase or address you own — existed wallets return first.</div>
           </nav>
@@ -3213,6 +3214,126 @@ Thank you</textarea>
   </div>
 </section>
 
+
+<!-- ================= X20 v42 — UNHASH ================= -->
+<style>
+.uh-hash{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;word-break:break-all;background:rgba(0,8,15,.85);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;color:#dff6ff}
+.uh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 18px;margin-top:10px}
+.uh-grid div b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);margin-bottom:2px}
+.uh-grid div span{overflow-wrap:anywhere}
+.uh-steps{list-style:none;margin:10px 0 0;padding:0;font-family:var(--mono);font-size:13px}
+.uh-steps li{padding:5px 0 5px 26px;position:relative;color:var(--ink-2)}
+.uh-steps li::before{content:"›";position:absolute;left:8px;color:var(--cyan)}
+.uh-steps li.done{color:var(--ink)}
+.uh-steps li.found{color:var(--green)}
+.uh-steps li.miss{color:var(--amber)}
+.uh-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.uh-status{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
+.uh-status b{color:var(--green)}
+.uh-ident{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.uh-chip{border:1px solid rgba(0,229,255,.45);color:#a5f3fc;border-radius:99px;padding:2px 11px;font-size:12.5px;font-family:var(--mono)}
+.uh-chip.hot{border-color:var(--green);color:var(--green)}
+.uh-hist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.uh-hist-item{border:1px solid var(--line-soft);border-radius:10px;padding:11px 13px;background:rgba(0,10,18,.5)}
+.uh-hist-item .uh-actions{margin-top:9px}
+.uh-badge{display:inline-block;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.uh-badge.found{background:rgba(0,255,157,.14);color:var(--green);border:1px solid rgba(0,255,157,.5)}
+.uh-badge.decoded{background:rgba(0,229,255,.12);color:var(--cyan);border:1px solid rgba(0,229,255,.5)}
+.uh-badge.notfound{background:rgba(255,200,87,.12);color:var(--amber);border:1px solid rgba(255,200,87,.5)}
+.uh-badge.info{background:rgba(255,255,255,.07);color:var(--ink-2);border:1px solid var(--line-soft)}
+.uh-revealed{font-family:var(--mono);font-size:16px;color:var(--green);overflow-wrap:anywhere;background:rgba(0,255,157,.07);border:1px solid rgba(0,255,157,.35);border-radius:8px;padding:10px 12px;margin-top:10px}
+.uh-honest{border:1px solid rgba(255,200,87,.4);background:rgba(255,200,87,.06);border-radius:8px;padding:10px 12px;margin-top:10px;color:#ffe1a1}
+</style>
+<section data-view-panel="unhash" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px">
+      <div class="exp-head">
+        <div>
+          <h2 class="panel-title">Unhash — Hash Inspector</h2>
+          <p class="exp-desc">Paste any hash code and see what can honestly be found inside it. Unhash identifies the hash type, checks it against a built-in local dictionary of common passwords and words, verifies a value you suspect, and decodes hex / base64 encodings — everything runs locally in this tab, nothing you paste leaves the browser unless you press Save. A hash is one-way by design: when no genuine match is found, Unhash says so plainly instead of inventing a value.</p>
+        </div>
+        <button class="exp-btn" type="button" data-exp-goto="terminal">⌘ Return to Terminal</button>
+      </div>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <h3 class="panel-title" style="font-size:15.5px">1 · Paste a hash</h3>
+      <label class="ctl-label" for="uhInput">Hash code</label>
+      <textarea id="uhInput" rows="3" spellcheck="false" autocomplete="off" placeholder="Paste any hash — e.g. 5f4dcc3b5aa765d61d8327deb882cf99 (MD5) or e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 (SHA-256)"></textarea>
+      <div class="uh-ident" id="uhIdent" aria-live="polite"><span class="uh-chip">Waiting for a hash…</span></div>
+      <label class="ctl-label" for="uhCandidate" style="margin-top:14px">Suspected original value (optional)</label>
+      <input type="text" id="uhCandidate" spellcheck="false" autocomplete="off" placeholder="Think you know what it was? Type it here and Unhash will verify it by re-hashing" />
+      <div class="uh-actions">
+        <button class="btn btn-primary" id="uhAnalyse" type="button">Analyse hash</button>
+        <button class="exp-btn" id="uhClear" type="button">Clear</button>
+      </div>
+      <p class="uh-status" id="uhLiveStatus" role="status"></p>
+      <ul class="uh-steps" id="uhSteps"></ul>
+    </div>
+
+    <div class="panel" style="padding:14px 18px" id="uhResultPanel" hidden>
+      <h3 class="panel-title" style="font-size:15.5px">2 · Review — analysis result</h3>
+      <div id="uhResultBody"></div>
+      <div class="uh-actions">
+        <button class="exp-btn primary" id="uhDlJson" type="button">Download JSON</button>
+        <button class="exp-btn" id="uhDlTxt" type="button">Download TXT</button>
+        <button class="exp-btn" id="uhShare" type="button">Share</button>
+        <button class="exp-btn" id="uhCopyHash" type="button">Copy hash</button>
+        <button class="exp-btn" id="uhCopyValue" type="button">Copy revealed value</button>
+        <button class="exp-btn" id="uhSave" type="button">Save to my account</button>
+      </div>
+      <p class="uh-status" id="uhSaveStatus" role="status"></p>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <h3 class="panel-title" style="font-size:15.5px">3 · Hash generator</h3>
+      <p style="margin:0 0 10px;color:var(--ink-2)">Generate a real hash from any text, so you can check your own work. SHA family uses WebCrypto; MD5, NTLM, SHA-3 and CRC32 use verified local implementations.</p>
+      <label class="ctl-label" for="uhGenText">Text to hash</label>
+      <input type="text" id="uhGenText" spellcheck="false" autocomplete="off" placeholder="Type any text…" />
+      <div class="controls-row" style="margin-top:12px">
+        <div>
+          <span class="ctl-label" id="uhGenAlgoLabel">Algorithm</span>
+          <select id="uhGenAlgo" aria-labelledby="uhGenAlgoLabel">
+            <option value="md5">MD5</option>
+            <option value="sha1">SHA-1</option>
+            <option value="sha256" selected>SHA-256</option>
+            <option value="sha384">SHA-384</option>
+            <option value="sha512">SHA-512</option>
+            <option value="sha3-256">SHA3-256</option>
+            <option value="sha3-512">SHA3-512</option>
+            <option value="ntlm">NTLM</option>
+            <option value="crc32">CRC32</option>
+          </select>
+        </div>
+        <button class="btn btn-cyan" id="uhGenBtn" type="button">Generate hash</button>
+      </div>
+      <div id="uhGenOut" style="margin-top:12px"></div>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <h3 class="panel-title" style="font-size:15.5px">4 · Compare two hashes</h3>
+      <label class="ctl-label" for="uhCmpA">Hash A</label>
+      <input type="text" id="uhCmpA" class="mono" spellcheck="false" autocomplete="off" placeholder="First hash" />
+      <label class="ctl-label" for="uhCmpB" style="margin-top:12px">Hash B</label>
+      <input type="text" id="uhCmpB" class="mono" spellcheck="false" autocomplete="off" placeholder="Second hash" />
+      <div class="uh-actions">
+        <button class="btn btn-cyan" id="uhCmpBtn" type="button">Compare</button>
+      </div>
+      <p class="uh-status" id="uhCmpOut" role="status"></p>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <div class="exp-head">
+        <div>
+          <h3 class="panel-title" style="font-size:15.5px;margin:0">History — this session</h3>
+          <p style="margin:6px 0 0;color:var(--ink-2)">Past checks from this session, newest first. History lives in this tab only — a result reaches your server account only when you press its Save button.</p>
+        </div>
+        <button class="exp-btn danger" id="uhClearHistory" type="button">Clear history</button>
+      </div>
+      <div class="uh-hist" id="uhHistory"><p style="color:var(--ink-2);margin:10px 0 0">No checks yet this session.</p></div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= X20 SETTINGS (authenticated workspace) ================= -->
             <section data-view-panel="x20settings" hidden>
@@ -8241,6 +8362,7 @@ function deriveAddressSet(mnemonic, count) {
             '  x20 price                                  live BTC / ETH prices (multi-source: Binance first)',
             '  x20 export                                 download the wallet .txt export',
             '  x20 open <view>                            jump to a screen (e.g. x20 open live)',
+            '  x20 unhash [<hash>]                        open the Unhash section — paste any hash to identify it, dictionary-check it and verify a suspected value; with a hash argument it analyses it straight away',
             '  x20 test                                   run the built-in execution tests: JavaScript, parser/chaining, Python, filesystem + persistence, wallet derivation',
             '  x20 recover "<phrase with ? for missing>" [--address <addr>]   honest missing-word recovery (1–2 missing words, known positions)',
             '  x20 modules                              list the 20 X20 labs (Chronos, Polyglot, Holodeck, Autopsy, Synth, DataGravity, Mirror, AutoCompiler, Synapse, Time Capsule, Blacksite, Quantum Lab, Memory Vault, Observer, Fabric, Protocol Lab, Data Resurrection, Hardware Lab, Compliance, Digital Twin) — also in the X20 Modules screen',
@@ -8250,6 +8372,14 @@ function deriveAddressSet(mnemonic, count) {
             '  x20 <section> <action> [args]              sections: system network chain crypto security neural forensics dev autopilot terminal threat osint plugins monitor sentinel mapper guardian'].join('\n'));
         }
         if (sub === 'test') return runSelfTests();
+        if (sub === 'unhash') {
+          var uhHash = argv.slice(2).join(' ').replace(/^["']|["']$/g, '');
+          var uhBtn = $('.nav-btn[data-view="unhash"]');
+          if (!uhBtn) return err('x20 unhash: Unhash section not found in this build');
+          uhBtn.click();
+          if (uhHash) { window.__x20UnhashPending = uhHash; return ok('Unhash opened — analysing ' + uhHash + ' … watch the Unhash section for the live result.'); }
+          return ok('Unhash opened — paste any hash there to identify it, check it against the local dictionary, verify a value you suspect, decode hex/base64 encodings, then Download / Share / Save the result.');
+        }
         if (sub === 'generate') {
           if (!B) return err('x20: wallet engine still loading');
           if (!needLibs()) return err('x20: crypto modules failed to load');
@@ -8689,7 +8819,7 @@ function deriveAddressSet(mnemonic, count) {
         if (parts.length <= 1) {
           outC = allNames().filter(function (n) { return n.indexOf(last) === 0; });
         } else if (parts[0] === 'x20') {
-          outC = ['generate', 'check', 'balance', 'scan', 'history', 'price', 'export', 'open', 'test', 'help'].filter(function (n) { return n.indexOf(last) === 0; });
+          outC = ['generate', 'check', 'balance', 'scan', 'history', 'price', 'export', 'open', 'test', 'unhash', 'help'].filter(function (n) { return n.indexOf(last) === 0; });
         } else {
           var dir = getNode(tab().cwd);
           if (dir && dir.type === 'dir') outC = Object.keys(dir.children).filter(function (n) { return n.indexOf(last) === 0; });
@@ -15857,6 +15987,634 @@ function deriveAddressSet(mnemonic, count) {
   renderPromptHistory(); renderIconMeta(); renderMine(); renderCurrent(); fgLoadServer();
   if (cur()) { openProject(cur().id); }
   suggestIconsFromText($('fgPrompt').value);
+})();
+</script>
+
+<script id="x20-v42-unhash">
+/* ================= X20 v42 — UNHASH =================
+   Paste any hash: identify its type, check a built-in local dictionary,
+   verify a suspected value, and decode hex/base64 encodings. Everything
+   runs locally in this tab. Hashes are one-way by design — when no genuine
+   match is found this section says so plainly and never invents a value.
+   Results are held in memory for this session only; a result reaches the
+   owner's Supabase account ONLY when its Save button is pressed. */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------------- byte helpers ---------------- */
+  function utf8Bytes(str) {
+    if (window.TextEncoder) return Array.prototype.slice.call(new TextEncoder().encode(String(str)));
+    var out = [], s = String(str);
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) { out.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) { var cp = 0x10000 + ((c - 0xd800) << 10) + (s.charCodeAt(++i) - 0xdc00); out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)); }
+      else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+  function utf16leBytes(str) { var out = [], s = String(str); for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); out.push(c & 0xff, (c >> 8) & 0xff); } return out; }
+  function hexOf(bytes) { return bytes.map(function (b) { return ('0' + (b & 0xff).toString(16)).slice(-2); }).join(''); }
+  function bytesToHexStr(bytes) { return hexOf(bytes); }
+  function hexToBytes(hex) { var out = []; for (var i = 0; i + 1 < hex.length; i += 2) out.push(parseInt(hex.substr(i, 2), 16)); return out; }
+  function bytesToText(bytes) {
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(bytes)); } catch (e) {
+      var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return s;
+    }
+  }
+  function isPrintableText(s) {
+    if (!s) return false;
+    for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); if (c < 9 || (c > 13 && c < 32) || c === 0x7f) return false; }
+    return true;
+  }
+  function rol32(n, c) { return ((n << c) | (n >>> (32 - c))) | 0; }
+  function add32() { var s = 0; for (var i = 0; i < arguments.length; i++) s = (s + arguments[i]) | 0; return s; }
+
+  /* ---------------- MD4 / MD5 (RFC 1319 / 1321) ---------------- */
+  function mdPad(bytes, endian) {
+    var msg = bytes.slice();
+    var bitLen = msg.length * 8;
+    msg.push(0x80);
+    while (msg.length % 64 !== 56) msg.push(0);
+    var lo = bitLen >>> 0, hi = Math.floor(bitLen / 4294967296) >>> 0, i, v;
+    if (endian === 'le') { v = [lo, hi]; for (i = 0; i < 2; i++) { msg.push(v[i] & 0xff, (v[i] >>> 8) & 0xff, (v[i] >>> 16) & 0xff, (v[i] >>> 24) & 0xff); } }
+    else { v = [hi, lo]; for (i = 0; i < 2; i++) { msg.push((v[i] >>> 24) & 0xff, (v[i] >>> 16) & 0xff, (v[i] >>> 8) & 0xff, v[i] & 0xff); } }
+    return msg;
+  }
+  function mdWordsLE(msg) {
+    var w = [];
+    for (var i = 0; i < msg.length; i += 4) w.push((msg[i] | (msg[i + 1] << 8) | (msg[i + 2] << 16) | (msg[i + 3] << 24)) | 0);
+    return w;
+  }
+  function wordsToHexLE(vars) {
+    return vars.map(function (v) { return hexOf([v & 0xff, (v >>> 8) & 0xff, (v >>> 16) & 0xff, (v >>> 24) & 0xff]); }).join('');
+  }
+  var MD5_S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21];
+  var MD5_K = []; for (var ki = 0; ki < 64; ki++) MD5_K.push(Math.floor(Math.abs(Math.sin(ki + 1)) * 4294967296) | 0);
+  function md5Hex(bytes) {
+    var msg = mdPad(bytes, 'le'), w = mdWordsLE(msg);
+    var vars = [0x67452301 | 0, 0xefcdab89 | 0, 0x98badcfe | 0, 0x10325476 | 0];
+    var order = [0, 3, 2, 1];
+    for (var blk = 0; blk < w.length; blk += 16) {
+      var v = vars.slice();
+      for (var i = 0; i < 64; i++) {
+        var round = Math.floor(i / 16), f, g;
+        if (round === 0) { f = (v[(order[i % 4] + 1) % 4] & v[(order[i % 4] + 2) % 4]) | (~v[(order[i % 4] + 1) % 4] & v[(order[i % 4] + 3) % 4]); g = i; }
+        else if (round === 1) { f = (v[(order[i % 4] + 3) % 4] & v[(order[i % 4] + 1) % 4]) | (~v[(order[i % 4] + 3) % 4] & v[(order[i % 4] + 2) % 4]); g = (5 * i + 1) % 16; }
+        else if (round === 2) { f = v[(order[i % 4] + 1) % 4] ^ v[(order[i % 4] + 2) % 4] ^ v[(order[i % 4] + 3) % 4]; g = (3 * i + 5) % 16; }
+        else { f = v[(order[i % 4] + 2) % 4] ^ (v[(order[i % 4] + 1) % 4] | ~v[(order[i % 4] + 3) % 4]); g = (7 * i) % 16; }
+        var idx = order[i % 4], b = v[(idx + 1) % 4];
+        v[idx] = add32(b, rol32(add32(v[idx], f, MD5_K[i], w[blk + g]), MD5_S[i]));
+      }
+      for (var j = 0; j < 4; j++) vars[j] = add32(vars[j], v[j]);
+    }
+    return wordsToHexLE(vars);
+  }
+  var MD4_R2K = [0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15];
+  var MD4_R3K = [0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15];
+  var MD4_S = [[3, 7, 11, 19], [3, 5, 9, 13], [3, 9, 11, 15]];
+  function md4Hex(bytes) {
+    var msg = mdPad(bytes, 'le'), w = mdWordsLE(msg);
+    var vars = [0x67452301 | 0, 0xefcdab89 | 0, 0x98badcfe | 0, 0x10325476 | 0];
+    var order = [0, 3, 2, 1];
+    for (var blk = 0; blk < w.length; blk += 16) {
+      var v = vars.slice();
+      for (var round = 0; round < 3; round++) {
+        for (var i = 0; i < 16; i++) {
+          var idx = order[i % 4], b = v[(idx + 1) % 4], c = v[(idx + 2) % 4], d = v[(idx + 3) % 4], f, k;
+          if (round === 0) { f = (b & c) | (~b & d); k = i; }
+          else if (round === 1) { f = (b & c) | (b & d) | (c & d); k = MD4_R2K[i]; }
+          else { f = b ^ c ^ d; k = MD4_R3K[i]; }
+          var extra = round === 1 ? 0x5a827999 : round === 2 ? 0x6ed9eba1 : 0;
+          v[idx] = rol32(add32(v[idx], f, w[blk + k], extra), MD4_S[round][i % 4]);
+        }
+      }
+      for (var j = 0; j < 4; j++) vars[j] = add32(vars[j], v[j]);
+    }
+    return wordsToHexLE(vars);
+  }
+
+  /* ---------------- SHA-256 / SHA-224 (pure JS) ---------------- */
+  var SHA256_K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+  function sha256Hex(bytes, is224) {
+    var H = is224 ? [0xc1059ed8, 0x367cd507, 0x3070dd17, 0xf70e5939, 0xffc00b31, 0x68581511, 0x64f98fa7, 0xbefa4fa4] : [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    H = H.map(function (x) { return x | 0; });
+    var msg = bytes.slice(), bitLen = msg.length * 8;
+    msg.push(0x80); while (msg.length % 64 !== 56) msg.push(0);
+    var hi = Math.floor(bitLen / 4294967296) >>> 0, lo = bitLen >>> 0;
+    [hi, lo].forEach(function (v) { msg.push((v >>> 24) & 0xff, (v >>> 16) & 0xff, (v >>> 8) & 0xff, v & 0xff); });
+    function rotr(x, n) { return ((x >>> n) | (x << (32 - n))) | 0; }
+    var w = new Array(64);
+    for (var blk = 0; blk < msg.length; blk += 64) {
+      var t, i;
+      for (t = 0; t < 16; t++) w[t] = (msg[blk + t * 4] << 24) | (msg[blk + t * 4 + 1] << 16) | (msg[blk + t * 4 + 2] << 8) | msg[blk + t * 4 + 3];
+      for (t = 16; t < 64; t++) { var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3); var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10); w[t] = add32(w[t - 16], s0, w[t - 7], s1); }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25), ch = (e & f) ^ (~e & g);
+        var t1 = add32(h, S1, ch, SHA256_K[i] | 0, w[i]);
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22), mj = (a & b) ^ (a & c) ^ (b & c);
+        var t2 = add32(S0, mj);
+        h = g; g = f; f = e; e = add32(d, t1); d = c; c = b; b = a; a = add32(t1, t2);
+      }
+      H = [add32(H[0], a), add32(H[1], b), add32(H[2], c), add32(H[3], d), add32(H[4], e), add32(H[5], f), add32(H[6], g), add32(H[7], h)];
+    }
+    var out = H.map(function (v) { return ('0000000' + (v >>> 0).toString(16)).slice(-8); }).join('');
+    return is224 ? out.slice(0, 56) : out;
+  }
+
+  /* ---------------- SHA-3 / Keccak (BigInt) ---------------- */
+  var KECCAK_RC = ['0x0000000000000001', '0x0000000000008082', '0x800000000000808a', '0x8000000080008000', '0x000000000000808b', '0x0000000080000001', '0x8000000080008081', '0x8000000000008009', '0x000000000000008a', '0x0000000000000088', '0x0000000080008009', '0x000000008000000a', '0x000000008000808b', '0x800000000000008b', '0x8000000000008089', '0x8000000000008003', '0x8000000000008002', '0x8000000000000080', '0x000000000000800a', '0x800000008000000a', '0x8000000080008081', '0x8000000000008080', '0x0000000080000001', '0x8000000080008008'].map(function (h) { return BigInt(h); });
+  var KECCAK_R = [0, 1, 62, 28, 27, 36, 44, 6, 55, 20, 3, 10, 43, 25, 39, 41, 45, 15, 21, 8, 18, 2, 61, 56, 14];
+  var MASK64 = (BigInt(1) << BigInt(64)) - BigInt(1);
+  function rotl64(x, n) { if (n === 0) return x; var bn = BigInt(n); return ((x << bn) | (x >> (BigInt(64) - bn))) & MASK64; }
+  function keccakF(state) {
+    for (var round = 0; round < 24; round++) {
+      var C = [], D = [], x, y;
+      for (x = 0; x < 5; x++) C[x] = state[x] ^ state[x + 5] ^ state[x + 10] ^ state[x + 15] ^ state[x + 20];
+      for (x = 0; x < 5; x++) D[x] = C[(x + 4) % 5] ^ rotl64(C[(x + 1) % 5], 1);
+      for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) state[x + 5 * y] ^= D[x];
+      var B = new Array(25);
+      for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) B[y + 5 * ((2 * x + 3 * y) % 5)] = rotl64(state[x + 5 * y], KECCAK_R[x + 5 * y]);
+      for (x = 0; x < 5; x++) for (y = 0; y < 5; y++) state[x + 5 * y] = B[x + 5 * y] ^ ((~B[(x + 1) % 5 + 5 * y]) & B[(x + 2) % 5 + 5 * y]);
+      state[0] ^= KECCAK_RC[round];
+    }
+  }
+  function sha3Hex(bytes, outBits) {
+    var rate = (1600 - outBits * 2) / 8, outLen = outBits / 8;
+    var state = []; for (var i = 0; i < 25; i++) state.push(BigInt(0));
+    var msg = bytes.slice(); msg.push(0x06);
+    while (msg.length % rate !== rate - 1) msg.push(0);
+    msg.push(0x80);
+    for (var off = 0; off < msg.length; off += rate) {
+      for (var lane = 0; lane < rate / 8; lane++) {
+        var v = BigInt(0);
+        for (var b = 7; b >= 0; b--) v = (v << BigInt(8)) | BigInt(msg[off + lane * 8 + b] || 0);
+        state[lane] ^= v;
+      }
+      keccakF(state);
+    }
+    var out = [];
+    while (out.length < outLen) {
+      for (var l = 0; l < rate / 8 && out.length < outLen; l++) { var lv = state[l]; for (var bb = 0; bb < 8 && out.length < outLen; bb++) { out.push(Number(lv & BigInt(0xff))); lv >>= BigInt(8); } }
+      if (out.length < outLen) keccakF(state);
+    }
+    return hexOf(out);
+  }
+
+  /* ---------------- CRC32 ---------------- */
+  var CRC_TABLE = null;
+  function crc32Hex(bytes) {
+    if (!CRC_TABLE) { CRC_TABLE = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); CRC_TABLE[n] = c >>> 0; } }
+    var crc = 0xffffffff;
+    for (var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    return ('0000000' + ((crc ^ 0xffffffff) >>> 0).toString(16)).slice(-8);
+  }
+
+  /* ---------------- WebCrypto SHA family ---------------- */
+  function webCryptoHex(algo, bytes) {
+    if (!window.crypto || !crypto.subtle) return Promise.resolve(null);
+    return crypto.subtle.digest(algo, new Uint8Array(bytes)).then(function (buf) { return hexOf(Array.prototype.slice.call(new Uint8Array(buf))); }).catch(function () { return null; });
+  }
+  /* Compute a candidate's hash for a given algorithm key. Resolves hex or null when the algorithm cannot be computed in this browser. */
+  function computeHash(algo, text) {
+    var bytes = utf8Bytes(text);
+    switch (algo) {
+      case 'md5': return Promise.resolve(md5Hex(bytes));
+      case 'md4': return Promise.resolve(md4Hex(bytes));
+      case 'ntlm': return Promise.resolve(md4Hex(utf16leBytes(text)));
+      case 'sha1': return webCryptoHex('SHA-1', bytes);
+      case 'sha224': return Promise.resolve(sha256Hex(bytes, true));
+      case 'sha256': return webCryptoHex('SHA-256', bytes).then(function (h) { return h || sha256Hex(bytes, false); });
+      case 'sha384': return webCryptoHex('SHA-384', bytes);
+      case 'sha512': return webCryptoHex('SHA-512', bytes);
+      case 'sha3-224': return Promise.resolve(sha3Hex(bytes, 224));
+      case 'sha3-256': return Promise.resolve(sha3Hex(bytes, 256));
+      case 'sha3-384': return Promise.resolve(sha3Hex(bytes, 384));
+      case 'sha3-512': return Promise.resolve(sha3Hex(bytes, 512));
+      case 'crc32': return Promise.resolve(crc32Hex(bytes));
+      default: return Promise.resolve(null);
+    }
+  }
+  var ALGO_LABEL = { md5: 'MD5', md4: 'MD4', ntlm: 'NTLM (MD4 of UTF-16LE)', sha1: 'SHA-1', sha224: 'SHA-224', sha256: 'SHA-256', sha384: 'SHA-384', sha512: 'SHA-512', 'sha3-224': 'SHA3-224', 'sha3-256': 'SHA3-256', 'sha3-384': 'SHA3-384', 'sha3-512': 'SHA3-512', crc32: 'CRC32', bcrypt: 'bcrypt', argon2: 'Argon2' };
+
+  /* ---------------- hash identification ---------------- */
+  function charsetOf(s) {
+    var sets = [];
+    if (/[0-9]/.test(s)) sets.push('digits');
+    if (/[a-f]/.test(s)) sets.push('lowercase a–f');
+    if (/[A-F]/.test(s)) sets.push('uppercase A–F');
+    if (/[g-z]/.test(s)) sets.push('lowercase g–z');
+    if (/[G-Z]/.test(s)) sets.push('uppercase G–Z');
+    if (/[^0-9a-zA-Z]/.test(s)) sets.push('symbols / punctuation');
+    return sets.length ? sets.join(', ') : 'empty';
+  }
+  function entropyNote(s) {
+    if (!s) return '—';
+    var counts = {}, i, c;
+    for (i = 0; i < s.length; i++) { c = s.charAt(i); counts[c] = (counts[c] || 0) + 1; }
+    var distinct = Object.keys(counts).length, H = 0;
+    for (var k in counts) { var p = counts[k] / s.length; H -= p * Math.log2(p); }
+    return distinct + ' distinct characters · ≈' + H.toFixed(2) + ' bits of entropy per character';
+  }
+  function identify(rawInput) {
+    var raw = String(rawInput || '');
+    var trimmed = raw.trim();
+    var stripped = trimmed.replace(/^0x/i, '').replace(/[\s:]/g, '');
+    var result = { raw: trimmed, normalized: stripped, length: stripped.length, charset: charsetOf(stripped), candidates: [], notes: [], isHex: false, isBase64: false };
+    if (!trimmed) return result;
+    var lower = stripped.toLowerCase();
+    function add(type, algo, confidence, reason) { result.candidates.push({ type: type, algo: algo, confidence: confidence, reason: reason }); }
+
+    if (/^\$2[aby]\$\d{2}\$[./A-Za-z0-9]{53}$/.test(trimmed)) { add('bcrypt', 'bcrypt', 98, 'Matches the $2a$/$2b$/$2y$ bcrypt format: cost factor + 22-char salt + 31-char hash.'); result.notes.push('bcrypt is salted and deliberately slow — a dictionary check cannot be run against it in this tab, and it cannot be reversed.'); return finish(result); }
+    if (/^\$argon2(id|i|d)\$/.test(trimmed)) { add('Argon2', 'argon2', 98, 'Matches the $argon2$ encoded format with its parameters and salt embedded.'); result.notes.push('Argon2 is salted and memory-hard — it cannot be reversed or dictionary-checked in this tab.'); return finish(result); }
+    if (/^\$6\$/.test(trimmed)) { add('SHA-512 crypt (Unix)', null, 95, '$6$ prefix is the Unix crypt SHA-512 format, with its salt embedded after the prefix.'); result.notes.push('Salted password hashing — the salt makes dictionary checks impractical here; it cannot be reversed.'); return finish(result); }
+    if (/^\$5\$/.test(trimmed)) { add('SHA-256 crypt (Unix)', null, 95, '$5$ prefix is the Unix crypt SHA-256 format, with its salt embedded after the prefix.'); result.notes.push('Salted password hashing — cannot be reversed.'); return finish(result); }
+    if (/^\$1\$/.test(trimmed) || /^\$apr1\$/.test(trimmed)) { add('MD5 crypt (Unix / Apache)', null, 95, 'MD5-crypt format with its salt embedded after the prefix.'); result.notes.push('Salted password hashing — cannot be reversed.'); return finish(result); }
+    if (/^\$pbkdf2/i.test(trimmed) || /^\$scrypt\$/i.test(trimmed)) { add('PBKDF2 / scrypt (salted KDF)', null, 92, 'Encoded key-derivation format with salt and cost parameters embedded.'); result.notes.push('Salted and deliberately slow — cannot be reversed.'); return finish(result); }
+    if (/^\{SHA\}/i.test(trimmed)) { add('LDAP {SHA} — SHA-1, base64-encoded', 'sha1', 95, '{SHA} prefix: the rest is a base64-encoded SHA-1 digest.'); var d = tryB64Decode(trimmed.replace(/^\{SHA\}/i, '')); if (d) result.base64Hex = d.hex; return finish(result); }
+    if (/^\{SSHA\}/i.test(trimmed)) { add('LDAP {SSHA} — salted SHA-1', null, 95, '{SSHA} prefix: base64-encoded SHA-1 digest plus its salt.'); result.notes.push('Salted — the appended salt prevents dictionary checks.'); return finish(result); }
+    if (/^\{MD5\}/i.test(trimmed)) { add('LDAP {MD5} — MD5, base64-encoded', 'md5', 95, '{MD5} prefix: the rest is a base64-encoded MD5 digest.'); var d2 = tryB64Decode(trimmed.replace(/^\{MD5\}/i, '')); if (d2) result.base64Hex = d2.hex; return finish(result); }
+    if (/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(trimmed)) { add('UUID / GUID — an identifier, not a hash', null, 90, 'Dashed 8-4-4-4-12 layout is a UUID. UUIDs are identifiers, not digests of a secret value.'); return finish(result); }
+
+    if (/^[0-9a-fA-F]+$/.test(stripped) && stripped.length % 2 === 0) {
+      result.isHex = true;
+      switch (stripped.length) {
+        case 8: add('CRC32', 'crc32', 70, '8 hex characters = a 32-bit checksum. CRC32 is a checksum, not a cryptographic hash.'); add('Adler-32', null, 30, 'Also 32-bit — same size as CRC32.'); break;
+        case 16: add('Half MD5 / 64-bit hash (e.g. xxHash64, CityHash64)', null, 55, '16 hex characters = 64 bits — too short for a full MD5.'); break;
+        case 32: add('MD5', 'md5', 90, '32 hex characters = 128 bits, the MD5 digest size.'); add('NTLM', 'ntlm', 55, 'Windows NTLM hashes are also 128-bit — a 32-char hex string can equally be NTLM (or MD4). Both are checked below.'); add('MD4', 'md4', 35, 'MD4 is also 128-bit.'); break;
+        case 40: add('SHA-1', 'sha1', 92, '40 hex characters = 160 bits, the SHA-1 digest size.'); add('RIPEMD-160', null, 35, 'RIPEMD-160 is also 160-bit.'); break;
+        case 56: add('SHA-224', 'sha224', 80, '56 hex characters = 224 bits.'); add('SHA3-224', 'sha3-224', 55, 'SHA3-224 has the same output size — both are checked below.'); break;
+        case 64: add('SHA-256', 'sha256', 88, '64 hex characters = 256 bits, the SHA-256 digest size.'); add('SHA3-256', 'sha3-256', 55, 'SHA3-256 has the same output size — both are checked below.'); add('BLAKE2s-256', null, 30, 'BLAKE2s-256 is also 256-bit (not computable in this tab).'); break;
+        case 96: add('SHA-384', 'sha384', 85, '96 hex characters = 384 bits.'); add('SHA3-384', 'sha3-384', 55, 'SHA3-384 has the same output size — both are checked below.'); break;
+        case 128: add('SHA-512', 'sha512', 88, '128 hex characters = 512 bits, the SHA-512 digest size.'); add('SHA3-512', 'sha3-512', 55, 'SHA3-512 has the same output size — both are checked below.'); add('Whirlpool', null, 25, 'Whirlpool is also 512-bit (not computable in this tab).'); break;
+        default: result.notes.push('Hex string of ' + stripped.length + ' characters (' + (stripped.length * 4) + ' bits) — not a standard digest size. It may be a hex encoding of data rather than a hash; see the encoding check in the analysis.');
+      }
+      return finish(result);
+    }
+    var b64 = tryB64Decode(trimmed);
+    if (b64 && /^[A-Za-z0-9+/=\s]+$/.test(trimmed) && trimmed.replace(/\s/g, '').length >= 8) {
+      result.isBase64 = true;
+      var bits = b64.bytes.length * 8;
+      if (b64.bytes.length === 16) add('MD5 (base64-encoded digest)', 'md5', 70, 'Base64 that decodes to exactly 16 bytes (128 bits) — the MD5 digest size.');
+      else if (b64.bytes.length === 20) add('SHA-1 (base64-encoded digest)', 'sha1', 70, 'Base64 that decodes to exactly 20 bytes (160 bits) — the SHA-1 digest size.');
+      else if (b64.bytes.length === 32) add('SHA-256 (base64-encoded digest)', 'sha256', 70, 'Base64 that decodes to exactly 32 bytes (256 bits) — the SHA-256 digest size.');
+      else if (b64.bytes.length === 64) add('SHA-512 (base64-encoded digest)', 'sha512', 70, 'Base64 that decodes to exactly 64 bytes (512 bits) — the SHA-512 digest size.');
+      else result.notes.push('Valid base64 decoding to ' + b64.bytes.length + ' bytes (' + bits + ' bits).');
+      result.base64Hex = b64.hex;
+      result.notes.push('This input is an encoding (base64), not necessarily a hash — see the decode step in the analysis.');
+      return finish(result);
+    }
+    result.notes.push('The input does not match a recognised hash format — it is not clean hex, base64, or a known salted-hash format. It may be a truncated hash, a proprietary format, or plain text.');
+    return finish(result);
+    function finish(r) {
+      r.candidates.sort(function (a, b) { return b.confidence - a.confidence; });
+      r.primary = r.candidates[0] || null;
+      return r;
+    }
+  }
+  function tryB64Decode(s) {
+    var clean = String(s || '').replace(/\s/g, '');
+    if (!clean || clean.length % 4 === 1 || !/^[A-Za-z0-9+/]+={0,2}$/.test(clean)) return null;
+    try {
+      var bin = atob(clean.length % 4 === 0 ? clean : clean + '='.repeat(4 - (clean.length % 4)));
+      var bytes = []; for (var i = 0; i < bin.length; i++) bytes.push(bin.charCodeAt(i));
+      return { bytes: bytes, hex: hexOf(bytes), text: bytesToText(bytes) };
+    } catch (e) { return null; }
+  }
+
+  /* ---------------- built-in local dictionary ----------------
+     Common passwords and common words, checked entirely in this tab.
+     Variants (Capitalised, +1, +123, +!) are generated from each entry. */
+  var DICTIONARY = ['', 'password', '123456', '123456789', '12345678', '12345', '1234567', 'qwerty', 'abc123', 'football', 'monkey', 'letmein', 'dragon', '111111', 'baseball', 'iloveyou', 'trustno1', 'sunshine', 'master', 'welcome', 'shadow', 'ashley', 'michael', 'ninja', 'mustang', 'password1', '123123', 'admin', 'root', 'hello', 'world', 'test', 'secret', 'love', 'god', '1234', '123', '1234567890', 'qwerty123', '1q2w3e4r', 'a123456', 'unknown', 'starwars', 'computer', 'michelle', 'jessica', 'pepper', 'killer', 'george', 'samantha', 'superman', 'batman', 'login', 'passw0rd', 'charlie', 'thomas', 'jordan', 'hunter', 'ranger', 'buster', 'soccer', 'hockey', 'killer1', 'andrew', 'joshua', 'daniel', 'matrix', 'hello123', 'freedom', 'whatever', 'nicole', 'jordan23', 'eagles', 'yamaha', 'cheese', 'princess', 'summer', 'winter', 'spring', 'autumn', 'diamond', 'golden', 'silver', 'bronze', 'copper', 'iron', 'tiger', 'lion', 'eagle', 'falcon', 'wolf', 'bear', 'apple', 'banana', 'orange', 'purple', 'black', 'white', 'blue', 'red', 'green', 'yellow', 'happy', 'smile', 'sun', 'moon', 'star', 'earth', 'mars', 'venus', 'jupiter', 'galaxy', 'cosmos', 'bitcoin', 'ethereum', 'crypto', 'wallet', 'money', 'rich', 'bank', 'king', 'queen', 'prince', 'royal', 'magic', 'wizard', 'dragon1', 'phoenix', 'legend', 'warrior', 'knight', 'samurai', 'viking', 'spartan', 'titan', 'atlas', 'zeus', 'odin', 'thor', 'loki', 'angel', 'demon', 'ghost', 'shadow1', 'darkness', 'light', 'storm', 'thunder', 'lightning', 'rainbow', 'ocean', 'river', 'mountain', 'forest', 'desert', 'island', 'africa', 'nigeria', 'lagos', 'america', 'london', 'paris', 'tokyo', 'sydney', 'berlin', 'madrid', 'rome', 'cairo', 'dubai', 'india', 'china', 'japan', 'korea', 'brazil', 'canada', 'mexico', 'spain', 'italy', 'france', 'germany', 'russia', 'liverpool', 'arsenal', 'chelsea', 'united', 'barcelona', 'madrid1', 'champion', 'victory', 'winner', 'success', 'dream', 'hope', 'faith', 'peace', 'truth', 'justice', 'power', 'glory', 'honor', 'brave', 'strong', 'smart', 'cool', 'super', 'mega', 'ultra', 'alpha', 'omega', 'delta', 'gamma', 'beta', 'sigma', 'kappa', 'lambda', 'hello world', 'good morning', 'good night', 'thank you', 'i love you', 'let me in', 'open sesame', 'abracadabra', 'the quick brown fox jumps over the lazy dog', 'The quick brown fox jumps over the lazy dog', 'admin123', 'root123', 'test123', 'user', 'user123', 'guest', 'demo', 'sample', 'example', 'default', 'changeme', 'qwertyuiop', 'asdfghjkl', 'zxcvbnm', '123qwe', 'qwe123', 'abcd1234', 'aaaaaa', '000000', '654321', '7777777', '88888888', '987654321', '123321', '121212', '112233', '12344321', '1qaz2wsx', 'qazwsx', 'starwars1', 'pokemon', 'naruto', 'batman1', 'superman1', 'spiderman', 'ironman', 'avengers', 'marvel', 'joker', 'batman123', 'football1', 'basketball', 'baseball1', 'tennis', 'golf', 'fishing', 'hunting', 'cooking', 'travel', 'music', 'rock', 'metal', 'jazz', 'blues', 'dance', 'party', 'birthday', 'christmas', 'halloween', 'easter', 'weekend', 'friday', 'monday', 'january', 'december', 'august', 'october'];
+  function dictVariants(word) {
+    if (!word) return [word];
+    var cap = word.charAt(0).toUpperCase() + word.slice(1);
+    return [word, cap, word.toUpperCase(), word + '1', word + '123', word + '!', cap + '1', cap + '123'];
+  }
+
+  /* ---------------- state + small utilities ---------------- */
+  var UH = { history: [], current: null, seq: 0, busy: false };
+  function toastMsg(msg) {
+    var t = $('uhToast');
+    if (!t) { t = document.createElement('div'); t.id = 'uhToast'; t.setAttribute('role', 'status'); t.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#03263c;color:#eaf7ff;border:1px solid rgba(0,229,255,.55);border-radius:10px;padding:10px 16px;z-index:9999;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.5);display:none;max-width:92vw;text-align:center'; document.body.appendChild(t); }
+    t.textContent = msg; t.style.display = 'block';
+    clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 2600);
+  }
+  function copyText(text, label) {
+    function done() { toastMsg((label || 'Text') + ' copied to clipboard'); }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toastMsg('Copy failed — select and copy it manually'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+  function downloadFile(name, text, type) {
+    var blob = new Blob([text], { type: type || 'text/plain;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+  function resultTxt(r) {
+    var lines = ['X20 — UNHASH RESULT', '====================', 'Hash: ' + r.hash, 'Detected type: ' + r.typeLabel, 'Length: ' + r.length + ' characters', 'Charset: ' + r.charset, 'Structure: ' + r.entropy, 'Status: ' + r.statusLabel, 'Checked: ' + r.checkedAt];
+    if (r.revealed != null) { lines.push('Revealed value: ' + JSON.stringify(r.revealed)); lines.push('Method: ' + r.method); lines.push('Confidence: ' + r.confidence); }
+    lines.push('', 'Identification:');
+    r.candidates.forEach(function (c) { lines.push('  - ' + c.type + ' (' + c.confidence + '% confidence) — ' + c.reason); });
+    if (r.notes.length) { lines.push('', 'Notes:'); r.notes.forEach(function (n) { lines.push('  - ' + n); }); }
+    lines.push('', 'Analysis log:'); r.steps.forEach(function (s) { lines.push('  - ' + s); });
+    lines.push('', 'Hashes are one-way: a value is only ever reported here when it was proven by re-hashing or by decoding an encoding — never guessed.');
+    return lines.join('\n');
+  }
+  function resultJson(r) { return JSON.stringify({ tool: 'X20 Unhash', version: 'v42', hash: r.hash, normalized: r.normalized, detectedType: r.typeLabel, candidates: r.candidates, length: r.length, charset: r.charset, structure: r.entropy, status: r.status, statusLabel: r.statusLabel, revealedValue: r.revealed, method: r.method, confidence: r.confidence, candidateTested: r.candidateTested, dictionaryWordsChecked: r.dictChecked, notes: r.notes, analysisLog: r.steps, checkedAt: r.checkedAt, savedAt: r.savedAt || null }, null, 2); }
+  function shareResult(r) {
+    var text = resultTxt(r);
+    if (navigator.share) { navigator.share({ title: 'X20 Unhash result', text: text }).then(function () { toastMsg('Shared'); }, function () { }); }
+    else copyText(text, 'Shareable summary');
+  }
+  /* Save — explicit press only. Mirrors the existing X20 save plumbing:
+     Supabase config from build env or the stored config, default project
+     URL, publishable keys only. Inserts into x20_unhash_results; any
+     failure is reported honestly and nothing is presented as saved. */
+  function uhSupaConfig() {
+    try {
+      var env = (window.__ENV && typeof window.__ENV === 'object') ? window.__ENV : {};
+      var url = env.VITE_SUPABASE_URL || env.SUPABASE_URL || window.VITE_SUPABASE_URL || window.SUPABASE_URL || '';
+      var key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || window.VITE_SUPABASE_PUBLISHABLE_KEY || '';
+      if (!url || !key) { var stored = null; try { stored = JSON.parse(localStorage.getItem('x20-supabase-config-v1') || 'null'); } catch (e) { } if (stored) { url = url || stored.url || ''; key = key || stored.key || ''; } }
+      if (!url) url = 'https://kdsngkjyzirbzqcsudgt.supabase.co';
+      url = String(url).trim().replace(/\/$/, ''); key = String(key || '').trim();
+      if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !key) return null;
+      if (key.indexOf('sb_publishable_') !== 0) {
+        var parts = key.split('.'); if (parts.length !== 3) return null;
+        try { var payload = JSON.parse(decodeURIComponent(escape(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/'))))); if (!payload || payload.role !== 'anon') return null; } catch (e) { return null; }
+      }
+      return { url: url, key: key };
+    } catch (e) { return null; }
+  }
+  async function saveResult(r, statusEl) {
+    function say(html) { if (statusEl) statusEl.innerHTML = html; toastMsg(statusEl ? statusEl.textContent : 'Save'); }
+    var cfg = uhSupaConfig();
+    if (!cfg || !window.supabase || !window.supabase.createClient) { say('Server save unavailable here — no Supabase connection is configured in this build, so this result was <b>not</b> saved on the server. Use Download to keep a copy.'); return; }
+    var client;
+    try { client = window.supabase.createClient(cfg.url, cfg.key); } catch (e) { say('Server save failed — could not start the Supabase client. Nothing was saved on the server.'); return; }
+    var sess = await client.auth.getSession().catch(function () { return null; });
+    var user = sess && sess.data && sess.data.session ? sess.data.session.user : null;
+    if (!user) { say('Server save needs a signed-in session — none was found, so this result was <b>not</b> saved on the server.'); return; }
+    var res = await client.from('x20_unhash_results').insert({ user_id: user.id, hash: r.hash, detected_type: r.typeLabel, status: r.status, revealed_value: r.revealed, method: r.method, confidence: r.confidence, analysis: JSON.parse(resultJson(r)) }).select().catch(function (e) { return { error: e }; });
+    if (res && !res.error && res.data && res.data.length) { r.savedAt = new Date().toISOString(); say('<b>Saved</b> to your server account at ' + esc(new Date(r.savedAt).toLocaleString()) + '.'); }
+    else say('Server save did not complete — the <span class="mono">x20_unhash_results</span> table may not exist yet. Run <span class="mono">data:application/octet-stream;base64,LS0gWDIwIHY0MiDigJQgVW5oYXNoIHNhdmVkIHJlc3VsdHMgdGFibGUgKGFkZGl0aXZlIG9ubHk7IHNhZmUgdG8gcnVuIG9uIHRoZSBsaXZlIHByb2plY3QpCi0tIFJ1biBpbiB0aGUgU3VwYWJhc2UgU1FMIGVkaXRvciAocHJvamVjdCBrZHNuZ2tqeXppcmJ6cWNzdWRndCkgdG8gZW5hYmxlIHRoZQotLSBVbmhhc2ggc2VjdGlvbidzIGV4cGxpY2l0IFNhdmUgYnV0dG9uLiBVbnRpbCB0aGlzIHJ1bnMsIFVuaGFzaCByZXN1bHRzIGFyZQotLSBuZXZlciBzYXZlZCBvbiB0aGUgc2VydmVyIOKAlCBTYXZlIHJlcG9ydHMgdGhhdCBob25lc3RseSBpbiB0aGUgc2VjdGlvbiwgYW5kCi0tIHJlc3VsdHMgY2FuIHN0aWxsIGJlIGRvd25sb2FkZWQgYXMgSlNPTiAvIFRYVCBmaWxlcy4KLS0gQSByb3cgaXMgb25seSBldmVyIGNyZWF0ZWQgd2hlbiB0aGUgb3duZXIgcHJlc3NlcyBTYXZlIG9uIGEgcmVzdWx0OwotLSB1bnNhdmVkIFVuaGFzaCByZXN1bHRzIGFyZSBub3Qgd3JpdHRlbiBhbnl3aGVyZS4KCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy54MjBfdW5oYXNoX3Jlc3VsdHMgKAogIGlkIHV1aWQgcHJpbWFyeSBrZXkgZGVmYXVsdCBnZW5fcmFuZG9tX3V1aWQoKSwKICB1c2VyX2lkIHV1aWQgbm90IG51bGwgcmVmZXJlbmNlcyBhdXRoLnVzZXJzKGlkKSBvbiBkZWxldGUgY2FzY2FkZSwKICBoYXNoIHRleHQgbm90IG51bGwsCiAgZGV0ZWN0ZWRfdHlwZSB0ZXh0IGRlZmF1bHQgJycsCiAgc3RhdHVzIHRleHQgZGVmYXVsdCAnbm90LWZvdW5kJyBjaGVjayAoc3RhdHVzIGluICgnZm91bmQnLCdkZWNvZGVkJywnbm90LWZvdW5kJykpLAogIHJldmVhbGVkX3ZhbHVlIHRleHQsCiAgbWV0aG9kIHRleHQsCiAgY29uZmlkZW5jZSB0ZXh0LAogIGFuYWx5c2lzIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgphbHRlciB0YWJsZSBwdWJsaWMueDIwX3VuaGFzaF9yZXN1bHRzIGVuYWJsZSByb3cgbGV2ZWwgc2VjdXJpdHk7Cgpkcm9wIHBvbGljeSBpZiBleGlzdHMgeDIwX3VuaGFzaF9yZXN1bHRzX293bmVyIG9uIHB1YmxpYy54MjBfdW5oYXNoX3Jlc3VsdHM7CmNyZWF0ZSBwb2xpY3kgeDIwX3VuaGFzaF9yZXN1bHRzX293bmVyIG9uIHB1YmxpYy54MjBfdW5oYXNoX3Jlc3VsdHMKICBmb3IgYWxsIHVzaW5nICh1c2VyX2lkID0gYXV0aC51aWQoKSkgd2l0aCBjaGVjayAodXNlcl9pZCA9IGF1dGgudWlkKCkpOwo=</span> once in Supabase → SQL Editor, then press Save again. Nothing was saved on the server.');
+  }
+
+  /* ---------------- live identification preview ---------------- */
+  function renderIdent() {
+    var box = $('uhIdent'); if (!box) return;
+    var v = $('uhInput').value;
+    if (!v.trim()) { box.innerHTML = '<span class="uh-chip">Waiting for a hash…</span>'; return; }
+    var idf = identify(v);
+    if (!idf.candidates.length) { box.innerHTML = '<span class="uh-chip">' + esc(idf.length + ' characters') + '</span><span class="uh-chip">No recognised hash format yet</span>'; return; }
+    box.innerHTML = idf.candidates.slice(0, 3).map(function (c, i) { return '<span class="uh-chip' + (i === 0 ? ' hot' : '') + '">' + esc(c.type) + ' · ' + c.confidence + '%</span>'; }).join('') + '<span class="uh-chip">' + esc(idf.length + ' chars') + '</span>';
+  }
+
+  /* ---------------- analysis ---------------- */
+  function step(text, cls) {
+    var ul = $('uhSteps'); if (!ul) return;
+    var li = document.createElement('li'); li.textContent = text; if (cls) li.className = cls; ul.appendChild(li);
+  }
+  function setLive(html) { var el = $('uhLiveStatus'); if (el) el.innerHTML = html; }
+  function tick() { return new Promise(function (res) { setTimeout(res, 0); }); }
+
+  async function analyse() {
+    if (UH.busy) return;
+    var raw = $('uhInput').value.trim();
+    if (!raw) { setLive('Paste a hash first, then press <b>Analyse hash</b> (or Enter).'); $('uhInput').focus(); return; }
+    UH.busy = true;
+    $('uhSteps').innerHTML = ''; $('uhResultPanel').hidden = true; $('uhSaveStatus').innerHTML = '';
+    var btn = $('uhAnalyse'); btn.disabled = true; btn.textContent = 'Analysing…';
+    var stepsLog = [];
+    function log(text, cls) { stepsLog.push(text); step(text, cls); }
+    try {
+      var idf = identify(raw);
+      log('Input received: ' + idf.length + ' characters · charset: ' + idf.charset + ' · ' + entropyNote(idf.normalized), 'done');
+      setLive('Identifying hash type…');
+      if (idf.primary) log('Identified as ' + idf.primary.type + ' (' + idf.primary.confidence + '% confidence) — ' + idf.primary.reason, 'done');
+      else log('No recognised hash format matched this input.', 'miss');
+      idf.candidates.slice(1).forEach(function (c) { log('Also possible: ' + c.type + ' (' + c.confidence + '%) — ' + c.reason, 'done'); });
+      idf.notes.forEach(function (n) { log(n, 'done'); });
+      await tick();
+
+      var revealed = null, method = null, confidence = null, status = 'not-found', dictChecked = 0;
+      var targetHex = (idf.base64Hex || idf.normalized || '').toLowerCase();
+
+      /* Encoding checks — only where the input is genuinely an encoding. */
+      setLive('Checking whether the input is an encoding (hex / base64)…');
+      if (idf.isHex && idf.normalized.length >= 4) {
+        var decBytes = hexToBytes(idf.normalized.toLowerCase());
+        var decText = bytesToText(decBytes);
+        if (isPrintableText(decText) && decText.trim().length >= 2 && !(idf.primary && idf.primary.algo && idf.normalized.length >= 32 && /^[0-9a-f\s]+$/i.test(decText))) {
+          /* A digest-length hex string that "decodes" to hex-looking text is still a hash, not an encoding — guard against that coincidence. */
+          revealed = decText; method = 'Hex decoding — the input is a hex encoding of text, not a one-way hash'; confidence = '100% (decoded, not guessed)'; status = 'decoded';
+          log('Decoded as hex encoding → "' + decText + '"', 'found');
+        } else log('Hex decode produced no readable text — consistent with a real digest, not an encoding.', 'done');
+      }
+      if (status !== 'decoded' && idf.isBase64) {
+        var b = tryB64Decode(raw);
+        if (b && isPrintableText(b.text) && b.text.trim().length >= 2 && b.bytes.length < 16) { revealed = b.text; method = 'Base64 decoding — the input is a base64 encoding of text, not a one-way hash'; confidence = '100% (decoded, not guessed)'; status = 'decoded'; log('Decoded as base64 encoding → "' + b.text + '"', 'found'); }
+        else if (b) log('Base64 decode gives ' + b.bytes.length + ' raw bytes (hex: ' + b.hex.slice(0, 64) + (b.hex.length > 64 ? '…' : '') + ') — treated as an encoded digest below.', 'done');
+      }
+      await tick();
+
+      /* Algorithms we can genuinely compute for this input. */
+      var algos = [];
+      idf.candidates.forEach(function (c) { if (c.algo && algos.indexOf(c.algo) === -1) algos.push(c.algo); });
+      var unverifiable = idf.candidates.filter(function (c) { return !c.algo; }).map(function (c) { return c.type; });
+
+      /* Candidate verification. */
+      var candidate = $('uhCandidate').value;
+      var candidateTested = null;
+      if (candidate && status !== 'decoded') {
+        candidateTested = candidate;
+        if (!algos.length) log('Candidate value supplied, but this hash type cannot be computed in a browser tab (' + (unverifiable.join(', ') || 'unknown format') + '), so it cannot be verified here.', 'miss');
+        else {
+          setLive('Verifying your suspected value…');
+          for (var ai = 0; ai < algos.length && status !== 'found'; ai++) {
+            var h = await computeHash(algos[ai], candidate);
+            if (h == null) { log('Could not compute ' + (ALGO_LABEL[algos[ai]] || algos[ai]) + ' in this browser — skipped.', 'miss'); continue; }
+            if (h.toLowerCase() === targetHex) { revealed = candidate; method = 'Candidate verification — re-hashing your suspected value with ' + (ALGO_LABEL[algos[ai]] || algos[ai]) + ' reproduces this exact hash'; confidence = '100% (proven by re-hashing)'; status = 'found'; log('MATCH — your suspected value hashes to this exact ' + (ALGO_LABEL[algos[ai]] || algos[ai]) + ' hash. Original value: "' + candidate + '"', 'found'); }
+          }
+          if (status !== 'found') log('Your suspected value does NOT match this hash under any computable candidate algorithm.', 'miss');
+        }
+      }
+
+      /* Dictionary check. */
+      if (status !== 'found' && status !== 'decoded') {
+        if (!algos.length) log('Dictionary check skipped — this hash type cannot be computed locally in the browser.', 'miss');
+        else if (idf.primary && (idf.primary.algo === 'bcrypt' || idf.primary.algo === 'argon2')) log('Dictionary check skipped — salted hashes (bcrypt / Argon2) cannot be dictionary-checked.', 'miss');
+        else {
+          setLive('Checking the local dictionary (' + DICTIONARY.length + ' common passwords & words, with variants)…');
+          outer:
+          for (var a2 = 0; a2 < algos.length; a2++) {
+            var algo = algos[a2];
+            for (var wi = 0; wi < DICTIONARY.length; wi++) {
+              var variants = dictVariants(DICTIONARY[wi]);
+              for (var vi = 0; vi < variants.length; vi++) {
+                var hh = await computeHash(algo, variants[vi]);
+                dictChecked++;
+                if (hh && hh.toLowerCase() === targetHex) { revealed = variants[vi]; method = 'Local dictionary match — the value was found in the built-in common-password dictionary and proven by re-hashing with ' + (ALGO_LABEL[algo] || algo); confidence = '100% (proven by re-hashing)'; status = 'found'; log('Dictionary MATCH (' + (ALGO_LABEL[algo] || algo) + ') after ' + dictChecked + ' checks — original value: "' + variants[vi] + '"', 'found'); break outer; }
+              }
+              if (wi % 25 === 24) { setLive('Checking the local dictionary… ' + dictChecked + ' values tried so far (' + (ALGO_LABEL[algo] || algo) + ')'); await tick(); }
+            }
+            log('Dictionary check complete for ' + (ALGO_LABEL[algo] || algo) + ' — no match in ' + DICTIONARY.length + ' entries and their variants.', 'done');
+          }
+        }
+      }
+
+      if (status === 'not-found') log('Result: cannot be reversed — no match found. A hash is one-way by design; the original value cannot be derived from the hash itself, and Unhash will not invent one.', 'miss');
+      var rec = {
+        id: ++UH.seq, hash: idf.raw, normalized: idf.normalized, typeLabel: idf.primary ? idf.primary.type : 'Unrecognised format',
+        candidates: idf.candidates, length: idf.length, charset: idf.charset, entropy: entropyNote(idf.normalized),
+        status: status, statusLabel: status === 'found' ? 'Value revealed — verified' : status === 'decoded' ? 'Encoding decoded' : 'Cannot be reversed — no match found',
+        revealed: revealed, method: method, confidence: confidence, candidateTested: candidateTested, dictChecked: dictChecked,
+        notes: idf.notes.slice(), steps: stepsLog.slice(), checkedAt: new Date().toISOString(), savedAt: null
+      };
+      UH.history.unshift(rec); UH.current = rec;
+      renderResult(rec); renderHistory();
+      setLive(status === 'found' || status === 'decoded' ? '<b>Done.</b> ' + esc(rec.statusLabel) + '.' : '<b>Done.</b> ' + esc(rec.statusLabel) + '.');
+    } catch (e) {
+      setLive('Analysis hit a problem: ' + esc(e && e.message || e));
+    } finally {
+      UH.busy = false; btn.disabled = false; btn.textContent = 'Analyse hash';
+    }
+  }
+
+  /* ---------------- rendering ---------------- */
+  function badge(status) { return status === 'found' ? '<span class="uh-badge found">VALUE REVEALED — VERIFIED</span>' : status === 'decoded' ? '<span class="uh-badge decoded">ENCODING DECODED</span>' : '<span class="uh-badge notfound">CANNOT BE REVERSED — NO MATCH FOUND</span>'; }
+  function renderResult(r) {
+    var panel = $('uhResultPanel'); if (!panel) return;
+    panel.hidden = false;
+    var html = badge(r.status) + ' <span class="uh-badge info">Checked ' + esc(new Date(r.checkedAt).toLocaleString()) + '</span>';
+    html += '<div style="margin-top:12px"><span class="ctl-label">Hash</span><div class="uh-hash">' + esc(r.hash) + '</div></div>';
+    html += '<div class="uh-grid">';
+    html += '<div><b>Detected type</b><span>' + esc(r.typeLabel) + '</span></div>';
+    html += '<div><b>Length</b><span>' + r.length + ' characters</span></div>';
+    html += '<div><b>Charset</b><span>' + esc(r.charset) + '</span></div>';
+    html += '<div><b>Structure</b><span>' + esc(r.entropy) + '</span></div>';
+    html += '<div><b>Dictionary checks run</b><span>' + r.dictChecked + '</span></div>';
+    if (r.candidateTested != null) html += '<div><b>Your suspected value</b><span>' + esc(JSON.stringify(r.candidateTested)) + (r.status === 'found' && r.revealed === r.candidateTested ? ' — MATCHES' : ' — did not match') + '</span></div>';
+    html += '</div>';
+    if (r.candidates.length) { html += '<div style="margin-top:12px"><span class="ctl-label">Identification</span>' + r.candidates.map(function (c) { return '<p style="margin:4px 0;color:var(--ink-2)">' + esc(c.type) + ' — <b style="color:var(--cyan)">' + c.confidence + '% confidence</b> · ' + esc(c.reason) + '</p>'; }).join('') + '</div>'; }
+    if (r.revealed != null) {
+      html += '<div class="uh-revealed">Original value: ' + esc(JSON.stringify(r.revealed)) + '</div>';
+      html += '<p style="margin:8px 0 0;color:var(--ink-2)">Method: ' + esc(r.method) + '<br>Confidence: ' + esc(r.confidence) + '</p>';
+    } else {
+      html += '<div class="uh-honest"><b>Cannot be reversed — no match found.</b> The dictionary check and any suspected value you gave did not match, and a hash cannot be mathematically inverted. No value has been guessed or invented for this result.</div>';
+    }
+    if (r.notes.length) html += '<div style="margin-top:10px">' + r.notes.map(function (n) { return '<p style="margin:4px 0;color:var(--ink-2)">' + esc(n) + '</p>'; }).join('') + '</div>';
+    if (r.savedAt) html += '<p style="margin:10px 0 0;color:var(--green)">Saved to your server account at ' + esc(new Date(r.savedAt).toLocaleString()) + '.</p>';
+    $('uhResultBody').innerHTML = html;
+    $('uhCopyValue').disabled = r.revealed == null;
+    $('uhCopyValue').style.opacity = r.revealed == null ? '.45' : '';
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function wireActions(scope, r, saveStatusEl) {
+    function on(sel, fn) { var b = scope.querySelector(sel); if (b) b.addEventListener('click', fn); }
+    on('[data-uh="dljson"]', function () { downloadFile('x20-unhash-' + r.id + '.json', resultJson(r), 'application/json'); });
+    on('[data-uh="dltxt"]', function () { downloadFile('x20-unhash-' + r.id + '.txt', resultTxt(r)); });
+    on('[data-uh="share"]', function () { shareResult(r); });
+    on('[data-uh="copyhash"]', function () { copyText(r.hash, 'Hash'); });
+    on('[data-uh="copyvalue"]', function () { if (r.revealed != null) copyText(r.revealed, 'Revealed value'); });
+    on('[data-uh="save"]', function () { saveResult(r, saveStatusEl); });
+  }
+  function renderHistory() {
+    var box = $('uhHistory'); if (!box) return;
+    if (!UH.history.length) { box.innerHTML = '<p style="color:var(--ink-2);margin:10px 0 0">No checks yet this session.</p>'; return; }
+    box.innerHTML = '';
+    UH.history.forEach(function (r) {
+      var item = document.createElement('div'); item.className = 'uh-hist-item';
+      var head = document.createElement('div');
+      head.innerHTML = badge(r.status) + ' <span class="uh-badge info">' + esc(r.typeLabel) + '</span> <span class="uh-badge info">' + esc(new Date(r.checkedAt).toLocaleTimeString()) + '</span>' + (r.savedAt ? ' <span class="uh-badge found">SAVED</span>' : '');
+      var hashEl = document.createElement('div'); hashEl.className = 'uh-hash'; hashEl.style.marginTop = '8px'; hashEl.textContent = r.hash;
+      item.appendChild(head); item.appendChild(hashEl);
+      if (r.revealed != null) { var rv = document.createElement('p'); rv.style.cssText = 'margin:8px 0 0;color:var(--green);font-family:var(--mono);overflow-wrap:anywhere'; rv.textContent = 'Value: ' + JSON.stringify(r.revealed); item.appendChild(rv); }
+      var acts = document.createElement('div'); acts.className = 'uh-actions';
+      acts.innerHTML = '<button class="exp-btn" type="button" data-uh="view">View</button><button class="exp-btn" type="button" data-uh="dljson">Download JSON</button><button class="exp-btn" type="button" data-uh="dltxt">Download TXT</button><button class="exp-btn" type="button" data-uh="share">Share</button><button class="exp-btn" type="button" data-uh="copyhash">Copy hash</button>' + (r.revealed != null ? '<button class="exp-btn" type="button" data-uh="copyvalue">Copy value</button>' : '') + '<button class="exp-btn" type="button" data-uh="save">Save</button><button class="exp-btn danger" type="button" data-uh="del">Delete</button><span class="uh-status" data-uh="savestatus" style="margin:0;align-self:center"></span>';
+      item.appendChild(acts);
+      wireActions(item, r, acts.querySelector('[data-uh="savestatus"]'));
+      var vb = item.querySelector('[data-uh="view"]'); if (vb) vb.addEventListener('click', function () { UH.current = r; renderResult(r); });
+      var db = item.querySelector('[data-uh="del"]'); if (db) db.addEventListener('click', function () { UH.history = UH.history.filter(function (x) { return x.id !== r.id; }); if (UH.current && UH.current.id === r.id) { UH.current = null; $('uhResultPanel').hidden = true; } renderHistory(); toastMsg('History item deleted'); });
+      box.appendChild(item);
+    });
+  }
+
+  /* ---------------- generator + compare ---------------- */
+  async function generate() {
+    var text = $('uhGenText').value, algo = $('uhGenAlgo').value, out = $('uhGenOut');
+    var h = await computeHash(algo, text);
+    if (h == null) { out.innerHTML = '<p class="uh-status">' + esc(ALGO_LABEL[algo] || algo) + ' could not be computed in this browser (WebCrypto unavailable).</p>'; return; }
+    out.innerHTML = '<span class="ctl-label">' + esc(ALGO_LABEL[algo] || algo) + ' of ' + esc(JSON.stringify(text)) + '</span><div class="uh-hash">' + esc(h) + '</div><div class="uh-actions"><button class="exp-btn" type="button" id="uhGenCopy">Copy hash</button><button class="exp-btn" type="button" id="uhGenSend">Send to Unhash analyser</button><button class="exp-btn" type="button" id="uhGenDl">Download .txt</button></div>';
+    $('uhGenCopy').addEventListener('click', function () { copyText(h, 'Hash'); });
+    $('uhGenDl').addEventListener('click', function () { downloadFile('x20-hash-' + algo + '.txt', (ALGO_LABEL[algo] || algo) + ' of ' + JSON.stringify(text) + '\n' + h + '\nGenerated by X20 Unhash at ' + new Date().toISOString() + '\n'); });
+    $('uhGenSend').addEventListener('click', function () { $('uhInput').value = h; renderIdent(); $('uhInput').scrollIntoView({ behavior: 'smooth', block: 'center' }); toastMsg('Hash loaded into the analyser'); });
+  }
+  function compare() {
+    var a = $('uhCmpA').value.trim(), b = $('uhCmpB').value.trim(), out = $('uhCmpOut');
+    if (!a || !b) { out.innerHTML = 'Paste both hashes, then press <b>Compare</b> (or Enter).'; return; }
+    var na = a.replace(/^0x/i, '').replace(/[\s:]/g, '').toLowerCase(), nb = b.replace(/^0x/i, '').replace(/[\s:]/g, '').toLowerCase();
+    if (na === nb) { out.innerHTML = '<b>MATCH</b> — the two hashes are identical (ignoring case, spaces and a leading 0x). Both are ' + na.length + ' characters; type: ' + esc((identify(a).primary || {}).type || 'unrecognised') + '.'; return; }
+    var i = 0; while (i < Math.min(na.length, nb.length) && na.charAt(i) === nb.charAt(i)) i++;
+    out.innerHTML = 'No match — the hashes differ (first difference at character ' + (i + 1) + '; lengths ' + na.length + ' vs ' + nb.length + '). Types: A = ' + esc((identify(a).primary || {}).type || 'unrecognised') + ' · B = ' + esc((identify(b).primary || {}).type || 'unrecognised') + '.';
+  }
+
+  /* ---------------- wiring ---------------- */
+  function init() {
+    if (!$('uhInput')) return;
+    $('uhInput').addEventListener('input', renderIdent);
+    $('uhInput').addEventListener('keydown', function (e) { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); analyse(); } });
+    $('uhCandidate').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); analyse(); } });
+    $('uhAnalyse').addEventListener('click', analyse);
+    $('uhClear').addEventListener('click', function () { $('uhInput').value = ''; $('uhCandidate').value = ''; $('uhSteps').innerHTML = ''; setLive(''); renderIdent(); $('uhInput').focus(); });
+    /* Current-result action buttons operate on UH.current. */
+    $('uhDlJson').addEventListener('click', function () { if (UH.current) downloadFile('x20-unhash-' + UH.current.id + '.json', resultJson(UH.current), 'application/json'); });
+    $('uhDlTxt').addEventListener('click', function () { if (UH.current) downloadFile('x20-unhash-' + UH.current.id + '.txt', resultTxt(UH.current)); });
+    $('uhShare').addEventListener('click', function () { if (UH.current) shareResult(UH.current); });
+    $('uhCopyHash').addEventListener('click', function () { if (UH.current) copyText(UH.current.hash, 'Hash'); });
+    $('uhCopyValue').addEventListener('click', function () { if (UH.current && UH.current.revealed != null) copyText(UH.current.revealed, 'Revealed value'); });
+    $('uhSave').addEventListener('click', function () { if (UH.current) saveResult(UH.current, $('uhSaveStatus')); });
+    $('uhGenBtn').addEventListener('click', generate);
+    $('uhGenText').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); generate(); } });
+    $('uhCmpBtn').addEventListener('click', compare);
+    $('uhCmpA').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); compare(); } });
+    $('uhCmpB').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); compare(); } });
+    $('uhClearHistory').addEventListener('click', function () { UH.history = []; UH.current = null; $('uhResultPanel').hidden = true; renderHistory(); toastMsg('Unhash history cleared'); });
+    var rt = document.querySelector('[data-view-panel="unhash"] [data-exp-goto="terminal"]');
+    if (rt) rt.addEventListener('click', function () { var b = document.querySelector('.nav-btn[data-view="terminal"]'); if (b) b.click(); });
+    renderIdent(); renderHistory();
+    /* Crypto self-test (console only): known-answer vectors for every local implementation. */
+    try {
+      var okMd5 = md5Hex(utf8Bytes('abc')) === '900150983cd24fb0d6963f7d28e17f72';
+      var okMd4 = md4Hex(utf16leBytes('password')) === '8846f7eaee8fb117ad06bdd830b7586c';
+      var okSha = sha256Hex(utf8Bytes('abc'), false) === 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
+      var okSha3 = sha3Hex(utf8Bytes('abc'), 256) === '3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532';
+      var okCrc = crc32Hex(utf8Bytes('123456789')) === 'cbf43926';
+      if (window.console) console.info('[X20 Unhash v42] crypto self-test — MD5:' + okMd5 + ' NTLM/MD4:' + okMd4 + ' SHA-256:' + okSha + ' SHA3-256:' + okSha3 + ' CRC32:' + okCrc);
+    } catch (e) { if (window.console) console.warn('[X20 Unhash v42] crypto self-test error', e); }
+  }
+  /* Terminal bridge: `x20 unhash [hash]` opens this section and, when a hash is given, analyses it. */
+  window.X20Unhash = {
+    open: function (hash) {
+      var b = document.querySelector('.nav-btn[data-view="unhash"]'); if (b) b.click();
+      if (hash) { window.__x20UnhashPending = String(hash); }
+    },
+    analyseHash: function (hash) { window.X20Unhash.open(hash); }
+  };
+  setInterval(function () {
+    var p = window.__x20UnhashPending;
+    if (p && $('uhInput') && !UH.busy) { window.__x20UnhashPending = null; $('uhInput').value = p; renderIdent(); analyse(); }
+  }, 500);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
 
