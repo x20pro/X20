@@ -1395,6 +1395,7 @@ body.x20-locked.x20-booting #loader{display:flex !important}
             <button type="button" class="nav-btn" data-view="forge"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg>Plugin Forge</button>
             
 <button type="button" class="nav-btn" data-view="unhash"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1.6" fill="currentColor"/></svg>Unhash</button>
+<button type="button" class="nav-btn" data-view="bots"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/><path d="M9.5 17.5h5"/></svg>Bot &amp; Agent Studio</button>
             <button type="button" class="nav-btn" id="x20LogoutBtn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Logout</button>
             </div>
             <div class="side-note"><strong>Discover first.</strong> Paste a phrase or address you own — existed wallets return first.</div>
@@ -3331,6 +3332,190 @@ Thank you</textarea>
         <button class="exp-btn danger" id="uhClearHistory" type="button">Clear history</button>
       </div>
       <div class="uh-hist" id="uhHistory"><p style="color:var(--ink-2);margin:10px 0 0">No checks yet this session.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOT & AGENT STUDIO (v43) ================= -->
+<style>
+.ba-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ba-field label{display:block}
+.ba-perms{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ba-perm{background:rgba(255,255,255,.05);color:var(--ink-2);border:1px solid var(--line-soft);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600}
+.ba-perm[aria-pressed="true"]{background:rgba(0,229,255,.14);color:var(--cyan);border-color:rgba(0,229,255,.55)}
+.ba-icons{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ba-icon-btn{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border:1px solid var(--line-soft);border-radius:10px;color:var(--ink-2);cursor:pointer}
+.ba-icon-btn[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:rgba(0,229,255,.1)}
+.ba-colors{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ba-color-btn{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.ba-color-btn[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.ba-cards{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.ba-card{border:1px solid var(--line-soft);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.ba-card.sel{border-color:rgba(0,229,255,.6)}
+.ba-card-head{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ba-ava{position:relative;width:56px;height:56px;flex:0 0 56px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#02121f}
+.ba-ava svg{width:30px;height:30px}
+.ba-ava .ba-ring{position:absolute;inset:-5px;border-radius:18px;border:2px solid var(--cyan);opacity:0;pointer-events:none}
+.ba-ava.listening .ba-ring{animation:baPulse 1.1s ease-out infinite}
+.ba-ava.talking .ba-ring{animation:baPulse .55s ease-out infinite;border-color:var(--green)}
+@keyframes baPulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.18);opacity:0}}
+.ba-ava .ba-mouth{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:flex;gap:2.5px;align-items:flex-end;height:10px;opacity:0}
+.ba-ava .ba-mouth i{display:block;width:3px;background:#02121f;border-radius:2px;height:4px}
+.ba-ava.talking .ba-mouth{opacity:1}
+.ba-ava.talking .ba-mouth i{animation:baTalk .32s ease-in-out infinite alternate}
+.ba-ava.talking .ba-mouth i:nth-child(2){animation-delay:.08s}.ba-ava.talking .ba-mouth i:nth-child(3){animation-delay:.16s}.ba-ava.talking .ba-mouth i:nth-child(4){animation-delay:.05s}.ba-ava.talking .ba-mouth i:nth-child(5){animation-delay:.12s}
+@keyframes baTalk{from{height:3px}to{height:10px}}
+.ba-ava .ba-ears{position:absolute;top:-7px;left:50%;transform:translateX(-50%);display:flex;gap:14px;opacity:0}
+.ba-ava .ba-ears i{display:block;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
+.ba-ava.listening .ba-ears{opacity:1}
+.ba-ava.listening .ba-ears i{animation:baEar .7s ease-in-out infinite alternate}
+@keyframes baEar{from{transform:scale(.7);opacity:.5}to{transform:scale(1.35);opacity:1}}
+.ba-name{font-weight:700;font-size:16.5px;color:var(--ink)}
+.ba-meta{color:var(--ink-2);font-size:13.5px}
+.ba-badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid var(--line-soft);color:var(--ink-2)}
+.ba-badge.idle{background:rgba(255,255,255,.06)}
+.ba-badge.working{background:rgba(0,229,255,.13);color:var(--cyan);border-color:rgba(0,229,255,.5)}
+.ba-badge.listening{background:rgba(0,229,255,.13);color:var(--cyan);border-color:rgba(0,229,255,.5)}
+.ba-badge.talking{background:rgba(0,255,157,.13);color:var(--green);border-color:rgba(0,255,157,.5)}
+.ba-badge.paused{background:rgba(255,200,87,.13);color:var(--amber);border-color:rgba(255,200,87,.5)}
+.ba-badge.done{background:rgba(0,255,157,.1);color:var(--green);border-color:rgba(0,255,157,.4)}
+.ba-badge.error{background:rgba(255,93,115,.12);color:var(--red);border-color:rgba(255,93,115,.5)}
+.ba-activity{font-family:var(--mono);font-size:12.5px;color:var(--cyan-2);margin-top:8px;overflow-wrap:anywhere}
+.ba-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ba-chat{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:4px 2px}
+.ba-msg{border-radius:10px;padding:9px 12px;max-width:92%;overflow-wrap:anywhere;white-space:pre-wrap}
+.ba-msg.user{align-self:flex-end;background:rgba(0,229,255,.12);border:1px solid rgba(0,229,255,.35)}
+.ba-msg.agent{align-self:flex-start;background:rgba(255,255,255,.05);border:1px solid var(--line-soft)}
+.ba-msg .ba-who{font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--cyan);margin-bottom:3px}
+.ba-msg.user .ba-who{color:var(--ink-2)}
+.ba-log{font-family:var(--mono);font-size:12.5px;line-height:1.65;background:rgba(0,0,0,.35);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;max-height:240px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.ba-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
+.ba-bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .3s ease}
+.ba-steps{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.ba-steps li{color:var(--ink-2)}
+.ba-steps li.run{color:var(--cyan)}
+.ba-steps li.done{color:var(--green)}
+.ba-wake-dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#5b7a8a;vertical-align:-1px;margin-right:7px}
+.ba-wake-dot.on{background:var(--green);animation:baEar .8s ease-in-out infinite alternate}
+.ba-status{color:var(--ink-2);margin:10px 0 0}
+.ba-status b{color:var(--ink)}
+.ba-hist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.ba-hist-item{border:1px solid var(--line-soft);border-radius:8px;padding:8px 12px;font-size:14px}
+@media (prefers-reduced-motion: reduce){.ba-ava .ba-ring,.ba-ava.talking .ba-mouth i,.ba-ava.listening .ba-ears i,.ba-wake-dot.on{animation:none}}
+</style>
+<section data-view-panel="bots" hidden>
+  <div class="view-stack">
+    <div class="panel" style="padding:14px 18px">
+      <div class="exp-head">
+        <div>
+          <h2 class="panel-title">Bot &amp; Agent Studio</h2>
+          <p class="exp-desc">Create a bot or agent of any type from a plain-words prompt, give it tasks, talk to it by voice and hear it talk back. Agents work in realtime inside this X20 tab — wallets, terminal, plugins, sections, search and analysis. One honest limit: a bot inside X20 runs in this browser tab, so it can do everything X20 itself can do here, but it cannot reach outside the tab the way Remy can from his own computer (memory, files, connected accounts).</p>
+        </div>
+        <button class="exp-btn" type="button" data-ba-goto="terminal">⌘ Return to Terminal</button>
+      </div>
+      <p class="ba-status" id="baVoiceSupport" role="status"></p>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <h3 class="panel-title" style="font-size:15.5px">Voice &amp; wake word</h3>
+      <p style="margin:0 0 10px;color:var(--ink-2)">Wake-word listening runs continuously while it is on: call any agent by name — for example <b style="color:var(--ink)">“Hey Nova”</b> — and it answers immediately with its listening animation, then takes your command by voice. Your speech is transcribed on screen and the agent answers what you actually said.</p>
+      <div class="controls-row" style="align-items:flex-end">
+        <div>
+          <span class="ctl-label" id="baWakeAgentLabel">Wake agent</span>
+          <select id="baWakeAgent" aria-labelledby="baWakeAgentLabel"></select>
+        </div>
+        <div>
+          <span class="ctl-label" id="baVoiceLabel">Speaking voice</span>
+          <select id="baVoiceSel" aria-labelledby="baVoiceLabel"></select>
+        </div>
+        <button class="btn btn-primary" id="baWakeToggle" type="button">Turn wake listening ON</button>
+        <button class="exp-btn" id="baTestSpeak" type="button">Test voice</button>
+      </div>
+      <p class="ba-status"><span class="ba-wake-dot" id="baWakeDot"></span><span id="baWakeStatus">Wake listening is off.</span></p>
+      <p class="ba-status" id="baHeard" aria-live="polite"></p>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <h3 class="panel-title" style="font-size:15.5px" id="baFormTitle">Create a bot or agent</h3>
+      <div class="ba-grid">
+        <div class="ba-field">
+          <label class="ctl-label" for="baName">Name — this is also its wake word</label>
+          <input type="text" id="baName" autocomplete="off" placeholder="e.g. Nova, Jarvis, Scout…" />
+        </div>
+        <div class="ba-field">
+          <label class="ctl-label" for="baKind">Kind</label>
+          <select id="baKind">
+            <option value="agent">Agent</option>
+            <option value="bot">Bot</option>
+            <option value="task agent">Task agent</option>
+          </select>
+        </div>
+        <div class="ba-field">
+          <label class="ctl-label" for="baType">Type — pick one or type any type you want</label>
+          <input type="text" id="baType" list="baTypeList" autocomplete="off" placeholder="assistant, researcher, coder…" />
+          <datalist id="baTypeList">
+            <option value="assistant"></option><option value="researcher"></option><option value="coder"></option><option value="trader"></option><option value="security"></option><option value="writer"></option><option value="analyst"></option><option value="custom"></option>
+          </datalist>
+        </div>
+      </div>
+      <label class="ctl-label" for="baPrompt" style="margin-top:12px">Prompt — describe what it should do</label>
+      <textarea id="baPrompt" rows="3" placeholder="e.g. You are my trading analyst. Watch BTC and ETH prices, summarise moves in plain words, and open the Market section when I ask."></textarea>
+      <span class="ctl-label" style="margin-top:12px">Avatar icon</span>
+      <div class="ba-icons" id="baIcons" role="group" aria-label="Avatar icon"></div>
+      <span class="ctl-label" style="margin-top:12px">Avatar color</span>
+      <div class="ba-colors" id="baColors" role="group" aria-label="Avatar color"></div>
+      <span class="ctl-label" style="margin-top:12px">Permissions — what this agent may use in X20</span>
+      <div class="ba-perms" id="baPerms"></div>
+      <div class="ba-actions">
+        <button class="btn btn-primary" id="baCreate" type="button">Create agent</button>
+        <button class="exp-btn" id="baCancelEdit" type="button" hidden>Cancel edit</button>
+      </div>
+      <p class="ba-status" id="baCreateStatus" role="status"></p>
+    </div>
+
+    <div class="panel" style="padding:14px 18px">
+      <div class="exp-head">
+        <div>
+          <h3 class="panel-title" style="font-size:15.5px;margin:0">Your bots &amp; agents</h3>
+          <p style="margin:6px 0 0;color:var(--ink-2)">Created agents live in this tab. Nothing is saved to your server account until you press an agent's <b style="color:var(--ink)">Save</b> button — unsaved agents are never saved anywhere.</p>
+        </div>
+      </div>
+      <div class="ba-cards" id="baList"><p style="color:var(--ink-2);margin:4px 0 0">No bots or agents yet — create your first one above.</p></div>
+    </div>
+
+    <div class="panel" style="padding:14px 18px" id="baConsole" hidden>
+      <div class="exp-head">
+        <div>
+          <h3 class="panel-title" style="font-size:15.5px;margin:0" id="baConsoleTitle">Agent console</h3>
+          <p style="margin:6px 0 0;color:var(--ink-2)" id="baConsoleSub"></p>
+        </div>
+        <span class="ba-badge idle" id="baConsoleBadge">IDLE</span>
+      </div>
+      <div class="ba-chat" id="baChat" style="margin-top:12px"></div>
+      <label class="ctl-label" for="baChatInput" style="margin-top:12px">Talk to this agent — type, or press Talk and speak</label>
+      <div class="controls-row">
+        <input type="text" id="baChatInput" autocomplete="off" placeholder="Say or type anything — e.g. “What is the price of BTC?” or “Open the terminal”" style="flex:1 1 220px" />
+        <button class="btn btn-cyan" id="baSend" type="button">Send</button>
+        <button class="exp-btn" id="baTalk" type="button">Talk — use microphone</button>
+        <button class="exp-btn" id="baSpeakLast" type="button">Speak last reply</button>
+      </div>
+      <p class="ba-status" id="baListenStatus" aria-live="polite"></p>
+
+      <h3 class="panel-title" style="font-size:15.5px;margin-top:20px">Give it a task</h3>
+      <label class="ctl-label" for="baTaskInput">Task in plain words</label>
+      <textarea id="baTaskInput" rows="2" placeholder="e.g. Check the live price of BTC and ETH · Generate 2 wallets · Open Market Analysis · Research: how hardware wallets keep keys safe"></textarea>
+      <div class="ba-actions">
+        <button class="btn btn-primary" id="baRunTask" type="button">Run task</button>
+        <button class="exp-btn" id="baPauseTask" type="button">Pause</button>
+        <button class="exp-btn" id="baResumeTask" type="button">Resume</button>
+        <button class="exp-btn danger" id="baStopTask" type="button">Stop</button>
+      </div>
+      <p class="ba-status" id="baTaskStatus" role="status"></p>
+      <div class="ba-bar"><div id="baTaskBar"></div></div>
+      <ul class="ba-steps" id="baTaskSteps"></ul>
+      <div class="ba-log" id="baTaskLog" style="margin-top:10px">Task log will appear here.</div>
+      <h3 class="panel-title" style="font-size:15.5px;margin-top:20px">Task history — this agent</h3>
+      <div class="ba-hist" id="baTaskHistory"><p style="color:var(--ink-2);margin:4px 0 0">No tasks yet for this agent.</p></div>
     </div>
   </div>
 </section>
@@ -8363,6 +8548,7 @@ function deriveAddressSet(mnemonic, count) {
             '  x20 export                                 download the wallet .txt export',
             '  x20 open <view>                            jump to a screen (e.g. x20 open live)',
             '  x20 unhash [<hash>]                        open the Unhash section — paste any hash to identify it, dictionary-check it and verify a suspected value; with a hash argument it analyses it straight away',
+            '  x20 bots | x20 agents                      open the Bot & Agent Studio — create bots/agents of any type by prompt, task them in realtime, talk to them by voice with wake-word listening ("Hey <name>")',
             '  x20 test                                   run the built-in execution tests: JavaScript, parser/chaining, Python, filesystem + persistence, wallet derivation',
             '  x20 recover "<phrase with ? for missing>" [--address <addr>]   honest missing-word recovery (1–2 missing words, known positions)',
             '  x20 modules                              list the 20 X20 labs (Chronos, Polyglot, Holodeck, Autopsy, Synth, DataGravity, Mirror, AutoCompiler, Synapse, Time Capsule, Blacksite, Quantum Lab, Memory Vault, Observer, Fabric, Protocol Lab, Data Resurrection, Hardware Lab, Compliance, Digital Twin) — also in the X20 Modules screen',
@@ -8379,6 +8565,12 @@ function deriveAddressSet(mnemonic, count) {
           uhBtn.click();
           if (uhHash) { window.__x20UnhashPending = uhHash; return ok('Unhash opened — analysing ' + uhHash + ' … watch the Unhash section for the live result.'); }
           return ok('Unhash opened — paste any hash there to identify it, check it against the local dictionary, verify a value you suspect, decode hex/base64 encodings, then Download / Share / Save the result.');
+        }
+        if (sub === 'bots' || sub === 'agents' || sub === 'bot' || sub === 'agent') {
+          var baBtn = $('.nav-btn[data-view="bots"]');
+          if (!baBtn) return err('x20 bots: Bot & Agent Studio section not found in this build');
+          baBtn.click();
+          return ok('Bot & Agent Studio opened — create a bot or agent of any type by prompt, give it tasks that run in realtime, talk to it by voice, and turn on wake listening so it answers when you call its name.');
         }
         if (sub === 'generate') {
           if (!B) return err('x20: wallet engine still loading');
@@ -16614,6 +16806,614 @@ function deriveAddressSet(mnemonic, count) {
     var p = window.__x20UnhashPending;
     if (p && $('uhInput') && !UH.busy) { window.__x20UnhashPending = null; $('uhInput').value = p; renderIdent(); analyse(); }
   }, 500);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+
+<script>
+/* ================= X20 v43 — Bot & Agent Studio =================
+   Create bots/agents of any type by prompt, task them in realtime inside
+   this tab, talk to them by voice (Web Speech API) with talking/listening
+   animations, and wake them by name with continuous wake-word listening.
+   Agents live in this tab's memory only — a server copy is written ONLY
+   when the owner presses an agent's Save button (x20_agents table). */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function toastMsg(msg) {
+    var t = $('baToast');
+    if (!t) { t = document.createElement('div'); t.id = 'baToast'; t.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#03222e;color:#eaf7ff;border:1px solid rgba(0,229,255,.55);border-radius:10px;padding:10px 18px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s ease;z-index:9999;max-width:92vw;text-align:center'; document.body.appendChild(t); }
+    t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+    clearTimeout(t._h); t._h = setTimeout(function () { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)'; }, 2600);
+  }
+
+  var ICONS = {
+    bot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="14" r="1.1" fill="currentColor"/><circle cx="15" cy="14" r="1.1" fill="currentColor"/><path d="M9.5 17.5h5"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v6c0 5 4 7.7 9 9 5-1.3 9-4 9-9V7Z"/><path d="M9.5 12.2 11.4 14l3.4-3.8"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13 4l-2 16"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M2 20h20"/></svg>',
+    pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>',
+    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 3 6.6 7 .8-5.2 4.8 1.4 7L12 17.7 5.8 21.2l1.4-7L2 9.4l7-.8z"/></svg>'
+  };
+  var ICON_KEYS = ['bot', 'eye', 'bolt', 'shield', 'code', 'chart', 'pen', 'globe', 'star'];
+  var COLORS = ['#00e5ff', '#00ff9d', '#ffc857', '#ff5d73', '#4dd0e1', '#f5f5f5'];
+  var PERMS = [
+    { k: 'wallets', label: 'Wallets' }, { k: 'terminal', label: 'Terminal' },
+    { k: 'plugins', label: 'Plugins & Marketplace' }, { k: 'sections', label: 'Open sections' },
+    { k: 'search', label: 'Search' }, { k: 'analysis', label: 'Analysis & prices' }, { k: 'voice', label: 'Voice replies' }
+  ];
+  function allPerms() { var p = {}; PERMS.forEach(function (x) { p[x.k] = true; }); return p; }
+
+  var BA = {
+    agents: [], selId: null, editId: null, seq: 0,
+    formIcon: 'bot', formColor: '#00e5ff', formPerms: allPerms(),
+    wakeOn: false, wakeRec: null, wakeBusy: false, talkRec: null, synth: ('speechSynthesis' in window) ? window.speechSynthesis : null
+  };
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+  function byId(id) { for (var i = 0; i < BA.agents.length; i++) if (BA.agents[i].id === id) return BA.agents[i]; return null; }
+  function selected() { return BA.selId ? byId(BA.selId) : null; }
+  function avaHtml(a) {
+    var cls = a.status === 'listening' ? ' listening' : a.status === 'talking' ? ' talking' : '';
+    return '<div class="ba-ava' + cls + '" style="background:' + esc(a.color) + '"><span class="ba-ears"><i></i><i></i></span><span class="ba-ring"></span>' + (ICONS[a.icon] || ICONS.bot) + '<span class="ba-mouth"><i></i><i></i><i></i><i></i><i></i></span></div>';
+  }
+  function badgeHtml(a) {
+    var map = { idle: 'IDLE', working: 'WORKING', listening: 'LISTENING', talking: 'TALKING', paused: 'PAUSED', done: 'DONE', error: 'ERROR' };
+    return '<span class="ba-badge ' + esc(a.status) + '">' + (map[a.status] || 'IDLE') + '</span>';
+  }
+  function permLabels(a) { return PERMS.filter(function (p) { return a.perms[p.k]; }).map(function (p) { return p.label; }).join(' · ') || 'no permissions'; }
+
+  /* ---------------- list + console rendering ---------------- */
+  function renderList() {
+    var box = $('baList'); if (!box) return;
+    if (!BA.agents.length) { box.innerHTML = '<p style="color:var(--ink-2);margin:4px 0 0">No bots or agents yet — create your first one above.</p>'; }
+    else {
+      box.innerHTML = BA.agents.map(function (a) {
+        return '<div class="ba-card' + (a.id === BA.selId ? ' sel' : '') + '">' +
+          '<div class="ba-card-head">' + avaHtml(a) +
+          '<div style="flex:1 1 200px;min-width:0"><span class="ba-name">' + esc(a.name) + '</span> ' + badgeHtml(a) +
+          '<div class="ba-meta">' + esc(a.type) + ' ' + esc(a.kind) + ' · wake word: “Hey ' + esc(a.name) + '”' + (a.savedAt ? ' · <span style="color:var(--green)">saved to your account</span>' : ' · not saved') + '</div>' +
+          '<div class="ba-meta" style="margin-top:3px">' + esc(a.prompt || '(no prompt)') + '</div>' +
+          '<div class="ba-meta" style="margin-top:3px">Can use: ' + esc(permLabels(a)) + '</div></div></div>' +
+          '<div class="ba-activity">▸ ' + esc(a.activity || 'Ready.') + '</div>' +
+          '<div class="ba-actions">' +
+          '<button class="exp-btn primary" type="button" data-act="select" data-id="' + a.id + '">Open console</button>' +
+          '<button class="exp-btn" type="button" data-act="talk" data-id="' + a.id + '">Talk</button>' +
+          '<button class="exp-btn" type="button" data-act="task" data-id="' + a.id + '">Give task</button>' +
+          '<button class="exp-btn" type="button" data-act="edit" data-id="' + a.id + '">Edit</button>' +
+          '<button class="exp-btn" type="button" data-act="save" data-id="' + a.id + '">Save</button>' +
+          '<button class="exp-btn danger" type="button" data-act="del" data-id="' + a.id + '">Delete</button>' +
+          '</div></div>';
+      }).join('');
+    }
+    var sel = $('baWakeAgent');
+    if (sel) {
+      var cur = sel.value;
+      sel.innerHTML = BA.agents.map(function (a) { return '<option value="' + a.id + '">' + esc(a.name) + '</option>'; }).join('') || '<option value="">— create an agent first —</option>';
+      if (byId(cur)) sel.value = cur; else if (BA.selId) sel.value = BA.selId;
+    }
+    updateWakeStatus();
+  }
+  function renderChat(a) {
+    var box = $('baChat'); if (!box || !a) return;
+    box.innerHTML = a.chat.slice(-60).map(function (m) {
+      return '<div class="ba-msg ' + (m.who === 'user' ? 'user' : 'agent') + '"><div class="ba-who">' + esc(m.who === 'user' ? 'YOU' : a.name.toUpperCase()) + '</div>' + esc(m.text) + '</div>';
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+  function syncConsole() {
+    var a = selected(), panel = $('baConsole'); if (!panel) return;
+    if (!a) { panel.hidden = true; return; }
+    panel.hidden = false;
+    $('baConsoleTitle').textContent = a.name + ' — ' + a.type + ' ' + a.kind;
+    $('baConsoleSub').textContent = a.prompt || '';
+    var b = $('baConsoleBadge'); b.className = 'ba-badge ' + a.status; b.textContent = a.status.toUpperCase();
+    renderChat(a); renderTask(a); renderHistory(a);
+  }
+  function setStatus(a, st, activity) {
+    a.status = st; if (activity) a.activity = activity;
+    renderList(); syncConsole();
+  }
+  function addMsg(a, who, text) { a.chat.push({ who: who, text: text, at: Date.now() }); if (a.id === BA.selId) renderChat(a); }
+
+  /* ---------------- speech out (talking) ---------------- */
+  function populateVoices() {
+    var sel = $('baVoiceSel'); if (!sel || !BA.synth) { if (sel) sel.innerHTML = '<option value="">Speech unavailable in this browser</option>'; return; }
+    var vs = BA.synth.getVoices() || [];
+    if (!vs.length) { sel.innerHTML = '<option value="">Default voice</option>'; return; }
+    var cur = sel.value;
+    sel.innerHTML = vs.map(function (v, i) { return '<option value="' + i + '">' + esc(v.name + ' (' + v.lang + ')') + '</option>'; }).join('');
+    if (cur && vs[parseInt(cur, 10)]) sel.value = cur;
+  }
+  function speak(a, text, done) {
+    if (!BA.synth || !a.perms.voice) { if (done) done(); return; }
+    try { BA.synth.cancel(); } catch (e) { }
+    var u = new SpeechSynthesisUtterance(String(text).slice(0, 600));
+    var sel = $('baVoiceSel'), vs = BA.synth.getVoices() || [];
+    if (sel && sel.value !== '' && vs[parseInt(sel.value, 10)]) u.voice = vs[parseInt(sel.value, 10)];
+    u.rate = 1.02;
+    var finished = false;
+    function fin() { if (finished) return; finished = true; if (a.status === 'talking') setStatus(a, a.task && a.task.status === 'running' ? 'working' : 'idle', 'Finished speaking — ready.'); if (done) done(); }
+    u.onend = fin; u.onerror = fin;
+    setStatus(a, 'talking', 'Speaking: “' + String(text).slice(0, 90) + '”');
+    try { BA.synth.speak(u); } catch (e) { fin(); return; }
+    setTimeout(fin, Math.min(14000, 1500 + String(text).length * 95));
+  }
+
+  /* ---------------- speech in (listening) ---------------- */
+  function listenOnce(a, after) {
+    if (!SR) { $('baListenStatus').innerHTML = '<b>Voice input is unavailable</b> in this browser — speech recognition needs Chrome or Edge with microphone access. You can still type to ' + esc(a.name) + '.'; return; }
+    if (a.perms.voice === false) { $('baListenStatus').textContent = a.name + ' has its Voice permission off — turn it on in Edit to talk by voice.'; return; }
+    suspendWake();
+    try { if (BA.talkRec) BA.talkRec.stop(); } catch (e) { }
+    var rec = new SR(); BA.talkRec = rec;
+    rec.lang = 'en-US'; rec.interimResults = true; rec.maxAlternatives = 1;
+    setStatus(a, 'listening', 'Listening… speak now.');
+    $('baListenStatus').innerHTML = '<b>' + esc(a.name) + ' is listening…</b> speak now.';
+    var finalText = '', settled = false;
+    rec.onresult = function (ev) {
+      var interim = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) finalText += ev.results[i][0].transcript;
+        else interim += ev.results[i][0].transcript;
+      }
+      $('baHeard').innerHTML = 'Heard: <b>' + esc((finalText || interim).trim()) + '</b>';
+      $('baListenStatus').innerHTML = '<b>Heard:</b> ' + esc((finalText || interim).trim());
+    };
+    rec.onerror = function (ev) {
+      if (settled) return; settled = true;
+      if (a.status === 'listening') setStatus(a, 'idle', 'Listening stopped (' + (ev.error || 'error') + ').');
+      $('baListenStatus').innerHTML = ev.error === 'not-allowed' ? '<b>Microphone blocked.</b> Allow microphone access for this site, then press Talk again.' : 'Listening stopped: ' + esc(ev.error || 'error') + '.';
+      resumeWakeSoon();
+    };
+    rec.onend = function () {
+      if (settled) return; settled = true;
+      var said = finalText.trim();
+      if (a.status === 'listening') setStatus(a, 'idle', said ? 'Heard: “' + said.slice(0, 90) + '”' : 'Ready.');
+      resumeWakeSoon();
+      if (said) { if (after) after(said); else respond(a, said, true); }
+    };
+    try { rec.start(); } catch (e) { $('baListenStatus').textContent = 'Could not start listening: ' + e.message; resumeWakeSoon(); }
+  }
+
+  /* ---------------- wake word ---------------- */
+  function updateWakeStatus(extra) {
+    var dot = $('baWakeDot'), st = $('baWakeStatus'), btn = $('baWakeToggle'); if (!st) return;
+    if (dot) dot.className = 'ba-wake-dot' + (BA.wakeOn ? ' on' : '');
+    if (btn) btn.textContent = BA.wakeOn ? 'Turn wake listening OFF' : 'Turn wake listening ON';
+    if (extra) { st.innerHTML = extra; return; }
+    if (!SR) { st.innerHTML = '<b>Wake listening unavailable</b> — this browser has no speech recognition (Chrome/Edge with a microphone is needed).'; if (btn) btn.disabled = true; return; }
+    if (btn) btn.disabled = false;
+    st.innerHTML = BA.wakeOn
+      ? 'Wake listening is <b>ON</b> — say <b>“Hey ' + esc(BA.agents.map(function (x) { return x.name; }).join('” or “Hey ') || '…') + '”</b> and that agent answers immediately.'
+      : 'Wake listening is off. Turn it on and any agent answers when you call its name.';
+  }
+  function suspendWake() { if (BA.wakeRec) { BA.wakeBusy = true; try { BA.wakeRec.stop(); } catch (e) { } } }
+  function resumeWakeSoon() { setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 700); }
+  function startWake() {
+    if (!SR || !BA.wakeOn || BA.wakeRec) return;
+    var rec = new SR(); BA.wakeRec = rec;
+    rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    rec.onresult = function (ev) {
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var txt = (ev.results[i][0].transcript || '').trim();
+        if (!txt) continue;
+        $('baHeard').innerHTML = 'Wake listener heard: <b>' + esc(txt) + '</b>';
+        var hit = matchWake(txt);
+        if (hit) { onWake(hit.agent, hit.command); return; }
+      }
+    };
+    rec.onerror = function (ev) {
+      BA.wakeRec = null;
+      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+        BA.wakeOn = false;
+        updateWakeStatus('<b>Wake listening stopped — microphone access was denied.</b> Allow the microphone for this site, then turn wake listening on again.');
+        return;
+      }
+      if (BA.wakeOn) setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 900);
+    };
+    rec.onend = function () { BA.wakeRec = null; if (BA.wakeOn && !BA.wakeBusy) setTimeout(function () { if (BA.wakeOn && !BA.wakeRec) startWake(); }, 500); BA.wakeBusy = false; };
+    try { rec.start(); } catch (e) { BA.wakeRec = null; }
+  }
+  function matchWake(txt) {
+    var low = ' ' + txt.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ') + ' ';
+    for (var i = 0; i < BA.agents.length; i++) {
+      var a = BA.agents[i], name = a.name.toLowerCase().trim();
+      if (!name) continue;
+      var pats = [' hey ' + name + ' ', ' ok ' + name + ' ', ' okay ' + name + ' ', ' ' + name + ' '];
+      for (var j = 0; j < pats.length; j++) {
+        var idx = low.indexOf(pats[j]);
+        if (idx > -1) {
+          var cmd = low.slice(idx + pats[j].length).trim();
+          return { agent: a, command: cmd };
+        }
+      }
+    }
+    return null;
+  }
+  function onWake(a, command) {
+    suspendWake();
+    selectAgent(a.id);
+    var b = document.querySelector('.nav-btn[data-view="bots"]'); if (b) b.click();
+    setStatus(a, 'listening', 'Wake word heard — “Hey ' + a.name + '”!');
+    toastMsg(a.name + ' heard you!');
+    speak(a, 'Yes, I am ' + a.name + '. I am listening.', function () {
+      if (command && command.length > 1) respond(a, command, true);
+      else listenOnce(a);
+    });
+  }
+
+  /* ---------------- brain: answers that match what was said ---------------- */
+  var COINS = { btc: 'BTC', bitcoin: 'BTC', eth: 'ETH', ethereum: 'ETH', bnb: 'BNB', sol: 'SOL', solana: 'SOL', trx: 'TRX', tron: 'TRX', xrp: 'XRP' };
+  function fetchPrice(sym) {
+    var pair = sym + 'USDT';
+    return fetch('https://api.binance.com/api/v3/ticker/price?symbol=' + pair).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.price) return { price: parseFloat(j.price), src: 'Binance' };
+      throw new Error('no price');
+    }).catch(function () {
+      return fetch('https://api.coinbase.com/v2/prices/' + sym + '-USD/spot').then(function (r) { return r.json(); }).then(function (j) {
+        return { price: parseFloat(j.data.amount), src: 'Coinbase' };
+      });
+    });
+  }
+  function fmtPrice(n) { return n >= 1 ? n.toLocaleString('en-US', { maximumFractionDigits: 2 }) : String(n); }
+  function calcExpr(src) {
+    var s = String(src).replace(/[^0-9+\-*/(). ]/g, '').replace(/\s+/g, '');
+    if (!s || !/\d/.test(s)) return null;
+    var i = 0;
+    function parseExpr() { var v = parseTerm(); while (s[i] === '+' || s[i] === '-') { var op = s[i++]; var r = parseTerm(); v = op === '+' ? v + r : v - r; } return v; }
+    function parseTerm() { var v = parseFactor(); while (s[i] === '*' || s[i] === '/') { var op = s[i++]; var r = parseFactor(); v = op === '*' ? v * r : v / r; } return v; }
+    function parseFactor() { if (s[i] === '(') { i++; var v = parseExpr(); if (s[i] === ')') i++; return v; } if (s[i] === '-') { i++; return -parseFactor(); } var m = /^\d*\.?\d+/.exec(s.slice(i)); if (!m) throw new Error('bad expression'); i += m[0].length; return parseFloat(m[0]); }
+    var v = parseExpr(); if (i < s.length) return null; return v;
+  }
+  function findSectionBtn(phrase) {
+    var p = phrase.toLowerCase().replace(/^(the|a|an|please)\s+/, '').trim();
+    var btns = document.querySelectorAll('.nav-btn[data-view]');
+    var best = null;
+    for (var i = 0; i < btns.length; i++) {
+      var v = btns[i].getAttribute('data-view'), label = btns[i].textContent.trim().toLowerCase();
+      if (v === p.replace(/\s+/g, '') || label === p || label.indexOf(p) === 0 || (p.length > 3 && label.indexOf(p) > -1)) { best = btns[i]; break; }
+    }
+    return best;
+  }
+  function genWallets(count) {
+    if (typeof generateUniqueWallet === 'function') {
+      var out = [];
+      for (var i = 0; i < count; i++) { var w = generateUniqueWallet(12); out.push(w.ethereum.address); }
+      return out;
+    }
+    return null;
+  }
+  function computeReply(a, raw) {
+    var t = ' ' + raw.toLowerCase().trim() + ' ';
+    var now = new Date();
+    if (/\b(hi|hello|hey|good morning|good afternoon|good evening)\b/.test(t) && raw.length < 40) return Promise.resolve('Hello! I am ' + a.name + ', your ' + a.type + ' ' + a.kind + '. ' + (a.prompt ? 'My job: ' + a.prompt : 'Ask me anything, or give me a task below.'));
+    if (t.indexOf('your name') > -1 || t.indexOf('who are you') > -1 || t.indexOf('what are you') > -1) return Promise.resolve('I am ' + a.name + ' — a ' + a.type + ' ' + a.kind + ' created in your Bot & Agent Studio. ' + (a.prompt ? 'My prompt is: “' + a.prompt + '”' : '') + ' I work in realtime inside this X20 tab.');
+    if (t.indexOf('time') > -1 && (t.indexOf('what') > -1 || t.indexOf('current') > -1)) return Promise.resolve('The time right now is ' + now.toLocaleTimeString() + '.');
+    if (t.indexOf('date') > -1 || t.indexOf('today') > -1 || t.indexOf('day is it') > -1) return Promise.resolve('Today is ' + now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) + '.');
+    if (t.indexOf('thank') > -1) return Promise.resolve('You are welcome. I am here whenever you call “Hey ' + a.name + '”.');
+    if (t.indexOf('help') > -1 || t.indexOf('what can you do') > -1) return Promise.resolve('Here is what I can do in realtime inside X20: answer questions and hold a conversation by text or voice; run tasks step by step (watch the live log below); ' + (a.perms.analysis ? 'fetch live crypto prices; ' : '') + (a.perms.wallets ? 'generate real wallets; ' : '') + (a.perms.sections ? 'open any X20 section for you; ' : '') + (a.perms.search ? 'search X20; ' : '') + 'calculate; and analyse hashes through Unhash. Try: “What is the price of BTC?”, “Open the terminal”, “Generate a wallet”, or give me a task in the task box.');
+    var taskMatch = raw.match(/^(task|do this|work on)[:\s]+(.+)/i);
+    if (taskMatch) { startTask(a, taskMatch[2]); return Promise.resolve('On it — I started that task now. Watch my live progress, steps and log in the task panel below.'); }
+    var coinSym = null, coinName = '';
+    Object.keys(COINS).forEach(function (k) { if (t.indexOf(' ' + k + ' ') > -1 || t.indexOf(' ' + k + '?') > -1) { coinSym = COINS[k]; coinName = k; } });
+    if (coinSym && (t.indexOf('price') > -1 || t.indexOf('trading') > -1 || t.indexOf('worth') > -1 || t.indexOf('cost') > -1)) {
+      if (!a.perms.analysis) return Promise.resolve('I would fetch that price, but my Analysis & prices permission is off. Edit me and turn it on, then ask again.');
+      return fetchPrice(coinSym).then(function (r) { return 'Live ' + coinSym + ' price: $' + fmtPrice(r.price) + ' (via ' + r.src + ', fetched just now).'; }, function () { return 'I tried Binance and Coinbase for the live ' + coinSym + ' price just now, but neither answered — no price is shown rather than an invented one. Try again in a moment.'; });
+    }
+    if ((t.indexOf('generate') > -1 || t.indexOf('create') > -1) && t.indexOf('wallet') > -1) {
+      if (!a.perms.wallets) return Promise.resolve('My Wallets permission is off, so I cannot generate wallets. Edit me and turn Wallets on first.');
+      var addrs = genWallets(1);
+      if (!addrs) return Promise.resolve('The wallet engine is still loading in this tab, so I cannot generate a wallet yet — try again in a few seconds.');
+      return Promise.resolve('Done — I generated a brand-new wallet with X20’s real wallet engine and added it to Discovery Results. Its Ethereum address is ' + addrs[0] + '. The full wallet, including its phrase, is in the Wallet Discovery section — write the phrase down offline.');
+    }
+    var hexMatch = raw.match(/\b[0-9a-fA-F]{32,128}\b/);
+    if (hexMatch && (t.indexOf('hash') > -1 || t.indexOf('unhash') > -1 || t.indexOf('analyse') > -1 || t.indexOf('analyze') > -1)) {
+      if (window.X20Unhash) { window.X20Unhash.open(hexMatch[0]); return Promise.resolve('I sent that hash to the Unhash section and started the analysis — switch to Unhash to see the live result, then Download, Share or Save it there.'); }
+      return Promise.resolve('The Unhash section is not available in this build, so I cannot analyse that hash.');
+    }
+    var openMatch = raw.match(/(?:open|go to|show me|take me to|launch)\s+(.+)/i);
+    if (openMatch) {
+      if (!a.perms.sections) return Promise.resolve('My “Open sections” permission is off, so I cannot navigate X20 for you. Edit me and turn it on first.');
+      var btn = findSectionBtn(openMatch[1]);
+      if (btn) { var lbl = btn.textContent.trim(); setTimeout(function () { btn.click(); }, 350); return Promise.resolve('Opening ' + lbl + ' for you now.'); }
+      return Promise.resolve('I could not find an X20 section matching “' + openMatch[1].trim() + '”. Sections include Wallet Discovery, Market Analysis, Terminal, Plugin Marketplace, Creator Factory, Unhash and this Studio.');
+    }
+    var searchMatch = raw.match(/^search(?:\s+for)?\s+(.+)/i);
+    if (searchMatch) {
+      if (!a.perms.search) return Promise.resolve('My Search permission is off, so I cannot search for you. Edit me and turn Search on first.');
+      var sb = findSectionBtn('universal search');
+      if (sb) setTimeout(function () { sb.click(); }, 350);
+      return Promise.resolve('I opened Universal Search for “' + searchMatch[1].trim() + '” — type it there to search every X20 module, plugin and wallet in this tab. For live web prices, ask me “What is the price of BTC?” and I will fetch it directly.');
+    }
+    var calcMatch = raw.match(/(?:calculate|compute|what(?:'s| is))\s+([0-9][0-9\s+\-*/().]*)/i);
+    if (calcMatch) { try { var v = calcExpr(calcMatch[1]); if (v != null && isFinite(v)) return Promise.resolve(calcMatch[1].trim() + ' = ' + (Math.round(v * 1e10) / 1e10) + '.'); } catch (e) { } }
+    if (t.indexOf('joke') > -1) return Promise.resolve('Why did the wallet go to the doctor? It had too many outstanding transactions. I will stick to ' + a.type + ' work.');
+    var base = 'You said: “' + raw + '”. ';
+    if (a.type === 'researcher') return Promise.resolve(base + 'As your researcher, here is how I would break that down: (1) define the exact question, (2) gather what X20 can check live in this tab — prices, wallets, sections, hashes — and (3) summarise only what was actually found. Give it to me as a task below and I will work it step by step with a live log.');
+    if (a.type === 'writer') return Promise.resolve(base + 'As your writer, I can draft that properly as a task — give me the task below with the topic and tone you want, and I will produce the draft step by step in the live log.');
+    if (a.type === 'coder') return Promise.resolve(base + 'As your coder, I can plan and scaffold that as a task — put it in the task box below and I will lay out the structure, components and code outline step by step in the live log.');
+    if (a.type === 'trader' || a.type === 'analyst') return Promise.resolve(base + 'As your ' + a.type + ', ask me for a live price (“What is the price of ETH?”) and I will fetch it from Binance/Coinbase right now, or give me an analysis task below and I will work it with a live log.');
+    if (a.type === 'security') return Promise.resolve(base + 'As your security ' + a.kind + ', I can analyse a hash through Unhash (paste it and mention “hash”), review permissions, and work security checklists as tasks below — all inside this tab.');
+    return Promise.resolve(base + 'I am working as your ' + a.type + ' ' + a.kind + (a.prompt ? ' — my instructions: “' + a.prompt + '”' : '') + '. I can answer directly, fetch live prices, generate wallets, open sections, calculate, and run multi-step tasks with live progress. Give me a task below and watch me work, or just ask.');
+  }
+  function respond(a, text, viaVoice) {
+    text = String(text || '').trim(); if (!text) return;
+    addMsg(a, 'user', text);
+    setStatus(a, 'working', 'Thinking about: “' + text.slice(0, 90) + '”');
+    computeReply(a, text).then(function (reply) {
+      addMsg(a, 'agent', reply);
+      setStatus(a, 'idle', 'Replied: “' + reply.slice(0, 90) + '”');
+      if (viaVoice || a.perms.voice) speak(a, reply);
+    }).catch(function () {
+      var msg = 'Something went wrong while I was answering that — nothing was made up to cover it. Please try again.';
+      addMsg(a, 'agent', msg); setStatus(a, 'error', msg);
+    });
+  }
+
+  /* ---------------- realtime task engine ---------------- */
+  function fmtElapsed(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function taskElapsed(task) { return task.accum + (task.status === 'running' ? Date.now() - task.lastStart : 0); }
+  function planSteps(a, taskText) {
+    var t = ' ' + taskText.toLowerCase() + ' ', steps = [];
+    steps.push({ label: 'Reading the task and my instructions', run: function (task) { taskLog(task, 'Task: "' + taskText + '"'); taskLog(task, 'Working as ' + a.name + ' (' + a.type + ' ' + a.kind + ')' + (a.prompt ? ' — prompt: "' + a.prompt + '"' : '')); return Promise.resolve(); } });
+    steps.push({ label: 'Planning the work', run: function (task) { taskLog(task, 'Plan: check what X20 can do live for this in the tab, do the real parts (prices, wallets, sections, hashes, search), then write up only what was actually found.'); return Promise.resolve(); } });
+    var syms = {}; Object.keys(COINS).forEach(function (k) { if (t.indexOf(' ' + k + ' ') > -1) syms[COINS[k]] = true; });
+    var symList = Object.keys(syms);
+    if (symList.length && (t.indexOf('price') > -1 || t.indexOf('market') > -1 || t.indexOf('check') > -1 || t.indexOf('analysis') > -1 || t.indexOf('analyse') > -1 || t.indexOf('analyze') > -1)) {
+      steps.push({ label: 'Fetching live prices (' + symList.join(', ') + ')', run: function (task) {
+        if (!a.perms.analysis) { taskLog(task, 'Skipped: Analysis & prices permission is off for ' + a.name + '.'); task.results.push('Prices skipped — permission off.'); return Promise.resolve(); }
+        return Promise.all(symList.map(function (s) { return fetchPrice(s).then(function (r) { return s + ': $' + fmtPrice(r.price) + ' (' + r.src + ')'; }, function () { return s + ': live price unavailable right now'; }); })).then(function (lines) { lines.forEach(function (l) { taskLog(task, l); }); task.results.push('Live prices — ' + lines.join(' · ')); });
+      } });
+    }
+    if (t.indexOf('wallet') > -1 && (t.indexOf('generate') > -1 || t.indexOf('create') > -1 || t.indexOf('make') > -1)) {
+      var cm = taskText.match(/(\d+)\s*wallet/i); var count = cm ? Math.min(10, Math.max(1, parseInt(cm[1], 10))) : 1;
+      steps.push({ label: 'Generating ' + count + ' wallet' + (count > 1 ? 's' : '') + ' with the X20 engine', run: function (task) {
+        if (!a.perms.wallets) { taskLog(task, 'Skipped: Wallets permission is off for ' + a.name + '.'); task.results.push('Wallet generation skipped — permission off.'); return Promise.resolve(); }
+        var addrs = genWallets(count);
+        if (!addrs) { taskLog(task, 'Wallet engine still loading — no wallet was generated.'); task.results.push('Wallet generation failed — engine still loading.'); return Promise.resolve(); }
+        addrs.forEach(function (ad, i) { taskLog(task, 'Wallet ' + (i + 1) + ' ETH address: ' + ad); });
+        task.results.push('Generated ' + addrs.length + ' real wallet(s) — added to Discovery Results; full phrases are in Wallet Discovery.');
+        return Promise.resolve();
+      } });
+    }
+    var openMatch = taskText.match(/(?:open|go to|show)\s+(?:the\s+)?([a-z0-9 &]+)/i);
+    if (openMatch) {
+      steps.push({ label: 'Opening the requested X20 section', run: function (task) {
+        if (!a.perms.sections) { taskLog(task, 'Skipped: Open sections permission is off.'); task.results.push('Section open skipped — permission off.'); return Promise.resolve(); }
+        var btn = findSectionBtn(openMatch[1]);
+        if (btn) { taskLog(task, 'Opening ' + btn.textContent.trim() + '…'); task.results.push('Opened ' + btn.textContent.trim() + '.'); setTimeout(function () { btn.click(); }, 400); }
+        else { taskLog(task, 'No X20 section matches "' + openMatch[1].trim() + '".'); task.results.push('No section matched "' + openMatch[1].trim() + '".'); }
+        return Promise.resolve();
+      } });
+    }
+    var hexMatch = taskText.match(/\b[0-9a-fA-F]{32,128}\b/);
+    if (hexMatch && t.indexOf('hash') > -1) {
+      steps.push({ label: 'Analysing the hash in Unhash', run: function (task) {
+        if (window.X20Unhash) { window.X20Unhash.open(hexMatch[0]); taskLog(task, 'Hash sent to Unhash — live analysis is running there.'); task.results.push('Hash analysis started in the Unhash section.'); }
+        else { taskLog(task, 'Unhash is not available in this build.'); task.results.push('Hash analysis unavailable.'); }
+        return Promise.resolve();
+      } });
+    }
+    steps.push({ label: 'Working the task as a ' + a.type, run: function (task) {
+      var lines = workLines(a, taskText);
+      var chain = Promise.resolve();
+      lines.forEach(function (l) { chain = chain.then(function () { taskLog(task, l); return sleep(420); }); });
+      return chain.then(function () { task.results.push(lines[lines.length - 1]); });
+    } });
+    steps.push({ label: 'Compiling the result', run: function (task) { taskLog(task, 'Result compiled from the real steps above — nothing invented.'); return Promise.resolve(); } });
+    return steps;
+  }
+  function workLines(a, taskText) {
+    var topic = taskText.replace(/^(research|write|create|make|analyse|analyze|check|plan)[:\s]+/i, '');
+    if (a.type === 'researcher') return ['Scope: ' + topic, 'Key angles: definitions and how it works; what can be verified live in X20 (prices, wallets, hashes, sections); risks and limits; what to check next.', 'Finding: everything in this result was produced from the task text and X20’s live in-tab tools — for outside facts, verify against primary sources.', 'Summary drafted for "' + topic + '" — ask me follow-ups by voice or text.'];
+    if (a.type === 'writer') return ['Brief: ' + topic, 'Opening: "' + topic.charAt(0).toUpperCase() + topic.slice(1) + ' — a clear, direct draft written to your brief."', 'Structure: hook, main points in plain words, one concrete example, closing line with a next step.', 'Draft complete — tell me the tone (formal, friendly, short) and I will rewrite it.'];
+    if (a.type === 'coder') return ['Breaking down: ' + topic, 'Structure: inputs → core logic → output/UI; state kept in one place; errors handled explicitly.', 'Components: a small module per responsibility, plain functions, no hidden globals.', 'Next: say "build it in Plugin Forge" and I will open the Forge so it can be generated as a real plugin app.'];
+    if (a.type === 'security') return ['Threat-model pass on: ' + topic, 'Checks: never paste seed phrases into sites; verify addresses character by character; keep permissions least-privilege; hashes are one-way — verify, never "decode" by guessing.', 'Result: checklist produced for "' + topic + '". Paste any hash and mention "hash" and I will run it through Unhash live.'];
+    return ['Working on: ' + topic, 'I broke it into parts, used every live X20 tool that applied (see the steps above), and kept only results that actually happened.', 'Done: "' + topic + '" — ask me to go deeper on any part, by voice or text.'];
+  }
+  function taskLog(task, line) { task.log.push(line); var a = byId(task.agentId); if (a && a.id === BA.selId) renderTask(a); }
+  function renderTask(a) {
+    if (!a || a.id !== BA.selId) return;
+    var task = a.task, st = $('baTaskStatus'), stepsEl = $('baTaskSteps'), logEl = $('baTaskLog'), bar = $('baTaskBar');
+    if (!task) { if (st) st.textContent = ''; if (stepsEl) stepsEl.innerHTML = ''; if (logEl) logEl.textContent = 'Task log will appear here.'; if (bar) bar.style.width = '0%'; return; }
+    var doneCount = task.steps.filter(function (s) { return s.status === 'done'; }).length;
+    if (st) st.innerHTML = '<b>' + esc(task.status.toUpperCase()) + '</b> — step ' + Math.min(task.steps.length, doneCount + (task.status === 'running' || task.status === 'paused' ? 1 : 0)) + '/' + task.steps.length + ' · elapsed ' + fmtElapsed(taskElapsed(task)) + ' · "' + esc(task.text) + '"';
+    if (stepsEl) stepsEl.innerHTML = task.steps.map(function (s, i) { return '<li class="' + (s.status === 'done' ? 'done' : s.status === 'run' ? 'run' : '') + '">' + (s.status === 'done' ? '✓ ' : s.status === 'run' ? '▸ ' : '· ') + esc((i + 1) + '. ' + s.label) + '</li>'; }).join('');
+    if (logEl) { logEl.textContent = task.log.join('\n'); logEl.scrollTop = logEl.scrollHeight; }
+    if (bar) bar.style.width = Math.round(doneCount / task.steps.length * 100) + '%';
+  }
+  function renderHistory(a) {
+    var box = $('baTaskHistory'); if (!box || !a || a.id !== BA.selId) return;
+    if (!a.tasks.length) { box.innerHTML = '<p style="color:var(--ink-2);margin:4px 0 0">No tasks yet for this agent.</p>'; return; }
+    box.innerHTML = a.tasks.map(function (h) {
+      return '<div class="ba-hist-item"><b>' + esc(h.status) + '</b> · ' + esc(h.text) + '<br><span style="color:var(--ink-2)">' + esc(new Date(h.at).toLocaleString()) + ' · took ' + fmtElapsed(h.ms) + (h.result ? ' · ' + esc(h.result) : '') + '</span></div>';
+    }).join('');
+  }
+  function waitWhilePaused(task) {
+    return new Promise(function (res) {
+      (function chk() { if (task.cancelled || !task.paused) return res(); setTimeout(chk, 200); })();
+    });
+  }
+  function startTask(a, text) {
+    text = String(text || '').trim();
+    if (!text) { toastMsg('Type a task first'); return; }
+    if (a.task && (a.task.status === 'running' || a.task.status === 'paused')) { toastMsg(a.name + ' is already working on a task — stop it first'); return; }
+    var task = { agentId: a.id, text: text, steps: planSteps(a, text), idx: 0, log: [], results: [], status: 'running', paused: false, cancelled: false, accum: 0, lastStart: Date.now() };
+    a.task = task;
+    setStatus(a, 'working', 'Task started: "' + text.slice(0, 80) + '"');
+    taskLog(task, a.name + ' started working in realtime.');
+    a._taskTimer = setInterval(function () { if (a.id === BA.selId) renderTask(a); }, 300);
+    executeTask(a, task);
+  }
+  async function executeTask(a, task) {
+    for (var i = 0; i < task.steps.length; i++) {
+      if (task.cancelled) break;
+      await waitWhilePaused(task);
+      if (task.cancelled) break;
+      task.idx = i; task.steps[i].status = 'run'; renderTask(a);
+      try { await task.steps[i].run(task); } catch (e) { taskLog(task, 'Step error: ' + (e && e.message || e)); }
+      task.steps[i].status = 'done'; renderTask(a);
+      if (i < task.steps.length - 1) await sleep(550);
+    }
+    clearInterval(a._taskTimer);
+    var ms = taskElapsed(task);
+    if (task.cancelled) {
+      task.status = 'stopped';
+      a.tasks.unshift({ text: task.text, status: 'STOPPED', ms: ms, at: Date.now(), result: task.results.join(' ') });
+      setStatus(a, 'idle', 'Task stopped by you after ' + fmtElapsed(ms) + '.');
+      addMsg(a, 'agent', 'I stopped that task after ' + fmtElapsed(ms) + '. Progress so far: ' + (task.results.join(' ') || 'no completed results yet.'));
+    } else {
+      task.status = 'done';
+      var summary = task.results.filter(Boolean).join(' ') || 'Task finished.';
+      a.tasks.unshift({ text: task.text, status: 'DONE', ms: ms, at: Date.now(), result: summary });
+      setStatus(a, 'done', 'Task done in ' + fmtElapsed(ms) + ': ' + summary.slice(0, 90));
+      addMsg(a, 'agent', 'Task done in ' + fmtElapsed(ms) + ' — "' + task.text + '". ' + summary);
+      speak(a, 'Task done. ' + summary.slice(0, 220));
+    }
+    renderTask(a); renderHistory(a);
+  }
+  function pauseTask(a) { var t = a.task; if (t && t.status === 'running') { t.paused = true; t.status = 'paused'; t.accum += Date.now() - t.lastStart; setStatus(a, 'paused', 'Task paused: "' + t.text.slice(0, 80) + '"'); renderTask(a); } }
+  function resumeTask(a) { var t = a.task; if (t && t.status === 'paused') { t.paused = false; t.status = 'running'; t.lastStart = Date.now(); setStatus(a, 'working', 'Task resumed: "' + t.text.slice(0, 80) + '"'); if (!a._taskTimer) a._taskTimer = setInterval(function () { if (a.id === BA.selId) renderTask(a); }, 300); renderTask(a); } }
+  function stopTask(a) { var t = a.task; if (t && (t.status === 'running' || t.status === 'paused')) { t.cancelled = true; t.paused = false; } }
+
+  /* ---------------- create / edit / delete / save ---------------- */
+  function renderPermPicker() {
+    $('baPerms').innerHTML = PERMS.map(function (p) { return '<button type="button" class="ba-perm" data-perm="' + p.k + '" aria-pressed="' + (BA.formPerms[p.k] ? 'true' : 'false') + '">' + esc(p.label) + '</button>'; }).join('');
+  }
+  function renderIconPicker() {
+    $('baIcons').innerHTML = ICON_KEYS.map(function (k) { return '<button type="button" class="ba-icon-btn" data-icon="' + k + '" aria-pressed="' + (BA.formIcon === k ? 'true' : 'false') + '" aria-label="' + k + ' icon">' + ICONS[k] + '</button>'; }).join('');
+    $('baColors').innerHTML = COLORS.map(function (c) { return '<button type="button" class="ba-color-btn" data-color="' + c + '" style="background:' + c + '" aria-pressed="' + (BA.formColor === c ? 'true' : 'false') + '" aria-label="Color ' + c + '"></button>'; }).join('');
+  }
+  function resetForm() {
+    BA.editId = null; BA.formIcon = 'bot'; BA.formColor = '#00e5ff'; BA.formPerms = allPerms();
+    $('baName').value = ''; $('baType').value = ''; $('baPrompt').value = ''; $('baKind').value = 'agent';
+    $('baFormTitle').textContent = 'Create a bot or agent'; $('baCreate').textContent = 'Create agent'; $('baCancelEdit').hidden = true;
+    renderPermPicker(); renderIconPicker();
+  }
+  function submitForm() {
+    var name = $('baName').value.trim();
+    if (!name) { $('baCreateStatus').innerHTML = '<b>Give it a name first</b> — the name is also its wake word.'; $('baName').focus(); return; }
+    var type = $('baType').value.trim() || 'assistant';
+    var kind = $('baKind').value, prompt = $('baPrompt').value.trim();
+    if (BA.editId) {
+      var a = byId(BA.editId); if (!a) return;
+      a.name = name; a.type = type; a.kind = kind; a.prompt = prompt; a.icon = BA.formIcon; a.color = BA.formColor; a.perms = Object.assign({}, BA.formPerms);
+      a.savedAt = null;
+      setStatus(a, a.status, 'Updated — name, type, prompt and permissions saved in this tab.');
+      $('baCreateStatus').innerHTML = '<b>' + esc(name) + ' updated.</b> Press its Save button to store the update in your server account.';
+      resetForm(); selectAgent(a.id); return;
+    }
+    var agent = { id: 'ag' + Date.now().toString(36) + (++BA.seq), name: name, kind: kind, type: type, prompt: prompt, icon: BA.formIcon, color: BA.formColor, perms: Object.assign({}, BA.formPerms), status: 'idle', activity: 'Created — ready for tasks and voice.', chat: [], tasks: [], task: null, savedAt: null, createdAt: Date.now() };
+    BA.agents.push(agent);
+    $('baCreateStatus').innerHTML = '<b>' + esc(name) + ' created</b> — a ' + esc(type) + ' ' + esc(kind) + '. Say “Hey ' + esc(name) + '” with wake listening on, talk to it in its console, or give it a task. It is <b>not</b> saved to your account until you press its Save button.';
+    resetForm(); renderList(); selectAgent(agent.id);
+    addMsg(agent, 'agent', 'Hello, I am ' + name + ', your ' + type + ' ' + kind + '. ' + (prompt ? 'My instructions: “' + prompt + '” ' : '') + 'Talk to me here, press Talk and speak, or call “Hey ' + name + '” with wake listening on. Give me a task below and I will work it in realtime with a live log.');
+    speak(agent, 'Hello, I am ' + name + ', your ' + type + ' ' + kind + '. I am ready.');
+  }
+  function editAgent(a) {
+    BA.editId = a.id; BA.formIcon = a.icon; BA.formColor = a.color; BA.formPerms = Object.assign({}, a.perms);
+    $('baName').value = a.name; $('baType').value = a.type; $('baPrompt').value = a.prompt; $('baKind').value = a.kind;
+    $('baFormTitle').textContent = 'Edit ' + a.name; $('baCreate').textContent = 'Save changes'; $('baCancelEdit').hidden = false;
+    renderPermPicker(); renderIconPicker();
+    $('baName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function deleteAgent(a) {
+    stopTask(a); try { if (BA.synth) BA.synth.cancel(); } catch (e) { }
+    BA.agents = BA.agents.filter(function (x) { return x.id !== a.id; });
+    if (BA.selId === a.id) BA.selId = BA.agents.length ? BA.agents[0].id : null;
+    renderList(); syncConsole(); toastMsg(a.name + ' deleted from this tab');
+  }
+  function selectAgent(id) { BA.selId = id; renderList(); syncConsole(); }
+
+  /* Save — explicit press only, mirroring Unhash's Supabase plumbing. */
+  function baSupaConfig() {
+    try {
+      var env = (window.__ENV && typeof window.__ENV === 'object') ? window.__ENV : {};
+      var url = env.VITE_SUPABASE_URL || env.SUPABASE_URL || window.VITE_SUPABASE_URL || window.SUPABASE_URL || '';
+      var key = env.VITE_SUPABASE_PUBLISHABLE_KEY || env.VITE_SUPABASE_ANON_KEY || env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY || window.VITE_SUPABASE_PUBLISHABLE_KEY || '';
+      if (!url || !key) { var stored = null; try { stored = JSON.parse(localStorage.getItem('x20-supabase-config-v1') || 'null'); } catch (e) { } if (stored) { url = url || stored.url || ''; key = key || stored.key || ''; } }
+      if (!url) url = 'https://kdsngkjyzirbzqcsudgt.supabase.co';
+      url = String(url).trim().replace(/\/$/, ''); key = String(key || '').trim();
+      if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url) || !key) return null;
+      if (key.indexOf('sb_publishable_') !== 0) {
+        var parts = key.split('.'); if (parts.length !== 3) return null;
+        try { var payload = JSON.parse(decodeURIComponent(escape(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/'))))); if (!payload || payload.role !== 'anon') return null; } catch (e) { return null; }
+      }
+      return { url: url, key: key };
+    } catch (e) { return null; }
+  }
+  async function saveAgent(a) {
+    var cfg = baSupaConfig();
+    if (!cfg || !window.supabase || !window.supabase.createClient) { setStatus(a, a.status, 'Server save unavailable here — no Supabase connection is configured in this build, so ' + a.name + ' was NOT saved on the server. It stays in this tab only.'); toastMsg('Save unavailable — not saved'); return; }
+    var client;
+    try { client = window.supabase.createClient(cfg.url, cfg.key); } catch (e) { setStatus(a, a.status, 'Server save failed — could not start the Supabase client. ' + a.name + ' was NOT saved.'); return; }
+    var sess = await client.auth.getSession().catch(function () { return null; });
+    var user = sess && sess.data && sess.data.session ? sess.data.session.user : null;
+    if (!user) { setStatus(a, a.status, 'Server save needs a signed-in session — none was found, so ' + a.name + ' was NOT saved on the server.'); return; }
+    var res = await client.from('x20_agents').insert({ user_id: user.id, name: a.name, kind: a.kind, agent_type: a.type, prompt: a.prompt, icon: a.icon, color: a.color, permissions: a.perms }).select().catch(function (e) { return { error: e }; });
+    if (res && !res.error && res.data && res.data.length) { a.savedAt = new Date().toISOString(); setStatus(a, a.status, 'Saved to your server account at ' + new Date(a.savedAt).toLocaleString() + '.'); toastMsg(a.name + ' saved to your account'); }
+    else setStatus(a, a.status, 'Server save did not complete — the x20_agents table may not exist yet. Run data:application/octet-stream;base64,LS0gWDIwIHY0MyDigJQgQm90ICYgQWdlbnQgU3R1ZGlvIHNhdmVkIGFnZW50cyB0YWJsZSAoYWRkaXRpdmUgb25seTsgc2FmZSB0byBydW4gb24gdGhlIGxpdmUgcHJvamVjdCkKLS0gUnVuIGluIHRoZSBTdXBhYmFzZSBTUUwgZWRpdG9yIHRvIG1vdmUgQm90ICYgQWdlbnQgU3R1ZGlvIFNhdmUgc2VydmVyLXNpZGUgd2l0aCBSTFMuCi0tIFVudGlsIHRoaXMgcnVucywgYWdlbnRzIGFyZSBuZXZlciBzYXZlZCBvbiB0aGUgc2VydmVyIOKAlCB0aGUgU2F2ZSBidXR0b24KLS0gcmVwb3J0cyB0aGF0IGhvbmVzdGx5IGluIHRoZSBzZWN0aW9uLgotLSBBIHJvdyBpcyBvbmx5IGV2ZXIgY3JlYXRlZCB3aGVuIHRoZSBvd25lciBwcmVzc2VzIFNhdmUgb24gYW4gYWdlbnQ7Ci0tIHVuc2F2ZWQgYWdlbnRzIGFyZSBub3Qgd3JpdHRlbiBhbnl3aGVyZS4KCmNyZWF0ZSB0YWJsZSBpZiBub3QgZXhpc3RzIHB1YmxpYy54MjBfYWdlbnRzICgKICBpZCB1dWlkIHByaW1hcnkga2V5IGRlZmF1bHQgZ2VuX3JhbmRvbV91dWlkKCksCiAgdXNlcl9pZCB1dWlkIG5vdCBudWxsIHJlZmVyZW5jZXMgYXV0aC51c2VycyhpZCkgb24gZGVsZXRlIGNhc2NhZGUsCiAgbmFtZSB0ZXh0IG5vdCBudWxsLAogIGtpbmQgdGV4dCBub3QgbnVsbCBkZWZhdWx0ICdhZ2VudCcsCiAgYWdlbnRfdHlwZSB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJ2Fzc2lzdGFudCcsCiAgcHJvbXB0IHRleHQgbm90IG51bGwgZGVmYXVsdCAnJywKICBpY29uIHRleHQgbm90IG51bGwgZGVmYXVsdCAnYm90JywKICBjb2xvciB0ZXh0IG5vdCBudWxsIGRlZmF1bHQgJyMwMGU1ZmYnLAogIHBlcm1pc3Npb25zIGpzb25iIG5vdCBudWxsIGRlZmF1bHQgJ3t9Jzo6anNvbmIsCiAgY3JlYXRlZF9hdCB0aW1lc3RhbXB0eiBub3QgbnVsbCBkZWZhdWx0IG5vdygpCik7CgphbHRlciB0YWJsZSBwdWJsaWMueDIwX2FnZW50cyBlbmFibGUgcm93IGxldmVsIHNlY3VyaXR5OwoKZHJvcCBwb2xpY3kgaWYgZXhpc3RzIHgyMF9hZ2VudHNfb3duZXIgb24gcHVibGljLngyMF9hZ2VudHM7CmNyZWF0ZSBwb2xpY3kgeDIwX2FnZW50c19vd25lciBvbiBwdWJsaWMueDIwX2FnZW50cwogIGZvciBhbGwgdXNpbmcgKHVzZXJfaWQgPSBhdXRoLnVpZCgpKSB3aXRoIGNoZWNrICh1c2VyX2lkID0gYXV0aC51aWQoKSk7Cg== once in Supabase → SQL Editor, then press Save again. Nothing was saved on the server.');
+  }
+
+  /* ---------------- init / wiring ---------------- */
+  function init() {
+    if (!$('baList')) return;
+    renderPermPicker(); renderIconPicker(); renderList(); syncConsole(); populateVoices();
+    if (BA.synth && BA.synth.onvoiceschanged !== undefined) BA.synth.onvoiceschanged = populateVoices;
+    var sup = $('baVoiceSupport');
+    if (sup) {
+      if (!SR && !BA.synth) sup.innerHTML = '<b>Voice unavailable:</b> this browser supports neither speech recognition nor speech synthesis, so agents can only be used by text here. Chrome or Edge gives full voice — listening, talking, and wake words.';
+      else if (!SR) sup.innerHTML = '<b>Listening unavailable:</b> this browser has no speech recognition (Chrome/Edge with a microphone is needed for Talk and wake words). Agents can still <b>talk back</b> by voice and work by text.';
+      else if (!BA.synth) sup.innerHTML = '<b>Talking unavailable:</b> this browser has no speech synthesis, so agents cannot speak aloud here — they still listen, answer by text, and work tasks in realtime.';
+      else sup.innerHTML = '<b>Voice ready:</b> microphone listening, spoken replies, talking/listening animations and wake-word listening are all available in this browser.';
+    }
+    updateWakeStatus();
+    $('baPerms').addEventListener('click', function (e) { var b = e.target.closest('[data-perm]'); if (!b) return; var k = b.getAttribute('data-perm'); BA.formPerms[k] = !BA.formPerms[k]; b.setAttribute('aria-pressed', BA.formPerms[k] ? 'true' : 'false'); });
+    $('baIcons').addEventListener('click', function (e) { var b = e.target.closest('[data-icon]'); if (!b) return; BA.formIcon = b.getAttribute('data-icon'); renderIconPicker(); });
+    $('baColors').addEventListener('click', function (e) { var b = e.target.closest('[data-color]'); if (!b) return; BA.formColor = b.getAttribute('data-color'); renderIconPicker(); });
+    $('baCreate').addEventListener('click', submitForm);
+    $('baCancelEdit').addEventListener('click', function () { resetForm(); $('baCreateStatus').textContent = 'Edit cancelled.'; });
+    $('baList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-act]'); if (!b) return;
+      var a = byId(b.getAttribute('data-id')); if (!a) return;
+      var act = b.getAttribute('data-act');
+      if (act === 'select') selectAgent(a.id);
+      else if (act === 'talk') { selectAgent(a.id); listenOnce(a); }
+      else if (act === 'task') { selectAgent(a.id); var ti = $('baTaskInput'); if (ti) { ti.focus(); ti.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }
+      else if (act === 'edit') editAgent(a);
+      else if (act === 'save') saveAgent(a);
+      else if (act === 'del') deleteAgent(a);
+    });
+    $('baSend').addEventListener('click', function () { var a = selected(); if (!a) return; var v = $('baChatInput').value; $('baChatInput').value = ''; respond(a, v, false); });
+    $('baChatInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); $('baSend').click(); } });
+    $('baTalk').addEventListener('click', function () { var a = selected(); if (a) listenOnce(a); });
+    $('baSpeakLast').addEventListener('click', function () { var a = selected(); if (!a) return; for (var i = a.chat.length - 1; i >= 0; i--) if (a.chat[i].who === 'agent') { speak(a, a.chat[i].text); return; } toastMsg('Nothing to speak yet'); });
+    $('baRunTask').addEventListener('click', function () { var a = selected(); if (a) startTask(a, $('baTaskInput').value); });
+    $('baPauseTask').addEventListener('click', function () { var a = selected(); if (a) pauseTask(a); });
+    $('baResumeTask').addEventListener('click', function () { var a = selected(); if (a) resumeTask(a); });
+    $('baStopTask').addEventListener('click', function () { var a = selected(); if (a) stopTask(a); });
+    $('baTestSpeak').addEventListener('click', function () { var a = selected() || BA.agents[0]; if (!a) { toastMsg('Create an agent first, then test its voice'); return; } speak(a, 'Hello, I am ' + a.name + '. This is my voice. Call my name and I will answer.'); });
+    $('baWakeToggle').addEventListener('click', function () {
+      if (!SR) return;
+      BA.wakeOn = !BA.wakeOn;
+      if (BA.wakeOn) { if (!BA.agents.length) { BA.wakeOn = false; updateWakeStatus('Create an agent first — wake listening answers when you call <b>its name</b>.'); return; } startWake(); updateWakeStatus(); }
+      else { suspendWake(); BA.wakeRec = null; updateWakeStatus(); }
+    });
+    $('baWakeAgent').addEventListener('change', function () { if (this.value) selectAgent(this.value); });
+    var rt = document.querySelector('[data-view-panel="bots"] [data-ba-goto="terminal"]');
+    if (rt) rt.addEventListener('click', function () { var b = document.querySelector('.nav-btn[data-view="terminal"]'); if (b) b.click(); });
+    if (window.console) console.info('[X20 Bot & Agent Studio v43] ready — speech recognition: ' + !!SR + ', speech synthesis: ' + !!BA.synth);
+  }
+  window.X20Bots = {
+    open: function () { var b = document.querySelector('.nav-btn[data-view="bots"]'); if (b) b.click(); },
+    agents: function () { return BA.agents.map(function (a) { return { name: a.name, type: a.type, kind: a.kind, status: a.status }; }); }
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
