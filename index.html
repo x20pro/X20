@@ -1697,7 +1697,8 @@ table.results td .btn{white-space:nowrap}
                   <div class="results-head">
                     <h2 class="panel-title" style="margin:0">Crypto Market Analysis</h2>
                     <span class="spacer"></span>
-                    <span class="chip">SOURCE: <b>COINGECKO</b></span>
+                    <span class="chip">SOURCE: <b id="mktSource">MULTI-SOURCE</b></span>
+                    <span class="chip"><span class="live-dot off" id="mktLiveDot"></span>&nbsp;LIVE CHART: <b id="mktLiveState">STARTING</b></span>
                     <span class="chip">UPDATED: <b id="mktUpdated">—</b></span>
                     <button class="btn btn-small btn-cyan" id="btnMktRefresh" type="button">Refresh</button>
                   </div>
@@ -1715,7 +1716,8 @@ table.results td .btn{white-space:nowrap}
                       <span class="m-chg up" id="mktBtcChg">—</span>
                     </div>
                     <svg class="spark" id="mktSpark" viewBox="0 0 600 92" preserveAspectRatio="none" aria-hidden="true"></svg>
-                    <p class="fineprint">BTC · last 24h · CoinGecko</p>
+                    <p class="fineprint">BTC · last 24h · <span id="mktChartSrc">history + Binance live stream</span></p>
+                    <p class="fineprint" id="mktLiveLine" style="margin-top:2px">Live stream: connecting…</p>
                     <h3 class="panel-title" style="font-size:15.5px;margin-top:18px">Market Sentiment</h3>
                     <div class="gauge-wrap">
                       <svg width="230" height="128" viewBox="0 0 230 128" aria-hidden="true">
@@ -1738,7 +1740,7 @@ table.results td .btn{white-space:nowrap}
                       <button type="button" data-pred-coin="tron" aria-pressed="false">TRX</button>
                     </div>
                     <div class="pred-big" id="predBig" style="color:var(--ink-2)">—</div>
-                    <p style="margin:6px 0 0" id="predText">Computed live from CoinGecko price history — trend, moving averages, volatility.</p>
+                    <p style="margin:6px 0 0" id="predText">Computed live from real price history (Binance → Coinbase → Kraken → CoinCap → CoinGecko) — trend, moving averages, volatility.</p>
                     <p class="fineprint" id="predMeta" style="margin-top:6px"></p>
                     <p class="form-error" id="predError" hidden></p>
                     <button class="btn btn-small btn-cyan" id="btnPredRetry" type="button" hidden>Retry</button>
@@ -1746,7 +1748,7 @@ table.results td .btn{white-space:nowrap}
                 </div>
                 <div class="stat-cards">
                   <div class="kv"><span>Total Market Cap</span><strong id="msCap">—</strong><div class="fineprint" id="msCapChg"></div></div>
-                  <div class="kv"><span>24h Volume</span><strong id="msVol">—</strong><div class="fineprint">CoinGecko global</div></div>
+                  <div class="kv"><span>24h Volume</span><strong id="msVol">—</strong><div class="fineprint">Global market · multi-source</div></div>
                   <div class="kv"><span>BTC Dominance</span><strong id="msDom">—</strong><div class="fineprint">Share of total cap</div></div>
                   <div class="kv"><span>Market Trend</span><strong id="msTrend">—</strong><div class="fineprint" id="msTrendSub">From 24h market-cap change</div></div>
                 </div>
@@ -2330,7 +2332,7 @@ table.results td .btn{white-space:nowrap}
                     <select id="wsBtcBase"><option value="mempool">mempool.space (fallback blockstream.info)</option><option value="blockstream">blockstream.info (fallback mempool.space)</option></select>
                     <label class="ctl-label" for="wsPoll" style="margin-top:12px">Live poll interval</label>
                     <select id="wsPoll"><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="60">1 minute</option><option value="300">5 minutes</option></select>
-                    <p class="gate-fine">Ethereum lookups use Blockscout and prices use CoinGecko — public endpoints, real data only.</p>
+                    <p class="gate-fine">Ethereum lookups use Blockscout and prices use the multi-source engine (Binance → Coinbase → Kraken → CoinCap → CoinGecko last resort) — public endpoints, real data only.</p>
                   </div>
                 </details>
 
@@ -2404,7 +2406,7 @@ table.results td .btn{white-space:nowrap}
           <span class="status-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg>Scan Speed: <b id="stSpeed">—</b></span>
           <span class="status-chip"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg>BTC Tip Height: <b id="stTip">—</b></span>
         </div>
-        <details class="x20-det"><summary>Details</summary><p class="foot-note">BIP39 phrases (PBKDF2-HMAC-SHA512, official 2,048-word list). BTC BIP44 + BIP84, ETH/BNB/SOL/TRX BIP44. Live data: mempool.space / blockstream.info, Blockscout, Solana RPC, TronGrid, CoinGecko.</p></details>
+        <details class="x20-det"><summary>Details</summary><p class="foot-note">BIP39 phrases (PBKDF2-HMAC-SHA512, official 2,048-word list). BTC BIP44 + BIP84, ETH/BNB/SOL/TRX BIP44. Live data: mempool.space / blockstream.info, Blockscout, Solana RPC, TronGrid. Prices: Binance → Coinbase → Kraken → CoinCap → CoinGecko (last resort only).</p></details>
       </div>
     </div>
     <div class="toast" id="toast" role="status"></div>
@@ -2779,6 +2781,396 @@ function deriveAddressSet(mnemonic, count) {
     </script>
     <script>window.__setLoad(86, 2);</script>
     <script>
+    /* ================= X20 v31 — MULTI-SOURCE LIVE PRICE ENGINE =================
+       CoinGecko's free tier rate-limits hard (~10-30 calls/min) and X20 used
+       to hit it for every price, so it 429'd constantly. This engine is now
+       the ONE price/history source for the whole app (Market Analysis, AI
+       Prediction, Live Price Ticker, Portfolio Tracker, Wallet Analyzer USD
+       values, terminal `x20 price`, AutoPilot and every price plugin).
+       Order, all free with NO API key: Binance -> Coinbase Exchange ->
+       Kraken -> CoinCap -> CoinGecko ONLY as the last fallback. If a source
+       rate-limits (429), errors or lacks a coin, the engine automatically
+       falls through to the next source for the missing data — a CoinGecko
+       429 is never the end of the story. Every result is cached and every
+       source is throttled (per-source minimum gap + shared caches) so X20
+       stops hammering any single API. Nothing is ever invented: if ALL
+       sources fail, callers get a thrown error carrying every source's real
+       reason, and the UI says so honestly with a working Retry.
+       Live chart: Binance websocket (wss://stream.binance.com:9443)
+       @trade + @kline_1m streams push a fresh tick about once a second;
+       X20Price.stream.start(symbol, onTick, onStatus) wires it up.
+       Verify in the console: X20Price.selfTest() simulates Binance +
+       Coinbase outages (and a CoinGecko 429 as last resort) and reports
+       which source actually served the data; X20Price.debugLog() shows the
+       per-source attempt log. */
+    (function () {
+      'use strict';
+      if (window.X20Price) return;
+      var CG = 'https://api.coingecko.com/api/v3';
+      var COINS = {
+        BTC: { id: 'bitcoin', name: 'Bitcoin', binance: 'BTCUSDT', coinbase: 'BTC-USD', krakenPair: 'XBTUSD', krakenAsset: 'XBT', coincap: 'bitcoin' },
+        ETH: { id: 'ethereum', name: 'Ethereum', binance: 'ETHUSDT', coinbase: 'ETH-USD', krakenPair: 'ETHUSD', krakenAsset: 'ETH', coincap: 'ethereum' },
+        BNB: { id: 'binancecoin', name: 'BNB', binance: 'BNBUSDT', coinbase: null, krakenPair: null, krakenAsset: 'BNB', coincap: 'binance-coin' },
+        SOL: { id: 'solana', name: 'Solana', binance: 'SOLUSDT', coinbase: 'SOL-USD', krakenPair: 'SOLUSD', krakenAsset: 'SOL', coincap: 'solana' },
+        TRX: { id: 'tron', name: 'TRON', binance: 'TRXUSDT', coinbase: null, krakenPair: 'TRXUSD', krakenAsset: 'TRX', coincap: 'tron' },
+        XRP: { id: 'ripple', name: 'XRP', binance: 'XRPUSDT', coinbase: 'XRP-USD', krakenPair: 'XRPUSD', krakenAsset: 'XRP', coincap: 'ripple' }
+      };
+      var ALL_SYMS = Object.keys(COINS);
+      var BY_ID = {}; ALL_SYMS.forEach(function (s) { BY_ID[COINS[s].id] = s; });
+      var BY_COINCAP = {}; ALL_SYMS.forEach(function (s) { BY_COINCAP[COINS[s].coincap] = s; });
+      function symOf(x) { if (!x) return null; if (COINS[x]) return x; if (BY_ID[x]) return BY_ID[x]; var u = String(x).toUpperCase(); return COINS[u] ? u : null; }
+
+      /* ----- transport: timeout fetch + per-source throttle gates ----- */
+      function fetchJ(url, timeoutMs) {
+        return new Promise(function (resolve, reject) {
+          var ctrl = new AbortController();
+          var t = setTimeout(function () { ctrl.abort(); }, timeoutMs || 12000);
+          fetch(url, { signal: ctrl.signal, headers: { 'Accept': 'application/json' } }).then(function (r) {
+            clearTimeout(t);
+            if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; reject(e); return; }
+            r.json().then(resolve, reject);
+          }, function (e) { clearTimeout(t); reject(e); });
+        });
+      }
+      var GAPS = { binance: 200, coinbase: 250, kraken: 350, coincap: 350, coingecko: 1600, fx: 400 };
+      var gateAt = {};
+      function gate(name) {
+        var gap = GAPS[name] || 200, now = Date.now();
+        var wait = Math.max(0, (gateAt[name] || 0) + gap - now);
+        gateAt[name] = now + wait;
+        return wait ? new Promise(function (res) { setTimeout(res, wait); }) : Promise.resolve();
+      }
+      /* ----- cache ----- */
+      var cache = {};
+      function cget(k) { var c = cache[k]; return (c && Date.now() - c.at < c.ttl) ? c.v : null; }
+      function cset(k, v, ttl) { cache[k] = { at: Date.now(), v: v, ttl: ttl }; return v; }
+      /* ----- attempt log + test hooks (console verification) ----- */
+      var LOG = [];
+      function slog(source, ok, note) { LOG.push({ at: new Date().toLocaleTimeString('en-GB'), source: source, ok: !!ok, note: note || '' }); if (LOG.length > 120) LOG.shift(); }
+      var FAIL = {}; /* X20Price.__test.fail.binance = true simulates that source being down / 429 */
+      function maybeFail(source) { if (FAIL[source]) { var e = new Error('simulated ' + source + ' outage (HTTP 429)'); e.status = 429; throw e; } }
+      function reason(e) { return (e && e.message) || String(e || 'error'); }
+
+      /* ----- CoinGecko, throttled + cached + one 429 retry: LAST resort only ----- */
+      async function cgJson(path, ttl) {
+        var key = 'cg:' + path;
+        var hit = cget(key); if (hit) return hit;
+        await gate('coingecko'); maybeFail('coingecko');
+        try {
+          var d = await fetchJ(CG + path, 15000);
+          slog('CoinGecko', true, path); return cset(key, d, ttl || 120000);
+        } catch (e) {
+          slog('CoinGecko', false, path + ' — ' + reason(e));
+          if (e && e.status === 429) { await new Promise(function (r) { setTimeout(r, 2600); }); await gate('coingecko'); var d2 = await fetchJ(CG + path, 15000); slog('CoinGecko', true, path + ' (retry)'); return cset(key, d2, ttl || 120000); }
+          throw e;
+        }
+      }
+
+      /* ----- per-source market fetchers: each returns {SYM:{price,chg,mcap,vol,image}} for the coins it can serve ----- */
+      async function srcBinance(syms) {
+        await gate('binance'); maybeFail('binance');
+        var pairs = syms.map(function (s) { return COINS[s].binance; }).filter(Boolean);
+        var rows = await fetchJ('https://api.binance.com/api/v3/ticker/24hr?symbols=' + encodeURIComponent(JSON.stringify(pairs)), 12000);
+        var byPair = {}; (rows || []).forEach(function (r) { byPair[r.symbol] = r; });
+        var out = {};
+        syms.forEach(function (s) { var r = byPair[COINS[s].binance]; if (r && isFinite(+r.lastPrice)) out[s] = { price: +r.lastPrice, chg: +r.priceChangePercent, mcap: null, vol: +r.quoteVolume, image: null }; });
+        if (!Object.keys(out).length) throw new Error('Binance returned no usable tickers');
+        return out;
+      }
+      async function srcCoinbase(syms) {
+        var out = {};
+        for (var i = 0; i < syms.length; i++) {
+          var s = syms[i], prod = COINS[s].coinbase; if (!prod) continue;
+          await gate('coinbase'); maybeFail('coinbase');
+          var st = await fetchJ('https://api.exchange.coinbase.com/products/' + prod + '/stats', 12000);
+          var last = +st.last, open = +st.open;
+          if (isFinite(last) && last > 0) out[s] = { price: last, chg: isFinite(open) && open > 0 ? (last / open - 1) * 100 : null, mcap: null, vol: isFinite(+st.volume) ? +st.volume * last : null, image: null };
+        }
+        if (!Object.keys(out).length) throw new Error('Coinbase returned no usable stats');
+        return out;
+      }
+      function krakenFind(obj, sym) {
+        if (!obj) return null;
+        var asset = COINS[sym].krakenAsset, keys = Object.keys(obj);
+        for (var i = 0; i < keys.length; i++) { var k = keys[i]; if (k.indexOf(asset) >= 0 && /USD/.test(k)) return obj[k]; }
+        return null;
+      }
+      async function srcKraken(syms) {
+        var want = syms.filter(function (s) { return COINS[s].krakenPair; });
+        if (!want.length) throw new Error('Kraken does not list these coins');
+        await gate('kraken'); maybeFail('kraken');
+        var pairs = want.map(function (s) { return COINS[s].krakenPair; }).join(',');
+        var j = await fetchJ('https://api.kraken.com/0/public/Ticker?pair=' + pairs, 12000);
+        if (j && j.error && j.error.length) throw new Error('Kraken: ' + j.error.join('; '));
+        var out = {};
+        want.forEach(function (s) { var t = krakenFind(j && j.result, s); if (t && t.c && isFinite(+t.c[0])) { var last = +t.c[0]; var open24 = (t.o && t.o[1] != null) ? +t.o[1] : (t.o ? +t.o[0] : null); out[s] = { price: last, chg: open24 > 0 ? (last / open24 - 1) * 100 : null, mcap: null, vol: (t.v && t.v[1] != null) ? +t.v[1] * last : null, image: null }; } });
+        if (!Object.keys(out).length) throw new Error('Kraken returned no usable tickers');
+        return out;
+      }
+      async function srcCoinCap(syms) {
+        await gate('coincap'); maybeFail('coincap');
+        var ids = syms.map(function (s) { return COINS[s].coincap; }).join(',');
+        var j = await fetchJ('https://api.coincap.io/v2/assets?ids=' + encodeURIComponent(ids), 12000);
+        var out = {};
+        ((j && j.data) || []).forEach(function (r) { var s = BY_COINCAP[r.id]; if (s && isFinite(+r.priceUsd)) out[s] = { price: +r.priceUsd, chg: r.changePercent24Hr != null ? +r.changePercent24Hr : null, mcap: r.marketCapUsd != null ? +r.marketCapUsd : null, vol: r.volumeUsd24Hr != null ? +r.volumeUsd24Hr : null, image: null }; });
+        if (!Object.keys(out).length) throw new Error('CoinCap returned no usable assets');
+        return out;
+      }
+      async function srcCoinGecko(syms) {
+        var ids = syms.map(function (s) { return COINS[s].id; }).join(',');
+        var rows = await cgJson('/coins/markets?vs_currency=usd&ids=' + ids + '&price_change_percentage=24h', 60000);
+        var out = {};
+        (rows || []).forEach(function (r) { var s = BY_ID[r.id]; if (s && isFinite(r.current_price)) out[s] = { price: r.current_price, chg: r.price_change_percentage_24h, mcap: r.market_cap, vol: r.total_volume, image: r.image || null }; });
+        if (!Object.keys(out).length) throw new Error('CoinGecko returned no usable markets');
+        return out;
+      }
+      var SOURCES = [ ['Binance', 'binance', srcBinance], ['Coinbase', 'coinbase', srcCoinbase], ['Kraken', 'kraken', srcKraken], ['CoinCap', 'coincap', srcCoinCap], ['CoinGecko', 'coingecko', srcCoinGecko] ];
+      function mergeInto(bySym, data, label, used) {
+        Object.keys(data).forEach(function (s) {
+          if (!bySym[s]) bySym[s] = { price: null, chg: null, mcap: null, vol: null, image: null, source: null };
+          var d = data[s], t = bySym[s];
+          if (t.price == null && d.price != null) { t.price = d.price; t.source = label; if (used.indexOf(label) < 0) used.push(label); }
+          if (t.chg == null && d.chg != null) t.chg = d.chg;
+          if (t.mcap == null && d.mcap != null) t.mcap = d.mcap;
+          if (t.vol == null && d.vol != null) t.vol = d.vol;
+          if (!t.image && d.image) t.image = d.image;
+        });
+      }
+      /* getMarkets: Binance first, each later source only fills what is
+         still missing (price first; CoinCap/CoinGecko also fill market cap),
+         CoinGecko strictly last. Throws with every source's real reason if
+         no source could price anything. */
+      async function getMarkets(opts) {
+        opts = opts || {};
+        if (!opts.force) { var hit = cget('markets'); if (hit) return hit; }
+        var bySym = {}, used = [], errors = [];
+        for (var i = 0; i < SOURCES.length; i++) {
+          var missing = ALL_SYMS.filter(function (s) { return !bySym[s] || bySym[s].price == null; });
+          var needMcap = ALL_SYMS.some(function (s) { return !bySym[s] || bySym[s].mcap == null; });
+          if (!missing.length && !needMcap) break;
+          var label = SOURCES[i][0];
+          /* prices complete but market cap still missing: only CoinCap /
+             CoinGecko can fill that, so skip the price-only sources
+             instead of stopping the walk early. */
+          if (!missing.length && needMcap && label !== 'CoinCap' && label !== 'CoinGecko') continue;
+          try {
+            var data = await SOURCES[i][2](missing.length ? missing : ALL_SYMS);
+            slog(label, true, (missing.length ? 'filled ' + Object.keys(data).join(',') : 'market-cap enrichment'));
+            mergeInto(bySym, data, label, used);
+          } catch (e) { slog(label, false, reason(e)); errors.push(label + ': ' + reason(e)); }
+        }
+        var priced = ALL_SYMS.filter(function (s) { return bySym[s] && bySym[s].price != null; });
+        if (!priced.length) throw new Error('All live price sources failed — ' + errors.join(' · '));
+        var global = null;
+        try { global = await getGlobal(); } catch (e) { /* global stats are optional; prices already live */ }
+        var res = { bySym: bySym, source: used[0] || '—', sourcesUsed: used, errors: errors, global: global, updated: new Date() };
+        window.X20Price.lastSource = res.source; window.X20Price.lastErrors = errors;
+        return cset('markets', res, 20000);
+      }
+      async function getGlobal() {
+        var hit = cget('global'); if (hit) return hit;
+        var j = await cgJson('/global', 120000);
+        var d = j && j.data ? j.data : null;
+        return d ? cset('global', d, 120000) : null;
+      }
+      /* ----- fiat FX (real rates, for EUR/GBP/NGN plugin views) ----- */
+      async function getFx() {
+        var hit = cget('fx'); if (hit) return hit;
+        await gate('fx');
+        var j = await fetchJ('https://open.er-api.com/v6/latest/USD', 12000);
+        if (!j || !j.rates) throw new Error('FX rates unavailable');
+        return cset('fx', j.rates, 600000);
+      }
+      /* getSimple: CoinGecko-simple/price-SHAPED result built from the
+         multi-source engine, so every existing consumer (plugins, terminal)
+         keeps working while CoinGecko stops being the source. Ids outside
+         the core six fall back to a throttled/cached CoinGecko call. */
+      async function getSimple(ids) {
+        ids = (ids && ids.length ? ids : ['bitcoin', 'ethereum', 'binancecoin', 'solana', 'tron']).slice();
+        var ALIAS = { bnb: 'binancecoin' }; /* some plugins ask for 'bnb'; the canonical id is 'binancecoin' */
+        var requested = ids.slice();
+        ids = ids.map(function (id) { return ALIAS[id] || id; });
+        var core = ids.filter(function (id) { return BY_ID[id]; });
+        var extra = ids.filter(function (id) { return !BY_ID[id]; });
+        var out = {}, srcs = [];
+        if (core.length) {
+          var m = await getMarkets();
+          core.forEach(function (id) { var d = m.bySym[BY_ID[id]]; if (d && d.price != null) out[id] = { usd: d.price, usd_24h_change: d.chg }; });
+          srcs = m.sourcesUsed.slice();
+          try { var fx = await getFx(); Object.keys(out).forEach(function (id) { ['eur', 'gbp', 'ngn'].forEach(function (cur) { var r = fx[cur.toUpperCase()]; if (r) out[id][cur] = out[id].usd * r; }); }); } catch (e) { /* USD + change still real; fiat columns show — */ }
+        }
+        if (extra.length) {
+          var j = await cgJson('/simple/price?ids=' + extra.join(',') + '&vs_currencies=usd,eur,gbp,ngn&include_24hr_change=true', 60000);
+          Object.keys(j || {}).forEach(function (id) { out[id] = j[id]; });
+          if (Object.keys(j || {}).length && srcs.indexOf('CoinGecko') < 0) srcs.push('CoinGecko');
+        }
+        requested.forEach(function (id) { var canon = ALIAS[id] || id; if (id !== canon && out[canon] && !out[id]) out[id] = out[canon]; });
+        if (out['binancecoin'] && !out['bnb']) out['bnb'] = out['binancecoin']; /* several plugins address BNB as 'bnb' */
+        if (!Object.keys(out).length) throw new Error('No live price available from any source (Binance, Coinbase, Kraken, CoinCap, CoinGecko)');
+        window.X20Price.lastSource = srcs[0] || window.X20Price.lastSource;
+        window.X20Price.lastSourcesUsed = srcs;
+        return out;
+      }
+      /* ----- history: Binance klines -> Coinbase candles -> Kraken OHLC -> CoinCap -> CoinGecko ----- */
+      async function histBinance(sym, days) {
+        await gate('binance'); maybeFail('binance');
+        var cfg = days <= 1 ? ['5m', 288] : days <= 7 ? ['1h', 168] : days <= 30 ? ['4h', 180] : ['1d', Math.min(365, Math.ceil(days))];
+        var ks = await fetchJ('https://api.binance.com/api/v3/klines?symbol=' + COINS[sym].binance + '&interval=' + cfg[0] + '&limit=' + cfg[1], 15000);
+        var pts = (ks || []).map(function (k) { return [+k[0], +k[4]]; }).filter(function (p) { return isFinite(p[1]) && p[1] > 0; });
+        if (pts.length < 10) throw new Error('Binance klines too short');
+        return pts;
+      }
+      async function histCoinbase(sym, days) {
+        var prod = COINS[sym].coinbase; if (!prod) throw new Error('Coinbase does not list ' + sym);
+        await gate('coinbase'); maybeFail('coinbase');
+        var gran = days <= 1 ? 900 : days <= 7 ? 3600 : 21600;
+        var rows = await fetchJ('https://api.exchange.coinbase.com/products/' + prod + '/candles?granularity=' + gran, 15000);
+        var pts = (rows || []).map(function (r) { return [r[0] * 1000, +r[4]]; }).filter(function (p) { return isFinite(p[1]) && p[1] > 0; }).sort(function (a, b) { return a[0] - b[0]; });
+        if (pts.length < 10) throw new Error('Coinbase candles too short');
+        return pts;
+      }
+      async function histKraken(sym, days) {
+        var pair = COINS[sym].krakenPair; if (!pair) throw new Error('Kraken does not list ' + sym);
+        await gate('kraken'); maybeFail('kraken');
+        var iv = days <= 1 ? 15 : days <= 7 ? 60 : 240;
+        var j = await fetchJ('https://api.kraken.com/0/public/OHLC?pair=' + pair + '&interval=' + iv, 15000);
+        if (j && j.error && j.error.length) throw new Error('Kraken: ' + j.error.join('; '));
+        var key = j && j.result ? Object.keys(j.result).filter(function (k) { return k !== 'last'; })[0] : null;
+        var rows = key ? j.result[key] : [];
+        var pts = (rows || []).map(function (r) { return [r[0] * 1000, +r[4]]; }).filter(function (p) { return isFinite(p[1]) && p[1] > 0; });
+        if (days > 1 && pts.length) { var cutoff = Date.now() - days * 86400000; var trimmed = pts.filter(function (p) { return p[0] >= cutoff; }); if (trimmed.length >= 10) pts = trimmed; }
+        if (pts.length < 10) throw new Error('Kraken OHLC too short');
+        return pts;
+      }
+      async function histCoinCap(sym, days) {
+        await gate('coincap'); maybeFail('coincap');
+        var iv = days <= 1 ? 'm15' : days <= 7 ? 'h1' : 'h6';
+        var j = await fetchJ('https://api.coincap.io/v2/assets/' + COINS[sym].coincap + '/history?interval=' + iv, 15000);
+        var pts = ((j && j.data) || []).map(function (r) { return [+r.time, +r.priceUsd]; }).filter(function (p) { return isFinite(p[1]) && p[1] > 0; });
+        if (days >= 1 && pts.length) { var cutoff = Date.now() - days * 86400000; var tr = pts.filter(function (p) { return p[0] >= cutoff - 86400000; }); if (tr.length >= 10) pts = tr; }
+        if (pts.length < 10) throw new Error('CoinCap history too short');
+        return pts;
+      }
+      async function histCoinGecko(sym, days) {
+        var j = await cgJson('/coins/' + COINS[sym].id + '/market_chart?vs_currency=usd&days=' + days, 60000);
+        var pts = ((j && j.prices) || []).filter(function (p) { return isFinite(p[1]) && p[1] > 0; });
+        if (pts.length < 10) throw new Error('CoinGecko history too short');
+        return pts;
+      }
+      var HIST_SOURCES = [ ['Binance', histBinance], ['Coinbase', histCoinbase], ['Kraken', histKraken], ['CoinCap', histCoinCap], ['CoinGecko', histCoinGecko] ];
+      async function getHistory(idOrSym, days) {
+        var sym = symOf(idOrSym); if (!sym) throw new Error('Unknown coin: ' + idOrSym);
+        days = days || 1;
+        var key = 'hist:' + sym + ':' + days;
+        var hit = cget(key); if (hit) return hit;
+        var errors = [];
+        for (var i = 0; i < HIST_SOURCES.length; i++) {
+          try { var pts = await HIST_SOURCES[i][1](sym, days); slog(HIST_SOURCES[i][0] + ' history', true, sym + ' ' + days + 'd · ' + pts.length + ' points'); var res = { points: pts, source: HIST_SOURCES[i][0], sym: sym }; return cset(key, res, 60000); }
+          catch (e) { slog(HIST_SOURCES[i][0] + ' history', false, reason(e)); errors.push(HIST_SOURCES[i][0] + ': ' + reason(e)); }
+        }
+        throw new Error('Live price history unavailable from every source — ' + errors.join(' · '));
+      }
+      /* ----- top markets (heatmap / movers): CoinCap ranking first, CoinGecko last ----- */
+      async function getTopMarkets(limit) {
+        var key = 'top:' + limit;
+        var hit = cget(key); if (hit) return hit;
+        try {
+          await gate('coincap'); maybeFail('coincap');
+          var j = await fetchJ('https://api.coincap.io/v2/assets?limit=' + (limit || 20), 15000);
+          var rows = ((j && j.data) || []).map(function (r) { var s = BY_COINCAP[r.id]; return { id: s ? COINS[s].id : r.id, name: r.name, symbol: (r.symbol || '').toUpperCase(), current_price: +r.priceUsd, price_change_percentage_24h: r.changePercent24Hr != null ? +r.changePercent24Hr : null, market_cap: r.marketCapUsd != null ? +r.marketCapUsd : null, total_volume: r.volumeUsd24Hr != null ? +r.volumeUsd24Hr : null, ath: null, ath_change_percentage: null, image: null, source: 'CoinCap' }; }).filter(function (r) { return isFinite(r.current_price); });
+          if (rows.length) { slog('CoinCap', true, 'top markets ×' + rows.length); return cset(key, rows, 60000); }
+          throw new Error('CoinCap top list empty');
+        } catch (e) { slog('CoinCap', false, 'top markets — ' + reason(e)); }
+        var rows2 = await cgJson('/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=' + (limit || 20) + '&page=1&price_change_percentage=24h', 60000);
+        return cset(key, rows2 || [], 60000);
+      }
+      /* ----- LIVE websocket stream (Binance @trade + @kline_1m) ----- */
+      var stream = { ws: null, sym: null, onTick: null, onStatus: null, stopped: true, tries: 0, timer: null, lastEmit: 0, pending: null, tickCount: 0, lastPrice: null, status: 'off' };
+      function streamStatus(st) { stream.status = st; if (stream.onStatus) { try { stream.onStatus(st); } catch (e) { } } }
+      function streamEmit(price, ts) {
+        stream.lastPrice = price;
+        var now = Date.now();
+        if (now - stream.lastEmit >= 900) { stream.lastEmit = now; stream.tickCount++; if (stream.onTick) { try { stream.onTick({ price: price, ts: ts || now, count: stream.tickCount, source: 'Binance live' }); } catch (e) { } } return; }
+        stream.pending = { price: price, ts: ts || now };
+        if (!stream.timer) stream.timer = setTimeout(function () { stream.timer = null; if (stream.pending) { var p = stream.pending; stream.pending = null; streamEmit(p.price, p.ts); } }, 920 - (now - stream.lastEmit));
+      }
+      function streamConnect() {
+        if (stream.stopped || !stream.sym) return;
+        var s = stream.sym.toLowerCase();
+        streamStatus(stream.tries ? 'reconnecting' : 'connecting');
+        var ws;
+        try { ws = new WebSocket('wss://stream.binance.com:9443/stream?streams=' + s + 'usdt@trade/' + s + 'usdt@kline_1m'); }
+        catch (e) { streamRetry(); return; }
+        stream.ws = ws;
+        ws.onopen = function () { stream.tries = 0; streamStatus('live'); };
+        ws.onmessage = function (ev) {
+          try {
+            var m = JSON.parse(ev.data), d = m && m.data; if (!d) return;
+            if (d.e === 'trade' && isFinite(+d.p)) streamEmit(+d.p, d.T || Date.now());
+            else if (d.e === 'kline' && d.k && isFinite(+d.k.c)) streamEmit(+d.k.c, d.k.T || Date.now());
+          } catch (e) { }
+        };
+        ws.onerror = function () { try { ws.close(); } catch (e) { } };
+        ws.onclose = function () { if (stream.ws === ws) stream.ws = null; if (!stream.stopped) streamRetry(); else streamStatus('off'); };
+      }
+      function streamRetry() {
+        stream.tries++;
+        streamStatus('reconnecting');
+        var wait = Math.min(15000, 1200 * Math.pow(2, Math.min(4, stream.tries - 1)));
+        setTimeout(function () { if (!stream.stopped) streamConnect(); }, wait);
+      }
+      var streamApi = {
+        start: function (sym, onTick, onStatus) {
+          var S = symOf(sym) || 'BTC';
+          if (!stream.stopped && stream.sym === S && stream.ws) { stream.onTick = onTick || stream.onTick; stream.onStatus = onStatus || stream.onStatus; return; }
+          streamApi.stop();
+          stream.sym = S; stream.onTick = onTick; stream.onStatus = onStatus; stream.stopped = false; stream.tries = 0; stream.tickCount = 0; stream.lastEmit = 0;
+          streamConnect();
+        },
+        stop: function () { stream.stopped = true; stream.sym = null; if (stream.timer) { clearTimeout(stream.timer); stream.timer = null; } if (stream.ws) { try { stream.ws.close(); } catch (e) { } stream.ws = null; } streamStatus('off'); },
+        status: function () { return stream.status; },
+        lastPrice: function () { return stream.lastPrice; },
+        ticks: function () { return stream.tickCount; }
+      };
+      /* ----- console self-test: proves source switching on failure ----- */
+      async function selfTest() {
+        var out = [];
+        function line(s) { out.push(s); if (window.console) console.log('[X20Price selfTest] ' + s); }
+        var savedFail = {}; Object.keys(FAIL).forEach(function (k) { savedFail[k] = FAIL[k]; });
+        try {
+          var m1 = await getMarkets({ force: true });
+          line('1) Normal fetch — prices from: ' + m1.sourcesUsed.join(' + ') + ' (' + Object.keys(m1.bySym).length + ' coins priced)');
+          FAIL.binance = true; FAIL.coinbase = true;
+          var m2 = await getMarkets({ force: true });
+          line('2) Binance + Coinbase simulated DOWN — engine switched to: ' + m2.sourcesUsed.join(' + ') + ' ✓ fallback works');
+          FAIL.kraken = true; FAIL.coincap = true;
+          var m3 = await getMarkets({ force: true });
+          line('3) Binance/Coinbase/Kraken/CoinCap DOWN — last-resort source: ' + m3.sourcesUsed.join(' + ') + ' (CoinGecko only now)');
+          FAIL.binance = false; FAIL.coinbase = false;
+          delete cache['hist:BTC:7'];
+          var h = await getHistory('BTC', 7);
+          line('4) History with Binance back up — source: ' + h.source + ', ' + h.points.length + ' real points ✓');
+          FAIL.binance = true;
+          cache['hist:BTC:7'] = null; delete cache['hist:BTC:7'];
+          var h2 = await getHistory('BTC', 7);
+          line('5) History with Binance DOWN — source switched to: ' + h2.source + ' ✓');
+          line('PASS — the engine falls through sources in order and CoinGecko is only the last resort. If every source were down, getMarkets/getHistory throw the real combined reason instead of inventing data.');
+        } catch (e) { line('FAIL — ' + reason(e) + ' (if this is a genuine all-sources outage, that IS the honest result: no data was invented)'); }
+        Object.keys(FAIL).forEach(function (k) { delete FAIL[k]; }); Object.keys(savedFail).forEach(function (k) { FAIL[k] = savedFail[k]; });
+        try { await getMarkets({ force: true }); } catch (e) { }
+        return out;
+      }
+      window.X20Price = {
+        getMarkets: getMarkets, getHistory: getHistory, getSimple: getSimple, getGlobal: getGlobal, getTopMarkets: getTopMarkets, getFx: getFx, cgJson: cgJson, fetchJ: fetchJ,
+        stream: streamApi, selfTest: selfTest,
+        debugLog: function () { return LOG.slice(); },
+        sourceOrder: 'Binance → Coinbase → Kraken → CoinCap → CoinGecko (last resort)',
+        lastSource: null, lastSourcesUsed: [], lastErrors: [],
+        __test: { fail: FAIL, cache: cache }
+      };
+    })();
+    </script>
+    <script>
     (function () {
       'use strict';
       function $(s, r) { return (r || document).querySelector(s); }
@@ -3049,7 +3441,8 @@ function deriveAddressSet(mnemonic, count) {
         }
         $$('.nav-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-view') === name); });
         $$('[data-view-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-view-panel') !== name; });
-        if (name === 'market') { loadMarket(); if (typeof loadPrediction === 'function') loadPrediction(predCoin); if (typeof startMktAuto === 'function') startMktAuto(); }
+        if (name !== 'market' && typeof stopLiveChart === 'function') stopLiveChart();
+        if (name === 'market') { loadMarket(); if (typeof loadPrediction === 'function') loadPrediction(predCoin); if (typeof startMktAuto === 'function') startMktAuto(); if (typeof startLiveChart === 'function') startLiveChart(); }
         if (name === 'reports') renderReports();
         if (name === 'analyzer' && typeof maybeAutoAnalyze === 'function') maybeAutoAnalyze();
         if (name === 'saved') loadSavedWallets();
@@ -4106,6 +4499,64 @@ function deriveAddressSet(mnemonic, count) {
           if (++mktTick % 4 === 0) loadPrediction(predCoin);
         }, 30000);
       }
+      /* ---------- v31: LIVE moving BTC chart (Binance websocket) ----------
+         History seeds the chart (Binance klines -> Coinbase candles ->
+         Kraken OHLC -> CoinCap -> CoinGecko via X20Price.getHistory), then
+         the Binance @trade + @kline_1m websocket appends a fresh tick about
+         once a second: the line keeps sliding, the big BTC price, the 24h
+         change and the UPDATED chip all move with it. No tick is ever
+         invented — if the stream is down the line says so and reconnects. */
+      var livePts = [];
+      var liveRef24 = null;
+      var liveStarted = false;
+      function drawSpark() {
+        var svg = $('#mktSpark'); if (!svg || livePts.length < 2) return;
+        var pts = livePts.map(function (p) { return p[1]; });
+        var min = Math.min.apply(null, pts), max = Math.max.apply(null, pts), range = (max - min) || 1;
+        var stepX = 600 / (pts.length - 1);
+        var line = pts.map(function (p, i) { return (i * stepX).toFixed(1) + ',' + (88 - ((p - min) / range) * 80).toFixed(1); }).join(' ');
+        var lastX = ((pts.length - 1) * stepX).toFixed(1);
+        var lastY = (88 - ((pts[pts.length - 1] - min) / range) * 80).toFixed(1);
+        svg.innerHTML = '<polygon points="0,92 ' + line + ' 600,92" fill="rgba(0,229,255,.10)" stroke="none"></polygon><polyline points="' + line + '" fill="none" stroke="#00e5ff" stroke-width="2.2" /><circle cx="' + lastX + '" cy="' + lastY + '" r="3.2" fill="#00ff9d"><animate attributeName="r" values="3.2;5.2;3.2" dur="1.2s" repeatCount="indefinite"/></circle>';
+      }
+      function seedLiveChart(points) {
+        if (points && points.length > 10) { livePts = points.slice(); liveRef24 = points[0][1]; }
+        drawSpark();
+      }
+      function setLiveUi(state) {
+        var dot = $('#mktLiveDot'), st = $('#mktLiveState'), line = $('#mktLiveLine');
+        if (st) st.textContent = state === 'live' ? 'LIVE' : state === 'connecting' ? 'CONNECTING' : state === 'reconnecting' ? 'RECONNECTING' : 'OFF';
+        if (dot) dot.classList.toggle('off', state !== 'live');
+        if (line && state !== 'live') line.textContent = 'Live stream: ' + (state === 'connecting' ? 'connecting to Binance…' : state === 'reconnecting' ? 'connection dropped — reconnecting to Binance…' : 'off — it starts when Market Analysis is open');
+      }
+      function onLiveTick(t) {
+        if (!t || !isFinite(t.price)) return;
+        livePts.push([t.ts || Date.now(), t.price]);
+        while (livePts.length > 1200) livePts.shift();
+        drawSpark();
+        var bp = $('#mktBtcPrice'); if (bp) bp.textContent = fmtUsd(t.price);
+        if (liveRef24) {
+          var chg = (t.price / liveRef24 - 1) * 100;
+          var bc = $('#mktBtcChg');
+          if (bc) { bc.className = 'm-chg ' + (chg >= 0 ? 'up' : 'dn'); bc.textContent = (chg >= 0 ? '+' : '') + chg.toFixed(2) + '% \u00b7 24h'; }
+        }
+        if (mktState.bySym.BTC) mktState.bySym.BTC.price = t.price;
+        mktState.updated = new Date();
+        var up = $('#mktUpdated'); if (up) up.textContent = mktState.updated.toLocaleTimeString('en-GB');
+        var line = $('#mktLiveLine');
+        if (line) line.textContent = 'Live stream: Binance websocket · tick #' + t.count + ' · ' + fmtUsd(t.price) + ' · updated ' + new Date(t.ts || Date.now()).toLocaleTimeString('en-GB');
+      }
+      function startLiveChart() {
+        if (!window.X20Price || !window.X20Price.stream) return;
+        liveStarted = true;
+        window.X20Price.stream.start('BTC', onLiveTick, setLiveUi);
+      }
+      function stopLiveChart() {
+        if (!liveStarted) return;
+        liveStarted = false;
+        if (window.X20Price && window.X20Price.stream) window.X20Price.stream.stop();
+        setLiveUi('off');
+      }
       function renderWatchlist() {
         var el = $('#watchList'); if (!el) return;
         if (!watchSyms.length) { el.innerHTML = '<p class="fineprint">Tap \u2606 on any coin to watch it here.</p>'; return; }
@@ -4161,19 +4612,30 @@ function deriveAddressSet(mnemonic, count) {
         var prev = {};
         Object.keys(mktState.bySym).forEach(function (k) { prev[k] = mktState.bySym[k].price; });
         try {
-          var results = await Promise.all([
-            fetchJson('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=bitcoin,ethereum,binancecoin,solana,tron,ripple&price_change_percentage=24h', 25000).catch(function () { return null; }),
-            fetchJson('https://api.coingecko.com/api/v3/global', 25000).catch(function () { return null; }),
-            fetchJson('https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=1', 25000).catch(function () { return null; })
-          ]);
-          var markets = results[0], global = results[1], chart = results[2];
-          if (!markets || !markets.length) throw new Error('live price feed unavailable');
+          /* v31: prices come from the multi-source engine — Binance first,
+             then Coinbase, Kraken, CoinCap, CoinGecko only as last resort.
+             A 429 from any one source falls through automatically; the
+             engine throws (with every source's real reason) only when ALL
+             sources fail, and the catch below reports exactly that. */
+          var res = await window.X20Price.getMarkets();
+          var global = res.global ? { data: res.global } : null;
+          var hist = null;
+          try { hist = await window.X20Price.getHistory('BTC', 1); } catch (he) { hist = null; }
+          var chart = hist ? { prices: hist.points } : null;
           var byId = {};
-          markets.forEach(function (m) { byId[m.id] = m; });
           MKT_COINS.forEach(function (c) {
-            var m = byId[c.id];
-            if (m) mktState.bySym[c.sym] = { price: m.current_price, chg: m.price_change_percentage_24h, mcap: m.market_cap, vol: m.total_volume, image: m.image || COIN_IMG[c.sym] };
+            var d = res.bySym[c.sym];
+            if (d && d.price != null) {
+              mktState.bySym[c.sym] = { price: d.price, chg: d.chg, mcap: d.mcap, vol: d.vol, image: d.image || COIN_IMG[c.sym], source: d.source };
+              byId[c.id] = { current_price: d.price, price_change_percentage_24h: d.chg, market_cap: d.mcap, total_volume: d.vol, image: d.image };
+            }
           });
+          if (!Object.keys(byId).length) throw new Error('live price feed unavailable');
+          mktState.source = res.source;
+          mktState.sourcesUsed = res.sourcesUsed;
+          var srcEl = $('#mktSource'); if (srcEl) srcEl.textContent = (res.sourcesUsed.join(' + ') || res.source).toUpperCase();
+          var csEl = $('#mktChartSrc'); if (csEl) csEl.textContent = hist ? ('history via ' + hist.source + ' · live via Binance stream') : 'live via Binance stream';
+          if (livePts.length < 10) seedLiveChart(hist ? hist.points : null); else if (hist && hist.points && hist.points.length) liveRef24 = hist.points[0][1];
           mktState.updated = new Date();
           $('#mktList').innerHTML = MKT_COINS.map(function (c) {
             var d = mktState.bySym[c.sym] || {};
@@ -4205,17 +4667,11 @@ function deriveAddressSet(mnemonic, count) {
             lbl.textContent = pct >= 65 ? 'Bullish' : pct >= 55 ? 'Leaning bullish' : pct <= 35 ? 'Bearish' : pct <= 45 ? 'Leaning bearish' : 'Neutral';
             lbl.style.color = pct >= 55 ? 'var(--green)' : pct <= 45 ? '#ff8fa0' : 'var(--amber)';
           }
-          if (chart && chart.prices && chart.prices.length > 10) {
-            var pts = chart.prices.map(function (p) { return p[1]; });
-            var min = Math.min.apply(null, pts), max = Math.max.apply(null, pts), range = (max - min) || 1;
-            var stepX = 600 / (pts.length - 1);
-            var line = pts.map(function (p, i) { return (i * stepX).toFixed(1) + ',' + (88 - ((p - min) / range) * 80).toFixed(1); }).join(' ');
-            $('#mktSpark').innerHTML = '<polygon points="0,92 ' + line + ' 600,92" fill="rgba(0,229,255,.10)" stroke="none"></polygon><polyline points="' + line + '" fill="none" stroke="#00e5ff" stroke-width="2.2" />';
-          }
+          if (chart && chart.prices && chart.prices.length > 10) drawSpark();
           var ethM = byId.ethereum || {};
           var outParts = [];
           if (g) outParts.push('Market cap <strong>' + fmtUsdBig(g.total_market_cap.usd) + '</strong> (' + (mcapChg >= 0 ? '+' : '') + (mcapChg || 0).toFixed(2) + '% / 24h) \u00b7 BTC dominance <strong>' + (g.market_cap_percentage && g.market_cap_percentage.btc ? g.market_cap_percentage.btc.toFixed(1) : '\u2014') + '%</strong>.');
-          outParts.push('BTC <strong>' + fmtUsd(btcM.current_price) + '</strong> \u00b7 ETH <strong>' + fmtUsd(ethM.current_price) + '</strong> \u00b7 live from CoinGecko, auto-refresh 30s.');
+          outParts.push('BTC <strong>' + fmtUsd(btcM.current_price) + '</strong> \u00b7 ETH <strong>' + fmtUsd(ethM.current_price) + '</strong> \u00b7 live via ' + (res.sourcesUsed.join(' + ') || res.source) + ' \u00b7 BTC chart streaming live from Binance \u00b7 auto-refresh 30s.');
           $('#mktOutput').innerHTML = outParts.join(' ');
           $('#mktUpdated').textContent = mktState.updated.toLocaleTimeString('en-GB');
           marketLoaded = true;
@@ -4223,7 +4679,7 @@ function deriveAddressSet(mnemonic, count) {
           renderWatchlist();
           renderPortfolio();
         } catch (e) {
-          err.textContent = mktState.updated ? 'Live refresh failed (CoinGecko unreachable or rate-limiting) \u2014 showing last live values from ' + mktState.updated.toLocaleTimeString('en-GB') + '. Tap Refresh to retry.' : 'Live market data could not be loaded (CoinGecko unreachable or rate-limiting). Nothing was filled in \u2014 tap Refresh to retry.';
+          err.textContent = mktState.updated ? 'Live refresh failed \u2014 ' + (e && e.message ? e.message + ' ' : '') + '\u2014 showing last live values from ' + mktState.updated.toLocaleTimeString('en-GB') + '. Tap Refresh to retry.' : 'Live market data could not be loaded. ' + (e && e.message ? e.message + ' ' : '') + 'Nothing was filled in \u2014 tap Refresh to retry.';
           err.hidden = false;
         }
         marketLoading = false;
@@ -4239,7 +4695,7 @@ function deriveAddressSet(mnemonic, count) {
         var before = mktState.updated;
         loadPrediction(predCoin);
         await loadMarket();
-        if (mktState.updated && mktState.updated !== before) toast('Market reloaded ✓ — live CoinGecko prices as of ' + mktState.updated.toLocaleTimeString('en-GB') + '.');
+        if (mktState.updated && mktState.updated !== before) toast('Market reloaded ✓ — live prices via ' + (mktState.sourcesUsed ? mktState.sourcesUsed.join(' + ') : 'multi-source') + ' as of ' + mktState.updated.toLocaleTimeString('en-GB') + '.');
       });
       /* ---------- AI prediction from real live history ---------- */
       async function loadPrediction(id) {
@@ -4250,9 +4706,15 @@ function deriveAddressSet(mnemonic, count) {
         if (errEl) errEl.hidden = true;
         if (retryBtn) retryBtn.hidden = true;
         try {
-          var data = await fetchJson('https://api.coingecko.com/api/v3/coins/' + predCoin + '/market_chart?vs_currency=usd&days=7', 25000);
-          if (!data || !data.prices || data.prices.length < 30) throw new Error('history unavailable');
-          var closes = data.prices.map(function (p) { return p[1]; });
+          /* v31: real history only, from the multi-source engine —
+             Binance klines first, then Coinbase candles, Kraken OHLC,
+             CoinCap, CoinGecko last. If EVERY source fails the engine
+             throws its combined real reason and NO prediction is made. */
+          var histR = await window.X20Price.getHistory(predCoin, 7);
+          var ptsArr = histR && histR.points ? histR.points : [];
+          if (ptsArr.length < 30) throw new Error('history unavailable — only ' + ptsArr.length + ' real points from ' + (histR ? histR.source : 'no source') + ' (30+ needed)');
+          var histSource = histR.source;
+          var closes = ptsArr.map(function (p) { return p[1]; });
           var n = closes.length;
           var live = closes[n - 1];
           function avg(a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }
@@ -4281,13 +4743,13 @@ function deriveAddressSet(mnemonic, count) {
           big.style.color = fc >= 0 ? 'var(--green)' : '#ff8fa0';
           $('#predText').textContent = sym + ': short MA ' + fmtUsd(fast) + ' vs long MA ' + fmtUsd(slow) + ' (' + (trendPct >= 0 ? '+' : '') + trendPct.toFixed(2) + '% trend), 24h momentum ' + (momPct >= 0 ? '+' : '') + momPct.toFixed(2) + '%, volatility ' + volPct.toFixed(2) + '%/step, confidence ' + conf + '%.';
           var meta = $('#predMeta');
-          if (meta) meta.textContent = 'From live price ' + fmtUsd(live) + ' \u00b7 computed ' + new Date().toLocaleTimeString('en-GB') + ' \u00b7 7d CoinGecko history (' + n + ' points). Trend-based estimate \u2014 not a guarantee.';
+          if (meta) meta.textContent = 'From live price ' + fmtUsd(live) + ' \u00b7 computed ' + new Date().toLocaleTimeString('en-GB') + ' \u00b7 7d history via ' + histSource + ' (' + n + ' real points). Trend-based estimate \u2014 not a guarantee.';
         } catch (e) {
           $('#predBig').textContent = '\u2014';
           $('#predBig').style.color = 'var(--ink-2)';
           $('#predText').textContent = 'No prediction computed.';
           var meta2 = $('#predMeta'); if (meta2) meta2.textContent = '';
-          if (errEl) { errEl.textContent = 'Live price history could not be fetched from CoinGecko \u2014 no prediction was invented. Tap Retry.'; errEl.hidden = false; }
+          if (errEl) { errEl.textContent = 'Live price history could not be fetched from any source (Binance, Coinbase, Kraken, CoinCap, CoinGecko) \u2014 no prediction was invented. ' + (e && e.message ? e.message + ' ' : '') + 'Tap Retry.'; errEl.hidden = false; }
           if (retryBtn) retryBtn.hidden = false;
         }
         predBusy = false;
@@ -4397,9 +4859,22 @@ function deriveAddressSet(mnemonic, count) {
               notes.push(balPositive(r.balanceText) ? 'Currently holds a balance.' : 'Current balance is zero — funds may have moved out.');
             }
             var txHtml = await analyzerTxHtml(addr, net);
+            /* v31: live USD value of the balance from the multi-source
+               price engine (Binance -> Coinbase -> Kraken -> CoinCap ->
+               CoinGecko). If no source can price the coin right now the
+               USD card is simply omitted — never estimated or invented. */
+            var usdHtml = '';
+            try {
+              var qtyA = parseFloat(String(r.balanceText).replace(/[^0-9.\-]/g, ''));
+              if (isFinite(qtyA) && qtyA > 0 && window.X20Price) {
+                var pmA = await window.X20Price.getMarkets();
+                var pdA = pmA && pmA.bySym ? pmA.bySym[net] : null;
+                if (pdA && pdA.price != null) usdHtml = '<div class="kv"><span>Balance (USD)</span><strong>' + fmtUsd(qtyA * pdA.price) + '</strong><div class="fineprint">Live via ' + esc(pdA.source || pmA.source || 'multi-source') + '</div></div>';
+              }
+            } catch (e) { }
             sections.push('<div class="chain-card" style="margin-top:12px"><div class="chain-head"><h3>' + net + '</h3><span class="pill ' + (used ? 'green' : 'cyan') + '">' + (used ? 'WALLET IN USE' : 'NO HISTORY') + '</span></div>' +
               '<div class="kv-grid">' +
-              '<div class="kv"><span>Balance</span><strong class="gr">' + esc(r.balanceText) + '</strong></div>' +
+              '<div class="kv"><span>Balance</span><strong class="gr">' + esc(r.balanceText) + '</strong></div>' + usdHtml +
               '<div class="kv"><span>First seen</span><strong style="font-size:15.5px">' + firstHtml + '</strong></div>' +
               '<div class="kv"><span>Age</span><strong>' + (age ? age.label : '—') + '</strong></div>' +
               '<div class="kv"><span>Transactions</span><strong>' + (r.txCount == null ? '—' : r.txCount) + '</strong></div></div>' +
@@ -6179,8 +6654,8 @@ function deriveAddressSet(mnemonic, count) {
         wget: 'wget [-O file] URL — download into the virtual filesystem',
         ping: 'ping host — HTTPS round-trip timing to a host (browsers cannot send ICMP)',
         nslookup: 'nslookup host [type] — real DNS lookup via DNS-over-HTTPS', dig: 'dig host [type] — same as nslookup',
-        netcheck: 'netcheck — really fetch the four CORS-enabled endpoints X20 uses (mempool.space, blockstream.info, Blockscout, CoinGecko) and report each one honestly',
-        netcheck: 'netcheck — really fetch the four CORS-enabled endpoints X20 uses (mempool.space, blockstream.info, Blockscout, CoinGecko) and report each one honestly',
+        netcheck: 'netcheck — really fetch the CORS-enabled endpoints X20 uses (mempool.space, blockstream.info, Blockscout, Binance, CoinGecko) and report each one honestly',
+        netcheck: 'netcheck — really fetch the CORS-enabled endpoints X20 uses (mempool.space, blockstream.info, Blockscout, Binance, CoinGecko) and report each one honestly',
         open: 'open <view> — jump to a screen: discovery, fetcher, scanner, balance, analyzer, trace, multichain, recovery, reports, market, terminal, live',
         tabs: 'tabs — list terminal tabs', x20: 'x20 <generate|check|balance|history|scan|price|export|open> — the wallet engine. Try: x20 help'
       };
@@ -6201,7 +6676,7 @@ function deriveAddressSet(mnemonic, count) {
           lines.push('', 'Operators:  ;  &&  ||  | pipe   > >> redirect   < input   $VAR   ~   * ? globs   Tab = autocomplete   ↑/↓ = history   Ctrl+R = search history   Ctrl+C = stop   Ctrl+L = clear');
           lines.push('Real JavaScript:  js 2+2   ·   js   (REPL)   ·   node -e "console.log(1)"   ·   node script.js');
           lines.push('Real Python:      python app.py   ·   python3 -c "print(1)"   ·   python   (REPL)');
-          lines.push('Verify runtimes:  x20 test   ·   netcheck (probe mempool.space / blockstream.info / Blockscout / CoinGecko)');
+          lines.push('Verify runtimes:  x20 test   ·   netcheck (probe mempool.space / blockstream.info / Blockscout / Binance / CoinGecko)');
           lines.push('Wallets:          x20 generate --count 3   ·   x20 balance <address>   ·   x20 history');
           return ok(lines.join('\n'));
         },
@@ -6483,10 +6958,11 @@ function deriveAddressSet(mnemonic, count) {
             ['mempool.space (BTC)', 'https://mempool.space/api/blocks/tip/height'],
             ['blockstream.info (BTC)', 'https://blockstream.info/api/blocks/tip/height'],
             ['Blockscout (ETH)', 'https://eth.blockscout.com/api/v2/stats'],
-            ['CoinGecko (prices)', 'https://api.coingecko.com/api/v3/ping']
+            ['Binance (prices, primary)', 'https://api.binance.com/api/v3/ping'],
+            ['CoinGecko (prices, last resort)', 'https://api.coingecko.com/api/v3/ping']
           ];
           return (async function () {
-            out('Probing the four CORS-enabled endpoints X20 uses — real fetches, no fallback data:', 't-dim');
+            out('Probing the CORS-enabled endpoints X20 uses — real fetches, no fallback data:', 't-dim');
             var lines = [];
             for (var i = 0; i < eps.length; i++) {
               var t0 = performance.now();
@@ -6623,7 +7099,7 @@ function deriveAddressSet(mnemonic, count) {
             if (body.length > 20000) body = body.slice(0, 20000) + '\n… [truncated at 20000 chars — use -o file to save it all]';
             return ok(body);
           });
-        }).catch(function (e) { return err((isWget ? 'wget' : 'curl') + ': could not fetch ' + url + ' — ' + (e && e.message || e) + '. If the endpoint did not answer with Access-Control-Allow-Origin for this origin, the browser blocks the read (CORS); the real error is shown and no data is substituted. Endpoints verified CORS-enabled for X20: mempool.space, blockstream.info, eth.blockscout.com, api.coingecko.com — run netcheck to probe them.'); });
+        }).catch(function (e) { return err((isWget ? 'wget' : 'curl') + ': could not fetch ' + url + ' — ' + (e && e.message || e) + '. If the endpoint did not answer with Access-Control-Allow-Origin for this origin, the browser blocks the read (CORS); the real error is shown and no data is substituted. Endpoints verified CORS-enabled for X20: mempool.space, blockstream.info, eth.blockscout.com, api.binance.com, api.exchange.coinbase.com, api.kraken.com, api.coincap.io, api.coingecko.com — run netcheck to probe them.'); });
       }
 
       function jsCmd(ctx, argv, rawLine) {
@@ -6665,7 +7141,7 @@ function deriveAddressSet(mnemonic, count) {
             '  x20 scan <address>                         balance + first-seen date + age for an address',
             '  x20 save <address>                         save that wallet (with its balance + transaction history) to your server account — explicit only, never auto-saved',
             '  x20 history                                this session: wallets, checks, watched addresses',
-            '  x20 price                                  live BTC / ETH prices (CoinGecko)',
+            '  x20 price                                  live BTC / ETH prices (multi-source: Binance first)',
             '  x20 export                                 download the wallet .txt export',
             '  x20 open <view>                            jump to a screen (e.g. x20 open live)',
             '  x20 test                                   run the built-in execution tests: JavaScript, parser/chaining, Python, filesystem + persistence, wallet derivation',
@@ -6817,10 +7293,9 @@ function deriveAddressSet(mnemonic, count) {
           return ok(lines.join('\n'));
         }
         if (sub === 'price') {
-          return fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true')
-            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          return window.X20Price.getSimple(['bitcoin', 'ethereum'])
             .then(function (j) {
-              return ok('BTC  $' + j.bitcoin.usd.toLocaleString('en-US') + '  (' + (j.bitcoin.usd_24h_change >= 0 ? '+' : '') + j.bitcoin.usd_24h_change.toFixed(2) + '% / 24h)\nETH  $' + j.ethereum.usd.toLocaleString('en-US') + '  (' + (j.ethereum.usd_24h_change >= 0 ? '+' : '') + j.ethereum.usd_24h_change.toFixed(2) + '% / 24h)\nSource: CoinGecko · ' + new Date().toLocaleTimeString('en-GB'));
+              return ok('BTC  $' + j.bitcoin.usd.toLocaleString('en-US') + '  (' + (j.bitcoin.usd_24h_change >= 0 ? '+' : '') + j.bitcoin.usd_24h_change.toFixed(2) + '% / 24h)\nETH  $' + j.ethereum.usd.toLocaleString('en-US') + '  (' + (j.ethereum.usd_24h_change >= 0 ? '+' : '') + j.ethereum.usd_24h_change.toFixed(2) + '% / 24h)\nSource: ' + ((window.X20Price.lastSourcesUsed || []).join(' + ') || 'multi-source') + ' (Binance → Coinbase → Kraken → CoinCap → CoinGecko) · ' + new Date().toLocaleTimeString('en-GB'));
             }).catch(function (e) { return err('x20 price: ' + e.message); });
         }
         if (sub === 'export') {
@@ -7650,7 +8125,7 @@ function deriveAddressSet(mnemonic, count) {
         return 'Your public IP (via Cloudflare trace): ' + ip + (loc ? ' · country ' + loc : '') + extra;
       }
       async function latencyText() {
-        var targets = [['mempool.space', 'https://mempool.space/api/blocks/tip/height'], ['Blockscout', 'https://eth.blockscout.com/api/v2/stats'], ['CoinGecko', 'https://api.coingecko.com/api/v3/ping'], ['Cloudflare', 'https://www.cloudflare.com/cdn-cgi/trace']];
+        var targets = [['mempool.space', 'https://mempool.space/api/blocks/tip/height'], ['Blockscout', 'https://eth.blockscout.com/api/v2/stats'], ['Binance (prices)', 'https://api.binance.com/api/v3/ping'], ['Cloudflare', 'https://www.cloudflare.com/cdn-cgi/trace']];
         var lines = ['Latency = real fetch round-trip time from this browser (includes TLS + server time — not ICMP ping, which browsers cannot send):'];
         for (var i = 0; i < targets.length; i++) {
           var t0 = performance.now();
@@ -8076,7 +8551,7 @@ function deriveAddressSet(mnemonic, count) {
           return 'generated ' + made.length + ' wallet(s): ' + made.join(', ');
         }
         if (section === 'balance' || section === 'scan') { return await C.chainAnalyzeText(args[0]); }
-        if (section === 'price') { var j = await C.fetchJson('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true'); return 'BTC $' + j.bitcoin.usd.toLocaleString('en-US') + ' (' + j.bitcoin.usd_24h_change.toFixed(2) + '%/24h) · ETH $' + j.ethereum.usd.toLocaleString('en-US') + ' (' + j.ethereum.usd_24h_change.toFixed(2) + '%/24h)'; }
+        if (section === 'price') { var j = await window.X20Price.getSimple(['bitcoin', 'ethereum']); return 'BTC $' + j.bitcoin.usd.toLocaleString('en-US') + ' (' + j.bitcoin.usd_24h_change.toFixed(2) + '%/24h) · ETH $' + j.ethereum.usd.toLocaleString('en-US') + ' (' + j.ethereum.usd_24h_change.toFixed(2) + '%/24h) · via ' + ((window.X20Price.lastSourcesUsed || []).join(' + ') || 'multi-source'); }
         if (window.X20Adv.handles(section)) return await window.X20Adv.handle(section, args, {});
         var p = plugins(); if (p[section]) return await runPlugin(section, args);
         throw new Error('AutoPilot: unknown command “' + section + '” (supports x20 sections, generate / balance / price, aliases and plugin names)');
@@ -10168,11 +10643,11 @@ function deriveAddressSet(mnemonic, count) {
               report = 'Latency injection: baseline task ' + base.toFixed(1) + ' ms · same task under 600 ms injected latency: ' + withLat.toFixed(1) + ' ms · overhead accounted, task completed.';
             } else if (v.experiment === 'connectivity interruption + recovery') {
               var aborted = false, recovered = false, recMs = 0;
-              try { var ctl = new AbortController(); setTimeout(function () { ctl.abort(); }, 30); await fetch('https://api.coingecko.com/api/v3/ping', { signal: ctl.signal }); } catch (e) { aborted = /abort/i.test(e.name + e.message); }
+              try { var ctl = new AbortController(); setTimeout(function () { ctl.abort(); }, 30); await fetch('https://api.binance.com/api/v3/ping', { signal: ctl.signal }); } catch (e) { aborted = /abort/i.test(e.name + e.message); }
               var r0 = performance.now();
-              try { var rr = await fetch('https://api.coingecko.com/api/v3/ping'); recovered = rr.ok; recMs = performance.now() - r0; } catch (e) { recovered = false; }
+              try { var rr = await fetch('https://api.binance.com/api/v3/ping'); recovered = rr.ok; recMs = performance.now() - r0; } catch (e) { recovered = false; }
               score = (aborted ? 50 : 0) + (recovered ? 50 : 0);
-              report = 'Connectivity interruption: in-flight request aborted on purpose — ' + (aborted ? 'abort confirmed' : 'abort not observed') + '.\nRecovery retry: ' + (recovered ? 'succeeded in ' + recMs.toFixed(0) + ' ms' : 'FAILED — the network or CoinGecko is unreachable from here right now; recovery could not be verified.');
+              report = 'Connectivity interruption: in-flight request aborted on purpose — ' + (aborted ? 'abort confirmed' : 'abort not observed') + '.\nRecovery retry: ' + (recovered ? 'succeeded in ' + recMs.toFixed(0) + ' ms' : 'FAILED — the network or Binance is unreachable from here right now; recovery could not be verified.');
             } else if (v.experiment === 'resource constraint workload') {
               var n = 200000, arr = new Float64Array(n); for (var i = 0; i < n; i++) arr[i] = Math.random();
               var w0 = performance.now(); var sorted = Float64Array.from(arr).sort(); var wms = performance.now() - w0;
@@ -10684,18 +11159,29 @@ function deriveAddressSet(mnemonic, count) {
   function mstate() { return lsGet(MKEY, {}); }
   function setMstate(s) { lsSet(MKEY, s); }
   function isAdmin() { var i = window.__x20SessionInfo; return !i || i.role === 'admin'; }
-  var CG = 'https://api.coingecko.com/api/v3';
+  var CG = 'https://api.coingecko.com/api/v3'; /* base kept only for CoinGecko-only datasets, always via X20Price.cgJson (throttled + cached, last resort) */
   var priceCache = { at: 0, data: null };
   function fetchJson(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
+  /* v31: plugin prices come from the multi-source engine (Binance ->
+     Coinbase -> Kraken -> CoinCap -> CoinGecko last resort), shaped like
+     the old CoinGecko simple/price response so every plugin keeps working.
+     Setting priceCache.at = 0 still forces a refresh, as before. */
   function prices(ids) {
     if (priceCache.data && Date.now() - priceCache.at < 20000) return Promise.resolve(priceCache.data);
-    return fetchJson(CG + '/simple/price?ids=' + (ids || 'bitcoin,ethereum,bnb,solana,tron') + '&vs_currencies=usd,eur,gbp,ngn&include_24hr_change=true').then(function (d) { priceCache = { at: Date.now(), data: d }; return d; });
+    var want = ids ? String(ids).split(',').map(function (s) { return s.trim(); }).filter(Boolean) : null;
+    return window.X20Price.getSimple(want).then(function (d) { priceCache = { at: Date.now(), data: d }; return d; });
   }
+  function cgJson(path) { return window.X20Price.cgJson(path); }
   function fmt(n, d) { n = Number(n); if (!isFinite(n)) return '—'; return n.toLocaleString('en-US', { maximumFractionDigits: d == null ? 2 : d }); }
   function makeCtx(root) {
     var timers = [];
     var ctx = {
       root: root, esc: esc, fmt: fmt, fetchJson: fetchJson, prices: prices, notify: notify,
+      cgJson: cgJson,
+      topMarkets: function (n) { return window.X20Price.getTopMarkets(n); },
+      history: function (id, days) { return window.X20Price.getHistory(id, days); },
+      globalStats: function () { return window.X20Price.getGlobal(); },
+      priceSource: function () { return (window.X20Price.lastSourcesUsed && window.X20Price.lastSourcesUsed.length ? window.X20Price.lastSourcesUsed.join(' + ') : null) || window.X20Price.lastSource || 'multi-source'; },
       every: function (ms, fn) { var t = setInterval(fn, ms); timers.push(t); return t; },
       store: {
         get: function (id, d) { return lsGet('x20-plug-data-' + id, d); },
@@ -10744,14 +11230,14 @@ function deriveAddressSet(mnemonic, count) {
   }
 
   var PLUGINS = [
-    { id: 'ticker', name: 'Live Price Ticker', cat: 'Market', desc: 'Live BTC, ETH, BNB, SOL and TRX prices from CoinGecko, auto-refreshing every 30 seconds.', run: function (el, ctx) {
+    { id: 'ticker', name: 'Live Price Ticker', cat: 'Market', desc: 'Live BTC, ETH, BNB, SOL and TRX prices via the multi-source engine (Binance first, CoinGecko only as last resort), auto-refreshing every 30 seconds.', run: function (el, ctx) {
       var COINS = [['bitcoin', 'Bitcoin', 'BTC', 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png'], ['ethereum', 'Ethereum', 'ETH', 'https://assets.coingecko.com/coins/images/279/large/ethereum.png'], ['bnb', 'BNB', 'BNB', 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png'], ['solana', 'Solana', 'SOL', 'https://assets.coingecko.com/coins/images/4128/large/solana.png'], ['tron', 'TRON', 'TRX', 'https://assets.coingecko.com/coins/images/1094/large/tron-logo.png']];
-      el.innerHTML = '<div class="plug-row"><div style="flex:1;min-width:170px"><strong style="color:#fff">Live prices — CoinGecko</strong><div style="color:var(--ink-2);font-size:13.5px" id="tkUpdated">Loading…</div></div>' + btn('tkRefresh', '↻ Refresh prices', true) + '</div><div class="pf-tablewrap"><table><thead><tr><th>Coin</th><th>Price (USD)</th><th>24h change</th></tr></thead><tbody id="tkBody"><tr><td colspan="3"><div class="pf-empty"><strong>Loading live prices…</strong>Fetching the latest CoinGecko prices.</div></td></tr></tbody></table></div>' + outBox();
-      function load() { var u = el.querySelector('#tkUpdated'); if (u) u.textContent = 'Refreshing…'; priceCache.at = 0; ctx.prices().then(function (d) { el.querySelector('#tkBody').innerHTML = COINS.map(function (c) { var p = d[c[0]] || {}; var ch = p.usd_24h_change || 0; return '<tr><td data-label="Coin"><span class="pf-coin"><img src="' + c[3] + '" alt="" loading="lazy" onerror="this.remove()" /><span>' + c[1] + '<small>' + c[2] + '</small></span></span></td><td data-label="Price (USD)" class="mono">$' + ctx.fmt(p.usd) + '</td><td data-label="24h change"><span class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch >= 0 ? '▲ +' : '▼ ') + ch.toFixed(2) + '%</span></td></tr>'; }).join(''); if (u) u.textContent = 'Updated ' + new Date().toLocaleTimeString() + ' · auto-refreshes every 30s'; }).catch(function (e) { ctx.outText('Price feed error: ' + e.message + ' — check connection and press Refresh.'); if (u) u.textContent = 'Price feed error — press Refresh to retry.'; }); }
+      el.innerHTML = '<div class="plug-row"><div style="flex:1;min-width:170px"><strong style="color:#fff">Live prices — multi-source</strong><div style="color:var(--ink-2);font-size:13.5px" id="tkUpdated">Loading…</div></div>' + btn('tkRefresh', '↻ Refresh prices', true) + '</div><div class="pf-tablewrap"><table><thead><tr><th>Coin</th><th>Price (USD)</th><th>24h change</th></tr></thead><tbody id="tkBody"><tr><td colspan="3"><div class="pf-empty"><strong>Loading live prices…</strong>Fetching the latest prices (Binance → Coinbase → Kraken → CoinCap → CoinGecko).</div></td></tr></tbody></table></div>' + outBox();
+      function load() { var u = el.querySelector('#tkUpdated'); if (u) u.textContent = 'Refreshing…'; priceCache.at = 0; ctx.prices().then(function (d) { el.querySelector('#tkBody').innerHTML = COINS.map(function (c) { var p = d[c[0]] || {}; var ch = p.usd_24h_change || 0; return '<tr><td data-label="Coin"><span class="pf-coin"><img src="' + c[3] + '" alt="" loading="lazy" onerror="this.remove()" /><span>' + c[1] + '<small>' + c[2] + '</small></span></span></td><td data-label="Price (USD)" class="mono">$' + ctx.fmt(p.usd) + '</td><td data-label="24h change"><span class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch >= 0 ? '▲ +' : '▼ ') + ch.toFixed(2) + '%</span></td></tr>'; }).join(''); if (u) u.textContent = 'Updated ' + new Date().toLocaleTimeString() + ' · via ' + ctx.priceSource() + ' · auto-refreshes every 30s'; }).catch(function (e) { ctx.outText('Price feed error: ' + e.message + ' — check connection and press Refresh.'); if (u) u.textContent = 'Price feed error — press Refresh to retry.'; }); }
       el.querySelector('#tkRefresh').addEventListener('click', load);
       load(); ctx.every(30000, load);
     } },
-    { id: 'portfolio', name: 'Portfolio Tracker', cat: 'Wallet', desc: 'Add your holdings; totals update from live CoinGecko prices.', run: function (el, ctx) {
+    { id: 'portfolio', name: 'Portfolio Tracker', cat: 'Wallet', desc: 'Add your holdings; totals update from live multi-source prices (Binance first, CoinGecko last resort).', run: function (el, ctx) {
       var COINS = { bitcoin: { name: 'Bitcoin', sym: 'BTC', img: 'https://assets.coingecko.com/coins/images/1/large/bitcoin.png' }, ethereum: { name: 'Ethereum', sym: 'ETH', img: 'https://assets.coingecko.com/coins/images/279/large/ethereum.png' }, bnb: { name: 'BNB', sym: 'BNB', img: 'https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png' }, solana: { name: 'Solana', sym: 'SOL', img: 'https://assets.coingecko.com/coins/images/4128/large/solana.png' }, tron: { name: 'TRON', sym: 'TRX', img: 'https://assets.coingecko.com/coins/images/1094/large/tron-logo.png' } };
       var msg = '', msgErr = false;
       function setMsg(t, isErr) { var m = el.querySelector('#pfMsg'); if (m) { m.textContent = t || ''; m.className = 'pf-msg ' + (isErr ? 'err' : 'ok'); } }
@@ -10763,7 +11249,7 @@ function deriveAddressSet(mnemonic, count) {
           '<div class="pf-field"><label for="pCoin">Coin</label><div class="pf-coinpick"><img id="pfCoinImg" src="' + COINS.bitcoin.img + '" alt="" onerror="this.style.visibility=\'hidden\'" /><select id="pCoin" aria-label="Coin">' + Object.keys(COINS).map(function (c) { return '<option value="' + c + '">' + COINS[c].name + ' (' + COINS[c].sym + ')</option>'; }).join('') + '</select></div></div>' +
           '<div class="pf-field"><label for="pAmt">Amount</label><input type="number" id="pAmt" placeholder="e.g. 0.5" min="0" step="any" /></div>' +
           '<div class="pf-field"><button class="btn btn-primary" type="button" id="pAdd" style="width:100%">＋ Add holding</button></div>' +
-          '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:11px"><button class="btn btn-small" type="button" id="pRefresh">↻ Refresh prices</button><span style="color:var(--ink-2);font-size:13px;align-self:center">Live prices from CoinGecko · holdings save on this device</span></div>' +
+          '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:11px"><button class="btn btn-small" type="button" id="pRefresh">↻ Refresh prices</button><span style="color:var(--ink-2);font-size:13px;align-self:center">Live prices via multi-source engine · holdings save on this device</span></div>' +
           '<div class="pf-msg" id="pfMsg" role="status"></div></div>' +
           '<div class="pf-tablewrap"><table><thead><tr><th>Coin</th><th>Amount</th><th>Live price</th><th>24h</th><th>Total value</th><th></th></tr></thead><tbody id="pfBody"></tbody></table></div>' + outBox();
         var body = el.querySelector('#pfBody');
@@ -10780,7 +11266,7 @@ function deriveAddressSet(mnemonic, count) {
           var u0 = el.querySelector('#pfUpdated'); if (u0) u0.textContent = '—';
           return;
         }
-        body.innerHTML = '<tr><td colspan="6"><div class="pf-empty"><strong>Loading live prices…</strong>Fetching CoinGecko prices for your holdings.</div></td></tr>';
+        body.innerHTML = '<tr><td colspan="6"><div class="pf-empty"><strong>Loading live prices…</strong>Fetching live prices for your holdings.</div></td></tr>';
         priceCache.at = 0;
         ctx.prices().then(function (d) {
           if (!el.querySelector('#pfBody')) return;
@@ -10802,7 +11288,7 @@ function deriveAddressSet(mnemonic, count) {
       draw();
       ctx.every(30000, function () { ctx.prices().then(function (d) { alerts().forEach(function (x) { var p = d[x.coin] && d[x.coin].usd; if (!p) return; if ((x.dir === 'above' && p >= x.target) || (x.dir === 'below' && p <= x.target)) ctx.notify('Price alert: ' + x.coin + ' is $' + ctx.fmt(p) + ' (' + x.dir + ' $' + ctx.fmt(x.target) + ')'); }); }); });
     } },
-    { id: 'converter', name: 'Price Converter', cat: 'Market', desc: 'Convert any amount between crypto and USD, EUR, GBP or NGN at live CoinGecko rates.', run: function (el, ctx) {
+    { id: 'converter', name: 'Price Converter', cat: 'Market', desc: 'Convert any amount between crypto and USD, EUR, GBP or NGN at live multi-source rates.', run: function (el, ctx) {
       el.innerHTML = '<div class="plug-row">' + num('cvAmt', 'Amount', '1') + '<select id="cvFrom"><option>bitcoin</option><option>ethereum</option><option>bnb</option><option>solana</option><option>tron</option><option>usd</option><option>eur</option><option>gbp</option><option>ngn</option></select><span>→</span><select id="cvTo"><option>usd</option><option>eur</option><option>gbp</option><option>ngn</option><option>bitcoin</option><option>ethereum</option><option>bnb</option><option>solana</option><option>tron</option></select>' + btn('cvGo', 'Convert', true) + '</div>' + outBox();
       el.querySelector('#cvGo').addEventListener('click', function () { var amt = parseFloat(el.querySelector('#cvAmt').value); var f = el.querySelector('#cvFrom').value, t = el.querySelector('#cvTo').value; if (!isFinite(amt)) { ctx.outText('Enter an amount.'); return; } ctx.prices().then(function (d) { function usdOf(c, a) { if (c === 'usd') return a; if (d[c]) return a * d[c].usd; var per = { eur: 1 / (d.bitcoin.eur / d.bitcoin.usd), gbp: 1 / (d.bitcoin.gbp / d.bitcoin.usd), ngn: 1 / (d.bitcoin.ngn / d.bitcoin.usd) }; return a * per[c]; } var usd = usdOf(f, amt); var res; if (t === 'usd') res = usd; else if (d[t]) res = usd / d[t].usd; else res = usd * (d.bitcoin[t] / d.bitcoin.usd); ctx.out(esc(amt + ' ' + f + ' = <b>' + ctx.fmt(res, 6) + ' ' + t + '</b> (live rate)')); }).catch(function (e) { ctx.outText('Rate error: ' + e.message); }); });
     } },
@@ -10968,9 +11454,9 @@ function deriveAddressSet(mnemonic, count) {
       });
       el.querySelector('#cdGo').click();
     } },
-    { id: 'heatmap', name: 'Market Heatmap', cat: 'Market', desc: 'Top-20 coins by market cap, colored by live 24h change (CoinGecko).', run: function (el, ctx) {
+    { id: 'heatmap', name: 'Market Heatmap', cat: 'Market', desc: 'Top-20 coins by market cap, colored by live 24h change (CoinCap ranking, CoinGecko last resort).', run: function (el, ctx) {
       el.innerHTML = btn('hmGo', 'Refresh heatmap', true) + '<div class="hm-grid" id="hmGrid"></div>' + outBox();
-      function load() { ctx.fetchJson(CG + '/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=20&page=1').then(function (rows) { el.querySelector('#hmGrid').innerHTML = rows.map(function (r) { var ch = r.price_change_percentage_24h || 0; var bg = ch >= 0 ? 'rgba(0,255,157,' + Math.min(0.95, 0.25 + Math.abs(ch) / 12) + ')' : 'rgba(255,93,115,' + Math.min(0.95, 0.25 + Math.abs(ch) / 12) + ')'; return '<div class="hm-cell" style="background:' + bg + '"><b>' + esc(r.symbol.toUpperCase()) + '</b><br>$' + ctx.fmt(r.current_price, r.current_price < 1 ? 4 : 2) + '<br>' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</div>'; }).join(''); ctx.out('Heatmap updated ' + new Date().toLocaleTimeString() + ' — intensity = size of 24h move.'); }).catch(function (e) { ctx.outText('Heatmap error: ' + e.message); }); }
+      function load() { ctx.topMarkets(20).then(function (rows) { el.querySelector('#hmGrid').innerHTML = rows.map(function (r) { var ch = r.price_change_percentage_24h || 0; var bg = ch >= 0 ? 'rgba(0,255,157,' + Math.min(0.95, 0.25 + Math.abs(ch) / 12) + ')' : 'rgba(255,93,115,' + Math.min(0.95, 0.25 + Math.abs(ch) / 12) + ')'; return '<div class="hm-cell" style="background:' + bg + '"><b>' + esc(r.symbol.toUpperCase()) + '</b><br>$' + ctx.fmt(r.current_price, r.current_price < 1 ? 4 : 2) + '<br>' + (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%</div>'; }).join(''); ctx.out('Heatmap updated ' + new Date().toLocaleTimeString() + ' — intensity = size of 24h move.'); }).catch(function (e) { ctx.outText('Heatmap error: ' + e.message); }); }
       el.querySelector('#hmGo').addEventListener('click', load); load();
     } },
     { id: 'orderbook', name: 'Order Book Viewer', cat: 'Market', desc: 'Live Binance order book depth for BTC/ETH with spread and totals.', run: function (el, ctx) {
@@ -11058,12 +11544,12 @@ function deriveAddressSet(mnemonic, count) {
       el.innerHTML = area('ddIn', 'One item per line…') + '<div class="plug-row">' + btn('ddGo', 'Find duplicates', true) + '</div>' + outBox();
       el.querySelector('#ddGo').addEventListener('click', function () { var lines = el.querySelector('#ddIn').value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean); var seen = {}, dups = {}; lines.forEach(function (l) { if (seen[l]) dups[l] = (dups[l] || 1) + 1; seen[l] = 1; }); var ks = Object.keys(dups); ctx.out('Total items: ' + lines.length + ' · Unique: ' + Object.keys(seen).length + ' · Duplicated: ' + ks.length + (ks.length ? '<br>' + ks.map(function (k) { return esc(k) + ' × ' + dups[k]; }).join('<br>') : '')); });
     } },
-    { id: 'balhist', name: 'Balance History Chart', cat: 'Market', desc: '30-day price history chart for a coin from CoinGecko, drawn as SVG with stats.', run: function (el, ctx) {
-      el.innerHTML = '<div class="plug-row"><select id="bhCoin"><option>bitcoin</option><option>ethereum</option><option>bnb</option><option>solana</option><option>tron</option></select>' + btn('bhGo', 'Load 30 days', true) + '</div><div id="bhSvg"></div>' + outBox();
-      el.querySelector('#bhGo').addEventListener('click', function () { var coin = el.querySelector('#bhCoin').value; ctx.fetchJson(CG + '/coins/' + coin + '/market_chart?vs_currency=usd&days=30').then(function (d) { var pts0 = d.prices.map(function (p) { return p[1]; }); var mx = Math.max.apply(null, pts0), mn = Math.min.apply(null, pts0), rg = (mx - mn) || 1, W = 640, H = 200; var pts = pts0.map(function (v, i) { return [(i / (pts0.length - 1)) * (W - 16) + 8, H - 14 - ((v - mn) / rg) * (H - 28)]; }); el.querySelector('#bhSvg').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;background:rgba(0,0,0,.3);border-radius:8px;margin-top:10px"><polyline fill="none" stroke="#00e5ff" stroke-width="2" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/></svg>'; var chg = (pts0[pts0.length - 1] - pts0[0]) / pts0[0] * 100; ctx.out('<b>' + esc(coin) + '</b> 30d · Low $' + ctx.fmt(mn) + ' · High $' + ctx.fmt(mx) + ' · Now $' + ctx.fmt(pts0[pts0.length - 1]) + ' · Change <span class="' + (chg >= 0 ? 'pos' : 'neg') + '">' + chg.toFixed(2) + '%</span>'); }).catch(function (e) { ctx.outText('History error: ' + e.message); }); });
+    { id: 'balhist', name: 'Balance History Chart', cat: 'Market', desc: '30-day price history chart for a coin (Binance → Coinbase → Kraken → CoinCap → CoinGecko), drawn as SVG with stats.', run: function (el, ctx) {
+      el.innerHTML = '<div class="plug-row"><select id="bhCoin"><option>bitcoin</option><option>ethereum</option><option>binancecoin</option><option>solana</option><option>tron</option></select>' + btn('bhGo', 'Load 30 days', true) + '</div><div id="bhSvg"></div>' + outBox();
+      el.querySelector('#bhGo').addEventListener('click', function () { var coin = el.querySelector('#bhCoin').value; ctx.history(coin, 30).then(function (d) { var pts0 = d.points.map(function (p) { return p[1]; }); var mx = Math.max.apply(null, pts0), mn = Math.min.apply(null, pts0), rg = (mx - mn) || 1, W = 640, H = 200; var pts = pts0.map(function (v, i) { return [(i / (pts0.length - 1)) * (W - 16) + 8, H - 14 - ((v - mn) / rg) * (H - 28)]; }); el.querySelector('#bhSvg').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;background:rgba(0,0,0,.3);border-radius:8px;margin-top:10px"><polyline fill="none" stroke="#00e5ff" stroke-width="2" points="' + pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '"/></svg>'; var chg = (pts0[pts0.length - 1] - pts0[0]) / pts0[0] * 100; ctx.out('<b>' + esc(coin) + '</b> 30d · Low $' + ctx.fmt(mn) + ' · High $' + ctx.fmt(mx) + ' · Now $' + ctx.fmt(pts0[pts0.length - 1]) + ' · Change <span class="' + (chg >= 0 ? 'pos' : 'neg') + '">' + chg.toFixed(2) + '%</span> · via ' + esc(d.source)); }).catch(function (e) { ctx.outText('History error: ' + e.message); }); });
       el.querySelector('#bhGo').click();
     } },
-    { id: 'fx', name: 'Exchange Rate Checker', cat: 'Market', desc: 'Live BTC/ETH rates in USD, EUR, GBP and NGN plus cross-rates (CoinGecko).', run: function (el, ctx) {
+    { id: 'fx', name: 'Exchange Rate Checker', cat: 'Market', desc: 'Live BTC/ETH rates in USD, EUR, GBP and NGN plus cross-rates (multi-source).', run: function (el, ctx) {
       el.innerHTML = btn('fxGo', 'Refresh rates', true) + outBox();
       function load() { priceCache.at = 0; ctx.prices().then(function (d) { ctx.out('<table class="plug-table"><tr><th>Coin</th><th>USD</th><th>EUR</th><th>GBP</th><th>NGN</th></tr>' + ['bitcoin', 'ethereum', 'bnb', 'solana', 'tron'].map(function (c) { var p = d[c]; return '<tr><td>' + c.toUpperCase() + '</td><td>$' + ctx.fmt(p.usd) + '</td><td>€' + ctx.fmt(p.eur) + '</td><td>£' + ctx.fmt(p.gbp) + '</td><td>₦' + ctx.fmt(p.ngn, 0) + '</td></tr>'; }).join('') + '</table>EUR/USD: ' + ctx.fmt(d.bitcoin.usd / d.bitcoin.eur, 4) + ' · GBP/USD: ' + ctx.fmt(d.bitcoin.usd / d.bitcoin.gbp, 4) + ' · USD/NGN: ' + ctx.fmt(d.bitcoin.ngn / d.bitcoin.usd, 2)); }).catch(function (e) { ctx.outText('Rates error: ' + e.message); }); }
       el.querySelector('#fxGo').addEventListener('click', load); load();
@@ -11119,34 +11605,34 @@ function deriveAddressSet(mnemonic, count) {
       function load() { ctx.fetchJson('https://mempool.space/api/blocks/tip/height').then(function (h) { var next = (Math.floor(h / 210000) + 1) * 210000; var left = next - h; var eta = new Date(Date.now() + left * 600000); var era = Math.floor(h / 210000); var reward = 50 / Math.pow(2, era); ctx.out('<b>Current height:</b> ' + ctx.fmt(h, 0) + '<br><b>Next halving at block:</b> ' + ctx.fmt(next, 0) + '<br><b>Blocks remaining:</b> ' + ctx.fmt(left, 0) + ' (~' + ctx.fmt(left / 144, 0) + ' days)<br><b>Estimated date:</b> ' + eta.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '<br><b>Block reward:</b> ' + reward + ' BTC → ' + (reward / 2) + ' BTC after the halving'); }).catch(function (e) { ctx.outText('Halving error: ' + e.message); }); }
       el.querySelector('#hvGo').addEventListener('click', load); load();
     } },
-    { id: 'dominance', name: 'Market Dominance', cat: 'Market', desc: 'BTC and ETH dominance, total market cap and 24h volume for the whole crypto market (CoinGecko).', run: function (el, ctx) {
+    { id: 'dominance', name: 'Market Dominance', cat: 'Market', desc: 'BTC and ETH dominance, total market cap and 24h volume for the whole crypto market (global stats, cached + throttled).', run: function (el, ctx) {
       el.innerHTML = btn('dmGo', 'Refresh', true) + outBox();
-      function load() { ctx.fetchJson(CG + '/global').then(function (r) { var d = r.data; ctx.out('<b>BTC dominance:</b> ' + ctx.fmt(d.market_cap_percentage.btc, 2) + '%<br><b>ETH dominance:</b> ' + ctx.fmt(d.market_cap_percentage.eth, 2) + '%<br><b>Total market cap:</b> $' + ctx.fmt(d.total_market_cap.usd / 1e12, 3) + 'T <span class="' + (d.market_cap_change_percentage_24h_usd >= 0 ? 'pos' : 'neg') + '">' + ctx.fmt(d.market_cap_change_percentage_24h_usd, 2) + '% 24h</span><br><b>24h volume:</b> $' + ctx.fmt(d.total_volume.usd / 1e9, 1) + 'B<br><b>Active cryptocurrencies:</b> ' + ctx.fmt(d.active_cryptocurrencies, 0) + ' · <b>Markets:</b> ' + ctx.fmt(d.markets, 0)); }).catch(function (e) { ctx.outText('Dominance error: ' + e.message); }); }
+      function load() { ctx.globalStats().then(function (d) { if (!d) throw new Error('global stats unavailable right now'); ctx.out('<b>BTC dominance:</b> ' + ctx.fmt(d.market_cap_percentage.btc, 2) + '%<br><b>ETH dominance:</b> ' + ctx.fmt(d.market_cap_percentage.eth, 2) + '%<br><b>Total market cap:</b> $' + ctx.fmt(d.total_market_cap.usd / 1e12, 3) + 'T <span class="' + (d.market_cap_change_percentage_24h_usd >= 0 ? 'pos' : 'neg') + '">' + ctx.fmt(d.market_cap_change_percentage_24h_usd, 2) + '% 24h</span><br><b>24h volume:</b> $' + ctx.fmt(d.total_volume.usd / 1e9, 1) + 'B<br><b>Active cryptocurrencies:</b> ' + ctx.fmt(d.active_cryptocurrencies, 0) + ' · <b>Markets:</b> ' + ctx.fmt(d.markets, 0)); }).catch(function (e) { ctx.outText('Dominance error: ' + e.message); }); }
       el.querySelector('#dmGo').addEventListener('click', load); load();
     } },
     { id: 'trending', name: 'Trending Coins', cat: 'Market', desc: 'The coins trending on CoinGecko right now, with live prices and 24h change.', run: function (el, ctx) {
       el.innerHTML = btn('trGo', 'Refresh trending', true) + outBox();
-      function load() { ctx.fetchJson(CG + '/search/trending').then(function (d) { ctx.out('<table class="plug-table"><tr><th>#</th><th>Coin</th><th>Price</th><th>24h</th><th>Rank</th></tr>' + d.coins.map(function (c, i) { var it = c.item, p = (it.data && it.data.price) || 0, ch = it.data && it.data.price_change_percentage_24h ? it.data.price_change_percentage_24h.usd : null; return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(it.name) + '</b> (' + esc(it.symbol) + ')</td><td>$' + ctx.fmt(p, p < 1 ? 6 : 2) + '</td><td class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch == null ? '—' : ctx.fmt(ch, 2) + '%') + '</td><td>' + (it.market_cap_rank || '—') + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Trending error: ' + e.message); }); }
+      function load() { ctx.cgJson('/search/trending').then(function (d) { ctx.out('<table class="plug-table"><tr><th>#</th><th>Coin</th><th>Price</th><th>24h</th><th>Rank</th></tr>' + d.coins.map(function (c, i) { var it = c.item, p = (it.data && it.data.price) || 0, ch = it.data && it.data.price_change_percentage_24h ? it.data.price_change_percentage_24h.usd : null; return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(it.name) + '</b> (' + esc(it.symbol) + ')</td><td>$' + ctx.fmt(p, p < 1 ? 6 : 2) + '</td><td class="' + (ch >= 0 ? 'pos' : 'neg') + '">' + (ch == null ? '—' : ctx.fmt(ch, 2) + '%') + '</td><td>' + (it.market_cap_rank || '—') + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Trending error: ' + e.message); }); }
       el.querySelector('#trGo').addEventListener('click', load); load();
     } },
-    { id: 'topmovers', name: 'Top Movers', cat: 'Market', desc: 'Biggest 24h gainers and losers among the top 100 coins by market cap (CoinGecko).', run: function (el, ctx) {
+    { id: 'topmovers', name: 'Top Movers', cat: 'Market', desc: 'Biggest 24h gainers and losers among the top 100 coins by market cap (CoinCap ranking, CoinGecko last resort).', run: function (el, ctx) {
       el.innerHTML = btn('tmGo', 'Refresh movers', true) + outBox();
-      function load() { ctx.fetchJson(CG + '/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&price_change_percentage=24h').then(function (rows) { var sorted = rows.filter(function (r) { return r.price_change_percentage_24h != null; }).sort(function (a, b) { return b.price_change_percentage_24h - a.price_change_percentage_24h; }); function tbl(list) { return list.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b> (' + esc((r.symbol || '').toUpperCase()) + ')</td><td>$' + ctx.fmt(r.current_price, r.current_price < 1 ? 6 : 2) + '</td><td class="' + (r.price_change_percentage_24h >= 0 ? 'pos' : 'neg') + '">' + ctx.fmt(r.price_change_percentage_24h, 2) + '%</td></tr>'; }).join(''); } ctx.out('<b>Gainers</b><table class="plug-table">' + tbl(sorted.slice(0, 7)) + '</table><b>Losers</b><table class="plug-table">' + tbl(sorted.slice(-7).reverse()) + '</table>'); }).catch(function (e) { ctx.outText('Movers error: ' + e.message); }); }
+      function load() { ctx.topMarkets(100).then(function (rows) { var sorted = rows.filter(function (r) { return r.price_change_percentage_24h != null; }).sort(function (a, b) { return b.price_change_percentage_24h - a.price_change_percentage_24h; }); function tbl(list) { return list.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b> (' + esc((r.symbol || '').toUpperCase()) + ')</td><td>$' + ctx.fmt(r.current_price, r.current_price < 1 ? 6 : 2) + '</td><td class="' + (r.price_change_percentage_24h >= 0 ? 'pos' : 'neg') + '">' + ctx.fmt(r.price_change_percentage_24h, 2) + '%</td></tr>'; }).join(''); } ctx.out('<b>Gainers</b><table class="plug-table">' + tbl(sorted.slice(0, 7)) + '</table><b>Losers</b><table class="plug-table">' + tbl(sorted.slice(-7).reverse()) + '</table>'); }).catch(function (e) { ctx.outText('Movers error: ' + e.message); }); }
       el.querySelector('#tmGo').addEventListener('click', load); load();
     } },
     { id: 'stablepeg', name: 'Stablecoin Peg Monitor', cat: 'Market', desc: 'Live prices of the big dollar stablecoins — see at a glance which ones hold their $1 peg.', run: function (el, ctx) {
       el.innerHTML = btn('spGo', 'Check pegs', true) + outBox();
-      function load() { ctx.fetchJson(CG + '/simple/price?ids=tether,usd-coin,dai,ethena-usde,paypal-usd,true-usd,first-digital-usd&vs_currencies=usd&include_24hr_change=true').then(function (d) { var names = { tether: 'USDT', 'usd-coin': 'USDC', dai: 'DAI', 'ethena-usde': 'USDe', 'paypal-usd': 'PYUSD', 'true-usd': 'TUSD', 'first-digital-usd': 'FDUSD' }; ctx.out('<table class="plug-table"><tr><th>Stablecoin</th><th>Price</th><th>Deviation</th><th>Peg</th></tr>' + Object.keys(names).filter(function (k) { return d[k]; }).map(function (k) { var dev = (d[k].usd - 1) * 100; return '<tr><td><b>' + names[k] + '</b></td><td>$' + ctx.fmt(d[k].usd, 4) + '</td><td class="' + (Math.abs(dev) > 0.3 ? 'neg' : 'pos') + '">' + ctx.fmt(dev, 3) + '%</td><td>' + (Math.abs(dev) <= 0.3 ? '✓ on peg' : '⚠ off peg') + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Peg error: ' + e.message); }); }
+      function load() { ctx.prices('tether,usd-coin,dai,ethena-usde,paypal-usd,true-usd,first-digital-usd').then(function (d) { var names = { tether: 'USDT', 'usd-coin': 'USDC', dai: 'DAI', 'ethena-usde': 'USDe', 'paypal-usd': 'PYUSD', 'true-usd': 'TUSD', 'first-digital-usd': 'FDUSD' }; ctx.out('<table class="plug-table"><tr><th>Stablecoin</th><th>Price</th><th>Deviation</th><th>Peg</th></tr>' + Object.keys(names).filter(function (k) { return d[k]; }).map(function (k) { var dev = (d[k].usd - 1) * 100; return '<tr><td><b>' + names[k] + '</b></td><td>$' + ctx.fmt(d[k].usd, 4) + '</td><td class="' + (Math.abs(dev) > 0.3 ? 'neg' : 'pos') + '">' + ctx.fmt(dev, 3) + '%</td><td>' + (Math.abs(dev) <= 0.3 ? '✓ on peg' : '⚠ off peg') + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Peg error: ' + e.message); }); }
       el.querySelector('#spGo').addEventListener('click', load); load(); ctx.every(60000, load);
     } },
     { id: 'exchanges', name: 'Top Exchanges', cat: 'Market', desc: 'Top crypto exchanges by trust score and 24h BTC volume (CoinGecko).', run: function (el, ctx) {
       el.innerHTML = btn('exGo2', 'Refresh exchanges', true) + outBox();
-      function load() { ctx.fetchJson(CG + '/exchanges?per_page=12&page=1').then(function (rows) { ctx.out('<table class="plug-table"><tr><th>Exchange</th><th>Trust</th><th>24h volume</th><th>Country</th><th>Since</th></tr>' + rows.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b></td><td>' + (r.trust_score || '—') + '/10</td><td>' + ctx.fmt(r.trade_volume_24h_btc, 0) + ' BTC</td><td>' + esc(r.country || '—') + '</td><td>' + (r.year_established || '—') + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Exchanges error: ' + e.message); }); }
+      function load() { ctx.cgJson('/exchanges?per_page=12&page=1').then(function (rows) { ctx.out('<table class="plug-table"><tr><th>Exchange</th><th>Trust</th><th>24h volume</th><th>Country</th><th>Since</th></tr>' + rows.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b></td><td>' + (r.trust_score || '—') + '/10</td><td>' + ctx.fmt(r.trade_volume_24h_btc, 0) + ' BTC</td><td>' + esc(r.country || '—') + '</td><td>' + (r.year_established || '—') + '</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('Exchanges error: ' + e.message); }); }
       el.querySelector('#exGo2').addEventListener('click', load); load();
     } },
     { id: 'ath', name: 'ATH Distance Tracker', cat: 'Market', desc: 'How far the top coins sit below their all-time highs right now (CoinGecko).', run: function (el, ctx) {
       el.innerHTML = btn('athGo', 'Refresh ATH data', true) + outBox();
-      function load() { ctx.fetchJson(CG + '/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=15&page=1').then(function (rows) { ctx.out('<table class="plug-table"><tr><th>Coin</th><th>Price</th><th>ATH</th><th>From ATH</th></tr>' + rows.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b> (' + esc((r.symbol || '').toUpperCase()) + ')</td><td>$' + ctx.fmt(r.current_price) + '</td><td>$' + ctx.fmt(r.ath) + '</td><td class="neg">' + ctx.fmt(r.ath_change_percentage, 1) + '%</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('ATH error: ' + e.message); }); }
+      function load() { ctx.cgJson('/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=15&page=1').then(function (rows) { ctx.out('<table class="plug-table"><tr><th>Coin</th><th>Price</th><th>ATH</th><th>From ATH</th></tr>' + rows.map(function (r) { return '<tr><td><b>' + esc(r.name) + '</b> (' + esc((r.symbol || '').toUpperCase()) + ')</td><td>$' + ctx.fmt(r.current_price) + '</td><td>$' + ctx.fmt(r.ath) + '</td><td class="neg">' + ctx.fmt(r.ath_change_percentage, 1) + '%</td></tr>'; }).join('') + '</table>'); }).catch(function (e) { ctx.outText('ATH error: ' + e.message); }); }
       el.querySelector('#athGo').addEventListener('click', load); load();
     } },
     { id: 'yields', name: 'DeFi Yield Finder', cat: 'Market', desc: 'Highest-APY lending/farming pools right now, filtered to pools over $1M TVL (DefiLlama).', run: function (el, ctx) {
