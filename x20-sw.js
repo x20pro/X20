@@ -6,7 +6,7 @@
    Live data (explorers, prices, Supabase) is never cached — cross-origin
    and API traffic always goes to the network. */
 'use strict';
-var CACHE = 'x20-shell-v36';
+var CACHE = 'x20-shell-v60';
 var SHELL = [
   './',
   'index.html',

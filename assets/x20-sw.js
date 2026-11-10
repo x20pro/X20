@@ -4,7 +4,7 @@
    for repeat opens. API / explorer / price traffic is never cached —
    live data always comes from the network. */
 'use strict';
-var CACHE = 'x20-shell-v36';
+var CACHE = 'x20-shell-v60';
 var SHELL = [
   '../index.html',
   './manifest.webmanifest',
